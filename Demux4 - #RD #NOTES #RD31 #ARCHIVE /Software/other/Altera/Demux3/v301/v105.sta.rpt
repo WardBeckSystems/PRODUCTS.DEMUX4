@@ -1,0 +1,1139 @@
+TimeQuest Timing Analyzer report for v105
+Tue Aug 17 15:33:20 2010
+Quartus II Version 9.0 Build 235 06/17/2009 Service Pack 2 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width
+ 12. Setup Times
+ 13. Hold Times
+ 14. Clock to Output Times
+ 15. Minimum Clock to Output Times
+ 16. Propagation Delay
+ 17. Minimum Propagation Delay
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width
+ 23. Setup Times
+ 24. Hold Times
+ 25. Clock to Output Times
+ 26. Minimum Clock to Output Times
+ 27. Propagation Delay
+ 28. Minimum Propagation Delay
+ 29. Multicorner Timing Analysis Summary
+ 30. Setup Times
+ 31. Hold Times
+ 32. Clock to Output Times
+ 33. Minimum Clock to Output Times
+ 34. Progagation Delay
+ 35. Minimum Progagation Delay
+ 36. Setup Transfers
+ 37. Hold Transfers
+ 38. Recovery Transfers
+ 39. Removal Transfers
+ 40. Report TCCS
+ 41. Report RSKM
+ 42. Unconstrained Paths
+ 43. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                    ;
++--------------------+-----------------------------------------------------------------+
+; Quartus II Version ; Version 9.0 Build 235 06/17/2009 Service Pack 2 SJ Full Version ;
+; Revision Name      ; v105                                                            ;
+; Device Family      ; Cyclone                                                         ;
+; Device Name        ; EP1C12Q240C6                                                    ;
+; Timing Models      ; Final                                                           ;
+; Delay Model        ; Combined                                                        ;
+; Rise/Fall Delays   ; Unavailable                                                     ;
++--------------------+-----------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 2      ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; v105.sdc      ; OK     ; Tue Aug 17 15:33:12 2010 ;
++---------------+--------+--------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                                                                              ;
++--------------------------------------------+-----------+-----------+-----------+-------+-----------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+------------------------------------+--------------------------------------+
+; Clock Name                                 ; Type      ; Period    ; Frequency ; Rise  ; Fall      ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source                             ; Targets                              ;
++--------------------------------------------+-----------+-----------+-----------+-------+-----------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+------------------------------------+--------------------------------------+
+; altpll1:inst|altpll:altpll_component|_clk0 ; Generated ; 41.666    ; 24.0 MHz  ; 0.000 ; 20.833    ; 50.00      ; 9         ; 8           ;       ;        ;           ;            ; false    ; pclk   ; inst|altpll_component|pll|inclk[0] ; { inst|altpll_component|pll|clk[0] } ;
+; altpll1:inst|altpll:altpll_component|_clk1 ; Generated ; 37.037    ; 27.0 MHz  ; 0.000 ; 18.518    ; 50.00      ; 1         ; 1           ;       ;        ;           ;            ; false    ; pclk   ; inst|altpll_component|pll|inclk[0] ; { inst|altpll_component|pll|clk[1] } ;
+; I2S_Generator:inst25|FSYNCH                ; Generated ; 20833.280 ; 0.05 MHz  ; 0.000 ; 10416.640 ;            ; 256       ; 1           ;       ;        ;           ;            ; false    ; vco_1  ; vco_1                              ; { I2S_Generator:inst25|FSYNCH }      ;
+; I2S_Generator:inst25|SCLK                  ; Generated ; 162.760   ; 6.14 MHz  ; 0.000 ; 81.380    ;            ; 2         ; 1           ;       ;        ;           ;            ; false    ; vco_1  ; vco_1                              ; { I2S_Generator:inst25|SCLK }        ;
+; pclk                                       ; Base      ; 37.037    ; 27.0 MHz  ; 0.000 ; 18.518    ;            ;           ;             ;       ;        ;           ;            ;          ;        ;                                    ; { pclk }                             ;
+; vco_1                                      ; Base      ; 81.380    ; 12.29 MHz ; 0.000 ; 40.690    ;            ;           ;             ;       ;        ;           ;            ;          ;        ;                                    ; { vco_1 }                            ;
++--------------------------------------------+-----------+-----------+-----------+-------+-----------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+------------------------------------+--------------------------------------+
+
+
++----------------------------------------------------------------------------------+
+; Slow Model Fmax Summary                                                          ;
++------------+-----------------+--------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                 ; Note ;
++------------+-----------------+--------------------------------------------+------+
+; 64.92 MHz  ; 64.92 MHz       ; pclk                                       ;      ;
+; 77.34 MHz  ; 77.34 MHz       ; vco_1                                      ;      ;
+; 175.28 MHz ; 175.28 MHz      ; I2S_Generator:inst25|FSYNCH                ;      ;
+; 240.15 MHz ; 240.15 MHz      ; altpll1:inst|altpll:altpll_component|_clk0 ;      ;
+; 314.86 MHz ; 314.86 MHz      ; I2S_Generator:inst25|SCLK                  ;      ;
++------------+-----------------+--------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------------------------------------------+
+; Slow Model Setup Summary                                               ;
++--------------------------------------------+-----------+---------------+
+; Clock                                      ; Slack     ; End Point TNS ;
++--------------------------------------------+-----------+---------------+
+; pclk                                       ; 10.817    ; 0.000         ;
+; vco_1                                      ; 34.225    ; 0.000         ;
+; altpll1:inst|altpll:altpll_component|_clk0 ; 37.502    ; 0.000         ;
+; I2S_Generator:inst25|SCLK                  ; 159.584   ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH                ; 20827.575 ; 0.000         ;
++--------------------------------------------+-----------+---------------+
+
+
++--------------------------------------------------------------------+
+; Slow Model Hold Summary                                            ;
++--------------------------------------------+-------+---------------+
+; Clock                                      ; Slack ; End Point TNS ;
++--------------------------------------------+-------+---------------+
+; I2S_Generator:inst25|SCLK                  ; 0.485 ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH                ; 0.661 ; 0.000         ;
+; pclk                                       ; 0.661 ; 0.000         ;
+; altpll1:inst|altpll:altpll_component|_clk0 ; 1.018 ; 0.000         ;
+; vco_1                                      ; 1.420 ; 0.000         ;
++--------------------------------------------+-------+---------------+
+
+
++---------------------------------------------------------+
+; Slow Model Recovery Summary                             ;
++-----------------------------+-----------+---------------+
+; Clock                       ; Slack     ; End Point TNS ;
++-----------------------------+-----------+---------------+
+; I2S_Generator:inst25|SCLK   ; 158.560   ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH ; 20827.244 ; 0.000         ;
++-----------------------------+-----------+---------------+
+
+
++-----------------------------------------------------+
+; Slow Model Removal Summary                          ;
++-----------------------------+-------+---------------+
+; Clock                       ; Slack ; End Point TNS ;
++-----------------------------+-------+---------------+
+; I2S_Generator:inst25|SCLK   ; 0.881 ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH ; 1.299 ; 0.000         ;
++-----------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width                                                                                                                                                                                                                        ;
++--------+--------------+----------------+-------+------------------+-------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; CCPP  ; Type             ; Clock ; Clock Edge ; Target                                                                                                                                                       ;
++--------+--------------+----------------+-------+------------------+-------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[0]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[1]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[2]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[3]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[4]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[5]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[6]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|parity11                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[0] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[1] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[2] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[3] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[4] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[5] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[6] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[0] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[1] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[2] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[3] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[4] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[5] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[6] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[0] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[1] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[2] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[3] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[4] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[5] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[6] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg0                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg1                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg2                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg3                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg4                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg5                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg6                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg0                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg1                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg10                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg11                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg12                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg13                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg14                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg15                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg16                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg17                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg18                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg19                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg2                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg3                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg4                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg5                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg6                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg7                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg8                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg9                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg0                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg1                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg10                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg11                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg12                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg13                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg14                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg15                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg16                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg17                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg18                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg19                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg2                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg3                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg4                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg5                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg6                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg7                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg8                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg9                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_we_reg                      ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[0]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[1]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[2]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[3]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[4]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[5]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[6]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[0]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[1]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[2]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[3]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[4]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[5]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[6]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[0]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[1]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[2]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[3]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[4]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[5]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[6]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe4a[0]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe4a[1]                                                                ;
++--------+--------------+----------------+-------+------------------+-------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------+
+; Setup Times                                                                     ;
++-----------+------------+-------+-------+------------+---------------------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference           ;
++-----------+------------+-------+-------+------------+---------------------------+
+; ALTER15   ; vco_1      ; 4.937 ; 4.937 ; Rise       ; I2S_Generator:inst25|SCLK ;
+; Cin[*]    ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[0]   ; pclk       ; 2.494 ; 2.494 ; Rise       ; pclk                      ;
+;  Cin[1]   ; pclk       ; 2.494 ; 2.494 ; Rise       ; pclk                      ;
+;  Cin[2]   ; pclk       ; 2.494 ; 2.494 ; Rise       ; pclk                      ;
+;  Cin[3]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[4]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[5]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[6]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[7]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[8]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[9]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+; Yin[*]    ; pclk       ; 3.232 ; 3.232 ; Rise       ; pclk                      ;
+;  Yin[0]   ; pclk       ; 3.227 ; 3.227 ; Rise       ; pclk                      ;
+;  Yin[1]   ; pclk       ; 3.232 ; 3.232 ; Rise       ; pclk                      ;
+;  Yin[2]   ; pclk       ; 3.126 ; 3.126 ; Rise       ; pclk                      ;
+;  Yin[3]   ; pclk       ; 2.897 ; 2.897 ; Rise       ; pclk                      ;
+;  Yin[4]   ; pclk       ; 2.889 ; 2.889 ; Rise       ; pclk                      ;
+;  Yin[5]   ; pclk       ; 2.972 ; 2.972 ; Rise       ; pclk                      ;
+;  Yin[6]   ; pclk       ; 3.227 ; 3.227 ; Rise       ; pclk                      ;
+;  Yin[7]   ; pclk       ; 2.957 ; 2.957 ; Rise       ; pclk                      ;
+;  Yin[8]   ; pclk       ; 3.207 ; 3.207 ; Rise       ; pclk                      ;
+;  Yin[9]   ; pclk       ; 3.213 ; 3.213 ; Rise       ; pclk                      ;
++-----------+------------+-------+-------+------------+---------------------------+
+
+
++-----------------------------------------------------------------------------------+
+; Hold Times                                                                        ;
++-----------+------------+--------+--------+------------+---------------------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference           ;
++-----------+------------+--------+--------+------------+---------------------------+
+; ALTER15   ; vco_1      ; -3.731 ; -3.731 ; Rise       ; I2S_Generator:inst25|SCLK ;
+; Cin[*]    ; pclk       ; -2.096 ; -2.096 ; Rise       ; pclk                      ;
+;  Cin[0]   ; pclk       ; -2.096 ; -2.096 ; Rise       ; pclk                      ;
+;  Cin[1]   ; pclk       ; -2.096 ; -2.096 ; Rise       ; pclk                      ;
+;  Cin[2]   ; pclk       ; -2.096 ; -2.096 ; Rise       ; pclk                      ;
+;  Cin[3]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+;  Cin[4]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+;  Cin[5]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+;  Cin[6]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+;  Cin[7]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+;  Cin[8]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+;  Cin[9]   ; pclk       ; -2.205 ; -2.205 ; Rise       ; pclk                      ;
+; Yin[*]    ; pclk       ; -2.848 ; -2.848 ; Rise       ; pclk                      ;
+;  Yin[0]   ; pclk       ; -3.186 ; -3.186 ; Rise       ; pclk                      ;
+;  Yin[1]   ; pclk       ; -3.191 ; -3.191 ; Rise       ; pclk                      ;
+;  Yin[2]   ; pclk       ; -3.085 ; -3.085 ; Rise       ; pclk                      ;
+;  Yin[3]   ; pclk       ; -2.856 ; -2.856 ; Rise       ; pclk                      ;
+;  Yin[4]   ; pclk       ; -2.848 ; -2.848 ; Rise       ; pclk                      ;
+;  Yin[5]   ; pclk       ; -2.931 ; -2.931 ; Rise       ; pclk                      ;
+;  Yin[6]   ; pclk       ; -3.186 ; -3.186 ; Rise       ; pclk                      ;
+;  Yin[7]   ; pclk       ; -2.916 ; -2.916 ; Rise       ; pclk                      ;
+;  Yin[8]   ; pclk       ; -3.166 ; -3.166 ; Rise       ; pclk                      ;
+;  Yin[9]   ; pclk       ; -3.172 ; -3.172 ; Rise       ; pclk                      ;
++-----------+------------+--------+--------+------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                                  ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference                            ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; up1           ; vco_1      ; 14.223 ; 14.223 ; Rise       ; I2S_Generator:inst25|FSYNCH                ;
+; pll1700_27out ; pclk       ; 2.104  ;        ; Rise       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; pll1700_27out ; pclk       ;        ; 2.104  ; Fall       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; TP6           ; pclk       ; 7.208  ; 7.208  ; Rise       ; pclk                                       ;
+; AES1          ; vco_1      ; 19.553 ; 19.553 ; Rise       ; vco_1                                      ;
+; AES2          ; vco_1      ; 19.663 ; 19.663 ; Rise       ; vco_1                                      ;
+; OUT_P3_1      ; vco_1      ; 20.553 ; 20.553 ; Rise       ; vco_1                                      ;
+; OUT_P3_2      ; vco_1      ; 20.546 ; 20.546 ; Rise       ; vco_1                                      ;
+; OUT_P4_1      ; vco_1      ; 19.667 ; 19.667 ; Rise       ; vco_1                                      ;
+; OUT_P4_2      ; vco_1      ; 19.844 ; 19.844 ; Rise       ; vco_1                                      ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                                          ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference                            ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; up1           ; vco_1      ; 14.223 ; 14.223 ; Rise       ; I2S_Generator:inst25|FSYNCH                ;
+; pll1700_27out ; pclk       ; 2.104  ;        ; Rise       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; pll1700_27out ; pclk       ;        ; 2.104  ; Fall       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; TP6           ; pclk       ; 7.208  ; 7.208  ; Rise       ; pclk                                       ;
+; AES1          ; vco_1      ; 16.798 ; 16.798 ; Rise       ; vco_1                                      ;
+; AES2          ; vco_1      ; 17.084 ; 17.084 ; Rise       ; vco_1                                      ;
+; OUT_P3_1      ; vco_1      ; 17.774 ; 17.774 ; Rise       ; vco_1                                      ;
+; OUT_P3_2      ; vco_1      ; 17.768 ; 17.768 ; Rise       ; vco_1                                      ;
+; OUT_P4_1      ; vco_1      ; 16.912 ; 16.912 ; Rise       ; vco_1                                      ;
+; OUT_P4_2      ; vco_1      ; 17.265 ; 17.265 ; Rise       ; vco_1                                      ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+
+
++------------------------------------------------------+
+; Propagation Delay                                    ;
++------------+-------------+--------+----+----+--------+
+; Input Port ; Output Port ; RR     ; RF ; FR ; FF     ;
++------------+-------------+--------+----+----+--------+
+; ALTER15    ; AES1        ; 13.691 ;    ;    ; 13.691 ;
+; ALTER15    ; AES2        ; 13.611 ;    ;    ; 13.611 ;
+; ALTER15    ; OUT_P3_1    ; 14.667 ;    ;    ; 14.667 ;
+; ALTER15    ; OUT_P3_2    ; 14.661 ;    ;    ; 14.661 ;
+; ALTER15    ; OUT_P3_3    ; 13.272 ;    ;    ; 13.272 ;
+; ALTER15    ; OUT_P3_4    ; 13.562 ;    ;    ; 13.562 ;
+; ALTER15    ; OUT_P4_1    ; 13.805 ;    ;    ; 13.805 ;
+; ALTER15    ; OUT_P4_2    ; 13.792 ;    ;    ; 13.792 ;
+; ALTER15    ; OUT_P4_3    ; 13.268 ;    ;    ; 13.268 ;
+; ALTER15    ; OUT_P4_4    ; 13.165 ;    ;    ; 13.165 ;
+; ALTER15    ; TP7         ; 9.793  ;    ;    ; 9.793  ;
+; vco_2      ; TP5         ; 7.770  ;    ;    ; 7.770  ;
++------------+-------------+--------+----+----+--------+
+
+
++------------------------------------------------------+
+; Minimum Propagation Delay                            ;
++------------+-------------+--------+----+----+--------+
+; Input Port ; Output Port ; RR     ; RF ; FR ; FF     ;
++------------+-------------+--------+----+----+--------+
+; ALTER15    ; AES1        ; 13.691 ;    ;    ; 13.691 ;
+; ALTER15    ; AES2        ; 13.611 ;    ;    ; 13.611 ;
+; ALTER15    ; OUT_P3_1    ; 14.501 ;    ;    ; 14.501 ;
+; ALTER15    ; OUT_P3_2    ; 14.494 ;    ;    ; 14.494 ;
+; ALTER15    ; OUT_P3_3    ; 13.272 ;    ;    ; 13.272 ;
+; ALTER15    ; OUT_P3_4    ; 13.562 ;    ;    ; 13.562 ;
+; ALTER15    ; OUT_P4_1    ; 13.805 ;    ;    ; 13.805 ;
+; ALTER15    ; OUT_P4_2    ; 13.792 ;    ;    ; 13.792 ;
+; ALTER15    ; OUT_P4_3    ; 13.268 ;    ;    ; 13.268 ;
+; ALTER15    ; OUT_P4_4    ; 13.165 ;    ;    ; 13.165 ;
+; ALTER15    ; TP7         ; 9.793  ;    ;    ; 9.793  ;
+; vco_2      ; TP5         ; 7.770  ;    ;    ; 7.770  ;
++------------+-------------+--------+----+----+--------+
+
+
++------------------------------------------------------------------------+
+; Fast Model Setup Summary                                               ;
++--------------------------------------------+-----------+---------------+
+; Clock                                      ; Slack     ; End Point TNS ;
++--------------------------------------------+-----------+---------------+
+; pclk                                       ; 14.569    ; 0.000         ;
+; vco_1                                      ; 37.375    ; 0.000         ;
+; altpll1:inst|altpll:altpll_component|_clk0 ; 39.528    ; 0.000         ;
+; I2S_Generator:inst25|SCLK                  ; 161.131   ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH                ; 20830.350 ; 0.000         ;
++--------------------------------------------+-----------+---------------+
+
+
++--------------------------------------------------------------------+
+; Fast Model Hold Summary                                            ;
++--------------------------------------------+-------+---------------+
+; Clock                                      ; Slack ; End Point TNS ;
++--------------------------------------------+-------+---------------+
+; I2S_Generator:inst25|SCLK                  ; 0.252 ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH                ; 0.339 ; 0.000         ;
+; pclk                                       ; 0.339 ; 0.000         ;
+; altpll1:inst|altpll:altpll_component|_clk0 ; 0.541 ; 0.000         ;
+; vco_1                                      ; 0.737 ; 0.000         ;
++--------------------------------------------+-------+---------------+
+
+
++---------------------------------------------------------+
+; Fast Model Recovery Summary                             ;
++-----------------------------+-----------+---------------+
+; Clock                       ; Slack     ; End Point TNS ;
++-----------------------------+-----------+---------------+
+; I2S_Generator:inst25|SCLK   ; 160.509   ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH ; 20830.171 ; 0.000         ;
++-----------------------------+-----------+---------------+
+
+
++-----------------------------------------------------+
+; Fast Model Removal Summary                          ;
++-----------------------------+-------+---------------+
+; Clock                       ; Slack ; End Point TNS ;
++-----------------------------+-------+---------------+
+; I2S_Generator:inst25|SCLK   ; 0.544 ; 0.000         ;
+; I2S_Generator:inst25|FSYNCH ; 0.678 ; 0.000         ;
++-----------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width                                                                                                                                                                                                                        ;
++--------+--------------+----------------+-------+------------------+-------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; CCPP  ; Type             ; Clock ; Clock Edge ; Target                                                                                                                                                       ;
++--------+--------------+----------------+-------+------------------+-------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[0]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[1]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[2]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[3]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[4]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[5]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|counter12a[6]                                  ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|a_graycounter_h06:wrptr_g|parity11                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[0] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[1] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[2] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[3] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[4] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[5] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a[6] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[0] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[1] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[2] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[3] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[4] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[5] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe22a[6] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[0] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[1] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[2] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[3] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[4] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[5] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|alt_synch_pipe_nc8:write_sync_registers|dffpipe_hd9:dffpipe20|dffe23a[6] ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg0                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg1                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg2                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg3                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg4                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg5                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_address_reg6                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg0                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg1                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg10                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg11                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg12                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg13                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg14                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg15                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg16                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg17                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg18                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg19                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg2                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg3                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg4                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg5                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg6                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg7                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg8                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_datain_reg9                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg0                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg1                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg10                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg11                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg12                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg13                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg14                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg15                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg16                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg17                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg18                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg19                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg2                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg3                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg4                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg5                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg6                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg7                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg8                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_memory_reg9                 ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|altsyncram_6941:fifo_ram|ram_block15a4~porta_we_reg                      ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[0]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[1]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[2]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[3]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[4]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[5]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|cntr_vsa:wrptr_b|safe_q[6]                                               ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[0]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[1]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[2]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[3]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[4]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[5]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|delayed_wrptr_g[6]                                                       ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[0]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[1]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[2]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[3]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[4]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[5]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe3a[6]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe4a[0]                                                                ;
+; 17.284 ; 18.518       ; 1.234          ; 0.000 ; High Pulse Width ; pclk  ; Rise       ; SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe4a[1]                                                                ;
++--------+--------------+----------------+-------+------------------+-------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------+
+; Setup Times                                                                     ;
++-----------+------------+-------+-------+------------+---------------------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference           ;
++-----------+------------+-------+-------+------------+---------------------------+
+; ALTER15   ; vco_1      ; 2.563 ; 2.563 ; Rise       ; I2S_Generator:inst25|SCLK ;
+; Cin[*]    ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[0]   ; pclk       ; 1.386 ; 1.386 ; Rise       ; pclk                      ;
+;  Cin[1]   ; pclk       ; 1.386 ; 1.386 ; Rise       ; pclk                      ;
+;  Cin[2]   ; pclk       ; 1.386 ; 1.386 ; Rise       ; pclk                      ;
+;  Cin[3]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[4]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[5]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[6]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[7]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[8]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+;  Cin[9]   ; pclk       ; 1.439 ; 1.439 ; Rise       ; pclk                      ;
+; Yin[*]    ; pclk       ; 1.673 ; 1.673 ; Rise       ; pclk                      ;
+;  Yin[0]   ; pclk       ; 1.672 ; 1.672 ; Rise       ; pclk                      ;
+;  Yin[1]   ; pclk       ; 1.673 ; 1.673 ; Rise       ; pclk                      ;
+;  Yin[2]   ; pclk       ; 1.611 ; 1.611 ; Rise       ; pclk                      ;
+;  Yin[3]   ; pclk       ; 1.498 ; 1.498 ; Rise       ; pclk                      ;
+;  Yin[4]   ; pclk       ; 1.493 ; 1.493 ; Rise       ; pclk                      ;
+;  Yin[5]   ; pclk       ; 1.543 ; 1.543 ; Rise       ; pclk                      ;
+;  Yin[6]   ; pclk       ; 1.669 ; 1.669 ; Rise       ; pclk                      ;
+;  Yin[7]   ; pclk       ; 1.536 ; 1.536 ; Rise       ; pclk                      ;
+;  Yin[8]   ; pclk       ; 1.659 ; 1.659 ; Rise       ; pclk                      ;
+;  Yin[9]   ; pclk       ; 1.663 ; 1.663 ; Rise       ; pclk                      ;
++-----------+------------+-------+-------+------------+---------------------------+
+
+
++-----------------------------------------------------------------------------------+
+; Hold Times                                                                        ;
++-----------+------------+--------+--------+------------+---------------------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference           ;
++-----------+------------+--------+--------+------------+---------------------------+
+; ALTER15   ; vco_1      ; -1.954 ; -1.954 ; Rise       ; I2S_Generator:inst25|SCLK ;
+; Cin[*]    ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[0]   ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[1]   ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[2]   ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[3]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[4]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[5]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[6]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[7]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[8]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[9]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+; Yin[*]    ; pclk       ; -1.472 ; -1.472 ; Rise       ; pclk                      ;
+;  Yin[0]   ; pclk       ; -1.651 ; -1.651 ; Rise       ; pclk                      ;
+;  Yin[1]   ; pclk       ; -1.652 ; -1.652 ; Rise       ; pclk                      ;
+;  Yin[2]   ; pclk       ; -1.590 ; -1.590 ; Rise       ; pclk                      ;
+;  Yin[3]   ; pclk       ; -1.477 ; -1.477 ; Rise       ; pclk                      ;
+;  Yin[4]   ; pclk       ; -1.472 ; -1.472 ; Rise       ; pclk                      ;
+;  Yin[5]   ; pclk       ; -1.522 ; -1.522 ; Rise       ; pclk                      ;
+;  Yin[6]   ; pclk       ; -1.648 ; -1.648 ; Rise       ; pclk                      ;
+;  Yin[7]   ; pclk       ; -1.515 ; -1.515 ; Rise       ; pclk                      ;
+;  Yin[8]   ; pclk       ; -1.638 ; -1.638 ; Rise       ; pclk                      ;
+;  Yin[9]   ; pclk       ; -1.642 ; -1.642 ; Rise       ; pclk                      ;
++-----------+------------+--------+--------+------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                                  ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference                            ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; up1           ; vco_1      ; 7.384  ; 7.384  ; Rise       ; I2S_Generator:inst25|FSYNCH                ;
+; pll1700_27out ; pclk       ; 1.022  ;        ; Rise       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; pll1700_27out ; pclk       ;        ; 1.022  ; Fall       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; TP6           ; pclk       ; 3.719  ; 3.719  ; Rise       ; pclk                                       ;
+; AES1          ; vco_1      ; 9.963  ; 9.963  ; Rise       ; vco_1                                      ;
+; AES2          ; vco_1      ; 10.010 ; 10.010 ; Rise       ; vco_1                                      ;
+; OUT_P3_1      ; vco_1      ; 10.451 ; 10.451 ; Rise       ; vco_1                                      ;
+; OUT_P3_2      ; vco_1      ; 10.444 ; 10.444 ; Rise       ; vco_1                                      ;
+; OUT_P4_1      ; vco_1      ; 10.021 ; 10.021 ; Rise       ; vco_1                                      ;
+; OUT_P4_2      ; vco_1      ; 10.102 ; 10.102 ; Rise       ; vco_1                                      ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                                        ;
++---------------+------------+-------+-------+------------+--------------------------------------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference                            ;
++---------------+------------+-------+-------+------------+--------------------------------------------+
+; up1           ; vco_1      ; 7.384 ; 7.384 ; Rise       ; I2S_Generator:inst25|FSYNCH                ;
+; pll1700_27out ; pclk       ; 1.022 ;       ; Rise       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; pll1700_27out ; pclk       ;       ; 1.022 ; Fall       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; TP6           ; pclk       ; 3.719 ; 3.719 ; Rise       ; pclk                                       ;
+; AES1          ; vco_1      ; 8.583 ; 8.583 ; Rise       ; vco_1                                      ;
+; AES2          ; vco_1      ; 8.738 ; 8.738 ; Rise       ; vco_1                                      ;
+; OUT_P3_1      ; vco_1      ; 9.061 ; 9.061 ; Rise       ; vco_1                                      ;
+; OUT_P3_2      ; vco_1      ; 9.056 ; 9.056 ; Rise       ; vco_1                                      ;
+; OUT_P4_1      ; vco_1      ; 8.641 ; 8.641 ; Rise       ; vco_1                                      ;
+; OUT_P4_2      ; vco_1      ; 8.830 ; 8.830 ; Rise       ; vco_1                                      ;
++---------------+------------+-------+-------+------------+--------------------------------------------+
+
+
++----------------------------------------------------+
+; Propagation Delay                                  ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; ALTER15    ; AES1        ; 7.073 ;    ;    ; 7.073 ;
+; ALTER15    ; AES2        ; 7.029 ;    ;    ; 7.029 ;
+; ALTER15    ; OUT_P3_1    ; 7.551 ;    ;    ; 7.551 ;
+; ALTER15    ; OUT_P3_2    ; 7.546 ;    ;    ; 7.546 ;
+; ALTER15    ; OUT_P3_3    ; 6.853 ;    ;    ; 6.853 ;
+; ALTER15    ; OUT_P3_4    ; 7.000 ;    ;    ; 7.000 ;
+; ALTER15    ; OUT_P4_1    ; 7.131 ;    ;    ; 7.131 ;
+; ALTER15    ; OUT_P4_2    ; 7.121 ;    ;    ; 7.121 ;
+; ALTER15    ; OUT_P4_3    ; 6.852 ;    ;    ; 6.852 ;
+; ALTER15    ; OUT_P4_4    ; 6.812 ;    ;    ; 6.812 ;
+; ALTER15    ; TP7         ; 5.077 ;    ;    ; 5.077 ;
+; vco_2      ; TP5         ; 3.948 ;    ;    ; 3.948 ;
++------------+-------------+-------+----+----+-------+
+
+
++----------------------------------------------------+
+; Minimum Propagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; ALTER15    ; AES1        ; 7.073 ;    ;    ; 7.073 ;
+; ALTER15    ; AES2        ; 7.029 ;    ;    ; 7.029 ;
+; ALTER15    ; OUT_P3_1    ; 7.470 ;    ;    ; 7.470 ;
+; ALTER15    ; OUT_P3_2    ; 7.463 ;    ;    ; 7.463 ;
+; ALTER15    ; OUT_P3_3    ; 6.853 ;    ;    ; 6.853 ;
+; ALTER15    ; OUT_P3_4    ; 7.000 ;    ;    ; 7.000 ;
+; ALTER15    ; OUT_P4_1    ; 7.131 ;    ;    ; 7.131 ;
+; ALTER15    ; OUT_P4_2    ; 7.121 ;    ;    ; 7.121 ;
+; ALTER15    ; OUT_P4_3    ; 6.852 ;    ;    ; 6.852 ;
+; ALTER15    ; OUT_P4_4    ; 6.812 ;    ;    ; 6.812 ;
+; ALTER15    ; TP7         ; 5.077 ;    ;    ; 5.077 ;
+; vco_2      ; TP5         ; 3.948 ;    ;    ; 3.948 ;
++------------+-------------+-------+----+----+-------+
+
+
++-------------------------------------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                                                         ;
++---------------------------------------------+-----------+-------+-----------+---------+---------------------+
+; Clock                                       ; Setup     ; Hold  ; Recovery  ; Removal ; Minimum Pulse Width ;
++---------------------------------------------+-----------+-------+-----------+---------+---------------------+
+; Worst-case Slack                            ; 0.0       ; 0.0   ; 0.0       ; 0.0     ; 0.0                 ;
+;  I2S_Generator:inst25|FSYNCH                ; 20827.575 ; 0.339 ; 20827.244 ; 0.678   ; N/A                 ;
+;  I2S_Generator:inst25|SCLK                  ; 159.584   ; 0.252 ; 158.560   ; 0.544   ; N/A                 ;
+;  altpll1:inst|altpll:altpll_component|_clk0 ; 37.502    ; 0.541 ; N/A       ; N/A     ; N/A                 ;
+;  pclk                                       ; 10.817    ; 0.339 ; N/A       ; N/A     ; N/A                 ;
+;  vco_1                                      ; 34.225    ; 0.737 ; N/A       ; N/A     ; N/A                 ;
+; Design-wide TNS                             ; 0.0       ; 0.0   ; 0.0       ; 0.0     ; N/A                 ;
+;  I2S_Generator:inst25|FSYNCH                ; 0.000     ; 0.000 ; 0.000     ; 0.000   ; N/A                 ;
+;  I2S_Generator:inst25|SCLK                  ; 0.000     ; 0.000 ; 0.000     ; 0.000   ; N/A                 ;
+;  altpll1:inst|altpll:altpll_component|_clk0 ; 0.000     ; 0.000 ; N/A       ; N/A     ; N/A                 ;
+;  pclk                                       ; 0.000     ; 0.000 ; N/A       ; N/A     ; N/A                 ;
+;  vco_1                                      ; 0.000     ; 0.000 ; N/A       ; N/A     ; N/A                 ;
++---------------------------------------------+-----------+-------+-----------+---------+---------------------+
+
+
++---------------------------------------------------------------------------------+
+; Setup Times                                                                     ;
++-----------+------------+-------+-------+------------+---------------------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference           ;
++-----------+------------+-------+-------+------------+---------------------------+
+; ALTER15   ; vco_1      ; 4.937 ; 4.937 ; Rise       ; I2S_Generator:inst25|SCLK ;
+; Cin[*]    ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[0]   ; pclk       ; 2.494 ; 2.494 ; Rise       ; pclk                      ;
+;  Cin[1]   ; pclk       ; 2.494 ; 2.494 ; Rise       ; pclk                      ;
+;  Cin[2]   ; pclk       ; 2.494 ; 2.494 ; Rise       ; pclk                      ;
+;  Cin[3]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[4]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[5]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[6]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[7]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[8]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+;  Cin[9]   ; pclk       ; 2.603 ; 2.603 ; Rise       ; pclk                      ;
+; Yin[*]    ; pclk       ; 3.232 ; 3.232 ; Rise       ; pclk                      ;
+;  Yin[0]   ; pclk       ; 3.227 ; 3.227 ; Rise       ; pclk                      ;
+;  Yin[1]   ; pclk       ; 3.232 ; 3.232 ; Rise       ; pclk                      ;
+;  Yin[2]   ; pclk       ; 3.126 ; 3.126 ; Rise       ; pclk                      ;
+;  Yin[3]   ; pclk       ; 2.897 ; 2.897 ; Rise       ; pclk                      ;
+;  Yin[4]   ; pclk       ; 2.889 ; 2.889 ; Rise       ; pclk                      ;
+;  Yin[5]   ; pclk       ; 2.972 ; 2.972 ; Rise       ; pclk                      ;
+;  Yin[6]   ; pclk       ; 3.227 ; 3.227 ; Rise       ; pclk                      ;
+;  Yin[7]   ; pclk       ; 2.957 ; 2.957 ; Rise       ; pclk                      ;
+;  Yin[8]   ; pclk       ; 3.207 ; 3.207 ; Rise       ; pclk                      ;
+;  Yin[9]   ; pclk       ; 3.213 ; 3.213 ; Rise       ; pclk                      ;
++-----------+------------+-------+-------+------------+---------------------------+
+
+
++-----------------------------------------------------------------------------------+
+; Hold Times                                                                        ;
++-----------+------------+--------+--------+------------+---------------------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference           ;
++-----------+------------+--------+--------+------------+---------------------------+
+; ALTER15   ; vco_1      ; -1.954 ; -1.954 ; Rise       ; I2S_Generator:inst25|SCLK ;
+; Cin[*]    ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[0]   ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[1]   ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[2]   ; pclk       ; -1.170 ; -1.170 ; Rise       ; pclk                      ;
+;  Cin[3]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[4]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[5]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[6]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[7]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[8]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+;  Cin[9]   ; pclk       ; -1.223 ; -1.223 ; Rise       ; pclk                      ;
+; Yin[*]    ; pclk       ; -1.472 ; -1.472 ; Rise       ; pclk                      ;
+;  Yin[0]   ; pclk       ; -1.651 ; -1.651 ; Rise       ; pclk                      ;
+;  Yin[1]   ; pclk       ; -1.652 ; -1.652 ; Rise       ; pclk                      ;
+;  Yin[2]   ; pclk       ; -1.590 ; -1.590 ; Rise       ; pclk                      ;
+;  Yin[3]   ; pclk       ; -1.477 ; -1.477 ; Rise       ; pclk                      ;
+;  Yin[4]   ; pclk       ; -1.472 ; -1.472 ; Rise       ; pclk                      ;
+;  Yin[5]   ; pclk       ; -1.522 ; -1.522 ; Rise       ; pclk                      ;
+;  Yin[6]   ; pclk       ; -1.648 ; -1.648 ; Rise       ; pclk                      ;
+;  Yin[7]   ; pclk       ; -1.515 ; -1.515 ; Rise       ; pclk                      ;
+;  Yin[8]   ; pclk       ; -1.638 ; -1.638 ; Rise       ; pclk                      ;
+;  Yin[9]   ; pclk       ; -1.642 ; -1.642 ; Rise       ; pclk                      ;
++-----------+------------+--------+--------+------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                                  ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; Data Port     ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference                            ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+; up1           ; vco_1      ; 14.223 ; 14.223 ; Rise       ; I2S_Generator:inst25|FSYNCH                ;
+; pll1700_27out ; pclk       ; 2.104  ;        ; Rise       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; pll1700_27out ; pclk       ;        ; 2.104  ; Fall       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; TP6           ; pclk       ; 7.208  ; 7.208  ; Rise       ; pclk                                       ;
+; AES1          ; vco_1      ; 19.553 ; 19.553 ; Rise       ; vco_1                                      ;
+; AES2          ; vco_1      ; 19.663 ; 19.663 ; Rise       ; vco_1                                      ;
+; OUT_P3_1      ; vco_1      ; 20.553 ; 20.553 ; Rise       ; vco_1                                      ;
+; OUT_P3_2      ; vco_1      ; 20.546 ; 20.546 ; Rise       ; vco_1                                      ;
+; OUT_P4_1      ; vco_1      ; 19.667 ; 19.667 ; Rise       ; vco_1                                      ;
+; OUT_P4_2      ; vco_1      ; 19.844 ; 19.844 ; Rise       ; vco_1                                      ;
++---------------+------------+--------+--------+------------+--------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                                        ;
++---------------+------------+-------+-------+------------+--------------------------------------------+
+; Data Port     ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference                            ;
++---------------+------------+-------+-------+------------+--------------------------------------------+
+; up1           ; vco_1      ; 7.384 ; 7.384 ; Rise       ; I2S_Generator:inst25|FSYNCH                ;
+; pll1700_27out ; pclk       ; 1.022 ;       ; Rise       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; pll1700_27out ; pclk       ;       ; 1.022 ; Fall       ; altpll1:inst|altpll:altpll_component|_clk1 ;
+; TP6           ; pclk       ; 3.719 ; 3.719 ; Rise       ; pclk                                       ;
+; AES1          ; vco_1      ; 8.583 ; 8.583 ; Rise       ; vco_1                                      ;
+; AES2          ; vco_1      ; 8.738 ; 8.738 ; Rise       ; vco_1                                      ;
+; OUT_P3_1      ; vco_1      ; 9.061 ; 9.061 ; Rise       ; vco_1                                      ;
+; OUT_P3_2      ; vco_1      ; 9.056 ; 9.056 ; Rise       ; vco_1                                      ;
+; OUT_P4_1      ; vco_1      ; 8.641 ; 8.641 ; Rise       ; vco_1                                      ;
+; OUT_P4_2      ; vco_1      ; 8.830 ; 8.830 ; Rise       ; vco_1                                      ;
++---------------+------------+-------+-------+------------+--------------------------------------------+
+
+
++------------------------------------------------------+
+; Progagation Delay                                    ;
++------------+-------------+--------+----+----+--------+
+; Input Port ; Output Port ; RR     ; RF ; FR ; FF     ;
++------------+-------------+--------+----+----+--------+
+; ALTER15    ; AES1        ; 13.691 ;    ;    ; 13.691 ;
+; ALTER15    ; AES2        ; 13.611 ;    ;    ; 13.611 ;
+; ALTER15    ; OUT_P3_1    ; 14.667 ;    ;    ; 14.667 ;
+; ALTER15    ; OUT_P3_2    ; 14.661 ;    ;    ; 14.661 ;
+; ALTER15    ; OUT_P3_3    ; 13.272 ;    ;    ; 13.272 ;
+; ALTER15    ; OUT_P3_4    ; 13.562 ;    ;    ; 13.562 ;
+; ALTER15    ; OUT_P4_1    ; 13.805 ;    ;    ; 13.805 ;
+; ALTER15    ; OUT_P4_2    ; 13.792 ;    ;    ; 13.792 ;
+; ALTER15    ; OUT_P4_3    ; 13.268 ;    ;    ; 13.268 ;
+; ALTER15    ; OUT_P4_4    ; 13.165 ;    ;    ; 13.165 ;
+; ALTER15    ; TP7         ; 9.793  ;    ;    ; 9.793  ;
+; vco_2      ; TP5         ; 7.770  ;    ;    ; 7.770  ;
++------------+-------------+--------+----+----+--------+
+
+
++----------------------------------------------------+
+; Minimum Progagation Delay                          ;
++------------+-------------+-------+----+----+-------+
+; Input Port ; Output Port ; RR    ; RF ; FR ; FF    ;
++------------+-------------+-------+----+----+-------+
+; ALTER15    ; AES1        ; 7.073 ;    ;    ; 7.073 ;
+; ALTER15    ; AES2        ; 7.029 ;    ;    ; 7.029 ;
+; ALTER15    ; OUT_P3_1    ; 7.470 ;    ;    ; 7.470 ;
+; ALTER15    ; OUT_P3_2    ; 7.463 ;    ;    ; 7.463 ;
+; ALTER15    ; OUT_P3_3    ; 6.853 ;    ;    ; 6.853 ;
+; ALTER15    ; OUT_P3_4    ; 7.000 ;    ;    ; 7.000 ;
+; ALTER15    ; OUT_P4_1    ; 7.131 ;    ;    ; 7.131 ;
+; ALTER15    ; OUT_P4_2    ; 7.121 ;    ;    ; 7.121 ;
+; ALTER15    ; OUT_P4_3    ; 6.852 ;    ;    ; 6.852 ;
+; ALTER15    ; OUT_P4_4    ; 6.812 ;    ;    ; 6.812 ;
+; ALTER15    ; TP7         ; 5.077 ;    ;    ; 5.077 ;
+; vco_2      ; TP5         ; 3.948 ;    ;    ; 3.948 ;
++------------+-------------+-------+----+----+-------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                                                     ;
++--------------------------------------------+--------------------------------------------+----------+----------+----------+----------+
+; From Clock                                 ; To Clock                                   ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++--------------------------------------------+--------------------------------------------+----------+----------+----------+----------+
+; altpll1:inst|altpll:altpll_component|_clk0 ; altpll1:inst|altpll:altpll_component|_clk0 ; 311      ; 0        ; 0        ; 0        ;
+; I2S_Generator:inst25|FSYNCH                ; I2S_Generator:inst25|FSYNCH                ; 3460     ; 0        ; 0        ; 0        ;
+; I2S_Generator:inst25|FSYNCH                ; I2S_Generator:inst25|SCLK                  ; 1        ; 1        ; 0        ; 0        ;
+; I2S_Generator:inst25|SCLK                  ; I2S_Generator:inst25|SCLK                  ; 265      ; 0        ; 0        ; 0        ;
+; pclk                                       ; pclk                                       ; 41409    ; 2074     ; 10       ; 341      ;
+; vco_1                                      ; vco_1                                      ; 319      ; 1024     ; 8        ; 0        ;
++--------------------------------------------+--------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                                                      ;
++--------------------------------------------+--------------------------------------------+----------+----------+----------+----------+
+; From Clock                                 ; To Clock                                   ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++--------------------------------------------+--------------------------------------------+----------+----------+----------+----------+
+; altpll1:inst|altpll:altpll_component|_clk0 ; altpll1:inst|altpll:altpll_component|_clk0 ; 311      ; 0        ; 0        ; 0        ;
+; I2S_Generator:inst25|FSYNCH                ; I2S_Generator:inst25|FSYNCH                ; 3460     ; 0        ; 0        ; 0        ;
+; I2S_Generator:inst25|FSYNCH                ; I2S_Generator:inst25|SCLK                  ; 1        ; 1        ; 0        ; 0        ;
+; I2S_Generator:inst25|SCLK                  ; I2S_Generator:inst25|SCLK                  ; 265      ; 0        ; 0        ; 0        ;
+; pclk                                       ; pclk                                       ; 41409    ; 2074     ; 10       ; 341      ;
+; vco_1                                      ; vco_1                                      ; 319      ; 1024     ; 8        ; 0        ;
++--------------------------------------------+--------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------------------------------------------+
+; Recovery Transfers                                                                                    ;
++-----------------------------+-----------------------------+----------+----------+----------+----------+
+; From Clock                  ; To Clock                    ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++-----------------------------+-----------------------------+----------+----------+----------+----------+
+; I2S_Generator:inst25|FSYNCH ; I2S_Generator:inst25|FSYNCH ; 1        ; 0        ; 0        ; 1        ;
+; I2S_Generator:inst25|FSYNCH ; I2S_Generator:inst25|SCLK   ; 126      ; 126      ; 0        ; 0        ;
+; I2S_Generator:inst25|SCLK   ; I2S_Generator:inst25|SCLK   ; 1        ; 0        ; 0        ; 0        ;
++-----------------------------+-----------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------------------------------------------+
+; Removal Transfers                                                                                     ;
++-----------------------------+-----------------------------+----------+----------+----------+----------+
+; From Clock                  ; To Clock                    ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++-----------------------------+-----------------------------+----------+----------+----------+----------+
+; I2S_Generator:inst25|FSYNCH ; I2S_Generator:inst25|FSYNCH ; 1        ; 0        ; 0        ; 1        ;
+; I2S_Generator:inst25|FSYNCH ; I2S_Generator:inst25|SCLK   ; 126      ; 126      ; 0        ; 0        ;
+; I2S_Generator:inst25|SCLK   ; I2S_Generator:inst25|SCLK   ; 1        ; 0        ; 0        ; 0        ;
++-----------------------------+-----------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design.
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design.
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 26    ; 26   ;
+; Unconstrained Input Ports       ; 25    ; 25   ;
+; Unconstrained Input Port Paths  ; 104   ; 104  ;
+; Unconstrained Output Ports      ; 34    ; 34   ;
+; Unconstrained Output Port Paths ; 70    ; 70   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II TimeQuest Timing Analyzer
+    Info: Version 9.0 Build 235 06/17/2009 Service Pack 2 SJ Full Version
+    Info: Processing started: Tue Aug 17 15:33:10 2010
+Info: Command: quartus_sta demux3 -c v105
+Info: qsta_default_script.tcl version: #1
+Warning: Timing Analysis is analyzing one or more combinational loops as latches
+    Warning: Node "inst46|q14|combout" is a latch
+    Warning: Node "inst46|q15|combout" is a latch
+    Warning: Node "inst46|q0|combout" is a latch
+    Warning: Node "inst46|q12|combout" is a latch
+    Warning: Node "inst46|q13|combout" is a latch
+    Warning: Node "inst46|q2|combout" is a latch
+    Warning: Node "inst46|q1|combout" is a latch
+    Warning: Node "inst46|q4|combout" is a latch
+    Warning: Node "inst46|q5|combout" is a latch
+    Warning: Node "inst58|q2|combout" is a latch
+    Warning: Node "inst58|q4|combout" is a latch
+    Warning: Node "inst58|q3|combout" is a latch
+    Warning: Node "inst58|q1|combout" is a latch
+    Warning: Node "inst58|q0|combout" is a latch
+    Warning: Node "inst58|q9|combout" is a latch
+    Warning: Node "inst59|q0|combout" is a latch
+    Warning: Node "inst59|q1|combout" is a latch
+    Warning: Node "inst59|q2|combout" is a latch
+    Warning: Node "inst59|q3|combout" is a latch
+    Warning: Node "inst59|q4|combout" is a latch
+    Warning: Node "inst59|q5|combout" is a latch
+    Warning: Node "inst59|q6|combout" is a latch
+    Warning: Node "inst59|q7|combout" is a latch
+    Warning: Node "inst59|q8|combout" is a latch
+    Warning: Node "inst59|q9|combout" is a latch
+    Warning: Node "inst59|q10|combout" is a latch
+    Warning: Node "inst59|q15|combout" is a latch
+    Warning: Node "inst49|audio1_latch[1]|combout" is a latch
+    Warning: Node "inst8|audio1_latch[1]|combout" is a latch
+    Warning: Node "inst66|audio1_latch[1]|combout" is a latch
+    Warning: Node "inst68|audio1_latch[1]|combout" is a latch
+Info: Evaluating HDL-embedded SDC commands
+    Info: Entity dcfifo_hqg1
+        Info: set_false_path -from *read_counter_for_write|power_modified_counter_values* -to *write_sync_registers|dffpipe_nd9:dffpipe20|dffe21a* 
+        Info: set_false_path -from *delayed_wrptr_g* -to *read_sync_registers|dffpipe_md9:dffpipe16|dffe17a* 
+    Info: Entity dcfifo_mrg1
+        Info: set_false_path -from *read_counter_for_write|power_modified_counter_values* -to *write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a* 
+        Info: set_false_path -from *delayed_wrptr_g* -to *read_sync_registers|dffpipe_gd9:dffpipe16|dffe17a* 
+Warning: At least one of the filters had some problems and could not be matched.
+    Warning: *read_counter_for_write|power_modified_counter_values* could not be matched with a clock or keeper or register or port or pin or cell or partition.
+Warning: Ignored assignment: set_false_path -from [get_clocks {*read_counter_for_write|power_modified_counter_values*}] -to [get_keepers {*write_sync_registers|dffpipe_nd9:dffpipe20|dffe21a*}]
+    Warning: Argument -from with value *read_counter_for_write|power_modified_counter_values* could not match any element of the following types: ( clk kpr reg port pin cell partition )
+Warning: Ignored assignment: set_false_path -from [get_clocks {*read_counter_for_write|power_modified_counter_values*}] -to [get_keepers {*write_sync_registers|dffpipe_hd9:dffpipe20|dffe21a*}]
+    Warning: Argument -from with value *read_counter_for_write|power_modified_counter_values* could not match any element of the following types: ( clk kpr reg port pin cell partition )
+Info: Reading SDC File: 'v105.sdc'
+Info: Deriving PLL Clocks
+    Info: create_generated_clock -source {inst|altpll_component|pll|inclk[0]} -divide_by 9 -multiply_by 8 -duty_cycle 50.00 -name {altpll1:inst|altpll:altpll_component|_clk0} {inst|altpll_component|pll|clk[0]}
+    Info: create_generated_clock -source {inst|altpll_component|pll|inclk[0]} -duty_cycle 50.00 -name {altpll1:inst|altpll:altpll_component|_clk1} {inst|altpll_component|pll|clk[1]}
+Warning: At least one of the filters had some problems and could not be matched.
+    Warning: *sclk* could not be matched with a keeper.
+Warning: Ignored assignment: set_multicycle_path -setup -end -from [get_clocks {vco_1}] -to [get_keepers {*sclk*}] 2
+    Warning: Argument -to with value [get_keepers {*sclk*}] contains zero elements
+Warning: Ignored assignment: set_multicycle_path -hold -end -from [get_clocks {vco_1}] -to [get_keepers {*sclk*}] 1
+    Warning: Argument -to with value [get_keepers {*sclk*}] contains zero elements
+Warning: Node: group_detectorHD:inst3|group1 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: group_detectorHD:inst3|vertical was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: group_detectorHD:inst3|srclock1 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: ALTER5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: vco_2 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: group_detectorHD:inst3|group2 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_Generator:inst42|FSYNCH was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: ALTER15 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|group_detector:inst4|horizontal was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|group_detector:inst4|vertical was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|group_detector:inst4|audio_data_frame was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: i2sx4_aes:inst4|bit_counter[7] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: i2sx4_aes:inst5|bit_counter[7] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|start_pulse:inst27|start was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_Generator:inst42|SCLK was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|I2S_Generator:inst|FSYNCH was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst67|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst65|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|I2S_Generator:inst|SCLK was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: dcfifo0:inst9|dcfifo:dcfifo_component|dcfifo_hqg1:auto_generated|dffe5a[4] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: dcfifo0:inst75|dcfifo:dcfifo_component|dcfifo_hqg1:auto_generated|dffe5a[4] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: ALTER7 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_64_par_ser_reva:inst8|reset was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_64_par_ser_reva:inst68|reset was determined to be a clock but was found without an associated clock assignment.
+Info: Analyzing Slow Model
+Info: Worst-case setup slack is 10.817
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:    10.817         0.000 pclk 
+    Info:    34.225         0.000 vco_1 
+    Info:    37.502         0.000 altpll1:inst|altpll:altpll_component|_clk0 
+    Info:   159.584         0.000 I2S_Generator:inst25|SCLK 
+    Info: 20827.575         0.000 I2S_Generator:inst25|FSYNCH 
+Info: Worst-case hold slack is 0.485
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:     0.485         0.000 I2S_Generator:inst25|SCLK 
+    Info:     0.661         0.000 I2S_Generator:inst25|FSYNCH 
+    Info:     0.661         0.000 pclk 
+    Info:     1.018         0.000 altpll1:inst|altpll:altpll_component|_clk0 
+    Info:     1.420         0.000 vco_1 
+Info: Worst-case recovery slack is 158.560
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:   158.560         0.000 I2S_Generator:inst25|SCLK 
+    Info: 20827.244         0.000 I2S_Generator:inst25|FSYNCH 
+Info: Worst-case removal slack is 0.881
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:     0.881         0.000 I2S_Generator:inst25|SCLK 
+    Info:     1.299         0.000 I2S_Generator:inst25|FSYNCH 
+Info: The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info: Started post-fitting delay annotation
+Info: Delay annotation completed successfully
+Warning: Node: group_detectorHD:inst3|group1 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: group_detectorHD:inst3|vertical was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: group_detectorHD:inst3|srclock1 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: ALTER5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: vco_2 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: group_detectorHD:inst3|group2 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_Generator:inst42|FSYNCH was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: ALTER15 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|group_detector:inst4|horizontal was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|group_detector:inst4|vertical was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|group_detector:inst4|audio_data_frame was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: i2sx4_aes:inst4|bit_counter[7] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: i2sx4_aes:inst5|bit_counter[7] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|start_pulse:inst27|start was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_Generator:inst42|SCLK was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|I2S_Generator:inst|FSYNCH was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst67|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst65|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_mrg1:auto_generated|dffe5a[6] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: SDdemux:inst43|I2S_Generator:inst|SCLK was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: dcfifo0:inst9|dcfifo:dcfifo_component|dcfifo_hqg1:auto_generated|dffe5a[4] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: dcfifo0:inst75|dcfifo:dcfifo_component|dcfifo_hqg1:auto_generated|dffe5a[4] was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: ALTER7 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_64_par_ser_reva:inst8|reset was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: I2S_64_par_ser_reva:inst68|reset was determined to be a clock but was found without an associated clock assignment.
+Info: Worst-case setup slack is 14.569
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:    14.569         0.000 pclk 
+    Info:    37.375         0.000 vco_1 
+    Info:    39.528         0.000 altpll1:inst|altpll:altpll_component|_clk0 
+    Info:   161.131         0.000 I2S_Generator:inst25|SCLK 
+    Info: 20830.350         0.000 I2S_Generator:inst25|FSYNCH 
+Info: Worst-case hold slack is 0.252
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:     0.252         0.000 I2S_Generator:inst25|SCLK 
+    Info:     0.339         0.000 I2S_Generator:inst25|FSYNCH 
+    Info:     0.339         0.000 pclk 
+    Info:     0.541         0.000 altpll1:inst|altpll:altpll_component|_clk0 
+    Info:     0.737         0.000 vco_1 
+Info: Worst-case recovery slack is 160.509
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:   160.509         0.000 I2S_Generator:inst25|SCLK 
+    Info: 20830.171         0.000 I2S_Generator:inst25|FSYNCH 
+Info: Worst-case removal slack is 0.544
+    Info:     Slack End Point TNS Clock 
+    Info: ========= ============= =====================
+    Info:     0.544         0.000 I2S_Generator:inst25|SCLK 
+    Info:     0.678         0.000 I2S_Generator:inst25|FSYNCH 
+Info: The selected device family is not supported by the report_metastability command.
+Info: Design is not fully constrained for setup requirements
+Info: Design is not fully constrained for hold requirements
+Info: Quartus II TimeQuest Timing Analyzer was successful. 0 errors, 96 warnings
+    Info: Peak virtual memory: 174 megabytes
+    Info: Processing ended: Tue Aug 17 15:33:20 2010
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:10
+
+

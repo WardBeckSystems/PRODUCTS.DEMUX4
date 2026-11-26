@@ -1,0 +1,307 @@
+                        .module cable.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\Demux4\atmel\V020100-AMS4\cable.c
+ 0000                   .dbfunc e getEqCD _getEqCD fc
+ 0000           ;            reg -> R20
+ 0000           ;          input -> R22
+                        .even
+ 0000           _getEqCD::
+ 0000 4A93              st -y,R20
+ 0002 6A93              st -y,R22
+ 0004 602F              mov R22,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 7
+ 0006           ; #include "cable.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * Check Carrier Detect of each cable equalizer
+ 0006           ;  */
+ 0006           ; uint8 getEqCD(uint8 input)
+ 0006           ; {
+ 0006                   .dbline 8
+ 0006           ;    uint8 reg = xRead(X_REG_CABLE_STAT);
+ 0006 09E0              ldi R16,9
+ 0008 0E940000          xcall _xRead
+ 000C 402F              mov R20,R16
+ 000E                   .dbline 10
+ 000E           ;    
+ 000E           ;    if (input == RX1)
+ 000E 6623              tst R22
+ 0010 11F4              brne L2
+ 0012           X0:
+ 0012                   .dbline 11
+ 0012           ;       reg &= EQ_1_CD;
+ 0012 4170              andi R20,1
+ 0014 05C0              xjmp L3
+ 0016           L2:
+ 0016                   .dbline 12
+ 0016           ;    else if (input == RX2)
+ 0016 6130              cpi R22,1
+ 0018 11F4              brne L4
+ 001A           X1:
+ 001A                   .dbline 13
+ 001A           ;       reg &= EQ_2_CD;
+ 001A 4270              andi R20,2
+ 001C 01C0              xjmp L5
+ 001E           L4:
+ 001E                   .dbline 15
+ 001E           ;    else 
+ 001E           ;       reg = 0xFF;
+ 001E 4FEF              ldi R20,255
+ 0020           L5:
+ 0020           L3:
+ 0020                   .dbline 17
+ 0020           ; 
+ 0020           ;    if (reg)
+ 0020 4423              tst R20
+ 0022 11F0              breq L6
+ 0024           X2:
+ 0024                   .dbline 18
+ 0024           ;       return UNLOCKED;
+ 0024 0027              clr R16
+ 0026 01C0              xjmp L1
+ 0028           L6:
+ 0028                   .dbline 20
+ 0028           ;    else
+ 0028           ;       return LOCKED;            
+ 0028 01E0              ldi R16,1
+ 002A                   .dbline -2
+ 002A           L1:
+ 002A                   .dbline 0 ; func end
+ 002A 6991              ld R22,y+
+ 002C 4991              ld R20,y+
+ 002E 0895              ret
+ 0030                   .dbsym r reg 20 c
+ 0030                   .dbsym r input 22 c
+ 0030                   .dbend
+ 0030                   .dbfunc e setCdEqEn _setCdEqEn fV
+ 0030           ;         rmwReg -> R20
+ 0030           ;             en -> R10
+                        .even
+ 0030           _setCdEqEn::
+ 0030 AA92              st -y,R10
+ 0032 4A93              st -y,R20
+ 0034 A02E              mov R10,R16
+ 0036                   .dbline -1
+ 0036                   .dbline 27
+ 0036           ; }
+ 0036           ; 
+ 0036           ; /**
+ 0036           ;  * Set EQ Enable of the cable driver
+ 0036           ;  */
+ 0036           ; void setCdEqEn(uint8 en)
+ 0036           ; {
+ 0036                   .dbline 28
+ 0036           ;    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+ 0036 0AE0              ldi R16,10
+ 0038 0E940000          xcall _xRead
+ 003C 402F              mov R20,R16
+ 003E                   .dbline 30
+ 003E           ; 
+ 003E           ;    if (en)
+ 003E AA20              tst R10
+ 0040 11F0              breq L9
+ 0042           X3:
+ 0042                   .dbline 31
+ 0042           ;         rmwReg |= CD_1_EQ_EN;
+ 0042 4160              ori R20,1
+ 0044 01C0              xjmp L10
+ 0046           L9:
+ 0046                   .dbline 33
+ 0046           ;    else
+ 0046           ;         rmwReg &= ~CD_1_EQ_EN;
+ 0046 4E7F              andi R20,254
+ 0048           L10:
+ 0048                   .dbline 35
+ 0048           ; 
+ 0048           ;    xWrite(X_REG_CABLE_CTRL, rmwReg);
+ 0048 242F              mov R18,R20
+ 004A 0AE0              ldi R16,10
+ 004C 0E940000          xcall _xWrite
+ 0050                   .dbline -2
+ 0050           L8:
+ 0050                   .dbline 0 ; func end
+ 0050 4991              ld R20,y+
+ 0052 A990              ld R10,y+
+ 0054 0895              ret
+ 0056                   .dbsym r rmwReg 20 c
+ 0056                   .dbsym r en 10 c
+ 0056                   .dbend
+ 0056                   .dbfunc e assertRstEqCdSr _assertRstEqCdSr fV
+ 0056           ;         rmwReg -> R20
+ 0056           ;          input -> R22
+                        .even
+ 0056           _assertRstEqCdSr::
+ 0056 4A93              st -y,R20
+ 0058 6A93              st -y,R22
+ 005A 602F              mov R22,R16
+ 005C                   .dbline -1
+ 005C                   .dbline 39
+ 005C           ; }
+ 005C           ; 
+ 005C           ; void assertRstEqCdSr(uint8 input)
+ 005C           ; {
+ 005C                   .dbline 40
+ 005C           ;    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+ 005C 0AE0              ldi R16,10
+ 005E 0E940000          xcall _xRead
+ 0062 402F              mov R20,R16
+ 0064                   .dbline 42
+ 0064           ; 
+ 0064           ;    if (input == RX1)
+ 0064 6623              tst R22
+ 0066 11F4              brne L12
+ 0068           X4:
+ 0068                   .dbline 43
+ 0068           ;       rmwReg |= RST_EQ1_CD_SR;
+ 0068 4460              ori R20,4
+ 006A 03C0              xjmp L13
+ 006C           L12:
+ 006C                   .dbline 44
+ 006C           ;    else if (input == RX2)
+ 006C 6130              cpi R22,1
+ 006E 09F4              brne L14
+ 0070           X5:
+ 0070                   .dbline 45
+ 0070           ;       rmwReg |= RST_EQ2_CD_SR;
+ 0070 4860              ori R20,8
+ 0072           L14:
+ 0072           L13:
+ 0072                   .dbline 47
+ 0072           ;         
+ 0072           ;    xWrite(X_REG_CABLE_CTRL, rmwReg);
+ 0072 242F              mov R18,R20
+ 0074 0AE0              ldi R16,10
+ 0076 0E940000          xcall _xWrite
+ 007A                   .dbline -2
+ 007A           L11:
+ 007A                   .dbline 0 ; func end
+ 007A 6991              ld R22,y+
+ 007C 4991              ld R20,y+
+ 007E 0895              ret
+ 0080                   .dbsym r rmwReg 20 c
+ 0080                   .dbsym r input 22 c
+ 0080                   .dbend
+ 0080                   .dbfunc e clearRstEqCdSr _clearRstEqCdSr fV
+ 0080           ;         rmwReg -> R20
+ 0080           ;          input -> R22
+                        .even
+ 0080           _clearRstEqCdSr::
+ 0080 4A93              st -y,R20
+ 0082 6A93              st -y,R22
+ 0084 602F              mov R22,R16
+ 0086                   .dbline -1
+ 0086                   .dbline 51
+ 0086           ; }
+ 0086           ; 
+ 0086           ; void clearRstEqCdSr(uint8 input)
+ 0086           ; {
+ 0086                   .dbline 52
+ 0086           ;    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+ 0086 0AE0              ldi R16,10
+ 0088 0E940000          xcall _xRead
+ 008C 402F              mov R20,R16
+ 008E                   .dbline 54
+ 008E           ; 
+ 008E           ;    if (input == RX1)
+ 008E 6623              tst R22
+ 0090 11F4              brne L17
+ 0092           X6:
+ 0092                   .dbline 55
+ 0092           ;       rmwReg &= ~RST_EQ1_CD_SR;
+ 0092 4B7F              andi R20,251
+ 0094 03C0              xjmp L18
+ 0096           L17:
+ 0096                   .dbline 56
+ 0096           ;    else if (input == RX2)
+ 0096 6130              cpi R22,1
+ 0098 09F4              brne L19
+ 009A           X7:
+ 009A                   .dbline 57
+ 009A           ;       rmwReg &= ~RST_EQ2_CD_SR;
+ 009A 477F              andi R20,247
+ 009C           L19:
+ 009C           L18:
+ 009C                   .dbline 59
+ 009C           ;         
+ 009C           ;    xWrite(X_REG_CABLE_CTRL, rmwReg);
+ 009C 242F              mov R18,R20
+ 009E 0AE0              ldi R16,10
+ 00A0 0E940000          xcall _xWrite
+ 00A4                   .dbline -2
+ 00A4           L16:
+ 00A4                   .dbline 0 ; func end
+ 00A4 6991              ld R22,y+
+ 00A6 4991              ld R20,y+
+ 00A8 0895              ret
+ 00AA                   .dbsym r rmwReg 20 c
+ 00AA                   .dbsym r input 22 c
+ 00AA                   .dbend
+ 00AA                   .dbfunc e assertSetEqCdSr _assertSetEqCdSr fV
+ 00AA           ;         rmwReg -> R20
+                        .even
+ 00AA           _assertSetEqCdSr::
+ 00AA 4A93              st -y,R20
+ 00AC                   .dbline -1
+ 00AC                   .dbline 63
+ 00AC           ; }
+ 00AC           ; 
+ 00AC           ; void assertSetEqCdSr(void)
+ 00AC           ; {
+ 00AC                   .dbline 64
+ 00AC           ;    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+ 00AC 0AE0              ldi R16,10
+ 00AE 0E940000          xcall _xRead
+ 00B2 402F              mov R20,R16
+ 00B4                   .dbline 66
+ 00B4           ; 
+ 00B4           ;    rmwReg |= SET_EQ_CD_SR;
+ 00B4 4061              ori R20,16
+ 00B6                   .dbline 68
+ 00B6           ; 
+ 00B6           ;    xWrite(X_REG_CABLE_CTRL, rmwReg);
+ 00B6 242F              mov R18,R20
+ 00B8 0AE0              ldi R16,10
+ 00BA 0E940000          xcall _xWrite
+ 00BE                   .dbline -2
+ 00BE           L21:
+ 00BE                   .dbline 0 ; func end
+ 00BE 4991              ld R20,y+
+ 00C0 0895              ret
+ 00C2                   .dbsym r rmwReg 20 c
+ 00C2                   .dbend
+ 00C2                   .dbfunc e clearSetEqCdSr _clearSetEqCdSr fV
+ 00C2           ;         rmwReg -> R20
+                        .even
+ 00C2           _clearSetEqCdSr::
+ 00C2 4A93              st -y,R20
+ 00C4                   .dbline -1
+ 00C4                   .dbline 72
+ 00C4           ; }
+ 00C4           ; 
+ 00C4           ; void clearSetEqCdSr(void)
+ 00C4           ; {
+ 00C4                   .dbline 73
+ 00C4           ;    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+ 00C4 0AE0              ldi R16,10
+ 00C6 0E940000          xcall _xRead
+ 00CA 402F              mov R20,R16
+ 00CC                   .dbline 75
+ 00CC           ; 
+ 00CC           ;    rmwReg &= ~SET_EQ_CD_SR;
+ 00CC 4F7E              andi R20,239
+ 00CE                   .dbline 77
+ 00CE           ;         
+ 00CE           ;    xWrite(X_REG_CABLE_CTRL, rmwReg);
+ 00CE 242F              mov R18,R20
+ 00D0 0AE0              ldi R16,10
+ 00D2 0E940000          xcall _xWrite
+ 00D6                   .dbline -2
+ 00D6           L22:
+ 00D6                   .dbline 0 ; func end
+ 00D6 4991              ld R20,y+
+ 00D8 0895              ret
+ 00DA                   .dbsym r rmwReg 20 c
+ 00DA                   .dbend
+ 00DA           ; }
+ 00DA           ; 

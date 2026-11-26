@@ -1,0 +1,3643 @@
+                        .module control.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\AMS82\Front\V040000\control.c
+ 0000                   .dbfunc e RETURN_FROM_INPUT_SCREEN _RETURN_FROM_INPUT_SCREEN fV
+                        .even
+ 0000           _RETURN_FROM_INPUT_SCREEN::
+ 0000                   .dbline -1
+ 0000                   .dbline 95
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; #define AES75                                         1
+ 0000           ; #define AES110                                                2
+ 0000           ; #define ANALOG                                                3
+ 0000           ; #define SDI12                                         4
+ 0000           ; #define SDI34                                         5
+ 0000           ; #define SDI56                                         6 //Ali-Add
+ 0000           ; #define SDI78                                         7 //Ali-Add
+ 0000           ; #define ASSIGNS                                               0
+ 0000           ; #define INTERNAL                                      0
+ 0000           ; 
+ 0000           ; #define NO                                                    0
+ 0000           ; #define YES                                                   1
+ 0000           ; 
+ 0000           ; /*Ali-Rem Start
+ 0000           ; #define SET1_ANALOG                                   10
+ 0000           ; #define SET1_AES75                                    11
+ 0000           ; #define SET1_AES110                                   12
+ 0000           ; #define SET1_SDI12                                    13
+ 0000           ; #define SET1_SDI34                                    14
+ 0000           ; #define SET2_ANALOG                                   15
+ 0000           ; #define SET2_AES75                                    16
+ 0000           ; #define SET2_AES110                                   17
+ 0000           ; #define SET2_SDI12                                    18
+ 0000           ; #define SET2_SDI34                                    19
+ 0000           ; #define SET3_ANALOG                                   20
+ 0000           ; #define SET3_AES75                                    21
+ 0000           ; #define SET3_AES110                                   22
+ 0000           ; #define SET3_SDI12                                    23
+ 0000           ; #define SET3_SDI34                                    24
+ 0000           ; //Ali-Rem End */
+ 0000           ; 
+ 0000           ; //Ali-Add Start
+ 0000           ; #define SET1_ANALOG                                   10
+ 0000           ; #define SET1_AES75                                    11
+ 0000           ; #define SET1_AES110                                   12
+ 0000           ; #define SET1_SDI12                                    13
+ 0000           ; #define SET1_SDI34                                    14
+ 0000           ; #define SET1_SDI56                                    15
+ 0000           ; #define SET1_SDI78                                    16
+ 0000           ; #define SET2_ANALOG                                   17
+ 0000           ; #define SET2_AES75                                    18
+ 0000           ; #define SET2_AES110                                   19
+ 0000           ; #define SET2_SDI12                                    20
+ 0000           ; #define SET2_SDI34                                    21
+ 0000           ; #define SET2_SDI56                                    22
+ 0000           ; #define SET2_SDI78                                    23
+ 0000           ; #define SET3_ANALOG                                   24
+ 0000           ; #define SET3_AES75                                    25
+ 0000           ; #define SET3_AES110                                   26
+ 0000           ; #define SET3_SDI12                                    27
+ 0000           ; #define SET3_SDI34                                    28
+ 0000           ; #define SET3_SDI56                                    29
+ 0000           ; #define SET3_SDI78                                    30
+ 0000           ; //Ali-Add End
+ 0000           ; 
+ 0000           ; #define SOURCE_SCREEN                         1
+ 0000           ; 
+ 0000           ; #define MODE1                          1
+ 0000           ; #define MODE2                          2
+ 0000           ; #define MODE3                          3
+ 0000           ; #define MODE4                          4
+ 0000           ; #define MODE5                          5
+ 0000           ; 
+ 0000           ; #define SET1                                          1
+ 0000           ; #define SET2                                          2
+ 0000           ; #define SET3                                          3
+ 0000           ; #define SET4                                          4
+ 0000           ; 
+ 0000           ; extern unsigned char source;
+ 0000           ; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled;
+ 0000           ; extern unsigned char sdi12_enabled, sdi34_enabled;
+ 0000           ; extern unsigned char sdi56_enabled, sdi78_enabled; //Ali-Add
+ 0000           ; extern unsigned char inputs_enabled;
+ 0000           ; extern unsigned char refresh;
+ 0000           ; extern unsigned char screen, screen_display;
+ 0000           ; extern unsigned char audio_source_max, audio_source_min;
+ 0000           ; extern unsigned char analog_available;
+ 0000           ; extern unsigned char mode;
+ 0000           ; extern unsigned char mode5_setup;
+ 0000           ; extern unsigned char prologic;
+ 0000           ; 
+ 0000           ; void RETURN_FROM_INPUT_SCREEN(void);
+ 0000           ; void PROCESS_SOURCE_INCREMENT(void);
+ 0000           ; void PROCESS_SOURCE_DECREMENT(void);
+ 0000           ; extern void MODE5_SOURCE_INCREMENT(void);
+ 0000           ; extern void MODE5_SOURCE_DECREMENT(void);
+ 0000           ; 
+ 0000           ; /*************************************************************/
+ 0000           ; void RETURN_FROM_INPUT_SCREEN(void)
+ 0000           ; //Ali-Rem {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - ASSIGNS - ANALOG
+ 0000           ; {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - SDI5/6 - SDI7/8 - ASSIGNS - ANALOG //Ali-Add
+ 0000                   .dbline 96
+ 0000           ;  switch(source){
+ 0000 00910000          lds R16,_source
+ 0004 1127              clr R17
+ 0006 0130              cpi R16,1
+ 0008 E0E0              ldi R30,0
+ 000A 1E07              cpc R17,R30
+ 000C 09F4              brne X93
+ 000E 73C0              xjmp L22
+ 0010           X93:
+ 0010           X0:
+ 0010 0230              cpi R16,2
+ 0012 E0E0              ldi R30,0
+ 0014 1E07              cpc R17,R30
+ 0016 09F4              brne X94
+ 0018 C8C0              xjmp L39
+ 001A           X94:
+ 001A           X1:
+ 001A 0330              cpi R16,3
+ 001C E0E0              ldi R30,0
+ 001E 1E07              cpc R17,R30
+ 0020 A9F0              breq L5
+ 0022           X2:
+ 0022 0430              cpi R16,4
+ 0024 E0E0              ldi R30,0
+ 0026 1E07              cpc R17,R30
+ 0028 09F4              brne X95
+ 002A 18C1              xjmp L56
+ 002C           X95:
+ 002C           X3:
+ 002C 0530              cpi R16,5
+ 002E E0E0              ldi R30,0
+ 0030 1E07              cpc R17,R30
+ 0032 09F4              brne X96
+ 0034 68C1              xjmp L73
+ 0036           X96:
+ 0036           X4:
+ 0036 0630              cpi R16,6
+ 0038 E0E0              ldi R30,0
+ 003A 1E07              cpc R17,R30
+ 003C 09F4              brne X97
+ 003E B9C1              xjmp L90
+ 0040           X97:
+ 0040           X5:
+ 0040 0730              cpi R16,7
+ 0042 E0E0              ldi R30,0
+ 0044 1E07              cpc R17,R30
+ 0046 09F4              brne X98
+ 0048 0AC2              xjmp L107
+ 004A           X98:
+ 004A           X6:
+ 004A 5DC2              xjmp L2
+ 004C           L5:
+ 004C                   .dbline 98
+ 004C           ;       case ANALOG:
+ 004C           ;                if (analog_enabled == NO){
+ 004C 20900000          lds R2,_analog_enabled
+ 0050 2220              tst R2
+ 0052 09F0              breq X99
+ 0054 59C2              xjmp L3
+ 0056           X99:
+ 0056           X7:
+ 0056                   .dbline 98
+ 0056                   .dbline 99
+ 0056           ;                       refresh = YES;
+ 0056 81E0              ldi R24,1
+ 0058 80930000          sts _refresh,R24
+ 005C                   .dbline 100
+ 005C           ;                       screen_display = SOURCE_SCREEN;
+ 005C 80930000          sts _screen_display,R24
+ 0060                   .dbline 101
+ 0060           ;                       screen = SOURCE_SCREEN;
+ 0060 80930000          sts _screen,R24
+ 0064                   .dbline 102
+ 0064           ;                       if (aes75_enabled == YES){
+ 0064 80910000          lds R24,_aes75_enabled
+ 0068 8130              cpi R24,1
+ 006A 21F4              brne L8
+ 006C           X8:
+ 006C                   .dbline 102
+ 006C                   .dbline 103
+ 006C           ;                          source = AES75;
+ 006C 81E0              ldi R24,1
+ 006E 80930000          sts _source,R24
+ 0072                   .dbline 104
+ 0072           ;                          }
+ 0072 4AC2              xjmp L3
+ 0074           L8:
+ 0074                   .dbline 105
+ 0074           ;                   else if (aes110_enabled == YES){
+ 0074 80910000          lds R24,_aes110_enabled
+ 0078 8130              cpi R24,1
+ 007A 21F4              brne L10
+ 007C           X9:
+ 007C                   .dbline 105
+ 007C                   .dbline 106
+ 007C           ;                                source = AES110;
+ 007C 82E0              ldi R24,2
+ 007E 80930000          sts _source,R24
+ 0082                   .dbline 107
+ 0082           ;                                }
+ 0082 42C2              xjmp L3
+ 0084           L10:
+ 0084                   .dbline 109
+ 0084           ; //Ali-Rem                 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0084           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0084 80910000          lds R24,_sdi12_enabled
+ 0088 8130              cpi R24,1
+ 008A 41F4              brne L12
+ 008C           X10:
+ 008C 80910000          lds R24,_audio_source_max
+ 0090 8730              cpi R24,7
+ 0092 21F4              brne L12
+ 0094           X11:
+ 0094                   .dbline 109
+ 0094                   .dbline 110
+ 0094           ;                            source = SDI12;
+ 0094 84E0              ldi R24,4
+ 0096 80930000          sts _source,R24
+ 009A                   .dbline 111
+ 009A           ;                                }
+ 009A 36C2              xjmp L3
+ 009C           L12:
+ 009C                   .dbline 113
+ 009C           ; //Ali-Rem                 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 009C           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 009C 80910000          lds R24,_sdi34_enabled
+ 00A0 8130              cpi R24,1
+ 00A2 41F4              brne L14
+ 00A4           X12:
+ 00A4 80910000          lds R24,_audio_source_max
+ 00A8 8730              cpi R24,7
+ 00AA 21F4              brne L14
+ 00AC           X13:
+ 00AC                   .dbline 113
+ 00AC                   .dbline 114
+ 00AC           ;                                source = SDI34;
+ 00AC 85E0              ldi R24,5
+ 00AE 80930000          sts _source,R24
+ 00B2                   .dbline 115
+ 00B2           ;                                }
+ 00B2 2AC2              xjmp L3
+ 00B4           L14:
+ 00B4                   .dbline 117
+ 00B4           ; //Ali-Add Start
+ 00B4           ;                   else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 00B4 80910000          lds R24,_sdi56_enabled
+ 00B8 8130              cpi R24,1
+ 00BA 41F4              brne L16
+ 00BC           X14:
+ 00BC 80910000          lds R24,_audio_source_max
+ 00C0 8730              cpi R24,7
+ 00C2 21F4              brne L16
+ 00C4           X15:
+ 00C4                   .dbline 117
+ 00C4                   .dbline 118
+ 00C4           ;                                source = SDI56;
+ 00C4 86E0              ldi R24,6
+ 00C6 80930000          sts _source,R24
+ 00CA                   .dbline 119
+ 00CA           ;                                }
+ 00CA 1EC2              xjmp L3
+ 00CC           L16:
+ 00CC                   .dbline 120
+ 00CC           ;                   else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 00CC 80910000          lds R24,_sdi78_enabled
+ 00D0 8130              cpi R24,1
+ 00D2 41F4              brne L18
+ 00D4           X16:
+ 00D4 80910000          lds R24,_audio_source_max
+ 00D8 8730              cpi R24,7
+ 00DA 21F4              brne L18
+ 00DC           X17:
+ 00DC                   .dbline 120
+ 00DC                   .dbline 121
+ 00DC           ;                                source = SDI78;
+ 00DC 87E0              ldi R24,7
+ 00DE 80930000          sts _source,R24
+ 00E2                   .dbline 122
+ 00E2           ;                                }
+ 00E2 12C2              xjmp L3
+ 00E4           L18:
+ 00E4                   .dbline 124
+ 00E4           ; //Ali-Add End
+ 00E4           ;                   else if (audio_source_min == ASSIGNS){
+ 00E4 20900000          lds R2,_audio_source_min
+ 00E8 2220              tst R2
+ 00EA 09F0              breq X100
+ 00EC 0DC2              xjmp L3
+ 00EE           X100:
+ 00EE           X18:
+ 00EE                   .dbline 124
+ 00EE                   .dbline 125
+ 00EE           ;                                source = ASSIGNS;
+ 00EE 2224              clr R2
+ 00F0 20920000          sts _source,R2
+ 00F4                   .dbline 126
+ 00F4           ;                                }
+ 00F4                   .dbline 127
+ 00F4           ;                       }
+ 00F4                   .dbline 128
+ 00F4           ;                break;
+ 00F4 09C2              xjmp L3
+ 00F6           L22:
+ 00F6                   .dbline 131
+ 00F6           ; 
+ 00F6           ;       case AES75:
+ 00F6           ;                if (aes75_enabled == NO){
+ 00F6 20900000          lds R2,_aes75_enabled
+ 00FA 2220              tst R2
+ 00FC 09F0              breq X101
+ 00FE 04C2              xjmp L3
+ 0100           X101:
+ 0100           X19:
+ 0100                   .dbline 131
+ 0100                   .dbline 132
+ 0100           ;                       refresh = YES;
+ 0100 81E0              ldi R24,1
+ 0102 80930000          sts _refresh,R24
+ 0106                   .dbline 133
+ 0106           ;                       screen_display = SOURCE_SCREEN;
+ 0106 80930000          sts _screen_display,R24
+ 010A                   .dbline 134
+ 010A           ;                       screen = SOURCE_SCREEN;
+ 010A 80930000          sts _screen,R24
+ 010E                   .dbline 135
+ 010E           ;                       if (aes110_enabled == YES){
+ 010E 80910000          lds R24,_aes110_enabled
+ 0112 8130              cpi R24,1
+ 0114 21F4              brne L25
+ 0116           X20:
+ 0116                   .dbline 135
+ 0116                   .dbline 136
+ 0116           ;                          source = AES110;
+ 0116 82E0              ldi R24,2
+ 0118 80930000          sts _source,R24
+ 011C                   .dbline 137
+ 011C           ;                          }
+ 011C F5C1              xjmp L3
+ 011E           L25:
+ 011E                   .dbline 139
+ 011E           ; //Ali-Rem                 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 011E           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 011E 80910000          lds R24,_sdi12_enabled
+ 0122 8130              cpi R24,1
+ 0124 41F4              brne L27
+ 0126           X21:
+ 0126 80910000          lds R24,_audio_source_max
+ 012A 8730              cpi R24,7
+ 012C 21F4              brne L27
+ 012E           X22:
+ 012E                   .dbline 139
+ 012E                   .dbline 140
+ 012E           ;                                source = SDI12;
+ 012E 84E0              ldi R24,4
+ 0130 80930000          sts _source,R24
+ 0134                   .dbline 141
+ 0134           ;                                }
+ 0134 E9C1              xjmp L3
+ 0136           L27:
+ 0136                   .dbline 143
+ 0136           ; //Ali-Rem                 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0136           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0136 80910000          lds R24,_sdi34_enabled
+ 013A 8130              cpi R24,1
+ 013C 41F4              brne L29
+ 013E           X23:
+ 013E 80910000          lds R24,_audio_source_max
+ 0142 8730              cpi R24,7
+ 0144 21F4              brne L29
+ 0146           X24:
+ 0146                   .dbline 143
+ 0146                   .dbline 144
+ 0146           ;                                source = SDI34;
+ 0146 85E0              ldi R24,5
+ 0148 80930000          sts _source,R24
+ 014C                   .dbline 145
+ 014C           ;                                }
+ 014C DDC1              xjmp L3
+ 014E           L29:
+ 014E                   .dbline 147
+ 014E           ; //Ali-Add Start
+ 014E           ;                   else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 014E 80910000          lds R24,_sdi56_enabled
+ 0152 8130              cpi R24,1
+ 0154 41F4              brne L31
+ 0156           X25:
+ 0156 80910000          lds R24,_audio_source_max
+ 015A 8730              cpi R24,7
+ 015C 21F4              brne L31
+ 015E           X26:
+ 015E                   .dbline 147
+ 015E                   .dbline 148
+ 015E           ;                                source = SDI56;
+ 015E 86E0              ldi R24,6
+ 0160 80930000          sts _source,R24
+ 0164                   .dbline 149
+ 0164           ;                                }
+ 0164 D1C1              xjmp L3
+ 0166           L31:
+ 0166                   .dbline 150
+ 0166           ;                   else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0166 80910000          lds R24,_sdi78_enabled
+ 016A 8130              cpi R24,1
+ 016C 41F4              brne L33
+ 016E           X27:
+ 016E 80910000          lds R24,_audio_source_max
+ 0172 8730              cpi R24,7
+ 0174 21F4              brne L33
+ 0176           X28:
+ 0176                   .dbline 150
+ 0176                   .dbline 151
+ 0176           ;                                source = SDI78;
+ 0176 87E0              ldi R24,7
+ 0178 80930000          sts _source,R24
+ 017C                   .dbline 152
+ 017C           ;                                }
+ 017C C5C1              xjmp L3
+ 017E           L33:
+ 017E                   .dbline 154
+ 017E           ; //Ali-Add End
+ 017E           ;                   else if (audio_source_min == ASSIGNS){
+ 017E 20900000          lds R2,_audio_source_min
+ 0182 2220              tst R2
+ 0184 21F4              brne L35
+ 0186           X29:
+ 0186                   .dbline 154
+ 0186                   .dbline 155
+ 0186           ;                                source = ASSIGNS;
+ 0186 2224              clr R2
+ 0188 20920000          sts _source,R2
+ 018C                   .dbline 156
+ 018C           ;                                }
+ 018C BDC1              xjmp L3
+ 018E           L35:
+ 018E                   .dbline 157
+ 018E           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 018E 80910000          lds R24,_analog_enabled
+ 0192 8130              cpi R24,1
+ 0194 09F0              breq X102
+ 0196 B8C1              xjmp L3
+ 0198           X102:
+ 0198           X30:
+ 0198 80910000          lds R24,_analog_available
+ 019C 8130              cpi R24,1
+ 019E 09F0              breq X103
+ 01A0 B3C1              xjmp L3
+ 01A2           X103:
+ 01A2           X31:
+ 01A2                   .dbline 157
+ 01A2                   .dbline 158
+ 01A2           ;                                source = ANALOG;
+ 01A2 83E0              ldi R24,3
+ 01A4 80930000          sts _source,R24
+ 01A8                   .dbline 159
+ 01A8           ;                                }
+ 01A8                   .dbline 160
+ 01A8           ;                   }
+ 01A8                   .dbline 161
+ 01A8           ;                break;
+ 01A8 AFC1              xjmp L3
+ 01AA           L39:
+ 01AA                   .dbline 164
+ 01AA           ;       
+ 01AA           ;       case AES110:
+ 01AA           ;                if (aes110_enabled == NO){
+ 01AA 20900000          lds R2,_aes110_enabled
+ 01AE 2220              tst R2
+ 01B0 09F0              breq X104
+ 01B2 AAC1              xjmp L3
+ 01B4           X104:
+ 01B4           X32:
+ 01B4                   .dbline 164
+ 01B4                   .dbline 165
+ 01B4           ;                       refresh = YES;
+ 01B4 81E0              ldi R24,1
+ 01B6 80930000          sts _refresh,R24
+ 01BA                   .dbline 166
+ 01BA           ;                       screen_display = SOURCE_SCREEN;
+ 01BA 80930000          sts _screen_display,R24
+ 01BE                   .dbline 167
+ 01BE           ;                       screen = SOURCE_SCREEN;
+ 01BE 80930000          sts _screen,R24
+ 01C2                   .dbline 169
+ 01C2           ; //Ali-Rem                     if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 01C2           ;                       if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 01C2 80910000          lds R24,_sdi12_enabled
+ 01C6 8130              cpi R24,1
+ 01C8 41F4              brne L42
+ 01CA           X33:
+ 01CA 80910000          lds R24,_audio_source_max
+ 01CE 8730              cpi R24,7
+ 01D0 21F4              brne L42
+ 01D2           X34:
+ 01D2                   .dbline 169
+ 01D2                   .dbline 170
+ 01D2           ;                          source = SDI12;
+ 01D2 84E0              ldi R24,4
+ 01D4 80930000          sts _source,R24
+ 01D8                   .dbline 171
+ 01D8           ;                          }
+ 01D8 97C1              xjmp L3
+ 01DA           L42:
+ 01DA                   .dbline 173
+ 01DA           ; //Ali-Rem                 else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 01DA           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 01DA 80910000          lds R24,_sdi34_enabled
+ 01DE 8130              cpi R24,1
+ 01E0 41F4              brne L44
+ 01E2           X35:
+ 01E2 80910000          lds R24,_audio_source_max
+ 01E6 8730              cpi R24,7
+ 01E8 21F4              brne L44
+ 01EA           X36:
+ 01EA                   .dbline 173
+ 01EA                   .dbline 174
+ 01EA           ;                                source = SDI34;
+ 01EA 85E0              ldi R24,5
+ 01EC 80930000          sts _source,R24
+ 01F0                   .dbline 175
+ 01F0           ;                                }
+ 01F0 8BC1              xjmp L3
+ 01F2           L44:
+ 01F2                   .dbline 177
+ 01F2           ; //Ali-Add Start
+ 01F2           ;                   else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 01F2 80910000          lds R24,_sdi56_enabled
+ 01F6 8130              cpi R24,1
+ 01F8 41F4              brne L46
+ 01FA           X37:
+ 01FA 80910000          lds R24,_audio_source_max
+ 01FE 8730              cpi R24,7
+ 0200 21F4              brne L46
+ 0202           X38:
+ 0202                   .dbline 177
+ 0202                   .dbline 178
+ 0202           ;                                source = SDI56;
+ 0202 86E0              ldi R24,6
+ 0204 80930000          sts _source,R24
+ 0208                   .dbline 179
+ 0208           ;                                }
+ 0208 7FC1              xjmp L3
+ 020A           L46:
+ 020A                   .dbline 180
+ 020A           ;                   else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 020A 80910000          lds R24,_sdi78_enabled
+ 020E 8130              cpi R24,1
+ 0210 41F4              brne L48
+ 0212           X39:
+ 0212 80910000          lds R24,_audio_source_max
+ 0216 8730              cpi R24,7
+ 0218 21F4              brne L48
+ 021A           X40:
+ 021A                   .dbline 180
+ 021A                   .dbline 181
+ 021A           ;                                source = SDI78;
+ 021A 87E0              ldi R24,7
+ 021C 80930000          sts _source,R24
+ 0220                   .dbline 182
+ 0220           ;                                }
+ 0220 73C1              xjmp L3
+ 0222           L48:
+ 0222                   .dbline 184
+ 0222           ; //Ali-Add End
+ 0222           ;                   else if (audio_source_min == ASSIGNS){
+ 0222 20900000          lds R2,_audio_source_min
+ 0226 2220              tst R2
+ 0228 21F4              brne L50
+ 022A           X41:
+ 022A                   .dbline 184
+ 022A                   .dbline 185
+ 022A           ;                                source = ASSIGNS;
+ 022A 2224              clr R2
+ 022C 20920000          sts _source,R2
+ 0230                   .dbline 186
+ 0230           ;                                }
+ 0230 6BC1              xjmp L3
+ 0232           L50:
+ 0232                   .dbline 187
+ 0232           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0232 80910000          lds R24,_analog_enabled
+ 0236 8130              cpi R24,1
+ 0238 41F4              brne L52
+ 023A           X42:
+ 023A 80910000          lds R24,_analog_available
+ 023E 8130              cpi R24,1
+ 0240 21F4              brne L52
+ 0242           X43:
+ 0242                   .dbline 187
+ 0242                   .dbline 188
+ 0242           ;                                source = ANALOG;
+ 0242 83E0              ldi R24,3
+ 0244 80930000          sts _source,R24
+ 0248                   .dbline 189
+ 0248           ;                                }
+ 0248 5FC1              xjmp L3
+ 024A           L52:
+ 024A                   .dbline 190
+ 024A           ;                   else if (aes75_enabled == YES){
+ 024A 80910000          lds R24,_aes75_enabled
+ 024E 8130              cpi R24,1
+ 0250 09F0              breq X105
+ 0252 5AC1              xjmp L3
+ 0254           X105:
+ 0254           X44:
+ 0254                   .dbline 190
+ 0254                   .dbline 191
+ 0254           ;                                source = AES75;
+ 0254 81E0              ldi R24,1
+ 0256 80930000          sts _source,R24
+ 025A                   .dbline 192
+ 025A           ;                                }
+ 025A                   .dbline 193
+ 025A           ;                       }
+ 025A                   .dbline 194
+ 025A           ;                break;
+ 025A 56C1              xjmp L3
+ 025C           L56:
+ 025C                   .dbline 197
+ 025C           ; 
+ 025C           ;       case SDI12:
+ 025C           ;                if (sdi12_enabled == NO){
+ 025C 20900000          lds R2,_sdi12_enabled
+ 0260 2220              tst R2
+ 0262 09F0              breq X106
+ 0264 51C1              xjmp L3
+ 0266           X106:
+ 0266           X45:
+ 0266                   .dbline 197
+ 0266                   .dbline 198
+ 0266           ;                       refresh = YES;
+ 0266 81E0              ldi R24,1
+ 0268 80930000          sts _refresh,R24
+ 026C                   .dbline 199
+ 026C           ;                       screen_display = SOURCE_SCREEN;
+ 026C 80930000          sts _screen_display,R24
+ 0270                   .dbline 200
+ 0270           ;                       screen = SOURCE_SCREEN;
+ 0270 80930000          sts _screen,R24
+ 0274                   .dbline 202
+ 0274           ; //Ali-Rem                     if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0274           ;                       if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0274 80910000          lds R24,_sdi34_enabled
+ 0278 8130              cpi R24,1
+ 027A 41F4              brne L59
+ 027C           X46:
+ 027C 80910000          lds R24,_audio_source_max
+ 0280 8730              cpi R24,7
+ 0282 21F4              brne L59
+ 0284           X47:
+ 0284                   .dbline 202
+ 0284                   .dbline 203
+ 0284           ;                          source = SDI34;
+ 0284 85E0              ldi R24,5
+ 0286 80930000          sts _source,R24
+ 028A                   .dbline 204
+ 028A           ;                          }
+ 028A 3EC1              xjmp L3
+ 028C           L59:
+ 028C                   .dbline 206
+ 028C           ; //Ali-Add Start
+ 028C           ;                   else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 028C 80910000          lds R24,_sdi56_enabled
+ 0290 8130              cpi R24,1
+ 0292 41F4              brne L61
+ 0294           X48:
+ 0294 80910000          lds R24,_audio_source_max
+ 0298 8730              cpi R24,7
+ 029A 21F4              brne L61
+ 029C           X49:
+ 029C                   .dbline 206
+ 029C                   .dbline 207
+ 029C           ;                                source = SDI56;
+ 029C 86E0              ldi R24,6
+ 029E 80930000          sts _source,R24
+ 02A2                   .dbline 208
+ 02A2           ;                                }
+ 02A2 32C1              xjmp L3
+ 02A4           L61:
+ 02A4                   .dbline 209
+ 02A4           ;                   else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 02A4 80910000          lds R24,_sdi78_enabled
+ 02A8 8130              cpi R24,1
+ 02AA 41F4              brne L63
+ 02AC           X50:
+ 02AC 80910000          lds R24,_audio_source_max
+ 02B0 8730              cpi R24,7
+ 02B2 21F4              brne L63
+ 02B4           X51:
+ 02B4                   .dbline 209
+ 02B4                   .dbline 210
+ 02B4           ;                                source = SDI78;
+ 02B4 87E0              ldi R24,7
+ 02B6 80930000          sts _source,R24
+ 02BA                   .dbline 211
+ 02BA           ;                                }
+ 02BA 26C1              xjmp L3
+ 02BC           L63:
+ 02BC                   .dbline 213
+ 02BC           ; //Ali-Add End
+ 02BC           ;                   else if (audio_source_min == ASSIGNS){
+ 02BC 20900000          lds R2,_audio_source_min
+ 02C0 2220              tst R2
+ 02C2 21F4              brne L65
+ 02C4           X52:
+ 02C4                   .dbline 213
+ 02C4                   .dbline 214
+ 02C4           ;                                source = ASSIGNS;
+ 02C4 2224              clr R2
+ 02C6 20920000          sts _source,R2
+ 02CA                   .dbline 215
+ 02CA           ;                                }
+ 02CA 1EC1              xjmp L3
+ 02CC           L65:
+ 02CC                   .dbline 216
+ 02CC           ;                   else if ((analog_enabled == YES) && (analog_available == YES)){
+ 02CC 80910000          lds R24,_analog_enabled
+ 02D0 8130              cpi R24,1
+ 02D2 41F4              brne L67
+ 02D4           X53:
+ 02D4 80910000          lds R24,_analog_available
+ 02D8 8130              cpi R24,1
+ 02DA 21F4              brne L67
+ 02DC           X54:
+ 02DC                   .dbline 216
+ 02DC                   .dbline 217
+ 02DC           ;                                source = ANALOG;
+ 02DC 83E0              ldi R24,3
+ 02DE 80930000          sts _source,R24
+ 02E2                   .dbline 218
+ 02E2           ;                                }
+ 02E2 12C1              xjmp L3
+ 02E4           L67:
+ 02E4                   .dbline 219
+ 02E4           ;                   else if (aes75_enabled == YES){
+ 02E4 80910000          lds R24,_aes75_enabled
+ 02E8 8130              cpi R24,1
+ 02EA 21F4              brne L69
+ 02EC           X55:
+ 02EC                   .dbline 219
+ 02EC                   .dbline 220
+ 02EC           ;                                source = AES75;
+ 02EC 81E0              ldi R24,1
+ 02EE 80930000          sts _source,R24
+ 02F2                   .dbline 221
+ 02F2           ;                                }
+ 02F2 0AC1              xjmp L3
+ 02F4           L69:
+ 02F4                   .dbline 222
+ 02F4           ;                   else if (aes110_enabled == YES){
+ 02F4 80910000          lds R24,_aes110_enabled
+ 02F8 8130              cpi R24,1
+ 02FA 09F0              breq X107
+ 02FC 05C1              xjmp L3
+ 02FE           X107:
+ 02FE           X56:
+ 02FE                   .dbline 222
+ 02FE                   .dbline 223
+ 02FE           ;                                source = AES110;
+ 02FE 82E0              ldi R24,2
+ 0300 80930000          sts _source,R24
+ 0304                   .dbline 224
+ 0304           ;                                }
+ 0304                   .dbline 225
+ 0304           ;                   }
+ 0304                   .dbline 226
+ 0304           ;                break;
+ 0304 01C1              xjmp L3
+ 0306           L73:
+ 0306                   .dbline 229
+ 0306           ; 
+ 0306           ;       case SDI34:
+ 0306           ;                if (sdi34_enabled == NO){
+ 0306 20900000          lds R2,_sdi34_enabled
+ 030A 2220              tst R2
+ 030C 09F0              breq X108
+ 030E FCC0              xjmp L3
+ 0310           X108:
+ 0310           X57:
+ 0310                   .dbline 229
+ 0310                   .dbline 230
+ 0310           ;                       refresh = YES;
+ 0310 81E0              ldi R24,1
+ 0312 80930000          sts _refresh,R24
+ 0316                   .dbline 231
+ 0316           ;                       screen_display = SOURCE_SCREEN;
+ 0316 80930000          sts _screen_display,R24
+ 031A                   .dbline 232
+ 031A           ;                       screen = SOURCE_SCREEN;
+ 031A 80930000          sts _screen,R24
+ 031E                   .dbline 234
+ 031E           ; //Ali-Add Start
+ 031E           ;                   if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 031E 80910000          lds R24,_sdi56_enabled
+ 0322 8130              cpi R24,1
+ 0324 41F4              brne L76
+ 0326           X58:
+ 0326 80910000          lds R24,_audio_source_max
+ 032A 8730              cpi R24,7
+ 032C 21F4              brne L76
+ 032E           X59:
+ 032E                   .dbline 234
+ 032E                   .dbline 235
+ 032E           ;                                source = SDI56;
+ 032E 86E0              ldi R24,6
+ 0330 80930000          sts _source,R24
+ 0334                   .dbline 236
+ 0334           ;                                }
+ 0334 E9C0              xjmp L3
+ 0336           L76:
+ 0336                   .dbline 237
+ 0336           ;                   else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0336 80910000          lds R24,_sdi78_enabled
+ 033A 8130              cpi R24,1
+ 033C 41F4              brne L78
+ 033E           X60:
+ 033E 80910000          lds R24,_audio_source_max
+ 0342 8730              cpi R24,7
+ 0344 21F4              brne L78
+ 0346           X61:
+ 0346                   .dbline 237
+ 0346                   .dbline 238
+ 0346           ;                                source = SDI78;
+ 0346 87E0              ldi R24,7
+ 0348 80930000          sts _source,R24
+ 034C                   .dbline 239
+ 034C           ;                                }
+ 034C DDC0              xjmp L3
+ 034E           L78:
+ 034E                   .dbline 242
+ 034E           ; //Ali-Add End
+ 034E           ; //Ali-Rem                     if (audio_source_min == ASSIGNS){
+ 034E           ;                       else if (audio_source_min == ASSIGNS){ //Ali-Add
+ 034E 20900000          lds R2,_audio_source_min
+ 0352 2220              tst R2
+ 0354 21F4              brne L80
+ 0356           X62:
+ 0356                   .dbline 242
+ 0356                   .dbline 243
+ 0356           ;                          source = ASSIGNS;
+ 0356 2224              clr R2
+ 0358 20920000          sts _source,R2
+ 035C                   .dbline 244
+ 035C           ;                          }
+ 035C D5C0              xjmp L3
+ 035E           L80:
+ 035E                   .dbline 245
+ 035E           ;                       else if ((analog_enabled == YES) && (analog_available == YES)){
+ 035E 80910000          lds R24,_analog_enabled
+ 0362 8130              cpi R24,1
+ 0364 41F4              brne L82
+ 0366           X63:
+ 0366 80910000          lds R24,_analog_available
+ 036A 8130              cpi R24,1
+ 036C 21F4              brne L82
+ 036E           X64:
+ 036E                   .dbline 245
+ 036E                   .dbline 246
+ 036E           ;                                source = ANALOG;
+ 036E 83E0              ldi R24,3
+ 0370 80930000          sts _source,R24
+ 0374                   .dbline 247
+ 0374           ;                                }
+ 0374 C9C0              xjmp L3
+ 0376           L82:
+ 0376                   .dbline 248
+ 0376           ;                   else if (aes75_enabled == YES){
+ 0376 80910000          lds R24,_aes75_enabled
+ 037A 8130              cpi R24,1
+ 037C 21F4              brne L84
+ 037E           X65:
+ 037E                   .dbline 248
+ 037E                   .dbline 249
+ 037E           ;                                source = AES75;
+ 037E 81E0              ldi R24,1
+ 0380 80930000          sts _source,R24
+ 0384                   .dbline 250
+ 0384           ;                                }
+ 0384 C1C0              xjmp L3
+ 0386           L84:
+ 0386                   .dbline 251
+ 0386           ;                   else if (aes110_enabled == YES){
+ 0386 80910000          lds R24,_aes110_enabled
+ 038A 8130              cpi R24,1
+ 038C 21F4              brne L86
+ 038E           X66:
+ 038E                   .dbline 251
+ 038E                   .dbline 252
+ 038E           ;                                source = AES110;
+ 038E 82E0              ldi R24,2
+ 0390 80930000          sts _source,R24
+ 0394                   .dbline 253
+ 0394           ;                                }
+ 0394 B9C0              xjmp L3
+ 0396           L86:
+ 0396                   .dbline 255
+ 0396           ; //Ali-Rem                 else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0396           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0396 80910000          lds R24,_sdi12_enabled
+ 039A 8130              cpi R24,1
+ 039C 09F0              breq X109
+ 039E B4C0              xjmp L3
+ 03A0           X109:
+ 03A0           X67:
+ 03A0 80910000          lds R24,_audio_source_max
+ 03A4 8730              cpi R24,7
+ 03A6 09F0              breq X110
+ 03A8 AFC0              xjmp L3
+ 03AA           X110:
+ 03AA           X68:
+ 03AA                   .dbline 255
+ 03AA                   .dbline 256
+ 03AA           ;                                source = SDI12;
+ 03AA 84E0              ldi R24,4
+ 03AC 80930000          sts _source,R24
+ 03B0                   .dbline 257
+ 03B0           ;                                }
+ 03B0                   .dbline 258
+ 03B0           ;                       }
+ 03B0                   .dbline 259
+ 03B0           ;                break;
+ 03B0 ABC0              xjmp L3
+ 03B2           L90:
+ 03B2                   .dbline 263
+ 03B2           ; 
+ 03B2           ; //Ali-Add Start
+ 03B2           ;       case SDI56:
+ 03B2           ;                if (sdi56_enabled == NO){
+ 03B2 20900000          lds R2,_sdi56_enabled
+ 03B6 2220              tst R2
+ 03B8 09F0              breq X111
+ 03BA A6C0              xjmp L3
+ 03BC           X111:
+ 03BC           X69:
+ 03BC                   .dbline 263
+ 03BC                   .dbline 264
+ 03BC           ;                       refresh = YES;
+ 03BC 81E0              ldi R24,1
+ 03BE 80930000          sts _refresh,R24
+ 03C2                   .dbline 265
+ 03C2           ;                       screen_display = SOURCE_SCREEN;
+ 03C2 80930000          sts _screen_display,R24
+ 03C6                   .dbline 266
+ 03C6           ;                       screen = SOURCE_SCREEN;
+ 03C6 80930000          sts _screen,R24
+ 03CA                   .dbline 267
+ 03CA           ;                   if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 03CA 80910000          lds R24,_sdi78_enabled
+ 03CE 8130              cpi R24,1
+ 03D0 41F4              brne L93
+ 03D2           X70:
+ 03D2 80910000          lds R24,_audio_source_max
+ 03D6 8730              cpi R24,7
+ 03D8 21F4              brne L93
+ 03DA           X71:
+ 03DA                   .dbline 267
+ 03DA                   .dbline 268
+ 03DA           ;                                source = SDI78;
+ 03DA 87E0              ldi R24,7
+ 03DC 80930000          sts _source,R24
+ 03E0                   .dbline 269
+ 03E0           ;                                }
+ 03E0 93C0              xjmp L3
+ 03E2           L93:
+ 03E2                   .dbline 270
+ 03E2           ;                       else if (audio_source_min == ASSIGNS){
+ 03E2 20900000          lds R2,_audio_source_min
+ 03E6 2220              tst R2
+ 03E8 21F4              brne L95
+ 03EA           X72:
+ 03EA                   .dbline 270
+ 03EA                   .dbline 271
+ 03EA           ;                          source = ASSIGNS;
+ 03EA 2224              clr R2
+ 03EC 20920000          sts _source,R2
+ 03F0                   .dbline 272
+ 03F0           ;                          }
+ 03F0 8BC0              xjmp L3
+ 03F2           L95:
+ 03F2                   .dbline 273
+ 03F2           ;                       else if ((analog_enabled == YES) && (analog_available == YES)){
+ 03F2 80910000          lds R24,_analog_enabled
+ 03F6 8130              cpi R24,1
+ 03F8 41F4              brne L97
+ 03FA           X73:
+ 03FA 80910000          lds R24,_analog_available
+ 03FE 8130              cpi R24,1
+ 0400 21F4              brne L97
+ 0402           X74:
+ 0402                   .dbline 273
+ 0402                   .dbline 274
+ 0402           ;                                source = ANALOG;
+ 0402 83E0              ldi R24,3
+ 0404 80930000          sts _source,R24
+ 0408                   .dbline 275
+ 0408           ;                                }
+ 0408 7FC0              xjmp L3
+ 040A           L97:
+ 040A                   .dbline 276
+ 040A           ;                   else if (aes75_enabled == YES){
+ 040A 80910000          lds R24,_aes75_enabled
+ 040E 8130              cpi R24,1
+ 0410 21F4              brne L99
+ 0412           X75:
+ 0412                   .dbline 276
+ 0412                   .dbline 277
+ 0412           ;                                source = AES75;
+ 0412 81E0              ldi R24,1
+ 0414 80930000          sts _source,R24
+ 0418                   .dbline 278
+ 0418           ;                                }
+ 0418 77C0              xjmp L3
+ 041A           L99:
+ 041A                   .dbline 279
+ 041A           ;                   else if (aes110_enabled == YES){
+ 041A 80910000          lds R24,_aes110_enabled
+ 041E 8130              cpi R24,1
+ 0420 21F4              brne L101
+ 0422           X76:
+ 0422                   .dbline 279
+ 0422                   .dbline 280
+ 0422           ;                                source = AES110;
+ 0422 82E0              ldi R24,2
+ 0424 80930000          sts _source,R24
+ 0428                   .dbline 281
+ 0428           ;                                }
+ 0428 6FC0              xjmp L3
+ 042A           L101:
+ 042A                   .dbline 282
+ 042A           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 042A 80910000          lds R24,_sdi12_enabled
+ 042E 8130              cpi R24,1
+ 0430 41F4              brne L103
+ 0432           X77:
+ 0432 80910000          lds R24,_audio_source_max
+ 0436 8730              cpi R24,7
+ 0438 21F4              brne L103
+ 043A           X78:
+ 043A                   .dbline 282
+ 043A                   .dbline 283
+ 043A           ;                                source = SDI12;
+ 043A 84E0              ldi R24,4
+ 043C 80930000          sts _source,R24
+ 0440                   .dbline 284
+ 0440           ;                                }
+ 0440 63C0              xjmp L3
+ 0442           L103:
+ 0442                   .dbline 285
+ 0442           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){
+ 0442 80910000          lds R24,_sdi34_enabled
+ 0446 8130              cpi R24,1
+ 0448 09F0              breq X112
+ 044A 5EC0              xjmp L3
+ 044C           X112:
+ 044C           X79:
+ 044C 80910000          lds R24,_audio_source_max
+ 0450 8730              cpi R24,7
+ 0452 09F0              breq X113
+ 0454 59C0              xjmp L3
+ 0456           X113:
+ 0456           X80:
+ 0456                   .dbline 285
+ 0456                   .dbline 286
+ 0456           ;                                source = SDI34;
+ 0456 85E0              ldi R24,5
+ 0458 80930000          sts _source,R24
+ 045C                   .dbline 287
+ 045C           ;                                }
+ 045C                   .dbline 288
+ 045C           ;                       }
+ 045C                   .dbline 289
+ 045C           ;                break;
+ 045C 55C0              xjmp L3
+ 045E           L107:
+ 045E                   .dbline 292
+ 045E           ; 
+ 045E           ;       case SDI78:
+ 045E           ;                if (sdi78_enabled == NO){
+ 045E 20900000          lds R2,_sdi78_enabled
+ 0462 2220              tst R2
+ 0464 09F0              breq X114
+ 0466 50C0              xjmp L3
+ 0468           X114:
+ 0468           X81:
+ 0468                   .dbline 292
+ 0468                   .dbline 293
+ 0468           ;                       refresh = YES;
+ 0468 81E0              ldi R24,1
+ 046A 80930000          sts _refresh,R24
+ 046E                   .dbline 294
+ 046E           ;                       screen_display = SOURCE_SCREEN;
+ 046E 80930000          sts _screen_display,R24
+ 0472                   .dbline 295
+ 0472           ;                       screen = SOURCE_SCREEN;
+ 0472 80930000          sts _screen,R24
+ 0476                   .dbline 296
+ 0476           ;                       if (audio_source_min == ASSIGNS){
+ 0476 20900000          lds R2,_audio_source_min
+ 047A 2220              tst R2
+ 047C 21F4              brne L110
+ 047E           X82:
+ 047E                   .dbline 296
+ 047E                   .dbline 297
+ 047E           ;                          source = ASSIGNS;
+ 047E 2224              clr R2
+ 0480 20920000          sts _source,R2
+ 0484                   .dbline 298
+ 0484           ;                          }
+ 0484 41C0              xjmp L3
+ 0486           L110:
+ 0486                   .dbline 299
+ 0486           ;                       else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0486 80910000          lds R24,_analog_enabled
+ 048A 8130              cpi R24,1
+ 048C 41F4              brne L112
+ 048E           X83:
+ 048E 80910000          lds R24,_analog_available
+ 0492 8130              cpi R24,1
+ 0494 21F4              brne L112
+ 0496           X84:
+ 0496                   .dbline 299
+ 0496                   .dbline 300
+ 0496           ;                                source = ANALOG;
+ 0496 83E0              ldi R24,3
+ 0498 80930000          sts _source,R24
+ 049C                   .dbline 301
+ 049C           ;                                }
+ 049C 35C0              xjmp L3
+ 049E           L112:
+ 049E                   .dbline 302
+ 049E           ;                   else if (aes75_enabled == YES){
+ 049E 80910000          lds R24,_aes75_enabled
+ 04A2 8130              cpi R24,1
+ 04A4 21F4              brne L114
+ 04A6           X85:
+ 04A6                   .dbline 302
+ 04A6                   .dbline 303
+ 04A6           ;                                source = AES75;
+ 04A6 81E0              ldi R24,1
+ 04A8 80930000          sts _source,R24
+ 04AC                   .dbline 304
+ 04AC           ;                                }
+ 04AC 2DC0              xjmp L3
+ 04AE           L114:
+ 04AE                   .dbline 305
+ 04AE           ;                   else if (aes110_enabled == YES){
+ 04AE 80910000          lds R24,_aes110_enabled
+ 04B2 8130              cpi R24,1
+ 04B4 21F4              brne L116
+ 04B6           X86:
+ 04B6                   .dbline 305
+ 04B6                   .dbline 306
+ 04B6           ;                                source = AES110;
+ 04B6 82E0              ldi R24,2
+ 04B8 80930000          sts _source,R24
+ 04BC                   .dbline 307
+ 04BC           ;                                }
+ 04BC 25C0              xjmp L3
+ 04BE           L116:
+ 04BE                   .dbline 308
+ 04BE           ;                   else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 04BE 80910000          lds R24,_sdi12_enabled
+ 04C2 8130              cpi R24,1
+ 04C4 41F4              brne L118
+ 04C6           X87:
+ 04C6 80910000          lds R24,_audio_source_max
+ 04CA 8730              cpi R24,7
+ 04CC 21F4              brne L118
+ 04CE           X88:
+ 04CE                   .dbline 308
+ 04CE                   .dbline 309
+ 04CE           ;                                source = SDI12;
+ 04CE 84E0              ldi R24,4
+ 04D0 80930000          sts _source,R24
+ 04D4                   .dbline 310
+ 04D4           ;                                }
+ 04D4 19C0              xjmp L3
+ 04D6           L118:
+ 04D6                   .dbline 311
+ 04D6           ;                   else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){
+ 04D6 80910000          lds R24,_sdi34_enabled
+ 04DA 8130              cpi R24,1
+ 04DC 41F4              brne L120
+ 04DE           X89:
+ 04DE 80910000          lds R24,_audio_source_max
+ 04E2 8730              cpi R24,7
+ 04E4 21F4              brne L120
+ 04E6           X90:
+ 04E6                   .dbline 311
+ 04E6                   .dbline 312
+ 04E6           ;                                source = SDI34;
+ 04E6 85E0              ldi R24,5
+ 04E8 80930000          sts _source,R24
+ 04EC                   .dbline 313
+ 04EC           ;                                }
+ 04EC 0DC0              xjmp L3
+ 04EE           L120:
+ 04EE                   .dbline 314
+ 04EE           ;                   else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 04EE 80910000          lds R24,_sdi56_enabled
+ 04F2 8130              cpi R24,1
+ 04F4 49F4              brne L3
+ 04F6           X91:
+ 04F6 80910000          lds R24,_audio_source_max
+ 04FA 8730              cpi R24,7
+ 04FC 29F4              brne L3
+ 04FE           X92:
+ 04FE                   .dbline 314
+ 04FE                   .dbline 315
+ 04FE           ;                                source = SDI56;
+ 04FE 86E0              ldi R24,6
+ 0500 80930000          sts _source,R24
+ 0504                   .dbline 316
+ 0504           ;                                }
+ 0504                   .dbline 317
+ 0504           ;                       }
+ 0504                   .dbline 318
+ 0504           ;                break;
+ 0504 01C0              xjmp L3
+ 0506           L2:
+ 0506                   .dbline 321
+ 0506           ; //Ali-Add End
+ 0506           ;       default:
+ 0506           ;                       NOP();
+ 0506 0000              nop
+ 0508                   .dbline 322
+ 0508           ;                       }
+ 0508           L3:
+ 0508                   .dbline -2
+ 0508           L1:
+ 0508                   .dbline 0 ; func end
+ 0508 0895              ret
+ 050A                   .dbend
+ 050A                   .dbfunc e PROCESS_SOURCE_INCREMENT _PROCESS_SOURCE_INCREMENT fV
+                        .even
+ 050A           _PROCESS_SOURCE_INCREMENT::
+ 050A 4A93              st -y,R20
+ 050C 5A93              st -y,R21
+ 050E                   .dbline -1
+ 050E                   .dbline 328
+ 050E           ; }
+ 050E           ; 
+ 050E           ; /***************************************************************/
+ 050E           ; void PROCESS_SOURCE_INCREMENT(void)
+ 050E           ; //Ali-Rem {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - ASSIGNS - ANALOG
+ 050E           ; {  // ANALOG - AES75 - AES110 - SDI1/2 - SDI3/4 - SDI5/6 - SDI7/8 - ASSIGNS - ANALOG //Ali-Add
+ 050E                   .dbline 329
+ 050E           ;  if (mode != MODE5){
+ 050E 80910000          lds R24,_mode
+ 0512 8530              cpi R24,5
+ 0514 09F4              brne X213
+ 0516 80C2              xjmp L125
+ 0518           X213:
+ 0518           X115:
+ 0518                   .dbline 329
+ 0518                   .dbline 330
+ 0518           ;       switch(source){
+ 0518 40910000          lds R20,_source
+ 051C 5527              clr R21
+ 051E 4030              cpi R20,0
+ 0520 4507              cpc R20,R21
+ 0522 09F4              brne X214
+ 0524 3FC2              xjmp L235
+ 0526           X214:
+ 0526           X116:
+ 0526 4130              cpi R20,1
+ 0528 E0E0              ldi R30,0
+ 052A 5E07              cpc R21,R30
+ 052C 09F4              brne X215
+ 052E 6AC0              xjmp L145
+ 0530           X215:
+ 0530           X117:
+ 0530 4230              cpi R20,2
+ 0532 E0E0              ldi R30,0
+ 0534 5E07              cpc R21,R30
+ 0536 09F4              brne X216
+ 0538 B5C0              xjmp L160
+ 053A           X216:
+ 053A           X118:
+ 053A 4330              cpi R20,3
+ 053C E0E0              ldi R30,0
+ 053E 5E07              cpc R21,R30
+ 0540 A9F0              breq L130
+ 0542           X119:
+ 0542 4430              cpi R20,4
+ 0544 E0E0              ldi R30,0
+ 0546 5E07              cpc R21,R30
+ 0548 09F4              brne X217
+ 054A FCC0              xjmp L175
+ 054C           X217:
+ 054C           X120:
+ 054C 4530              cpi R20,5
+ 054E E0E0              ldi R30,0
+ 0550 5E07              cpc R21,R30
+ 0552 09F4              brne X218
+ 0554 43C1              xjmp L190
+ 0556           X218:
+ 0556           X121:
+ 0556 4630              cpi R20,6
+ 0558 E0E0              ldi R30,0
+ 055A 5E07              cpc R21,R30
+ 055C 09F4              brne X219
+ 055E 8AC1              xjmp L205
+ 0560           X219:
+ 0560           X122:
+ 0560 4730              cpi R20,7
+ 0562 E0E0              ldi R30,0
+ 0564 5E07              cpc R21,R30
+ 0566 09F4              brne X220
+ 0568 D1C1              xjmp L220
+ 056A           X220:
+ 056A           X123:
+ 056A 54C2              xjmp L127
+ 056C           L130:
+ 056C                   .dbline 332
+ 056C           ;        case ANALOG:
+ 056C           ;                if (aes75_enabled == YES){
+ 056C 80910000          lds R24,_aes75_enabled
+ 0570 8130              cpi R24,1
+ 0572 21F4              brne L131
+ 0574           X124:
+ 0574                   .dbline 332
+ 0574                   .dbline 333
+ 0574           ;                       source = AES75;
+ 0574 81E0              ldi R24,1
+ 0576 80930000          sts _source,R24
+ 057A                   .dbline 334
+ 057A           ;                       }
+ 057A 5FC2              xjmp L126
+ 057C           L131:
+ 057C                   .dbline 335
+ 057C           ;                else if (aes110_enabled == YES){
+ 057C 80910000          lds R24,_aes110_enabled
+ 0580 8130              cpi R24,1
+ 0582 21F4              brne L133
+ 0584           X125:
+ 0584                   .dbline 335
+ 0584                   .dbline 336
+ 0584           ;                       source = AES110;
+ 0584 82E0              ldi R24,2
+ 0586 80930000          sts _source,R24
+ 058A                   .dbline 337
+ 058A           ;                       }
+ 058A 57C2              xjmp L126
+ 058C           L133:
+ 058C                   .dbline 339
+ 058C           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 058C           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 058C 80910000          lds R24,_sdi12_enabled
+ 0590 8130              cpi R24,1
+ 0592 41F4              brne L135
+ 0594           X126:
+ 0594 80910000          lds R24,_audio_source_max
+ 0598 8730              cpi R24,7
+ 059A 21F4              brne L135
+ 059C           X127:
+ 059C                   .dbline 339
+ 059C                   .dbline 340
+ 059C           ;                         source = SDI12;
+ 059C 84E0              ldi R24,4
+ 059E 80930000          sts _source,R24
+ 05A2                   .dbline 341
+ 05A2           ;                         }
+ 05A2 4BC2              xjmp L126
+ 05A4           L135:
+ 05A4                   .dbline 343
+ 05A4           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 05A4           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 05A4 80910000          lds R24,_sdi34_enabled
+ 05A8 8130              cpi R24,1
+ 05AA 41F4              brne L137
+ 05AC           X128:
+ 05AC 80910000          lds R24,_audio_source_max
+ 05B0 8730              cpi R24,7
+ 05B2 21F4              brne L137
+ 05B4           X129:
+ 05B4                   .dbline 343
+ 05B4                   .dbline 344
+ 05B4           ;                         source = SDI34;
+ 05B4 85E0              ldi R24,5
+ 05B6 80930000          sts _source,R24
+ 05BA                   .dbline 345
+ 05BA           ;                         }
+ 05BA 3FC2              xjmp L126
+ 05BC           L137:
+ 05BC                   .dbline 347
+ 05BC           ; //Ali-Add Start
+ 05BC           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 05BC 80910000          lds R24,_sdi56_enabled
+ 05C0 8130              cpi R24,1
+ 05C2 41F4              brne L139
+ 05C4           X130:
+ 05C4 80910000          lds R24,_audio_source_max
+ 05C8 8730              cpi R24,7
+ 05CA 21F4              brne L139
+ 05CC           X131:
+ 05CC                   .dbline 347
+ 05CC                   .dbline 348
+ 05CC           ;                         source = SDI56;
+ 05CC 86E0              ldi R24,6
+ 05CE 80930000          sts _source,R24
+ 05D2                   .dbline 349
+ 05D2           ;                         }
+ 05D2 33C2              xjmp L126
+ 05D4           L139:
+ 05D4                   .dbline 350
+ 05D4           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 05D4 80910000          lds R24,_sdi78_enabled
+ 05D8 8130              cpi R24,1
+ 05DA 41F4              brne L141
+ 05DC           X132:
+ 05DC 80910000          lds R24,_audio_source_max
+ 05E0 8730              cpi R24,7
+ 05E2 21F4              brne L141
+ 05E4           X133:
+ 05E4                   .dbline 350
+ 05E4                   .dbline 351
+ 05E4           ;                         source = SDI78;
+ 05E4 87E0              ldi R24,7
+ 05E6 80930000          sts _source,R24
+ 05EA                   .dbline 352
+ 05EA           ;                         }
+ 05EA 27C2              xjmp L126
+ 05EC           L141:
+ 05EC                   .dbline 354
+ 05EC           ; //Ali-Add End                   
+ 05EC           ;                else if (audio_source_min == ASSIGNS){
+ 05EC 20900000          lds R2,_audio_source_min
+ 05F0 2220              tst R2
+ 05F2 21F4              brne L143
+ 05F4           X134:
+ 05F4                   .dbline 354
+ 05F4                   .dbline 355
+ 05F4           ;                         source = ASSIGNS;
+ 05F4 2224              clr R2
+ 05F6 20920000          sts _source,R2
+ 05FA                   .dbline 356
+ 05FA           ;                         }
+ 05FA 1FC2              xjmp L126
+ 05FC           L143:
+ 05FC                   .dbline 358
+ 05FC           ;                else
+ 05FC           ;                        source = ANALOG;
+ 05FC 83E0              ldi R24,3
+ 05FE 80930000          sts _source,R24
+ 0602                   .dbline 359
+ 0602           ;                break;
+ 0602 1BC2              xjmp L126
+ 0604           L145:
+ 0604                   .dbline 362
+ 0604           ; 
+ 0604           ;        case AES75:
+ 0604           ;                if (aes110_enabled == YES){
+ 0604 80910000          lds R24,_aes110_enabled
+ 0608 8130              cpi R24,1
+ 060A 21F4              brne L146
+ 060C           X135:
+ 060C                   .dbline 362
+ 060C                   .dbline 363
+ 060C           ;                       source = AES110;
+ 060C 82E0              ldi R24,2
+ 060E 80930000          sts _source,R24
+ 0612                   .dbline 364
+ 0612           ;                       }
+ 0612 13C2              xjmp L126
+ 0614           L146:
+ 0614                   .dbline 366
+ 0614           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0614           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0614 80910000          lds R24,_sdi12_enabled
+ 0618 8130              cpi R24,1
+ 061A 41F4              brne L148
+ 061C           X136:
+ 061C 80910000          lds R24,_audio_source_max
+ 0620 8730              cpi R24,7
+ 0622 21F4              brne L148
+ 0624           X137:
+ 0624                   .dbline 366
+ 0624                   .dbline 367
+ 0624           ;                         source = SDI12;
+ 0624 84E0              ldi R24,4
+ 0626 80930000          sts _source,R24
+ 062A                   .dbline 368
+ 062A           ;                         }
+ 062A 07C2              xjmp L126
+ 062C           L148:
+ 062C                   .dbline 370
+ 062C           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 062C           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 062C 80910000          lds R24,_sdi34_enabled
+ 0630 8130              cpi R24,1
+ 0632 41F4              brne L150
+ 0634           X138:
+ 0634 80910000          lds R24,_audio_source_max
+ 0638 8730              cpi R24,7
+ 063A 21F4              brne L150
+ 063C           X139:
+ 063C                   .dbline 370
+ 063C                   .dbline 371
+ 063C           ;                         source = SDI34;
+ 063C 85E0              ldi R24,5
+ 063E 80930000          sts _source,R24
+ 0642                   .dbline 372
+ 0642           ;                         }
+ 0642 FBC1              xjmp L126
+ 0644           L150:
+ 0644                   .dbline 374
+ 0644           ; //Ali-Add Start
+ 0644           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0644 80910000          lds R24,_sdi56_enabled
+ 0648 8130              cpi R24,1
+ 064A 41F4              brne L152
+ 064C           X140:
+ 064C 80910000          lds R24,_audio_source_max
+ 0650 8730              cpi R24,7
+ 0652 21F4              brne L152
+ 0654           X141:
+ 0654                   .dbline 374
+ 0654                   .dbline 375
+ 0654           ;                         source = SDI56;
+ 0654 86E0              ldi R24,6
+ 0656 80930000          sts _source,R24
+ 065A                   .dbline 376
+ 065A           ;                         }
+ 065A EFC1              xjmp L126
+ 065C           L152:
+ 065C                   .dbline 377
+ 065C           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 065C 80910000          lds R24,_sdi78_enabled
+ 0660 8130              cpi R24,1
+ 0662 41F4              brne L154
+ 0664           X142:
+ 0664 80910000          lds R24,_audio_source_max
+ 0668 8730              cpi R24,7
+ 066A 21F4              brne L154
+ 066C           X143:
+ 066C                   .dbline 377
+ 066C                   .dbline 378
+ 066C           ;                         source = SDI78;
+ 066C 87E0              ldi R24,7
+ 066E 80930000          sts _source,R24
+ 0672                   .dbline 379
+ 0672           ;                         }
+ 0672 E3C1              xjmp L126
+ 0674           L154:
+ 0674                   .dbline 381
+ 0674           ; //Ali-Add End                   
+ 0674           ;                else if (audio_source_min == ASSIGNS){
+ 0674 20900000          lds R2,_audio_source_min
+ 0678 2220              tst R2
+ 067A 21F4              brne L156
+ 067C           X144:
+ 067C                   .dbline 381
+ 067C                   .dbline 382
+ 067C           ;                         source = ASSIGNS;
+ 067C 2224              clr R2
+ 067E 20920000          sts _source,R2
+ 0682                   .dbline 383
+ 0682           ;                         }
+ 0682 DBC1              xjmp L126
+ 0684           L156:
+ 0684                   .dbline 384
+ 0684           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0684 80910000          lds R24,_analog_enabled
+ 0688 8130              cpi R24,1
+ 068A 41F4              brne L158
+ 068C           X145:
+ 068C 80910000          lds R24,_analog_available
+ 0690 8130              cpi R24,1
+ 0692 21F4              brne L158
+ 0694           X146:
+ 0694                   .dbline 384
+ 0694                   .dbline 385
+ 0694           ;                         source = ANALOG;
+ 0694 83E0              ldi R24,3
+ 0696 80930000          sts _source,R24
+ 069A                   .dbline 386
+ 069A           ;                         }
+ 069A CFC1              xjmp L126
+ 069C           L158:
+ 069C                   .dbline 388
+ 069C           ;                else
+ 069C           ;                        source = AES75;
+ 069C 81E0              ldi R24,1
+ 069E 80930000          sts _source,R24
+ 06A2                   .dbline 389
+ 06A2           ;                break;
+ 06A2 CBC1              xjmp L126
+ 06A4           L160:
+ 06A4                   .dbline 393
+ 06A4           ;       
+ 06A4           ;        case AES110:
+ 06A4           ; //Ali-Rem              if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 06A4           ;                if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 06A4 80910000          lds R24,_sdi12_enabled
+ 06A8 8130              cpi R24,1
+ 06AA 41F4              brne L161
+ 06AC           X147:
+ 06AC 80910000          lds R24,_audio_source_max
+ 06B0 8730              cpi R24,7
+ 06B2 21F4              brne L161
+ 06B4           X148:
+ 06B4                   .dbline 393
+ 06B4                   .dbline 394
+ 06B4           ;                         source = SDI12;
+ 06B4 84E0              ldi R24,4
+ 06B6 80930000          sts _source,R24
+ 06BA                   .dbline 395
+ 06BA           ;                         }
+ 06BA BFC1              xjmp L126
+ 06BC           L161:
+ 06BC                   .dbline 397
+ 06BC           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 06BC           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 06BC 80910000          lds R24,_sdi34_enabled
+ 06C0 8130              cpi R24,1
+ 06C2 41F4              brne L163
+ 06C4           X149:
+ 06C4 80910000          lds R24,_audio_source_max
+ 06C8 8730              cpi R24,7
+ 06CA 21F4              brne L163
+ 06CC           X150:
+ 06CC                   .dbline 397
+ 06CC                   .dbline 398
+ 06CC           ;                         source = SDI34;
+ 06CC 85E0              ldi R24,5
+ 06CE 80930000          sts _source,R24
+ 06D2                   .dbline 399
+ 06D2           ;                         }
+ 06D2 B3C1              xjmp L126
+ 06D4           L163:
+ 06D4                   .dbline 401
+ 06D4           ; //Ali-Add Start
+ 06D4           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 06D4 80910000          lds R24,_sdi56_enabled
+ 06D8 8130              cpi R24,1
+ 06DA 41F4              brne L165
+ 06DC           X151:
+ 06DC 80910000          lds R24,_audio_source_max
+ 06E0 8730              cpi R24,7
+ 06E2 21F4              brne L165
+ 06E4           X152:
+ 06E4                   .dbline 401
+ 06E4                   .dbline 402
+ 06E4           ;                         source = SDI56;
+ 06E4 86E0              ldi R24,6
+ 06E6 80930000          sts _source,R24
+ 06EA                   .dbline 403
+ 06EA           ;                         }
+ 06EA A7C1              xjmp L126
+ 06EC           L165:
+ 06EC                   .dbline 404
+ 06EC           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 06EC 80910000          lds R24,_sdi78_enabled
+ 06F0 8130              cpi R24,1
+ 06F2 41F4              brne L167
+ 06F4           X153:
+ 06F4 80910000          lds R24,_audio_source_max
+ 06F8 8730              cpi R24,7
+ 06FA 21F4              brne L167
+ 06FC           X154:
+ 06FC                   .dbline 404
+ 06FC                   .dbline 405
+ 06FC           ;                         source = SDI78;
+ 06FC 87E0              ldi R24,7
+ 06FE 80930000          sts _source,R24
+ 0702                   .dbline 406
+ 0702           ;                         }
+ 0702 9BC1              xjmp L126
+ 0704           L167:
+ 0704                   .dbline 408
+ 0704           ; //Ali-Add End                   
+ 0704           ;                else if (audio_source_min == ASSIGNS){
+ 0704 20900000          lds R2,_audio_source_min
+ 0708 2220              tst R2
+ 070A 21F4              brne L169
+ 070C           X155:
+ 070C                   .dbline 408
+ 070C                   .dbline 409
+ 070C           ;                         source = ASSIGNS;
+ 070C 2224              clr R2
+ 070E 20920000          sts _source,R2
+ 0712                   .dbline 410
+ 0712           ;                         }
+ 0712 93C1              xjmp L126
+ 0714           L169:
+ 0714                   .dbline 411
+ 0714           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0714 80910000          lds R24,_analog_enabled
+ 0718 8130              cpi R24,1
+ 071A 41F4              brne L171
+ 071C           X156:
+ 071C 80910000          lds R24,_analog_available
+ 0720 8130              cpi R24,1
+ 0722 21F4              brne L171
+ 0724           X157:
+ 0724                   .dbline 411
+ 0724                   .dbline 412
+ 0724           ;                         source = ANALOG;
+ 0724 83E0              ldi R24,3
+ 0726 80930000          sts _source,R24
+ 072A                   .dbline 413
+ 072A           ;                         }
+ 072A 87C1              xjmp L126
+ 072C           L171:
+ 072C                   .dbline 414
+ 072C           ;                else if (aes75_enabled == YES){
+ 072C 80910000          lds R24,_aes75_enabled
+ 0730 8130              cpi R24,1
+ 0732 21F4              brne L173
+ 0734           X158:
+ 0734                   .dbline 414
+ 0734                   .dbline 415
+ 0734           ;                        source = AES75;
+ 0734 81E0              ldi R24,1
+ 0736 80930000          sts _source,R24
+ 073A                   .dbline 416
+ 073A           ;                        }
+ 073A 7FC1              xjmp L126
+ 073C           L173:
+ 073C                   .dbline 418
+ 073C           ;                else
+ 073C           ;                       source = AES110;
+ 073C 82E0              ldi R24,2
+ 073E 80930000          sts _source,R24
+ 0742                   .dbline 419
+ 0742           ;                break;
+ 0742 7BC1              xjmp L126
+ 0744           L175:
+ 0744                   .dbline 423
+ 0744           ; 
+ 0744           ;        case SDI12:
+ 0744           ; //Ali-Rem              if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0744           ;                if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0744 80910000          lds R24,_sdi34_enabled
+ 0748 8130              cpi R24,1
+ 074A 41F4              brne L176
+ 074C           X159:
+ 074C 80910000          lds R24,_audio_source_max
+ 0750 8730              cpi R24,7
+ 0752 21F4              brne L176
+ 0754           X160:
+ 0754                   .dbline 423
+ 0754                   .dbline 424
+ 0754           ;                         source = SDI34;
+ 0754 85E0              ldi R24,5
+ 0756 80930000          sts _source,R24
+ 075A                   .dbline 425
+ 075A           ;                         }
+ 075A 6FC1              xjmp L126
+ 075C           L176:
+ 075C                   .dbline 427
+ 075C           ; //Ali-Add Start
+ 075C           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 075C 80910000          lds R24,_sdi56_enabled
+ 0760 8130              cpi R24,1
+ 0762 41F4              brne L178
+ 0764           X161:
+ 0764 80910000          lds R24,_audio_source_max
+ 0768 8730              cpi R24,7
+ 076A 21F4              brne L178
+ 076C           X162:
+ 076C                   .dbline 427
+ 076C                   .dbline 428
+ 076C           ;                         source = SDI56;
+ 076C 86E0              ldi R24,6
+ 076E 80930000          sts _source,R24
+ 0772                   .dbline 429
+ 0772           ;                         }
+ 0772 63C1              xjmp L126
+ 0774           L178:
+ 0774                   .dbline 430
+ 0774           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0774 80910000          lds R24,_sdi78_enabled
+ 0778 8130              cpi R24,1
+ 077A 41F4              brne L180
+ 077C           X163:
+ 077C 80910000          lds R24,_audio_source_max
+ 0780 8730              cpi R24,7
+ 0782 21F4              brne L180
+ 0784           X164:
+ 0784                   .dbline 430
+ 0784                   .dbline 431
+ 0784           ;                         source = SDI78;
+ 0784 87E0              ldi R24,7
+ 0786 80930000          sts _source,R24
+ 078A                   .dbline 432
+ 078A           ;                         }
+ 078A 57C1              xjmp L126
+ 078C           L180:
+ 078C                   .dbline 434
+ 078C           ; //Ali-Add End                   
+ 078C           ;                else if (audio_source_min == ASSIGNS){
+ 078C 20900000          lds R2,_audio_source_min
+ 0790 2220              tst R2
+ 0792 21F4              brne L182
+ 0794           X165:
+ 0794                   .dbline 434
+ 0794                   .dbline 435
+ 0794           ;                         source = ASSIGNS;
+ 0794 2224              clr R2
+ 0796 20920000          sts _source,R2
+ 079A                   .dbline 436
+ 079A           ;                         }
+ 079A 4FC1              xjmp L126
+ 079C           L182:
+ 079C                   .dbline 437
+ 079C           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 079C 80910000          lds R24,_analog_enabled
+ 07A0 8130              cpi R24,1
+ 07A2 41F4              brne L184
+ 07A4           X166:
+ 07A4 80910000          lds R24,_analog_available
+ 07A8 8130              cpi R24,1
+ 07AA 21F4              brne L184
+ 07AC           X167:
+ 07AC                   .dbline 437
+ 07AC                   .dbline 438
+ 07AC           ;                         source = ANALOG;
+ 07AC 83E0              ldi R24,3
+ 07AE 80930000          sts _source,R24
+ 07B2                   .dbline 439
+ 07B2           ;                         }
+ 07B2 43C1              xjmp L126
+ 07B4           L184:
+ 07B4                   .dbline 440
+ 07B4           ;                else if (aes75_enabled == YES){
+ 07B4 80910000          lds R24,_aes75_enabled
+ 07B8 8130              cpi R24,1
+ 07BA 21F4              brne L186
+ 07BC           X168:
+ 07BC                   .dbline 440
+ 07BC                   .dbline 441
+ 07BC           ;                        source = AES75;
+ 07BC 81E0              ldi R24,1
+ 07BE 80930000          sts _source,R24
+ 07C2                   .dbline 442
+ 07C2           ;                        }
+ 07C2 3BC1              xjmp L126
+ 07C4           L186:
+ 07C4                   .dbline 443
+ 07C4           ;                else if (aes110_enabled == YES){
+ 07C4 80910000          lds R24,_aes110_enabled
+ 07C8 8130              cpi R24,1
+ 07CA 21F4              brne L188
+ 07CC           X169:
+ 07CC                   .dbline 443
+ 07CC                   .dbline 444
+ 07CC           ;                       source = AES110;
+ 07CC 82E0              ldi R24,2
+ 07CE 80930000          sts _source,R24
+ 07D2                   .dbline 445
+ 07D2           ;                       }
+ 07D2 33C1              xjmp L126
+ 07D4           L188:
+ 07D4                   .dbline 447
+ 07D4           ;                else
+ 07D4           ;                       source = SDI12;
+ 07D4 84E0              ldi R24,4
+ 07D6 80930000          sts _source,R24
+ 07DA                   .dbline 448
+ 07DA           ;                break;
+ 07DA 2FC1              xjmp L126
+ 07DC           L190:
+ 07DC                   .dbline 452
+ 07DC           ; 
+ 07DC           ;        case SDI34:
+ 07DC           ; //Ali-Add Start
+ 07DC           ;                if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 07DC 80910000          lds R24,_sdi56_enabled
+ 07E0 8130              cpi R24,1
+ 07E2 41F4              brne L191
+ 07E4           X170:
+ 07E4 80910000          lds R24,_audio_source_max
+ 07E8 8730              cpi R24,7
+ 07EA 21F4              brne L191
+ 07EC           X171:
+ 07EC                   .dbline 452
+ 07EC                   .dbline 453
+ 07EC           ;                         source = SDI56;
+ 07EC 86E0              ldi R24,6
+ 07EE 80930000          sts _source,R24
+ 07F2                   .dbline 454
+ 07F2           ;                         }
+ 07F2 23C1              xjmp L126
+ 07F4           L191:
+ 07F4                   .dbline 455
+ 07F4           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 07F4 80910000          lds R24,_sdi78_enabled
+ 07F8 8130              cpi R24,1
+ 07FA 41F4              brne L193
+ 07FC           X172:
+ 07FC 80910000          lds R24,_audio_source_max
+ 0800 8730              cpi R24,7
+ 0802 21F4              brne L193
+ 0804           X173:
+ 0804                   .dbline 455
+ 0804                   .dbline 456
+ 0804           ;                         source = SDI78;
+ 0804 87E0              ldi R24,7
+ 0806 80930000          sts _source,R24
+ 080A                   .dbline 457
+ 080A           ;                         }
+ 080A 17C1              xjmp L126
+ 080C           L193:
+ 080C                   .dbline 460
+ 080C           ; //Ali-Add End                   
+ 080C           ; //Ali-Rem              if (audio_source_min == ASSIGNS){
+ 080C           ;                else if (audio_source_min == ASSIGNS){ //Ali-Add
+ 080C 20900000          lds R2,_audio_source_min
+ 0810 2220              tst R2
+ 0812 21F4              brne L195
+ 0814           X174:
+ 0814                   .dbline 460
+ 0814                   .dbline 461
+ 0814           ;                         source = ASSIGNS;
+ 0814 2224              clr R2
+ 0816 20920000          sts _source,R2
+ 081A                   .dbline 462
+ 081A           ;                         }
+ 081A 0FC1              xjmp L126
+ 081C           L195:
+ 081C                   .dbline 463
+ 081C           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 081C 80910000          lds R24,_analog_enabled
+ 0820 8130              cpi R24,1
+ 0822 41F4              brne L197
+ 0824           X175:
+ 0824 80910000          lds R24,_analog_available
+ 0828 8130              cpi R24,1
+ 082A 21F4              brne L197
+ 082C           X176:
+ 082C                   .dbline 463
+ 082C                   .dbline 464
+ 082C           ;                         source = ANALOG;
+ 082C 83E0              ldi R24,3
+ 082E 80930000          sts _source,R24
+ 0832                   .dbline 465
+ 0832           ;                         }
+ 0832 03C1              xjmp L126
+ 0834           L197:
+ 0834                   .dbline 466
+ 0834           ;                else if (aes75_enabled == YES){
+ 0834 80910000          lds R24,_aes75_enabled
+ 0838 8130              cpi R24,1
+ 083A 21F4              brne L199
+ 083C           X177:
+ 083C                   .dbline 466
+ 083C                   .dbline 467
+ 083C           ;                        source = AES75;
+ 083C 81E0              ldi R24,1
+ 083E 80930000          sts _source,R24
+ 0842                   .dbline 468
+ 0842           ;                        }
+ 0842 FBC0              xjmp L126
+ 0844           L199:
+ 0844                   .dbline 469
+ 0844           ;                else if (aes110_enabled == YES){
+ 0844 80910000          lds R24,_aes110_enabled
+ 0848 8130              cpi R24,1
+ 084A 21F4              brne L201
+ 084C           X178:
+ 084C                   .dbline 469
+ 084C                   .dbline 470
+ 084C           ;                       source = AES110;
+ 084C 82E0              ldi R24,2
+ 084E 80930000          sts _source,R24
+ 0852                   .dbline 471
+ 0852           ;                       }
+ 0852 F3C0              xjmp L126
+ 0854           L201:
+ 0854                   .dbline 473
+ 0854           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0854           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0854 80910000          lds R24,_sdi12_enabled
+ 0858 8130              cpi R24,1
+ 085A 41F4              brne L203
+ 085C           X179:
+ 085C 80910000          lds R24,_audio_source_max
+ 0860 8730              cpi R24,7
+ 0862 21F4              brne L203
+ 0864           X180:
+ 0864                   .dbline 473
+ 0864                   .dbline 474
+ 0864           ;                         source = SDI12;
+ 0864 84E0              ldi R24,4
+ 0866 80930000          sts _source,R24
+ 086A                   .dbline 475
+ 086A           ;                         }
+ 086A E7C0              xjmp L126
+ 086C           L203:
+ 086C                   .dbline 477
+ 086C           ;                else
+ 086C           ;                       source = SDI34;
+ 086C 85E0              ldi R24,5
+ 086E 80930000          sts _source,R24
+ 0872                   .dbline 478
+ 0872           ;                break;
+ 0872 E3C0              xjmp L126
+ 0874           L205:
+ 0874                   .dbline 482
+ 0874           ; 
+ 0874           ; //Ali-Add Start
+ 0874           ;        case SDI56:
+ 0874           ;                if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0874 80910000          lds R24,_sdi78_enabled
+ 0878 8130              cpi R24,1
+ 087A 41F4              brne L206
+ 087C           X181:
+ 087C 80910000          lds R24,_audio_source_max
+ 0880 8730              cpi R24,7
+ 0882 21F4              brne L206
+ 0884           X182:
+ 0884                   .dbline 482
+ 0884                   .dbline 483
+ 0884           ;                         source = SDI78;
+ 0884 87E0              ldi R24,7
+ 0886 80930000          sts _source,R24
+ 088A                   .dbline 484
+ 088A           ;                         }
+ 088A D7C0              xjmp L126
+ 088C           L206:
+ 088C                   .dbline 485
+ 088C           ;                else if (audio_source_min == ASSIGNS){
+ 088C 20900000          lds R2,_audio_source_min
+ 0890 2220              tst R2
+ 0892 21F4              brne L208
+ 0894           X183:
+ 0894                   .dbline 485
+ 0894                   .dbline 486
+ 0894           ;                         source = ASSIGNS;
+ 0894 2224              clr R2
+ 0896 20920000          sts _source,R2
+ 089A                   .dbline 487
+ 089A           ;                         }
+ 089A CFC0              xjmp L126
+ 089C           L208:
+ 089C                   .dbline 488
+ 089C           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 089C 80910000          lds R24,_analog_enabled
+ 08A0 8130              cpi R24,1
+ 08A2 41F4              brne L210
+ 08A4           X184:
+ 08A4 80910000          lds R24,_analog_available
+ 08A8 8130              cpi R24,1
+ 08AA 21F4              brne L210
+ 08AC           X185:
+ 08AC                   .dbline 488
+ 08AC                   .dbline 489
+ 08AC           ;                         source = ANALOG;
+ 08AC 83E0              ldi R24,3
+ 08AE 80930000          sts _source,R24
+ 08B2                   .dbline 490
+ 08B2           ;                         }
+ 08B2 C3C0              xjmp L126
+ 08B4           L210:
+ 08B4                   .dbline 491
+ 08B4           ;                else if (aes75_enabled == YES){
+ 08B4 80910000          lds R24,_aes75_enabled
+ 08B8 8130              cpi R24,1
+ 08BA 21F4              brne L212
+ 08BC           X186:
+ 08BC                   .dbline 491
+ 08BC                   .dbline 492
+ 08BC           ;                        source = AES75;
+ 08BC 81E0              ldi R24,1
+ 08BE 80930000          sts _source,R24
+ 08C2                   .dbline 493
+ 08C2           ;                        }
+ 08C2 BBC0              xjmp L126
+ 08C4           L212:
+ 08C4                   .dbline 494
+ 08C4           ;                else if (aes110_enabled == YES){
+ 08C4 80910000          lds R24,_aes110_enabled
+ 08C8 8130              cpi R24,1
+ 08CA 21F4              brne L214
+ 08CC           X187:
+ 08CC                   .dbline 494
+ 08CC                   .dbline 495
+ 08CC           ;                       source = AES110;
+ 08CC 82E0              ldi R24,2
+ 08CE 80930000          sts _source,R24
+ 08D2                   .dbline 496
+ 08D2           ;                       }
+ 08D2 B3C0              xjmp L126
+ 08D4           L214:
+ 08D4                   .dbline 497
+ 08D4           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 08D4 80910000          lds R24,_sdi12_enabled
+ 08D8 8130              cpi R24,1
+ 08DA 41F4              brne L216
+ 08DC           X188:
+ 08DC 80910000          lds R24,_audio_source_max
+ 08E0 8730              cpi R24,7
+ 08E2 21F4              brne L216
+ 08E4           X189:
+ 08E4                   .dbline 497
+ 08E4                   .dbline 498
+ 08E4           ;                         source = SDI12;
+ 08E4 84E0              ldi R24,4
+ 08E6 80930000          sts _source,R24
+ 08EA                   .dbline 499
+ 08EA           ;                         }
+ 08EA A7C0              xjmp L126
+ 08EC           L216:
+ 08EC                   .dbline 500
+ 08EC           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){
+ 08EC 80910000          lds R24,_sdi34_enabled
+ 08F0 8130              cpi R24,1
+ 08F2 41F4              brne L218
+ 08F4           X190:
+ 08F4 80910000          lds R24,_audio_source_max
+ 08F8 8730              cpi R24,7
+ 08FA 21F4              brne L218
+ 08FC           X191:
+ 08FC                   .dbline 500
+ 08FC                   .dbline 501
+ 08FC           ;                         source = SDI34;
+ 08FC 85E0              ldi R24,5
+ 08FE 80930000          sts _source,R24
+ 0902                   .dbline 502
+ 0902           ;                         }
+ 0902 9BC0              xjmp L126
+ 0904           L218:
+ 0904                   .dbline 504
+ 0904           ;                else
+ 0904           ;                       source = SDI56;
+ 0904 86E0              ldi R24,6
+ 0906 80930000          sts _source,R24
+ 090A                   .dbline 505
+ 090A           ;                break;
+ 090A 97C0              xjmp L126
+ 090C           L220:
+ 090C                   .dbline 508
+ 090C           ; 
+ 090C           ;        case SDI78:
+ 090C           ;                if (audio_source_min == ASSIGNS){
+ 090C 20900000          lds R2,_audio_source_min
+ 0910 2220              tst R2
+ 0912 21F4              brne L221
+ 0914           X192:
+ 0914                   .dbline 508
+ 0914                   .dbline 509
+ 0914           ;                         source = ASSIGNS;
+ 0914 2224              clr R2
+ 0916 20920000          sts _source,R2
+ 091A                   .dbline 510
+ 091A           ;                         }
+ 091A 8FC0              xjmp L126
+ 091C           L221:
+ 091C                   .dbline 511
+ 091C           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 091C 80910000          lds R24,_analog_enabled
+ 0920 8130              cpi R24,1
+ 0922 41F4              brne L223
+ 0924           X193:
+ 0924 80910000          lds R24,_analog_available
+ 0928 8130              cpi R24,1
+ 092A 21F4              brne L223
+ 092C           X194:
+ 092C                   .dbline 511
+ 092C                   .dbline 512
+ 092C           ;                         source = ANALOG;
+ 092C 83E0              ldi R24,3
+ 092E 80930000          sts _source,R24
+ 0932                   .dbline 513
+ 0932           ;                         }
+ 0932 83C0              xjmp L126
+ 0934           L223:
+ 0934                   .dbline 514
+ 0934           ;                else if (aes75_enabled == YES){
+ 0934 80910000          lds R24,_aes75_enabled
+ 0938 8130              cpi R24,1
+ 093A 21F4              brne L225
+ 093C           X195:
+ 093C                   .dbline 514
+ 093C                   .dbline 515
+ 093C           ;                        source = AES75;
+ 093C 81E0              ldi R24,1
+ 093E 80930000          sts _source,R24
+ 0942                   .dbline 516
+ 0942           ;                        }
+ 0942 7BC0              xjmp L126
+ 0944           L225:
+ 0944                   .dbline 517
+ 0944           ;                else if (aes110_enabled == YES){
+ 0944 80910000          lds R24,_aes110_enabled
+ 0948 8130              cpi R24,1
+ 094A 21F4              brne L227
+ 094C           X196:
+ 094C                   .dbline 517
+ 094C                   .dbline 518
+ 094C           ;                       source = AES110;
+ 094C 82E0              ldi R24,2
+ 094E 80930000          sts _source,R24
+ 0952                   .dbline 519
+ 0952           ;                       }
+ 0952 73C0              xjmp L126
+ 0954           L227:
+ 0954                   .dbline 520
+ 0954           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 0954 80910000          lds R24,_sdi12_enabled
+ 0958 8130              cpi R24,1
+ 095A 41F4              brne L229
+ 095C           X197:
+ 095C 80910000          lds R24,_audio_source_max
+ 0960 8730              cpi R24,7
+ 0962 21F4              brne L229
+ 0964           X198:
+ 0964                   .dbline 520
+ 0964                   .dbline 521
+ 0964           ;                         source = SDI12;
+ 0964 84E0              ldi R24,4
+ 0966 80930000          sts _source,R24
+ 096A                   .dbline 522
+ 096A           ;                         }
+ 096A 67C0              xjmp L126
+ 096C           L229:
+ 096C                   .dbline 523
+ 096C           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){
+ 096C 80910000          lds R24,_sdi34_enabled
+ 0970 8130              cpi R24,1
+ 0972 41F4              brne L231
+ 0974           X199:
+ 0974 80910000          lds R24,_audio_source_max
+ 0978 8730              cpi R24,7
+ 097A 21F4              brne L231
+ 097C           X200:
+ 097C                   .dbline 523
+ 097C                   .dbline 524
+ 097C           ;                         source = SDI34;
+ 097C 85E0              ldi R24,5
+ 097E 80930000          sts _source,R24
+ 0982                   .dbline 525
+ 0982           ;                         }
+ 0982 5BC0              xjmp L126
+ 0984           L231:
+ 0984                   .dbline 526
+ 0984           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0984 80910000          lds R24,_sdi56_enabled
+ 0988 8130              cpi R24,1
+ 098A 41F4              brne L233
+ 098C           X201:
+ 098C 80910000          lds R24,_audio_source_max
+ 0990 8730              cpi R24,7
+ 0992 21F4              brne L233
+ 0994           X202:
+ 0994                   .dbline 526
+ 0994                   .dbline 527
+ 0994           ;                         source = SDI56;
+ 0994 86E0              ldi R24,6
+ 0996 80930000          sts _source,R24
+ 099A                   .dbline 528
+ 099A           ;                         }
+ 099A 4FC0              xjmp L126
+ 099C           L233:
+ 099C                   .dbline 530
+ 099C           ;                else
+ 099C           ;                       source = SDI78;
+ 099C 87E0              ldi R24,7
+ 099E 80930000          sts _source,R24
+ 09A2                   .dbline 531
+ 09A2           ;                break;
+ 09A2 4BC0              xjmp L126
+ 09A4           L235:
+ 09A4                   .dbline 535
+ 09A4           ; //Ali-Add End
+ 09A4           ; 
+ 09A4           ;        case ASSIGNS:
+ 09A4           ;                if ((analog_enabled == YES) && (analog_available == YES)){
+ 09A4 80910000          lds R24,_analog_enabled
+ 09A8 8130              cpi R24,1
+ 09AA 41F4              brne L236
+ 09AC           X203:
+ 09AC 80910000          lds R24,_analog_available
+ 09B0 8130              cpi R24,1
+ 09B2 21F4              brne L236
+ 09B4           X204:
+ 09B4                   .dbline 535
+ 09B4                   .dbline 536
+ 09B4           ;                         source = ANALOG;
+ 09B4 83E0              ldi R24,3
+ 09B6 80930000          sts _source,R24
+ 09BA                   .dbline 537
+ 09BA           ;                         }
+ 09BA 3FC0              xjmp L126
+ 09BC           L236:
+ 09BC                   .dbline 538
+ 09BC           ;                else if (aes75_enabled == YES){
+ 09BC 80910000          lds R24,_aes75_enabled
+ 09C0 8130              cpi R24,1
+ 09C2 21F4              brne L238
+ 09C4           X205:
+ 09C4                   .dbline 538
+ 09C4                   .dbline 539
+ 09C4           ;                        source = AES75;
+ 09C4 81E0              ldi R24,1
+ 09C6 80930000          sts _source,R24
+ 09CA                   .dbline 540
+ 09CA           ;                        }
+ 09CA 37C0              xjmp L126
+ 09CC           L238:
+ 09CC                   .dbline 541
+ 09CC           ;                else if (aes110_enabled == YES){
+ 09CC 80910000          lds R24,_aes110_enabled
+ 09D0 8130              cpi R24,1
+ 09D2 21F4              brne L240
+ 09D4           X206:
+ 09D4                   .dbline 541
+ 09D4                   .dbline 542
+ 09D4           ;                       source = AES110;
+ 09D4 82E0              ldi R24,2
+ 09D6 80930000          sts _source,R24
+ 09DA                   .dbline 543
+ 09DA           ;                       }
+ 09DA 2FC0              xjmp L126
+ 09DC           L240:
+ 09DC                   .dbline 545
+ 09DC           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 09DC           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 09DC 80910000          lds R24,_sdi12_enabled
+ 09E0 8130              cpi R24,1
+ 09E2 41F4              brne L242
+ 09E4           X207:
+ 09E4 80910000          lds R24,_audio_source_max
+ 09E8 8730              cpi R24,7
+ 09EA 21F4              brne L242
+ 09EC           X208:
+ 09EC                   .dbline 545
+ 09EC                   .dbline 546
+ 09EC           ;                         source = SDI12;
+ 09EC 84E0              ldi R24,4
+ 09EE 80930000          sts _source,R24
+ 09F2                   .dbline 547
+ 09F2           ;                         }
+ 09F2 23C0              xjmp L126
+ 09F4           L242:
+ 09F4                   .dbline 549
+ 09F4           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 09F4           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){ //Ali-Add
+ 09F4 80910000          lds R24,_sdi34_enabled
+ 09F8 8130              cpi R24,1
+ 09FA 41F4              brne L244
+ 09FC           X209:
+ 09FC 80910000          lds R24,_audio_source_max
+ 0A00 8530              cpi R24,5
+ 0A02 21F4              brne L244
+ 0A04           X210:
+ 0A04                   .dbline 549
+ 0A04                   .dbline 550
+ 0A04           ;                         source = SDI34;
+ 0A04 85E0              ldi R24,5
+ 0A06 80930000          sts _source,R24
+ 0A0A                   .dbline 551
+ 0A0A           ;                         }
+ 0A0A 17C0              xjmp L126
+ 0A0C           L244:
+ 0A0C                   .dbline 553
+ 0A0C           ;                else 
+ 0A0C           ;                       source = ASSIGNS;
+ 0A0C 2224              clr R2
+ 0A0E 20920000          sts _source,R2
+ 0A12                   .dbline 554
+ 0A12           ;                break;
+ 0A12 13C0              xjmp L126
+ 0A14           L127:
+ 0A14                   .dbline 557
+ 0A14           ;                
+ 0A14           ;        default:
+ 0A14           ;                       NOP();
+ 0A14 0000              nop
+ 0A16                   .dbline 558
+ 0A16           ;                       }
+ 0A16                   .dbline 559
+ 0A16           ;        }
+ 0A16 11C0              xjmp L126
+ 0A18           L125:
+ 0A18                   .dbline 560
+ 0A18           ;   else if (mode == MODE5){
+ 0A18 80910000          lds R24,_mode
+ 0A1C 8530              cpi R24,5
+ 0A1E 69F4              brne L246
+ 0A20           X211:
+ 0A20                   .dbline 560
+ 0A20                   .dbline 561
+ 0A20           ;        MODE5_SOURCE_INCREMENT();
+ 0A20 0E940000          xcall _MODE5_SOURCE_INCREMENT
+ 0A24                   .dbline 562
+ 0A24           ;        if (mode5_setup == SET3)
+ 0A24 80910000          lds R24,_mode5_setup
+ 0A28 8330              cpi R24,3
+ 0A2A 21F4              brne L248
+ 0A2C           X212:
+ 0A2C                   .dbline 563
+ 0A2C           ;               prologic = NO;           // IN SETUP 3 PROLOGIC DISABLE IS NO
+ 0A2C 2224              clr R2
+ 0A2E 20920000          sts _prologic,R2
+ 0A32 03C0              xjmp L249
+ 0A34           L248:
+ 0A34                   .dbline 565
+ 0A34           ;        else 
+ 0A34           ;               prologic = YES;          
+ 0A34 81E0              ldi R24,1
+ 0A36 80930000          sts _prologic,R24
+ 0A3A           L249:
+ 0A3A                   .dbline 566
+ 0A3A           ;        }
+ 0A3A           L246:
+ 0A3A           L126:
+ 0A3A                   .dbline -2
+ 0A3A           L124:
+ 0A3A                   .dbline 0 ; func end
+ 0A3A 5991              ld R21,y+
+ 0A3C 4991              ld R20,y+
+ 0A3E 0895              ret
+ 0A40                   .dbend
+ 0A40                   .dbfunc e PROCESS_SOURCE_DECREMENT _PROCESS_SOURCE_DECREMENT fV
+                        .even
+ 0A40           _PROCESS_SOURCE_DECREMENT::
+ 0A40 4A93              st -y,R20
+ 0A42 5A93              st -y,R21
+ 0A44                   .dbline -1
+ 0A44                   .dbline 571
+ 0A44           ; }
+ 0A44           ; /*************************************************************/
+ 0A44           ; void PROCESS_SOURCE_DECREMENT(void)
+ 0A44           ; //Ali-Rem{  // ANALOG - ASSIGNS - SDI3/4 - SDI1/2 - AES110 - AES75 - ANALOG
+ 0A44           ; {  // ANALOG - ASSIGNS - SDI7/8 - SDI5/6 - SDI3/4 - SDI1/2 - AES110 - AES75 - ANALOG //Ali-Add
+ 0A44                   .dbline 572
+ 0A44           ;  if (mode != MODE5){
+ 0A44 80910000          lds R24,_mode
+ 0A48 8530              cpi R24,5
+ 0A4A 09F4              brne X323
+ 0A4C 98C2              xjmp L251
+ 0A4E           X323:
+ 0A4E           X221:
+ 0A4E                   .dbline 572
+ 0A4E                   .dbline 573
+ 0A4E           ;   switch(source){
+ 0A4E 40910000          lds R20,_source
+ 0A52 5527              clr R21
+ 0A54 4030              cpi R20,0
+ 0A56 4507              cpc R20,R21
+ 0A58 09F4              brne X324
+ 0A5A 3FC2              xjmp L361
+ 0A5C           X324:
+ 0A5C           X222:
+ 0A5C 4130              cpi R20,1
+ 0A5E E0E0              ldi R30,0
+ 0A60 5E07              cpc R21,R30
+ 0A62 09F4              brne X325
+ 0A64 6AC0              xjmp L271
+ 0A66           X325:
+ 0A66           X223:
+ 0A66 4230              cpi R20,2
+ 0A68 E0E0              ldi R30,0
+ 0A6A 5E07              cpc R21,R30
+ 0A6C 09F4              brne X326
+ 0A6E B5C0              xjmp L286
+ 0A70           X326:
+ 0A70           X224:
+ 0A70 4330              cpi R20,3
+ 0A72 E0E0              ldi R30,0
+ 0A74 5E07              cpc R21,R30
+ 0A76 A9F0              breq L256
+ 0A78           X225:
+ 0A78 4430              cpi R20,4
+ 0A7A E0E0              ldi R30,0
+ 0A7C 5E07              cpc R21,R30
+ 0A7E 09F4              brne X327
+ 0A80 FCC0              xjmp L301
+ 0A82           X327:
+ 0A82           X226:
+ 0A82 4530              cpi R20,5
+ 0A84 E0E0              ldi R30,0
+ 0A86 5E07              cpc R21,R30
+ 0A88 09F4              brne X328
+ 0A8A 43C1              xjmp L316
+ 0A8C           X328:
+ 0A8C           X227:
+ 0A8C 4630              cpi R20,6
+ 0A8E E0E0              ldi R30,0
+ 0A90 5E07              cpc R21,R30
+ 0A92 09F4              brne X329
+ 0A94 8AC1              xjmp L331
+ 0A96           X329:
+ 0A96           X228:
+ 0A96 4730              cpi R20,7
+ 0A98 E0E0              ldi R30,0
+ 0A9A 5E07              cpc R21,R30
+ 0A9C 09F4              brne X330
+ 0A9E D1C1              xjmp L346
+ 0AA0           X330:
+ 0AA0           X229:
+ 0AA0 6CC2              xjmp L253
+ 0AA2           L256:
+ 0AA2                   .dbline 575
+ 0AA2           ;       case ANALOG:
+ 0AA2           ;                if (audio_source_min == ASSIGNS){
+ 0AA2 20900000          lds R2,_audio_source_min
+ 0AA6 2220              tst R2
+ 0AA8 21F4              brne L257
+ 0AAA           X230:
+ 0AAA                   .dbline 575
+ 0AAA                   .dbline 576
+ 0AAA           ;                         source = ASSIGNS;
+ 0AAA 2224              clr R2
+ 0AAC 20920000          sts _source,R2
+ 0AB0                   .dbline 577
+ 0AB0           ;                         }
+ 0AB0 77C2              xjmp L252
+ 0AB2           L257:
+ 0AB2                   .dbline 579
+ 0AB2           ; //Ali-Add Start
+ 0AB2           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0AB2 80910000          lds R24,_sdi78_enabled
+ 0AB6 8130              cpi R24,1
+ 0AB8 41F4              brne L259
+ 0ABA           X231:
+ 0ABA 80910000          lds R24,_audio_source_max
+ 0ABE 8730              cpi R24,7
+ 0AC0 21F4              brne L259
+ 0AC2           X232:
+ 0AC2                   .dbline 579
+ 0AC2                   .dbline 580
+ 0AC2           ;                         source = SDI78;
+ 0AC2 87E0              ldi R24,7
+ 0AC4 80930000          sts _source,R24
+ 0AC8                   .dbline 581
+ 0AC8           ;                         }
+ 0AC8 6BC2              xjmp L252
+ 0ACA           L259:
+ 0ACA                   .dbline 582
+ 0ACA           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0ACA 80910000          lds R24,_sdi56_enabled
+ 0ACE 8130              cpi R24,1
+ 0AD0 41F4              brne L261
+ 0AD2           X233:
+ 0AD2 80910000          lds R24,_audio_source_max
+ 0AD6 8730              cpi R24,7
+ 0AD8 21F4              brne L261
+ 0ADA           X234:
+ 0ADA                   .dbline 582
+ 0ADA                   .dbline 583
+ 0ADA           ;                         source = SDI56;
+ 0ADA 86E0              ldi R24,6
+ 0ADC 80930000          sts _source,R24
+ 0AE0                   .dbline 584
+ 0AE0           ;                         }
+ 0AE0 5FC2              xjmp L252
+ 0AE2           L261:
+ 0AE2                   .dbline 587
+ 0AE2           ; //Ali-Add End
+ 0AE2           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0AE2           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0AE2 80910000          lds R24,_sdi34_enabled
+ 0AE6 8130              cpi R24,1
+ 0AE8 41F4              brne L263
+ 0AEA           X235:
+ 0AEA 80910000          lds R24,_audio_source_max
+ 0AEE 8730              cpi R24,7
+ 0AF0 21F4              brne L263
+ 0AF2           X236:
+ 0AF2                   .dbline 587
+ 0AF2                   .dbline 588
+ 0AF2           ;                         source = SDI34;
+ 0AF2 85E0              ldi R24,5
+ 0AF4 80930000          sts _source,R24
+ 0AF8                   .dbline 589
+ 0AF8           ;                         }
+ 0AF8 53C2              xjmp L252
+ 0AFA           L263:
+ 0AFA                   .dbline 591
+ 0AFA           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0AFA           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0AFA 80910000          lds R24,_sdi12_enabled
+ 0AFE 8130              cpi R24,1
+ 0B00 41F4              brne L265
+ 0B02           X237:
+ 0B02 80910000          lds R24,_audio_source_max
+ 0B06 8730              cpi R24,7
+ 0B08 21F4              brne L265
+ 0B0A           X238:
+ 0B0A                   .dbline 591
+ 0B0A                   .dbline 592
+ 0B0A           ;                         source = SDI12;
+ 0B0A 84E0              ldi R24,4
+ 0B0C 80930000          sts _source,R24
+ 0B10                   .dbline 593
+ 0B10           ;                         }
+ 0B10 47C2              xjmp L252
+ 0B12           L265:
+ 0B12                   .dbline 594
+ 0B12           ;                else if (aes110_enabled == YES){
+ 0B12 80910000          lds R24,_aes110_enabled
+ 0B16 8130              cpi R24,1
+ 0B18 21F4              brne L267
+ 0B1A           X239:
+ 0B1A                   .dbline 594
+ 0B1A                   .dbline 595
+ 0B1A           ;                       source = AES110;
+ 0B1A 82E0              ldi R24,2
+ 0B1C 80930000          sts _source,R24
+ 0B20                   .dbline 596
+ 0B20           ;                       }
+ 0B20 3FC2              xjmp L252
+ 0B22           L267:
+ 0B22                   .dbline 597
+ 0B22           ;                else if (aes75_enabled == YES){
+ 0B22 80910000          lds R24,_aes75_enabled
+ 0B26 8130              cpi R24,1
+ 0B28 21F4              brne L269
+ 0B2A           X240:
+ 0B2A                   .dbline 597
+ 0B2A                   .dbline 598
+ 0B2A           ;                       source = AES75;
+ 0B2A 81E0              ldi R24,1
+ 0B2C 80930000          sts _source,R24
+ 0B30                   .dbline 599
+ 0B30           ;                       }
+ 0B30 37C2              xjmp L252
+ 0B32           L269:
+ 0B32                   .dbline 601
+ 0B32           ;                else
+ 0B32           ;                        source = ANALOG;
+ 0B32 83E0              ldi R24,3
+ 0B34 80930000          sts _source,R24
+ 0B38                   .dbline 602
+ 0B38           ;                break;
+ 0B38 33C2              xjmp L252
+ 0B3A           L271:
+ 0B3A                   .dbline 605
+ 0B3A           ; 
+ 0B3A           ;       case AES75:
+ 0B3A           ;                if ((analog_enabled == YES) && (analog_available == YES)){
+ 0B3A 80910000          lds R24,_analog_enabled
+ 0B3E 8130              cpi R24,1
+ 0B40 41F4              brne L272
+ 0B42           X241:
+ 0B42 80910000          lds R24,_analog_available
+ 0B46 8130              cpi R24,1
+ 0B48 21F4              brne L272
+ 0B4A           X242:
+ 0B4A                   .dbline 605
+ 0B4A                   .dbline 606
+ 0B4A           ;                         source = ANALOG;
+ 0B4A 83E0              ldi R24,3
+ 0B4C 80930000          sts _source,R24
+ 0B50                   .dbline 607
+ 0B50           ;                         }
+ 0B50 27C2              xjmp L252
+ 0B52           L272:
+ 0B52                   .dbline 608
+ 0B52           ;                else if (audio_source_min == ASSIGNS){
+ 0B52 20900000          lds R2,_audio_source_min
+ 0B56 2220              tst R2
+ 0B58 21F4              brne L274
+ 0B5A           X243:
+ 0B5A                   .dbline 608
+ 0B5A                   .dbline 609
+ 0B5A           ;                         source = ASSIGNS;
+ 0B5A 2224              clr R2
+ 0B5C 20920000          sts _source,R2
+ 0B60                   .dbline 610
+ 0B60           ;                         }
+ 0B60 1FC2              xjmp L252
+ 0B62           L274:
+ 0B62                   .dbline 612
+ 0B62           ; //Ali-Add Start
+ 0B62           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0B62 80910000          lds R24,_sdi78_enabled
+ 0B66 8130              cpi R24,1
+ 0B68 41F4              brne L276
+ 0B6A           X244:
+ 0B6A 80910000          lds R24,_audio_source_max
+ 0B6E 8730              cpi R24,7
+ 0B70 21F4              brne L276
+ 0B72           X245:
+ 0B72                   .dbline 612
+ 0B72                   .dbline 613
+ 0B72           ;                         source = SDI78;
+ 0B72 87E0              ldi R24,7
+ 0B74 80930000          sts _source,R24
+ 0B78                   .dbline 614
+ 0B78           ;                         }
+ 0B78 13C2              xjmp L252
+ 0B7A           L276:
+ 0B7A                   .dbline 615
+ 0B7A           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0B7A 80910000          lds R24,_sdi56_enabled
+ 0B7E 8130              cpi R24,1
+ 0B80 41F4              brne L278
+ 0B82           X246:
+ 0B82 80910000          lds R24,_audio_source_max
+ 0B86 8730              cpi R24,7
+ 0B88 21F4              brne L278
+ 0B8A           X247:
+ 0B8A                   .dbline 615
+ 0B8A                   .dbline 616
+ 0B8A           ;                         source = SDI56;
+ 0B8A 86E0              ldi R24,6
+ 0B8C 80930000          sts _source,R24
+ 0B90                   .dbline 617
+ 0B90           ;                         }
+ 0B90 07C2              xjmp L252
+ 0B92           L278:
+ 0B92                   .dbline 620
+ 0B92           ; //Ali-Add End
+ 0B92           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0B92           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0B92 80910000          lds R24,_sdi34_enabled
+ 0B96 8130              cpi R24,1
+ 0B98 41F4              brne L280
+ 0B9A           X248:
+ 0B9A 80910000          lds R24,_audio_source_max
+ 0B9E 8730              cpi R24,7
+ 0BA0 21F4              brne L280
+ 0BA2           X249:
+ 0BA2                   .dbline 620
+ 0BA2                   .dbline 621
+ 0BA2           ;                         source = SDI34;
+ 0BA2 85E0              ldi R24,5
+ 0BA4 80930000          sts _source,R24
+ 0BA8                   .dbline 622
+ 0BA8           ;                         }
+ 0BA8 FBC1              xjmp L252
+ 0BAA           L280:
+ 0BAA                   .dbline 624
+ 0BAA           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0BAA           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0BAA 80910000          lds R24,_sdi12_enabled
+ 0BAE 8130              cpi R24,1
+ 0BB0 41F4              brne L282
+ 0BB2           X250:
+ 0BB2 80910000          lds R24,_audio_source_max
+ 0BB6 8730              cpi R24,7
+ 0BB8 21F4              brne L282
+ 0BBA           X251:
+ 0BBA                   .dbline 624
+ 0BBA                   .dbline 625
+ 0BBA           ;                         source = SDI12;
+ 0BBA 84E0              ldi R24,4
+ 0BBC 80930000          sts _source,R24
+ 0BC0                   .dbline 626
+ 0BC0           ;                         }
+ 0BC0 EFC1              xjmp L252
+ 0BC2           L282:
+ 0BC2                   .dbline 627
+ 0BC2           ;                else if (aes110_enabled == YES){
+ 0BC2 80910000          lds R24,_aes110_enabled
+ 0BC6 8130              cpi R24,1
+ 0BC8 21F4              brne L284
+ 0BCA           X252:
+ 0BCA                   .dbline 627
+ 0BCA                   .dbline 628
+ 0BCA           ;                       source = AES110;
+ 0BCA 82E0              ldi R24,2
+ 0BCC 80930000          sts _source,R24
+ 0BD0                   .dbline 629
+ 0BD0           ;                       }
+ 0BD0 E7C1              xjmp L252
+ 0BD2           L284:
+ 0BD2                   .dbline 631
+ 0BD2           ;                else
+ 0BD2           ;                        source = AES75;
+ 0BD2 81E0              ldi R24,1
+ 0BD4 80930000          sts _source,R24
+ 0BD8                   .dbline 632
+ 0BD8           ;                break;
+ 0BD8 E3C1              xjmp L252
+ 0BDA           L286:
+ 0BDA                   .dbline 635
+ 0BDA           ;       
+ 0BDA           ;       case AES110:
+ 0BDA           ;                if (aes75_enabled == YES){
+ 0BDA 80910000          lds R24,_aes75_enabled
+ 0BDE 8130              cpi R24,1
+ 0BE0 21F4              brne L287
+ 0BE2           X253:
+ 0BE2                   .dbline 635
+ 0BE2                   .dbline 636
+ 0BE2           ;                        source = AES75;
+ 0BE2 81E0              ldi R24,1
+ 0BE4 80930000          sts _source,R24
+ 0BE8                   .dbline 637
+ 0BE8           ;                        }
+ 0BE8 DBC1              xjmp L252
+ 0BEA           L287:
+ 0BEA                   .dbline 638
+ 0BEA           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0BEA 80910000          lds R24,_analog_enabled
+ 0BEE 8130              cpi R24,1
+ 0BF0 41F4              brne L289
+ 0BF2           X254:
+ 0BF2 80910000          lds R24,_analog_available
+ 0BF6 8130              cpi R24,1
+ 0BF8 21F4              brne L289
+ 0BFA           X255:
+ 0BFA                   .dbline 638
+ 0BFA                   .dbline 639
+ 0BFA           ;                         source = ANALOG;
+ 0BFA 83E0              ldi R24,3
+ 0BFC 80930000          sts _source,R24
+ 0C00                   .dbline 640
+ 0C00           ;                         }
+ 0C00 CFC1              xjmp L252
+ 0C02           L289:
+ 0C02                   .dbline 641
+ 0C02           ;                else if (audio_source_min == ASSIGNS){
+ 0C02 20900000          lds R2,_audio_source_min
+ 0C06 2220              tst R2
+ 0C08 21F4              brne L291
+ 0C0A           X256:
+ 0C0A                   .dbline 641
+ 0C0A                   .dbline 642
+ 0C0A           ;                         source = ASSIGNS;
+ 0C0A 2224              clr R2
+ 0C0C 20920000          sts _source,R2
+ 0C10                   .dbline 643
+ 0C10           ;                         }
+ 0C10 C7C1              xjmp L252
+ 0C12           L291:
+ 0C12                   .dbline 645
+ 0C12           ; //Ali-Add Start
+ 0C12           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0C12 80910000          lds R24,_sdi78_enabled
+ 0C16 8130              cpi R24,1
+ 0C18 41F4              brne L293
+ 0C1A           X257:
+ 0C1A 80910000          lds R24,_audio_source_max
+ 0C1E 8730              cpi R24,7
+ 0C20 21F4              brne L293
+ 0C22           X258:
+ 0C22                   .dbline 645
+ 0C22                   .dbline 646
+ 0C22           ;                         source = SDI78;
+ 0C22 87E0              ldi R24,7
+ 0C24 80930000          sts _source,R24
+ 0C28                   .dbline 647
+ 0C28           ;                         }
+ 0C28 BBC1              xjmp L252
+ 0C2A           L293:
+ 0C2A                   .dbline 648
+ 0C2A           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0C2A 80910000          lds R24,_sdi56_enabled
+ 0C2E 8130              cpi R24,1
+ 0C30 41F4              brne L295
+ 0C32           X259:
+ 0C32 80910000          lds R24,_audio_source_max
+ 0C36 8730              cpi R24,7
+ 0C38 21F4              brne L295
+ 0C3A           X260:
+ 0C3A                   .dbline 648
+ 0C3A                   .dbline 649
+ 0C3A           ;                         source = SDI56;
+ 0C3A 86E0              ldi R24,6
+ 0C3C 80930000          sts _source,R24
+ 0C40                   .dbline 650
+ 0C40           ;                         }
+ 0C40 AFC1              xjmp L252
+ 0C42           L295:
+ 0C42                   .dbline 653
+ 0C42           ; //Ali-Add End
+ 0C42           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0C42           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0C42 80910000          lds R24,_sdi34_enabled
+ 0C46 8130              cpi R24,1
+ 0C48 41F4              brne L297
+ 0C4A           X261:
+ 0C4A 80910000          lds R24,_audio_source_max
+ 0C4E 8730              cpi R24,7
+ 0C50 21F4              brne L297
+ 0C52           X262:
+ 0C52                   .dbline 653
+ 0C52                   .dbline 654
+ 0C52           ;                         source = SDI34;
+ 0C52 85E0              ldi R24,5
+ 0C54 80930000          sts _source,R24
+ 0C58                   .dbline 655
+ 0C58           ;                         }
+ 0C58 A3C1              xjmp L252
+ 0C5A           L297:
+ 0C5A                   .dbline 657
+ 0C5A           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0C5A           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0C5A 80910000          lds R24,_sdi12_enabled
+ 0C5E 8130              cpi R24,1
+ 0C60 41F4              brne L299
+ 0C62           X263:
+ 0C62 80910000          lds R24,_audio_source_max
+ 0C66 8730              cpi R24,7
+ 0C68 21F4              brne L299
+ 0C6A           X264:
+ 0C6A                   .dbline 657
+ 0C6A                   .dbline 658
+ 0C6A           ;                         source = SDI12;
+ 0C6A 84E0              ldi R24,4
+ 0C6C 80930000          sts _source,R24
+ 0C70                   .dbline 659
+ 0C70           ;                         }
+ 0C70 97C1              xjmp L252
+ 0C72           L299:
+ 0C72                   .dbline 661
+ 0C72           ;                else
+ 0C72           ;                       source = AES110;
+ 0C72 82E0              ldi R24,2
+ 0C74 80930000          sts _source,R24
+ 0C78                   .dbline 662
+ 0C78           ;                break;
+ 0C78 93C1              xjmp L252
+ 0C7A           L301:
+ 0C7A                   .dbline 665
+ 0C7A           ; 
+ 0C7A           ;       case SDI12:
+ 0C7A           ;                if (aes110_enabled == YES){
+ 0C7A 80910000          lds R24,_aes110_enabled
+ 0C7E 8130              cpi R24,1
+ 0C80 21F4              brne L302
+ 0C82           X265:
+ 0C82                   .dbline 665
+ 0C82                   .dbline 666
+ 0C82           ;                       source = AES110;
+ 0C82 82E0              ldi R24,2
+ 0C84 80930000          sts _source,R24
+ 0C88                   .dbline 667
+ 0C88           ;                       }
+ 0C88 8BC1              xjmp L252
+ 0C8A           L302:
+ 0C8A                   .dbline 668
+ 0C8A           ;                else if (aes75_enabled == YES){
+ 0C8A 80910000          lds R24,_aes75_enabled
+ 0C8E 8130              cpi R24,1
+ 0C90 21F4              brne L304
+ 0C92           X266:
+ 0C92                   .dbline 668
+ 0C92                   .dbline 669
+ 0C92           ;                        source = AES75;
+ 0C92 81E0              ldi R24,1
+ 0C94 80930000          sts _source,R24
+ 0C98                   .dbline 670
+ 0C98           ;                        }
+ 0C98 83C1              xjmp L252
+ 0C9A           L304:
+ 0C9A                   .dbline 671
+ 0C9A           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0C9A 80910000          lds R24,_analog_enabled
+ 0C9E 8130              cpi R24,1
+ 0CA0 41F4              brne L306
+ 0CA2           X267:
+ 0CA2 80910000          lds R24,_analog_available
+ 0CA6 8130              cpi R24,1
+ 0CA8 21F4              brne L306
+ 0CAA           X268:
+ 0CAA                   .dbline 671
+ 0CAA                   .dbline 672
+ 0CAA           ;                         source = ANALOG;
+ 0CAA 83E0              ldi R24,3
+ 0CAC 80930000          sts _source,R24
+ 0CB0                   .dbline 673
+ 0CB0           ;                         }
+ 0CB0 77C1              xjmp L252
+ 0CB2           L306:
+ 0CB2                   .dbline 674
+ 0CB2           ;                else if (audio_source_min == ASSIGNS){
+ 0CB2 20900000          lds R2,_audio_source_min
+ 0CB6 2220              tst R2
+ 0CB8 21F4              brne L308
+ 0CBA           X269:
+ 0CBA                   .dbline 674
+ 0CBA                   .dbline 675
+ 0CBA           ;                         source = ASSIGNS;
+ 0CBA 2224              clr R2
+ 0CBC 20920000          sts _source,R2
+ 0CC0                   .dbline 676
+ 0CC0           ;                         }
+ 0CC0 6FC1              xjmp L252
+ 0CC2           L308:
+ 0CC2                   .dbline 678
+ 0CC2           ; //Ali-Add Start
+ 0CC2           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0CC2 80910000          lds R24,_sdi78_enabled
+ 0CC6 8130              cpi R24,1
+ 0CC8 41F4              brne L310
+ 0CCA           X270:
+ 0CCA 80910000          lds R24,_audio_source_max
+ 0CCE 8730              cpi R24,7
+ 0CD0 21F4              brne L310
+ 0CD2           X271:
+ 0CD2                   .dbline 678
+ 0CD2                   .dbline 679
+ 0CD2           ;                         source = SDI78;
+ 0CD2 87E0              ldi R24,7
+ 0CD4 80930000          sts _source,R24
+ 0CD8                   .dbline 680
+ 0CD8           ;                         }
+ 0CD8 63C1              xjmp L252
+ 0CDA           L310:
+ 0CDA                   .dbline 681
+ 0CDA           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0CDA 80910000          lds R24,_sdi56_enabled
+ 0CDE 8130              cpi R24,1
+ 0CE0 41F4              brne L312
+ 0CE2           X272:
+ 0CE2 80910000          lds R24,_audio_source_max
+ 0CE6 8730              cpi R24,7
+ 0CE8 21F4              brne L312
+ 0CEA           X273:
+ 0CEA                   .dbline 681
+ 0CEA                   .dbline 682
+ 0CEA           ;                         source = SDI56;
+ 0CEA 86E0              ldi R24,6
+ 0CEC 80930000          sts _source,R24
+ 0CF0                   .dbline 683
+ 0CF0           ;                         }
+ 0CF0 57C1              xjmp L252
+ 0CF2           L312:
+ 0CF2                   .dbline 686
+ 0CF2           ; //Ali-Add End
+ 0CF2           ; //Ali-Rem              else if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0CF2           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0CF2 80910000          lds R24,_sdi34_enabled
+ 0CF6 8130              cpi R24,1
+ 0CF8 41F4              brne L314
+ 0CFA           X274:
+ 0CFA 80910000          lds R24,_audio_source_max
+ 0CFE 8730              cpi R24,7
+ 0D00 21F4              brne L314
+ 0D02           X275:
+ 0D02                   .dbline 686
+ 0D02                   .dbline 687
+ 0D02           ;                         source = SDI34;
+ 0D02 85E0              ldi R24,5
+ 0D04 80930000          sts _source,R24
+ 0D08                   .dbline 688
+ 0D08           ;                         }
+ 0D08 4BC1              xjmp L252
+ 0D0A           L314:
+ 0D0A                   .dbline 690
+ 0D0A           ;                else
+ 0D0A           ;                       source = SDI12;
+ 0D0A 84E0              ldi R24,4
+ 0D0C 80930000          sts _source,R24
+ 0D10                   .dbline 691
+ 0D10           ;                break;
+ 0D10 47C1              xjmp L252
+ 0D12           L316:
+ 0D12                   .dbline 695
+ 0D12           ; 
+ 0D12           ;       case SDI34:
+ 0D12           ; //Ali-Rem              if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0D12           ;                if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 0D12 80910000          lds R24,_sdi12_enabled
+ 0D16 8130              cpi R24,1
+ 0D18 41F4              brne L317
+ 0D1A           X276:
+ 0D1A 80910000          lds R24,_audio_source_max
+ 0D1E 8730              cpi R24,7
+ 0D20 21F4              brne L317
+ 0D22           X277:
+ 0D22                   .dbline 695
+ 0D22                   .dbline 696
+ 0D22           ;                         source = SDI12;
+ 0D22 84E0              ldi R24,4
+ 0D24 80930000          sts _source,R24
+ 0D28                   .dbline 697
+ 0D28           ;                         }
+ 0D28 3BC1              xjmp L252
+ 0D2A           L317:
+ 0D2A                   .dbline 698
+ 0D2A           ;                else if (aes110_enabled == YES){
+ 0D2A 80910000          lds R24,_aes110_enabled
+ 0D2E 8130              cpi R24,1
+ 0D30 21F4              brne L319
+ 0D32           X278:
+ 0D32                   .dbline 698
+ 0D32                   .dbline 699
+ 0D32           ;                       source = AES110;
+ 0D32 82E0              ldi R24,2
+ 0D34 80930000          sts _source,R24
+ 0D38                   .dbline 700
+ 0D38           ;                       }
+ 0D38 33C1              xjmp L252
+ 0D3A           L319:
+ 0D3A                   .dbline 701
+ 0D3A           ;                else if (aes75_enabled == YES){
+ 0D3A 80910000          lds R24,_aes75_enabled
+ 0D3E 8130              cpi R24,1
+ 0D40 21F4              brne L321
+ 0D42           X279:
+ 0D42                   .dbline 701
+ 0D42                   .dbline 702
+ 0D42           ;                        source = AES75;
+ 0D42 81E0              ldi R24,1
+ 0D44 80930000          sts _source,R24
+ 0D48                   .dbline 703
+ 0D48           ;                        }
+ 0D48 2BC1              xjmp L252
+ 0D4A           L321:
+ 0D4A                   .dbline 704
+ 0D4A           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0D4A 80910000          lds R24,_analog_enabled
+ 0D4E 8130              cpi R24,1
+ 0D50 41F4              brne L323
+ 0D52           X280:
+ 0D52 80910000          lds R24,_analog_available
+ 0D56 8130              cpi R24,1
+ 0D58 21F4              brne L323
+ 0D5A           X281:
+ 0D5A                   .dbline 704
+ 0D5A                   .dbline 705
+ 0D5A           ;                         source = ANALOG;
+ 0D5A 83E0              ldi R24,3
+ 0D5C 80930000          sts _source,R24
+ 0D60                   .dbline 706
+ 0D60           ;                         }
+ 0D60 1FC1              xjmp L252
+ 0D62           L323:
+ 0D62                   .dbline 707
+ 0D62           ;                else if (audio_source_min == ASSIGNS){
+ 0D62 20900000          lds R2,_audio_source_min
+ 0D66 2220              tst R2
+ 0D68 21F4              brne L325
+ 0D6A           X282:
+ 0D6A                   .dbline 707
+ 0D6A                   .dbline 708
+ 0D6A           ;                         source = ASSIGNS;
+ 0D6A 2224              clr R2
+ 0D6C 20920000          sts _source,R2
+ 0D70                   .dbline 709
+ 0D70           ;                         }
+ 0D70 17C1              xjmp L252
+ 0D72           L325:
+ 0D72                   .dbline 711
+ 0D72           ; //Ali-Add Start
+ 0D72           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0D72 80910000          lds R24,_sdi78_enabled
+ 0D76 8130              cpi R24,1
+ 0D78 41F4              brne L327
+ 0D7A           X283:
+ 0D7A 80910000          lds R24,_audio_source_max
+ 0D7E 8730              cpi R24,7
+ 0D80 21F4              brne L327
+ 0D82           X284:
+ 0D82                   .dbline 711
+ 0D82                   .dbline 712
+ 0D82           ;                         source = SDI78;
+ 0D82 87E0              ldi R24,7
+ 0D84 80930000          sts _source,R24
+ 0D88                   .dbline 713
+ 0D88           ;                         }
+ 0D88 0BC1              xjmp L252
+ 0D8A           L327:
+ 0D8A                   .dbline 714
+ 0D8A           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0D8A 80910000          lds R24,_sdi56_enabled
+ 0D8E 8130              cpi R24,1
+ 0D90 41F4              brne L329
+ 0D92           X285:
+ 0D92 80910000          lds R24,_audio_source_max
+ 0D96 8730              cpi R24,7
+ 0D98 21F4              brne L329
+ 0D9A           X286:
+ 0D9A                   .dbline 714
+ 0D9A                   .dbline 715
+ 0D9A           ;                         source = SDI56;
+ 0D9A 86E0              ldi R24,6
+ 0D9C 80930000          sts _source,R24
+ 0DA0                   .dbline 716
+ 0DA0           ;                         }
+ 0DA0 FFC0              xjmp L252
+ 0DA2           L329:
+ 0DA2                   .dbline 719
+ 0DA2           ; //Ali-Add End
+ 0DA2           ;                else
+ 0DA2           ;                       source = SDI34;
+ 0DA2 85E0              ldi R24,5
+ 0DA4 80930000          sts _source,R24
+ 0DA8                   .dbline 720
+ 0DA8           ;                break;
+ 0DA8 FBC0              xjmp L252
+ 0DAA           L331:
+ 0DAA                   .dbline 724
+ 0DAA           ; 
+ 0DAA           ; //Ali-Add Start
+ 0DAA           ;       case SDI56:
+ 0DAA           ;                if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){
+ 0DAA 80910000          lds R24,_sdi34_enabled
+ 0DAE 8130              cpi R24,1
+ 0DB0 41F4              brne L332
+ 0DB2           X287:
+ 0DB2 80910000          lds R24,_audio_source_max
+ 0DB6 8730              cpi R24,7
+ 0DB8 21F4              brne L332
+ 0DBA           X288:
+ 0DBA                   .dbline 724
+ 0DBA                   .dbline 725
+ 0DBA           ;                         source = SDI34;
+ 0DBA 85E0              ldi R24,5
+ 0DBC 80930000          sts _source,R24
+ 0DC0                   .dbline 726
+ 0DC0           ;                         }
+ 0DC0 EFC0              xjmp L252
+ 0DC2           L332:
+ 0DC2                   .dbline 727
+ 0DC2           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 0DC2 80910000          lds R24,_sdi12_enabled
+ 0DC6 8130              cpi R24,1
+ 0DC8 41F4              brne L334
+ 0DCA           X289:
+ 0DCA 80910000          lds R24,_audio_source_max
+ 0DCE 8730              cpi R24,7
+ 0DD0 21F4              brne L334
+ 0DD2           X290:
+ 0DD2                   .dbline 727
+ 0DD2                   .dbline 728
+ 0DD2           ;                         source = SDI12;
+ 0DD2 84E0              ldi R24,4
+ 0DD4 80930000          sts _source,R24
+ 0DD8                   .dbline 729
+ 0DD8           ;                         }
+ 0DD8 E3C0              xjmp L252
+ 0DDA           L334:
+ 0DDA                   .dbline 730
+ 0DDA           ;                else if (aes110_enabled == YES){
+ 0DDA 80910000          lds R24,_aes110_enabled
+ 0DDE 8130              cpi R24,1
+ 0DE0 21F4              brne L336
+ 0DE2           X291:
+ 0DE2                   .dbline 730
+ 0DE2                   .dbline 731
+ 0DE2           ;                       source = AES110;
+ 0DE2 82E0              ldi R24,2
+ 0DE4 80930000          sts _source,R24
+ 0DE8                   .dbline 732
+ 0DE8           ;                       }
+ 0DE8 DBC0              xjmp L252
+ 0DEA           L336:
+ 0DEA                   .dbline 733
+ 0DEA           ;                else if (aes75_enabled == YES){
+ 0DEA 80910000          lds R24,_aes75_enabled
+ 0DEE 8130              cpi R24,1
+ 0DF0 21F4              brne L338
+ 0DF2           X292:
+ 0DF2                   .dbline 733
+ 0DF2                   .dbline 734
+ 0DF2           ;                        source = AES75;
+ 0DF2 81E0              ldi R24,1
+ 0DF4 80930000          sts _source,R24
+ 0DF8                   .dbline 735
+ 0DF8           ;                        }
+ 0DF8 D3C0              xjmp L252
+ 0DFA           L338:
+ 0DFA                   .dbline 736
+ 0DFA           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0DFA 80910000          lds R24,_analog_enabled
+ 0DFE 8130              cpi R24,1
+ 0E00 41F4              brne L340
+ 0E02           X293:
+ 0E02 80910000          lds R24,_analog_available
+ 0E06 8130              cpi R24,1
+ 0E08 21F4              brne L340
+ 0E0A           X294:
+ 0E0A                   .dbline 736
+ 0E0A                   .dbline 737
+ 0E0A           ;                         source = ANALOG;
+ 0E0A 83E0              ldi R24,3
+ 0E0C 80930000          sts _source,R24
+ 0E10                   .dbline 738
+ 0E10           ;                         }
+ 0E10 C7C0              xjmp L252
+ 0E12           L340:
+ 0E12                   .dbline 739
+ 0E12           ;                else if (audio_source_min == ASSIGNS){
+ 0E12 20900000          lds R2,_audio_source_min
+ 0E16 2220              tst R2
+ 0E18 21F4              brne L342
+ 0E1A           X295:
+ 0E1A                   .dbline 739
+ 0E1A                   .dbline 740
+ 0E1A           ;                         source = ASSIGNS;
+ 0E1A 2224              clr R2
+ 0E1C 20920000          sts _source,R2
+ 0E20                   .dbline 741
+ 0E20           ;                         }
+ 0E20 BFC0              xjmp L252
+ 0E22           L342:
+ 0E22                   .dbline 742
+ 0E22           ;                else if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0E22 80910000          lds R24,_sdi78_enabled
+ 0E26 8130              cpi R24,1
+ 0E28 41F4              brne L344
+ 0E2A           X296:
+ 0E2A 80910000          lds R24,_audio_source_max
+ 0E2E 8730              cpi R24,7
+ 0E30 21F4              brne L344
+ 0E32           X297:
+ 0E32                   .dbline 742
+ 0E32                   .dbline 743
+ 0E32           ;                         source = SDI78;
+ 0E32 87E0              ldi R24,7
+ 0E34 80930000          sts _source,R24
+ 0E38                   .dbline 744
+ 0E38           ;                         }
+ 0E38 B3C0              xjmp L252
+ 0E3A           L344:
+ 0E3A                   .dbline 746
+ 0E3A           ;                else
+ 0E3A           ;                       source = SDI56;
+ 0E3A 86E0              ldi R24,6
+ 0E3C 80930000          sts _source,R24
+ 0E40                   .dbline 747
+ 0E40           ;                break;
+ 0E40 AFC0              xjmp L252
+ 0E42           L346:
+ 0E42                   .dbline 750
+ 0E42           ; 
+ 0E42           ;       case SDI78:
+ 0E42           ;                if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0E42 80910000          lds R24,_sdi56_enabled
+ 0E46 8130              cpi R24,1
+ 0E48 41F4              brne L347
+ 0E4A           X298:
+ 0E4A 80910000          lds R24,_audio_source_max
+ 0E4E 8730              cpi R24,7
+ 0E50 21F4              brne L347
+ 0E52           X299:
+ 0E52                   .dbline 750
+ 0E52                   .dbline 751
+ 0E52           ;                         source = SDI56;
+ 0E52 86E0              ldi R24,6
+ 0E54 80930000          sts _source,R24
+ 0E58                   .dbline 752
+ 0E58           ;                         }
+ 0E58 A3C0              xjmp L252
+ 0E5A           L347:
+ 0E5A                   .dbline 753
+ 0E5A           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){
+ 0E5A 80910000          lds R24,_sdi34_enabled
+ 0E5E 8130              cpi R24,1
+ 0E60 41F4              brne L349
+ 0E62           X300:
+ 0E62 80910000          lds R24,_audio_source_max
+ 0E66 8730              cpi R24,7
+ 0E68 21F4              brne L349
+ 0E6A           X301:
+ 0E6A                   .dbline 753
+ 0E6A                   .dbline 754
+ 0E6A           ;                         source = SDI34;
+ 0E6A 85E0              ldi R24,5
+ 0E6C 80930000          sts _source,R24
+ 0E70                   .dbline 755
+ 0E70           ;                         }
+ 0E70 97C0              xjmp L252
+ 0E72           L349:
+ 0E72                   .dbline 756
+ 0E72           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){
+ 0E72 80910000          lds R24,_sdi12_enabled
+ 0E76 8130              cpi R24,1
+ 0E78 41F4              brne L351
+ 0E7A           X302:
+ 0E7A 80910000          lds R24,_audio_source_max
+ 0E7E 8730              cpi R24,7
+ 0E80 21F4              brne L351
+ 0E82           X303:
+ 0E82                   .dbline 756
+ 0E82                   .dbline 757
+ 0E82           ;                         source = SDI12;
+ 0E82 84E0              ldi R24,4
+ 0E84 80930000          sts _source,R24
+ 0E88                   .dbline 758
+ 0E88           ;                         }
+ 0E88 8BC0              xjmp L252
+ 0E8A           L351:
+ 0E8A                   .dbline 759
+ 0E8A           ;                else if (aes110_enabled == YES){
+ 0E8A 80910000          lds R24,_aes110_enabled
+ 0E8E 8130              cpi R24,1
+ 0E90 21F4              brne L353
+ 0E92           X304:
+ 0E92                   .dbline 759
+ 0E92                   .dbline 760
+ 0E92           ;                       source = AES110;
+ 0E92 82E0              ldi R24,2
+ 0E94 80930000          sts _source,R24
+ 0E98                   .dbline 761
+ 0E98           ;                       }
+ 0E98 83C0              xjmp L252
+ 0E9A           L353:
+ 0E9A                   .dbline 762
+ 0E9A           ;                else if (aes75_enabled == YES){
+ 0E9A 80910000          lds R24,_aes75_enabled
+ 0E9E 8130              cpi R24,1
+ 0EA0 21F4              brne L355
+ 0EA2           X305:
+ 0EA2                   .dbline 762
+ 0EA2                   .dbline 763
+ 0EA2           ;                        source = AES75;
+ 0EA2 81E0              ldi R24,1
+ 0EA4 80930000          sts _source,R24
+ 0EA8                   .dbline 764
+ 0EA8           ;                        }
+ 0EA8 7BC0              xjmp L252
+ 0EAA           L355:
+ 0EAA                   .dbline 765
+ 0EAA           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0EAA 80910000          lds R24,_analog_enabled
+ 0EAE 8130              cpi R24,1
+ 0EB0 41F4              brne L357
+ 0EB2           X306:
+ 0EB2 80910000          lds R24,_analog_available
+ 0EB6 8130              cpi R24,1
+ 0EB8 21F4              brne L357
+ 0EBA           X307:
+ 0EBA                   .dbline 765
+ 0EBA                   .dbline 766
+ 0EBA           ;                         source = ANALOG;
+ 0EBA 83E0              ldi R24,3
+ 0EBC 80930000          sts _source,R24
+ 0EC0                   .dbline 767
+ 0EC0           ;                         }
+ 0EC0 6FC0              xjmp L252
+ 0EC2           L357:
+ 0EC2                   .dbline 768
+ 0EC2           ;                else if (audio_source_min == ASSIGNS){
+ 0EC2 20900000          lds R2,_audio_source_min
+ 0EC6 2220              tst R2
+ 0EC8 21F4              brne L359
+ 0ECA           X308:
+ 0ECA                   .dbline 768
+ 0ECA                   .dbline 769
+ 0ECA           ;                         source = ASSIGNS;
+ 0ECA 2224              clr R2
+ 0ECC 20920000          sts _source,R2
+ 0ED0                   .dbline 770
+ 0ED0           ;                         }
+ 0ED0 67C0              xjmp L252
+ 0ED2           L359:
+ 0ED2                   .dbline 772
+ 0ED2           ;                else
+ 0ED2           ;                       source = SDI78;
+ 0ED2 87E0              ldi R24,7
+ 0ED4 80930000          sts _source,R24
+ 0ED8                   .dbline 773
+ 0ED8           ;                break;
+ 0ED8 63C0              xjmp L252
+ 0EDA           L361:
+ 0EDA                   .dbline 778
+ 0EDA           ; //Ali-Add End
+ 0EDA           ; 
+ 0EDA           ;       case ASSIGNS:
+ 0EDA           ; //Ali-Add Start
+ 0EDA           ;                if ((sdi78_enabled == YES) && (audio_source_max == SDI78)){
+ 0EDA 80910000          lds R24,_sdi78_enabled
+ 0EDE 8130              cpi R24,1
+ 0EE0 41F4              brne L362
+ 0EE2           X309:
+ 0EE2 80910000          lds R24,_audio_source_max
+ 0EE6 8730              cpi R24,7
+ 0EE8 21F4              brne L362
+ 0EEA           X310:
+ 0EEA                   .dbline 778
+ 0EEA                   .dbline 779
+ 0EEA           ;                         source = SDI78;
+ 0EEA 87E0              ldi R24,7
+ 0EEC 80930000          sts _source,R24
+ 0EF0                   .dbline 780
+ 0EF0           ;                         }
+ 0EF0 57C0              xjmp L252
+ 0EF2           L362:
+ 0EF2                   .dbline 781
+ 0EF2           ;                else if ((sdi56_enabled == YES) && (audio_source_max == SDI78)){
+ 0EF2 80910000          lds R24,_sdi56_enabled
+ 0EF6 8130              cpi R24,1
+ 0EF8 41F4              brne L364
+ 0EFA           X311:
+ 0EFA 80910000          lds R24,_audio_source_max
+ 0EFE 8730              cpi R24,7
+ 0F00 21F4              brne L364
+ 0F02           X312:
+ 0F02                   .dbline 781
+ 0F02                   .dbline 782
+ 0F02           ;                         source = SDI56;
+ 0F02 86E0              ldi R24,6
+ 0F04 80930000          sts _source,R24
+ 0F08                   .dbline 783
+ 0F08           ;                         }
+ 0F08 4BC0              xjmp L252
+ 0F0A           L364:
+ 0F0A                   .dbline 786
+ 0F0A           ; //Ali-Add End
+ 0F0A           ; //Ali-Rem              if ((sdi34_enabled == YES) && (audio_source_max == SDI34)){
+ 0F0A           ;                else if ((sdi34_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0F0A 80910000          lds R24,_sdi34_enabled
+ 0F0E 8130              cpi R24,1
+ 0F10 41F4              brne L366
+ 0F12           X313:
+ 0F12 80910000          lds R24,_audio_source_max
+ 0F16 8730              cpi R24,7
+ 0F18 21F4              brne L366
+ 0F1A           X314:
+ 0F1A                   .dbline 786
+ 0F1A                   .dbline 787
+ 0F1A           ;                         source = SDI34;
+ 0F1A 85E0              ldi R24,5
+ 0F1C 80930000          sts _source,R24
+ 0F20                   .dbline 788
+ 0F20           ;                         }
+ 0F20 3FC0              xjmp L252
+ 0F22           L366:
+ 0F22                   .dbline 790
+ 0F22           ; //Ali-Rem              else if ((sdi12_enabled == YES) && (audio_source_max == SDI34)){
+ 0F22           ;                else if ((sdi12_enabled == YES) && (audio_source_max == SDI78)){ //Ali-Add
+ 0F22 80910000          lds R24,_sdi12_enabled
+ 0F26 8130              cpi R24,1
+ 0F28 41F4              brne L368
+ 0F2A           X315:
+ 0F2A 80910000          lds R24,_audio_source_max
+ 0F2E 8730              cpi R24,7
+ 0F30 21F4              brne L368
+ 0F32           X316:
+ 0F32                   .dbline 790
+ 0F32                   .dbline 791
+ 0F32           ;                         source = SDI12;
+ 0F32 84E0              ldi R24,4
+ 0F34 80930000          sts _source,R24
+ 0F38                   .dbline 792
+ 0F38           ;                         }
+ 0F38 33C0              xjmp L252
+ 0F3A           L368:
+ 0F3A                   .dbline 793
+ 0F3A           ;                else if (aes110_enabled == YES){
+ 0F3A 80910000          lds R24,_aes110_enabled
+ 0F3E 8130              cpi R24,1
+ 0F40 21F4              brne L370
+ 0F42           X317:
+ 0F42                   .dbline 793
+ 0F42                   .dbline 794
+ 0F42           ;                       source = AES110;
+ 0F42 82E0              ldi R24,2
+ 0F44 80930000          sts _source,R24
+ 0F48                   .dbline 795
+ 0F48           ;                       }
+ 0F48 2BC0              xjmp L252
+ 0F4A           L370:
+ 0F4A                   .dbline 796
+ 0F4A           ;                else if (aes75_enabled == YES){
+ 0F4A 80910000          lds R24,_aes75_enabled
+ 0F4E 8130              cpi R24,1
+ 0F50 21F4              brne L372
+ 0F52           X318:
+ 0F52                   .dbline 796
+ 0F52                   .dbline 797
+ 0F52           ;                        source = AES75;
+ 0F52 81E0              ldi R24,1
+ 0F54 80930000          sts _source,R24
+ 0F58                   .dbline 798
+ 0F58           ;                        }
+ 0F58 23C0              xjmp L252
+ 0F5A           L372:
+ 0F5A                   .dbline 799
+ 0F5A           ;                else if ((analog_enabled == YES) && (analog_available == YES)){
+ 0F5A 80910000          lds R24,_analog_enabled
+ 0F5E 8130              cpi R24,1
+ 0F60 41F4              brne L374
+ 0F62           X319:
+ 0F62 80910000          lds R24,_analog_available
+ 0F66 8130              cpi R24,1
+ 0F68 21F4              brne L374
+ 0F6A           X320:
+ 0F6A                   .dbline 799
+ 0F6A                   .dbline 800
+ 0F6A           ;                         source = ANALOG;
+ 0F6A 83E0              ldi R24,3
+ 0F6C 80930000          sts _source,R24
+ 0F70                   .dbline 801
+ 0F70           ;                         }
+ 0F70 17C0              xjmp L252
+ 0F72           L374:
+ 0F72                   .dbline 803
+ 0F72           ;                else 
+ 0F72           ;                       source = ASSIGNS;
+ 0F72 2224              clr R2
+ 0F74 20920000          sts _source,R2
+ 0F78                   .dbline 804
+ 0F78           ;                break;
+ 0F78 13C0              xjmp L252
+ 0F7A           L253:
+ 0F7A                   .dbline 807
+ 0F7A           ;                
+ 0F7A           ;       default:
+ 0F7A           ;                       NOP();
+ 0F7A 0000              nop
+ 0F7C                   .dbline 808
+ 0F7C           ;                       }
+ 0F7C                   .dbline 809
+ 0F7C           ;       }
+ 0F7C 11C0              xjmp L252
+ 0F7E           L251:
+ 0F7E                   .dbline 811
+ 0F7E           ; 
+ 0F7E           ;   else if (mode == MODE5){
+ 0F7E 80910000          lds R24,_mode
+ 0F82 8530              cpi R24,5
+ 0F84 69F4              brne L376
+ 0F86           X321:
+ 0F86                   .dbline 811
+ 0F86                   .dbline 812
+ 0F86           ;        MODE5_SOURCE_DECREMENT();
+ 0F86 0E940000          xcall _MODE5_SOURCE_DECREMENT
+ 0F8A                   .dbline 813
+ 0F8A           ;        if (mode5_setup == SET3)
+ 0F8A 80910000          lds R24,_mode5_setup
+ 0F8E 8330              cpi R24,3
+ 0F90 21F4              brne L378
+ 0F92           X322:
+ 0F92                   .dbline 814
+ 0F92           ;               prologic = NO;           // IN SETUP 3 PROLOGIC DISABLE IS NO
+ 0F92 2224              clr R2
+ 0F94 20920000          sts _prologic,R2
+ 0F98 03C0              xjmp L379
+ 0F9A           L378:
+ 0F9A                   .dbline 816
+ 0F9A           ;        else 
+ 0F9A           ;               prologic = YES;          
+ 0F9A 81E0              ldi R24,1
+ 0F9C 80930000          sts _prologic,R24
+ 0FA0           L379:
+ 0FA0                   .dbline 817
+ 0FA0           ;        }
+ 0FA0           L376:
+ 0FA0           L252:
+ 0FA0                   .dbline -2
+ 0FA0           L250:
+ 0FA0                   .dbline 0 ; func end
+ 0FA0 5991              ld R21,y+
+ 0FA2 4991              ld R20,y+
+ 0FA4 0895              ret
+ 0FA6                   .dbend
+ 0FA6           ; }
+ 0FA6           ; 

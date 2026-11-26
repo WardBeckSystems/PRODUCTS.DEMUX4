@@ -1,0 +1,331 @@
+                        .module si5335.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\DEMUX4\Atmel\V010000\si5335.c
+ 0000                   .dbfunc e si5335Reset _si5335Reset fV
+ 0000           ;         rmwReg -> R20
+                        .even
+ 0000           _si5335Reset::
+ 0000 4A93              st -y,R20
+ 0002                   .dbline -1
+ 0002                   .dbline 7
+ 0002           ; #include "si5335.h"
+ 0002           ; 
+ 0002           ; /**
+ 0002           ;  * Reset Si5335
+ 0002           ;  */
+ 0002           ; void si5335Reset(void)
+ 0002           ; {
+ 0002                   .dbline 8
+ 0002           ;    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+ 0002 08E0              ldi R16,8
+ 0004 0E940000          xcall _xRead
+ 0008 402F              mov R20,R16
+ 000A                   .dbline 11
+ 000A           ; 
+ 000A           ;    //make sure reset is not asserted
+ 000A           ;    rmwReg &= ~SI5335_RESET;            
+ 000A 4E7F              andi R20,254
+ 000C                   .dbline 12
+ 000C           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 000C 242F              mov R18,R20
+ 000E 08E0              ldi R16,8
+ 0010 0E940000          xcall _xWrite
+ 0014                   .dbline 14
+ 0014           ; 
+ 0014           ;    wait(1000);
+ 0014 08EE              ldi R16,1000
+ 0016 13E0              ldi R17,3
+ 0018 0E940000          xcall _wait
+ 001C                   .dbline 17
+ 001C           ; 
+ 001C           ;    //assert reset
+ 001C           ;    rmwReg |= SI5335_RESET;             
+ 001C 4160              ori R20,1
+ 001E                   .dbline 18
+ 001E           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 001E 242F              mov R18,R20
+ 0020 08E0              ldi R16,8
+ 0022 0E940000          xcall _xWrite
+ 0026                   .dbline 20
+ 0026           ; 
+ 0026           ;    wait(1000);
+ 0026 08EE              ldi R16,1000
+ 0028 13E0              ldi R17,3
+ 002A 0E940000          xcall _wait
+ 002E                   .dbline 23
+ 002E           ;    
+ 002E           ;    //take it out of reset
+ 002E           ;    rmwReg &= ~SI5335_RESET;            
+ 002E 4E7F              andi R20,254
+ 0030                   .dbline 24
+ 0030           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 0030 242F              mov R18,R20
+ 0032 08E0              ldi R16,8
+ 0034 0E940000          xcall _xWrite
+ 0038                   .dbline -2
+ 0038           L1:
+ 0038                   .dbline 0 ; func end
+ 0038 4991              ld R20,y+
+ 003A 0895              ret
+ 003C                   .dbsym r rmwReg 20 c
+ 003C                   .dbend
+ 003C                   .dbfunc e si5335SetFsPlan _si5335SetFsPlan fV
+ 003C           ;         rmwReg -> R20
+ 003C           ;             fs -> R10
+                        .even
+ 003C           _si5335SetFsPlan::
+ 003C AA92              st -y,R10
+ 003E 4A93              st -y,R20
+ 0040 A02E              mov R10,R16
+ 0042                   .dbline -1
+ 0042                   .dbline 33
+ 0042           ; }
+ 0042           ; 
+ 0042           ; /**
+ 0042           ;  * Set the Frequency Plan for Si5335
+ 0042           ;  * fs = 0 : CLK3 = RX_REF_CLK_1 = 148.5MHz
+ 0042           ;  * fs = 1 : CLK3 = RX_REF_CLK_1 = 148.35MHz
+ 0042           ;  */
+ 0042           ; void si5335SetFsPlan(uint8 fs)
+ 0042           ; {
+ 0042                   .dbline 34
+ 0042           ;    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+ 0042 08E0              ldi R16,8
+ 0044 0E940000          xcall _xRead
+ 0048 402F              mov R20,R16
+ 004A                   .dbline 36
+ 004A           ; 
+ 004A           ;    if (fs)
+ 004A AA20              tst R10
+ 004C 11F0              breq L3
+ 004E           X0:
+ 004E                   .dbline 37
+ 004E           ;         rmwReg |= SI5335_FS1;
+ 004E 4061              ori R20,16
+ 0050 01C0              xjmp L4
+ 0052           L3:
+ 0052                   .dbline 39
+ 0052           ;    else
+ 0052           ;         rmwReg &= ~SI5335_FS1;
+ 0052 4F7E              andi R20,239
+ 0054           L4:
+ 0054                   .dbline 41
+ 0054           ;                        
+ 0054           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 0054 242F              mov R18,R20
+ 0056 08E0              ldi R16,8
+ 0058 0E940000          xcall _xWrite
+ 005C                   .dbline -2
+ 005C           L2:
+ 005C                   .dbline 0 ; func end
+ 005C 4991              ld R20,y+
+ 005E A990              ld R10,y+
+ 0060 0895              ret
+ 0062                   .dbsym r rmwReg 20 c
+ 0062                   .dbsym r fs 10 c
+ 0062                   .dbend
+ 0062                   .dbfunc e si5335SetAudioClock _si5335SetAudioClock fV
+ 0062           ;         rmwReg -> R20
+ 0062           ;             en -> R10
+                        .even
+ 0062           _si5335SetAudioClock::
+ 0062 AA92              st -y,R10
+ 0064 4A93              st -y,R20
+ 0066 A02E              mov R10,R16
+ 0068                   .dbline -1
+ 0068                   .dbline 50
+ 0068           ; }
+ 0068           ; 
+ 0068           ; /**
+ 0068           ;  * Enable or Disable CLK0 = 135MHz
+ 0068           ;  * en = 1 : 135MHz is on
+ 0068           ;  * en = 0 : 135MHz is off
+ 0068           ;  */
+ 0068           ; void si5335SetAudioClock(uint8 en)
+ 0068           ; {
+ 0068                   .dbline 51
+ 0068           ;    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+ 0068 08E0              ldi R16,8
+ 006A 0E940000          xcall _xRead
+ 006E 402F              mov R20,R16
+ 0070                   .dbline 53
+ 0070           ; 
+ 0070           ;    if (en)
+ 0070 AA20              tst R10
+ 0072 11F0              breq L6
+ 0074           X1:
+ 0074                   .dbline 54
+ 0074           ;         rmwReg &= ~SI5335_OEB0;
+ 0074 4D7F              andi R20,253
+ 0076 01C0              xjmp L7
+ 0078           L6:
+ 0078                   .dbline 56
+ 0078           ;    else
+ 0078           ;         rmwReg |= SI5335_OEB0;
+ 0078 4260              ori R20,2
+ 007A           L7:
+ 007A                   .dbline 58
+ 007A           ;                        
+ 007A           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 007A 242F              mov R18,R20
+ 007C 08E0              ldi R16,8
+ 007E 0E940000          xcall _xWrite
+ 0082                   .dbline -2
+ 0082           L5:
+ 0082                   .dbline 0 ; func end
+ 0082 4991              ld R20,y+
+ 0084 A990              ld R10,y+
+ 0086 0895              ret
+ 0088                   .dbsym r rmwReg 20 c
+ 0088                   .dbsym r en 10 c
+ 0088                   .dbend
+ 0088                   .dbfunc e si5335SetRxRefClk2 _si5335SetRxRefClk2 fV
+ 0088           ;         rmwReg -> R20
+ 0088           ;             en -> R10
+                        .even
+ 0088           _si5335SetRxRefClk2::
+ 0088 AA92              st -y,R10
+ 008A 4A93              st -y,R20
+ 008C A02E              mov R10,R16
+ 008E                   .dbline -1
+ 008E                   .dbline 67
+ 008E           ; }
+ 008E           ; 
+ 008E           ; /**
+ 008E           ;  * Enable or Disable CLK2 = RX_REF_CLK_2 = 148.5MHz
+ 008E           ;  * en = 1 : RX_REF_CLK_2 is on
+ 008E           ;  * en = 0 : RX_REF_CLK_2 off
+ 008E           ;  */
+ 008E           ; void si5335SetRxRefClk2(uint8 en)
+ 008E           ; {
+ 008E                   .dbline 68
+ 008E           ;    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+ 008E 08E0              ldi R16,8
+ 0090 0E940000          xcall _xRead
+ 0094 402F              mov R20,R16
+ 0096                   .dbline 70
+ 0096           ; 
+ 0096           ;    if (en)
+ 0096 AA20              tst R10
+ 0098 11F0              breq L9
+ 009A           X2:
+ 009A                   .dbline 71
+ 009A           ;         rmwReg &= ~SI5335_OEB2;
+ 009A 4B7F              andi R20,251
+ 009C 01C0              xjmp L10
+ 009E           L9:
+ 009E                   .dbline 73
+ 009E           ;    else
+ 009E           ;         rmwReg |= SI5335_OEB2;
+ 009E 4460              ori R20,4
+ 00A0           L10:
+ 00A0                   .dbline 75
+ 00A0           ;                        
+ 00A0           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 00A0 242F              mov R18,R20
+ 00A2 08E0              ldi R16,8
+ 00A4 0E940000          xcall _xWrite
+ 00A8                   .dbline -2
+ 00A8           L8:
+ 00A8                   .dbline 0 ; func end
+ 00A8 4991              ld R20,y+
+ 00AA A990              ld R10,y+
+ 00AC 0895              ret
+ 00AE                   .dbsym r rmwReg 20 c
+ 00AE                   .dbsym r en 10 c
+ 00AE                   .dbend
+ 00AE                   .dbfunc e si5335SetRxRefClk1 _si5335SetRxRefClk1 fV
+ 00AE           ;         rmwReg -> R20
+ 00AE           ;             en -> R10
+                        .even
+ 00AE           _si5335SetRxRefClk1::
+ 00AE AA92              st -y,R10
+ 00B0 4A93              st -y,R20
+ 00B2 A02E              mov R10,R16
+ 00B4                   .dbline -1
+ 00B4                   .dbline 84
+ 00B4           ; }
+ 00B4           ; 
+ 00B4           ; /**
+ 00B4           ;  * Enable or Disable CLK3 = RX_REF_CLK_1 = 148.5MHz or 148.35
+ 00B4           ;  * en = 1 : RX_REF_CLK_1 is on
+ 00B4           ;  * en = 0 : RX_REF_CLK_1 off
+ 00B4           ;  */
+ 00B4           ; void si5335SetRxRefClk1(uint8 en)
+ 00B4           ; {
+ 00B4                   .dbline 85
+ 00B4           ;    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+ 00B4 08E0              ldi R16,8
+ 00B6 0E940000          xcall _xRead
+ 00BA 402F              mov R20,R16
+ 00BC                   .dbline 87
+ 00BC           ; 
+ 00BC           ;    if (en)
+ 00BC AA20              tst R10
+ 00BE 11F0              breq L12
+ 00C0           X3:
+ 00C0                   .dbline 88
+ 00C0           ;         rmwReg &= ~SI5335_OEB3;
+ 00C0 477F              andi R20,247
+ 00C2 01C0              xjmp L13
+ 00C4           L12:
+ 00C4                   .dbline 90
+ 00C4           ;    else
+ 00C4           ;         rmwReg |= SI5335_OEB3;
+ 00C4 4860              ori R20,8
+ 00C6           L13:
+ 00C6                   .dbline 92
+ 00C6           ;                        
+ 00C6           ;    xWrite(X_REG_SI5335_CTRL, rmwReg);
+ 00C6 242F              mov R18,R20
+ 00C8 08E0              ldi R16,8
+ 00CA 0E940000          xcall _xWrite
+ 00CE                   .dbline -2
+ 00CE           L11:
+ 00CE                   .dbline 0 ; func end
+ 00CE 4991              ld R20,y+
+ 00D0 A990              ld R10,y+
+ 00D2 0895              ret
+ 00D4                   .dbsym r rmwReg 20 c
+ 00D4                   .dbsym r en 10 c
+ 00D4                   .dbend
+ 00D4                   .dbfunc e initSi5335 _initSi5335 fV
+                        .even
+ 00D4           _initSi5335::
+ 00D4                   .dbline -1
+ 00D4                   .dbline 99
+ 00D4           ; }
+ 00D4           ; 
+ 00D4           ; /**
+ 00D4           ;  * Initialize Si5335
+ 00D4           ;  */
+ 00D4           ; void initSi5335(void)
+ 00D4           ; {
+ 00D4                   .dbline 100
+ 00D4           ;    si5335SetFsPlan(0);
+ 00D4 0027              clr R16
+ 00D6 B2DF              xcall _si5335SetFsPlan
+ 00D8                   .dbline 102
+ 00D8           ; //   si5335SetAudioClock(DISABLE);
+ 00D8           ;    si5335SetAudioClock(ENABLE);
+ 00D8 01E0              ldi R16,1
+ 00DA C3DF              xcall _si5335SetAudioClock
+ 00DC                   .dbline 103
+ 00DC           ;    si5335SetRxRefClk2(ENABLE);
+ 00DC 01E0              ldi R16,1
+ 00DE D4DF              xcall _si5335SetRxRefClk2
+ 00E0                   .dbline 104
+ 00E0           ;    si5335SetRxRefClk1(ENABLE);
+ 00E0 01E0              ldi R16,1
+ 00E2 E5DF              xcall _si5335SetRxRefClk1
+ 00E4                   .dbline 105
+ 00E4           ;    si5335Reset();
+ 00E4 8DDF              xcall _si5335Reset
+ 00E6                   .dbline -2
+ 00E6           L14:
+ 00E6                   .dbline 0 ; func end
+ 00E6 0895              ret
+ 00E8                   .dbend
+ 00E8           ; }
+ 00E8           ; 
+ 00E8           ; 

@@ -1,0 +1,1056 @@
+Analysis & Synthesis report for sd403iss1
+Thu Nov 25 15:57:16 2004
+Version 4.1 Build 208 09/10/2004 Service Pack 2 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Multiplexer Restructuring Statistics (Restructuring Performed)
+  5. WYSIWYG Cells
+  6. General Register Statistics
+  7. Hierarchy
+  8. State Machine - SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+  9. State Machine - SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+ 10. State Machine - SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+ 11. State Machine - SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+ 12. Analysis & Synthesis Resource Utilization by Entity
+ 13. Analysis & Synthesis Equations
+ 14. Analysis & Synthesis Source Files Read
+ 15. Analysis & Synthesis Resource Usage Summary
+ 16. Analysis & Synthesis RAM Summary
+ 17. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2004 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++----------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                               ;
++-----------------------------+----------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Thu Nov 25 15:57:16 2004        ;
+; Quartus II Version          ; 4.1 Build 208 09/10/2004 SP 2 SJ Web Edition ;
+; Revision Name               ; sd403iss1                                    ;
+; Top-level Entity Name       ; SD403iss1                                    ;
+; Family                      ; Cyclone                                      ;
+; Total logic elements        ; 1,339                                        ;
+; Total pins                  ; 45                                           ;
+; Total memory bits           ; 10,240                                       ;
+; Total PLLs                  ; 0                                            ;
++-----------------------------+----------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                     ;
++--------------------------------------------------------------------+--------------+---------------+
+; Option                                                             ; Setting      ; Default Value ;
++--------------------------------------------------------------------+--------------+---------------+
+; Device                                                             ; EP1C6T144C7  ;               ;
+; Disk space/compilation speed tradeoff                              ; Smart        ; Normal        ;
+; Preserve fewer node names                                          ; Off          ; On            ;
+; VHDL Show LMF Mapping Messages                                     ; Off          ;               ;
+; Family name                                                        ; Cyclone      ; Stratix       ;
+; Optimization Technique -- Cyclone                                  ; Area         ; Balanced      ;
+; Restructure Multiplexers                                           ; Auto         ; Auto          ;
+; Create Debugging Nodes for IP Cores                                ; off          ; off           ;
+; Disable OpenCore Plus hardware evaluation                          ; Off          ; Off           ;
+; Verilog Version                                                    ; Verilog_2001 ; Verilog_2001  ;
+; VHDL Version                                                       ; VHDL93       ; VHDL93        ;
+; Top-level entity name                                              ; SD403iss1    ; sd403iss1     ;
+; State Machine Processing                                           ; Auto         ; Auto          ;
+; NOT Gate Push-Back                                                 ; On           ; On            ;
+; Power-Up Don't Care                                                ; On           ; On            ;
+; Remove Redundant Logic Cells                                       ; Off          ; Off           ;
+; Remove Duplicate Registers                                         ; On           ; On            ;
+; Ignore CARRY Buffers                                               ; Off          ; Off           ;
+; Ignore CASCADE Buffers                                             ; Off          ; Off           ;
+; Ignore GLOBAL Buffers                                              ; Off          ; Off           ;
+; Ignore ROW GLOBAL Buffers                                          ; Off          ; Off           ;
+; Ignore LCELL Buffers                                               ; Off          ; Off           ;
+; Ignore SOFT Buffers                                                ; On           ; On            ;
+; Limit AHDL Integers to 32 Bits                                     ; Off          ; Off           ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70           ; 70            ;
+; Auto Carry Chains                                                  ; On           ; On            ;
+; Auto Open-Drain Pins                                               ; On           ; On            ;
+; Remove Duplicate Logic                                             ; On           ; On            ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off          ; Off           ;
+; Perform gate-level register retiming                               ; Off          ; Off           ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On           ; On            ;
+; Auto ROM Replacement                                               ; On           ; On            ;
+; Auto RAM Replacement                                               ; On           ; On            ;
+; Auto Shift Register Replacement                                    ; On           ; On            ;
+; Auto Clock Enable Replacement                                      ; On           ; On            ;
+; Allows Synchronous Control Signal Usage in Normal Mode Logic Cells ; On           ; On            ;
+; Auto Resource Sharing                                              ; Off          ; Off           ;
+; Allow Any RAM Size For Recognition                                 ; Off          ; Off           ;
+; Allow Any ROM Size For Recognition                                 ; Off          ; Off           ;
+; Allow Any Shift Register Size For Recognition                      ; Off          ; Off           ;
++--------------------------------------------------------------------+--------------+---------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                    ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+; 2:1                ; 5 bits    ; 5 LEs         ; 5 LEs                ; 0 LEs                  ; Yes        ; |SD403iss1|start_pulse:inst27|start                                                                                                           ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer|dffs[23] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer|dffs[23] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer|dffs[23] ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer|dffs[27] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount1[9]                                                                                                 ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount2[9]                                                                                                 ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount3[8]                                                                                                 ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount4[8]                                                                                                 ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 0 LEs                ; 4 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|horizontal                                                                                                    ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount1[1]                                                                                                 ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount2[1]                                                                                                 ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount3[1]                                                                                                 ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|datacount4[1]                                                                                                 ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |SD403iss1|group_detector:inst4|audio_data[21]                                                                                                ;
+; 7:1                ; 9 bits    ; 36 LEs        ; 0 LEs                ; 36 LEs                 ; Yes        ; |SD403iss1|group_detector:inst4|audio_data[10]                                                                                                ;
+; 11:1               ; 5 bits    ; 35 LEs        ; 0 LEs                ; 35 LEs                 ; Yes        ; |SD403iss1|group_detector:inst4|audio_data[4]                                                                                                 ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; No         ; |SD403iss1|group_detector:inst4|audio_data~46                                                                                                 ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; No         ; |SD403iss1|group_detector:inst4|audio_data~118                                                                                                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; No         ; |SD403iss1|group_detector:inst4|audio_data~186                                                                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------+
+; WYSIWYG Cells                                                  ;
++--------------------------------------------------------+-------+
+; Statistic                                              ; Value ;
++--------------------------------------------------------+-------+
+; Number of WYSIWYG cells                                ; 295   ;
+; Number of synthesis-generated cells                    ; 1044  ;
+; Number of WYSIWYG LUTs                                 ; 295   ;
+; Number of synthesis-generated LUTs                     ; 378   ;
+; Number of WYSIWYG registers                            ; 250   ;
+; Number of synthesis-generated registers                ; 784   ;
+; Number of cells with combinational logic only          ; 305   ;
+; Number of cells with registers only                    ; 666   ;
+; Number of cells with combinational logic and registers ; 368   ;
++--------------------------------------------------------+-------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Number of registers using Synchronous Clear  ; 4     ;
+; Number of registers using Synchronous Load   ; 84    ;
+; Number of registers using Asynchronous Clear ; 744   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 508   ;
+; Number of registers using Output Enable      ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------+
+; Hierarchy ;
++-----------+
+SD403iss1
+ |-- I2S_Generator:inst
+      |-- lpm_counter:counter_rtl_1
+           |-- alt_counter_stratix:wysi_counter
+ |-- group_detector:inst4
+ |-- latch7:inst5
+ |-- latch7:inst7
+ |-- latch7:inst8
+ |-- SD403_FIFO:inst10
+      |-- dcfifo:dcfifo_component
+           |-- dcfifo_uau:auto_generated
+                |-- a_gray2bin_o4b:a_gray2bin3
+                |-- a_gray2bin_o4b:a_gray2bin11
+                |-- a_graycounter_h06:a_graycounter2
+                |-- a_graycounter_h06:a_graycounter8
+                |-- a_graycounter_h06:a_graycounter9
+                |-- add_sub_eub:add_sub5
+                |-- add_sub_eub:add_sub12
+                |-- alt_synch_pipe_1a3:alt_synch_pipe17
+                     |-- dffpipe_1a3:dffpipe31
+                |-- alt_synch_pipe_1a3:alt_synch_pipe24
+                     |-- dffpipe_1a3:dffpipe31
+                |-- altsyncram_93v:altsyncram1
+                |-- cntr_tu7:cntr4
+                |-- cntr_tu7:cntr10
+                |-- scfifo:scfifo14
+                     |-- a_fffifo:subfifo
+                          |-- lpm_mux:col_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:data_node
+                          |-- lpm_ff:data_node[0]
+                          |-- lpm_ff:data_node[0][0]
+                          |-- lpm_ff:data_node[0][1]
+                          |-- a_fefifo:fifo_state
+                               |-- lpm_compare:is_almost_empty_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                               |-- lpm_compare:is_almost_full_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                          |-- lpm_ff:last_data_node
+                          |-- lpm_ff:last_data_node[0]
+                          |-- lpm_ff:last_data_node[1]
+                          |-- lpm_mux:last_row_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:output_buffer
+                          |-- lpm_counter:rd_ptr
+                               |-- alt_counter_stratix:wysi_counter
+                          |-- lpm_mux:row_data_out_mux
+                          |-- lpm_mux:row_data_out_mux[0]
+                               |-- mux_lgc:auto_generated
+ |-- shifter_out_48bit:inst12
+      |-- lpm_counter:shift_count_rtl_5
+           |-- alt_counter_stratix:wysi_counter
+ |-- SD403_FIFO:inst19
+      |-- dcfifo:dcfifo_component
+           |-- dcfifo_uau:auto_generated
+                |-- a_gray2bin_o4b:a_gray2bin3
+                |-- a_gray2bin_o4b:a_gray2bin11
+                |-- a_graycounter_h06:a_graycounter2
+                |-- a_graycounter_h06:a_graycounter8
+                |-- a_graycounter_h06:a_graycounter9
+                |-- add_sub_eub:add_sub5
+                |-- add_sub_eub:add_sub12
+                |-- alt_synch_pipe_1a3:alt_synch_pipe17
+                     |-- dffpipe_1a3:dffpipe31
+                |-- alt_synch_pipe_1a3:alt_synch_pipe24
+                     |-- dffpipe_1a3:dffpipe31
+                |-- altsyncram_93v:altsyncram1
+                |-- cntr_tu7:cntr4
+                |-- cntr_tu7:cntr10
+                |-- scfifo:scfifo14
+                     |-- a_fffifo:subfifo
+                          |-- lpm_mux:col_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:data_node
+                          |-- lpm_ff:data_node[0]
+                          |-- lpm_ff:data_node[0][0]
+                          |-- lpm_ff:data_node[0][1]
+                          |-- a_fefifo:fifo_state
+                               |-- lpm_compare:is_almost_empty_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                               |-- lpm_compare:is_almost_full_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                          |-- lpm_ff:last_data_node
+                          |-- lpm_ff:last_data_node[0]
+                          |-- lpm_ff:last_data_node[1]
+                          |-- lpm_mux:last_row_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:output_buffer
+                          |-- lpm_counter:rd_ptr
+                               |-- alt_counter_stratix:wysi_counter
+                          |-- lpm_mux:row_data_out_mux
+                          |-- lpm_mux:row_data_out_mux[0]
+                               |-- mux_lgc:auto_generated
+ |-- I2S_shifter:inst20
+      |-- lpm_counter:shift_count_rtl_3
+           |-- alt_counter_stratix:wysi_counter
+ |-- SD403_FIFO:inst21
+      |-- dcfifo:dcfifo_component
+           |-- dcfifo_uau:auto_generated
+                |-- a_gray2bin_o4b:a_gray2bin3
+                |-- a_gray2bin_o4b:a_gray2bin11
+                |-- a_graycounter_h06:a_graycounter2
+                |-- a_graycounter_h06:a_graycounter8
+                |-- a_graycounter_h06:a_graycounter9
+                |-- add_sub_eub:add_sub5
+                |-- add_sub_eub:add_sub12
+                |-- alt_synch_pipe_1a3:alt_synch_pipe17
+                     |-- dffpipe_1a3:dffpipe31
+                |-- alt_synch_pipe_1a3:alt_synch_pipe24
+                     |-- dffpipe_1a3:dffpipe31
+                |-- altsyncram_93v:altsyncram1
+                |-- cntr_tu7:cntr4
+                |-- cntr_tu7:cntr10
+                |-- scfifo:scfifo14
+                     |-- a_fffifo:subfifo
+                          |-- lpm_mux:col_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:data_node
+                          |-- lpm_ff:data_node[0]
+                          |-- lpm_ff:data_node[0][0]
+                          |-- lpm_ff:data_node[0][1]
+                          |-- a_fefifo:fifo_state
+                               |-- lpm_compare:is_almost_empty_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                               |-- lpm_compare:is_almost_full_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                          |-- lpm_ff:last_data_node
+                          |-- lpm_ff:last_data_node[0]
+                          |-- lpm_ff:last_data_node[1]
+                          |-- lpm_mux:last_row_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:output_buffer
+                          |-- lpm_counter:rd_ptr
+                               |-- alt_counter_stratix:wysi_counter
+                          |-- lpm_mux:row_data_out_mux
+                          |-- lpm_mux:row_data_out_mux[0]
+                               |-- mux_lgc:auto_generated
+ |-- latch7:inst22
+ |-- reset:inst25
+ |-- start_pulse:inst27
+      |-- lpm_counter:start_counter_rtl_0
+           |-- alt_counter_stratix:wysi_counter
+ |-- shift_in:inst29
+      |-- lpm_counter:counter_rtl_2
+           |-- alt_counter_stratix:wysi_counter
+ |-- I2S_shifter:inst37
+      |-- lpm_counter:shift_count_rtl_4
+           |-- alt_counter_stratix:wysi_counter
+ |-- SD403_FIFO:inst38
+      |-- dcfifo:dcfifo_component
+           |-- dcfifo_uau:auto_generated
+                |-- a_gray2bin_o4b:a_gray2bin3
+                |-- a_gray2bin_o4b:a_gray2bin11
+                |-- a_graycounter_h06:a_graycounter2
+                |-- a_graycounter_h06:a_graycounter8
+                |-- a_graycounter_h06:a_graycounter9
+                |-- add_sub_eub:add_sub5
+                |-- add_sub_eub:add_sub12
+                |-- alt_synch_pipe_1a3:alt_synch_pipe17
+                     |-- dffpipe_1a3:dffpipe31
+                |-- alt_synch_pipe_1a3:alt_synch_pipe24
+                     |-- dffpipe_1a3:dffpipe31
+                |-- altsyncram_93v:altsyncram1
+                |-- cntr_tu7:cntr4
+                |-- cntr_tu7:cntr10
+                |-- scfifo:scfifo14
+                     |-- a_fffifo:subfifo
+                          |-- lpm_mux:col_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:data_node
+                          |-- lpm_ff:data_node[0]
+                          |-- lpm_ff:data_node[0][0]
+                          |-- lpm_ff:data_node[0][1]
+                          |-- a_fefifo:fifo_state
+                               |-- lpm_compare:is_almost_empty_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                               |-- lpm_compare:is_almost_full_compare
+                                    |-- altshift:aeb_ext_lat_ffs
+                                    |-- altshift:agb_ext_lat_ffs
+                                    |-- comptree:comparator
+                                         |-- cmpchain:cmp_end
+                          |-- lpm_ff:last_data_node
+                          |-- lpm_ff:last_data_node[0]
+                          |-- lpm_ff:last_data_node[1]
+                          |-- lpm_mux:last_row_data_out_mux
+                               |-- mux_lgc:auto_generated
+                          |-- lpm_ff:output_buffer
+                          |-- lpm_counter:rd_ptr
+                               |-- alt_counter_stratix:wysi_counter
+                          |-- lpm_mux:row_data_out_mux
+                          |-- lpm_mux:row_data_out_mux[0]
+                               |-- mux_lgc:auto_generated
+ |-- group_selector:inst45
+ |-- CHACT_FLAGS:inst50
+ |-- swap_ctl:inst51
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; Name         ; sm_emptyfull~30 ; b_full ; b_non_empty                                                                                                 ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; state_empty  ; 0               ; 0      ; 0                                                                                                           ;
+; state_middle ; 1               ; 0      ; 1                                                                                                           ;
+; state_full   ; 0               ; 1      ; 1                                                                                                           ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; Name         ; sm_emptyfull~30 ; b_full ; b_non_empty                                                                                                 ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; state_empty  ; 0               ; 0      ; 0                                                                                                           ;
+; state_middle ; 1               ; 0      ; 1                                                                                                           ;
+; state_full   ; 0               ; 1      ; 1                                                                                                           ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; Name         ; sm_emptyfull~30 ; b_full ; b_non_empty                                                                                                 ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; state_empty  ; 0               ; 0      ; 0                                                                                                           ;
+; state_middle ; 1               ; 0      ; 1                                                                                                           ;
+; state_full   ; 0               ; 1      ; 1                                                                                                           ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; Name         ; sm_emptyfull~30 ; b_full ; b_non_empty                                                                                                 ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+; state_empty  ; 0               ; 0      ; 0                                                                                                           ;
+; state_middle ; 1               ; 0      ; 1                                                                                                           ;
+; state_full   ; 0               ; 1      ; 1                                                                                                           ;
++--------------+-----------------+--------+-------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                    ;
++---------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Compilation Hierarchy Node                              ; Logic Cells ; LC Registers ; Memory Bits ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Carry Chain LCs ; Full Hierarchy Name                                                                                                                                                 ;
++---------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; |SD403iss1                                              ; 1339 (4)    ; 1034         ; 10240       ; 45   ; 0            ; 305 (0)      ; 666 (1)           ; 368 (3)          ; 230 (0)         ; |SD403iss1                                                                                                                                                          ;
+;    |CHACT_FLAGS:inst50|                                 ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 4 (4)             ; 4 (4)            ; 0 (0)           ; |SD403iss1|CHACT_FLAGS:inst50                                                                                                                                       ;
+;    |I2S_Generator:inst|                                 ; 10 (2)      ; 10           ; 0           ; 0    ; 0            ; 0 (0)        ; 2 (2)             ; 8 (0)            ; 8 (0)           ; |SD403iss1|I2S_Generator:inst                                                                                                                                       ;
+;       |lpm_counter:counter_rtl_1|                       ; 8 (0)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (0)            ; 8 (0)           ; |SD403iss1|I2S_Generator:inst|lpm_counter:counter_rtl_1                                                                                                             ;
+;          |alt_counter_stratix:wysi_counter|             ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|I2S_Generator:inst|lpm_counter:counter_rtl_1|alt_counter_stratix:wysi_counter                                                                            ;
+;    |I2S_shifter:inst20|                                 ; 74 (68)     ; 47           ; 0           ; 0    ; 0            ; 27 (27)      ; 40 (40)           ; 7 (1)            ; 6 (0)           ; |SD403iss1|I2S_shifter:inst20                                                                                                                                       ;
+;       |lpm_counter:shift_count_rtl_3|                   ; 6 (0)       ; 6            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 6 (0)            ; 6 (0)           ; |SD403iss1|I2S_shifter:inst20|lpm_counter:shift_count_rtl_3                                                                                                         ;
+;          |alt_counter_stratix:wysi_counter|             ; 6 (6)       ; 6            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 6 (6)            ; 6 (6)           ; |SD403iss1|I2S_shifter:inst20|lpm_counter:shift_count_rtl_3|alt_counter_stratix:wysi_counter                                                                        ;
+;    |I2S_shifter:inst37|                                 ; 74 (68)     ; 47           ; 0           ; 0    ; 0            ; 27 (27)      ; 40 (40)           ; 7 (1)            ; 6 (0)           ; |SD403iss1|I2S_shifter:inst37                                                                                                                                       ;
+;       |lpm_counter:shift_count_rtl_4|                   ; 6 (0)       ; 6            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 6 (0)            ; 6 (0)           ; |SD403iss1|I2S_shifter:inst37|lpm_counter:shift_count_rtl_4                                                                                                         ;
+;          |alt_counter_stratix:wysi_counter|             ; 6 (6)       ; 6            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 6 (6)            ; 6 (6)           ; |SD403iss1|I2S_shifter:inst37|lpm_counter:shift_count_rtl_4|alt_counter_stratix:wysi_counter                                                                        ;
+;    |SD403_FIFO:inst10|                                  ; 205 (0)     ; 182          ; 2560        ; 0    ; 0            ; 23 (0)       ; 112 (0)           ; 70 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst10                                                                                                                                        ;
+;       |dcfifo:dcfifo_component|                         ; 205 (0)     ; 182          ; 2560        ; 0    ; 0            ; 23 (0)       ; 112 (0)           ; 70 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component                                                                                                                ;
+;          |dcfifo_uau:auto_generated|                    ; 205 (33)    ; 182          ; 2560        ; 0    ; 0            ; 23 (9)       ; 112 (10)          ; 70 (14)          ; 39 (5)          ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated                                                                                      ;
+;             |a_gray2bin_o4b:a_gray2bin3|                ; 1 (1)       ; 0            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_gray2bin_o4b:a_gray2bin3                                                           ;
+;             |a_graycounter_h06:a_graycounter2|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter2                                                     ;
+;             |a_graycounter_h06:a_graycounter8|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter8                                                     ;
+;             |a_graycounter_h06:a_graycounter9|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter9                                                     ;
+;             |add_sub_eub:add_sub5|                      ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|add_sub_eub:add_sub5                                                                 ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe17|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17|dffpipe_1a3:dffpipe31                            ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe24|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24|dffpipe_1a3:dffpipe31                            ;
+;             |altsyncram_93v:altsyncram1|                ; 0 (0)       ; 0            ; 2560        ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1                                                           ;
+;             |cntr_tu7:cntr4|                            ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 7 (7)            ; 7 (7)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|cntr_tu7:cntr4                                                                       ;
+;             |scfifo:scfifo14|                           ; 92 (0)      ; 85           ; 0           ; 0    ; 0            ; 7 (0)        ; 60 (0)            ; 25 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14                                                                      ;
+;                |a_fffifo:subfifo|                       ; 92 (3)      ; 85           ; 0           ; 0    ; 0            ; 7 (3)        ; 60 (0)            ; 25 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo                                                     ;
+;                   |a_fefifo:fifo_state|                 ; 7 (7)       ; 3            ; 0           ; 0    ; 0            ; 4 (4)        ; 0 (0)             ; 3 (3)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state                                 ;
+;                   |lpm_counter:rd_ptr|                  ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr                                  ;
+;                      |alt_counter_stratix:wysi_counter| ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr|alt_counter_stratix:wysi_counter ;
+;                   |lpm_ff:data_node[0][0]|              ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]                              ;
+;                   |lpm_ff:last_data_node[0]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[0]                            ;
+;                   |lpm_ff:last_data_node[1]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[1]                            ;
+;                   |lpm_ff:output_buffer|                ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 20 (20)          ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer                                ;
+;    |SD403_FIFO:inst19|                                  ; 197 (0)     ; 181          ; 2560        ; 0    ; 0            ; 16 (0)       ; 113 (0)           ; 68 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst19                                                                                                                                        ;
+;       |dcfifo:dcfifo_component|                         ; 197 (0)     ; 181          ; 2560        ; 0    ; 0            ; 16 (0)       ; 113 (0)           ; 68 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component                                                                                                                ;
+;          |dcfifo_uau:auto_generated|                    ; 197 (31)    ; 181          ; 2560        ; 0    ; 0            ; 16 (7)       ; 113 (11)          ; 68 (13)          ; 39 (5)          ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated                                                                                      ;
+;             |a_gray2bin_o4b:a_gray2bin3|                ; 1 (1)       ; 0            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_gray2bin_o4b:a_gray2bin3                                                           ;
+;             |a_graycounter_h06:a_graycounter2|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter2                                                     ;
+;             |a_graycounter_h06:a_graycounter8|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter8                                                     ;
+;             |a_graycounter_h06:a_graycounter9|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter9                                                     ;
+;             |add_sub_eub:add_sub5|                      ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|add_sub_eub:add_sub5                                                                 ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe17|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17|dffpipe_1a3:dffpipe31                            ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe24|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24|dffpipe_1a3:dffpipe31                            ;
+;             |altsyncram_93v:altsyncram1|                ; 0 (0)       ; 0            ; 2560        ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1                                                           ;
+;             |cntr_tu7:cntr4|                            ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 7 (7)            ; 7 (7)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|cntr_tu7:cntr4                                                                       ;
+;             |scfifo:scfifo14|                           ; 86 (0)      ; 84           ; 0           ; 0    ; 0            ; 2 (0)        ; 60 (0)            ; 24 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14                                                                      ;
+;                |a_fffifo:subfifo|                       ; 86 (1)      ; 84           ; 0           ; 0    ; 0            ; 2 (1)        ; 60 (0)            ; 24 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo                                                     ;
+;                   |a_fefifo:fifo_state|                 ; 3 (3)       ; 2            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 2 (2)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state                                 ;
+;                   |lpm_counter:rd_ptr|                  ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr                                  ;
+;                      |alt_counter_stratix:wysi_counter| ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr|alt_counter_stratix:wysi_counter ;
+;                   |lpm_ff:data_node[0][0]|              ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]                              ;
+;                   |lpm_ff:last_data_node[0]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[0]                            ;
+;                   |lpm_ff:last_data_node[1]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[1]                            ;
+;                   |lpm_ff:output_buffer|                ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 20 (20)          ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer                                ;
+;    |SD403_FIFO:inst21|                                  ; 205 (0)     ; 182          ; 2560        ; 0    ; 0            ; 23 (0)       ; 112 (0)           ; 70 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst21                                                                                                                                        ;
+;       |dcfifo:dcfifo_component|                         ; 205 (0)     ; 182          ; 2560        ; 0    ; 0            ; 23 (0)       ; 112 (0)           ; 70 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component                                                                                                                ;
+;          |dcfifo_uau:auto_generated|                    ; 205 (33)    ; 182          ; 2560        ; 0    ; 0            ; 23 (9)       ; 112 (10)          ; 70 (14)          ; 39 (5)          ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated                                                                                      ;
+;             |a_gray2bin_o4b:a_gray2bin3|                ; 1 (1)       ; 0            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_gray2bin_o4b:a_gray2bin3                                                           ;
+;             |a_graycounter_h06:a_graycounter2|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter2                                                     ;
+;             |a_graycounter_h06:a_graycounter8|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter8                                                     ;
+;             |a_graycounter_h06:a_graycounter9|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter9                                                     ;
+;             |add_sub_eub:add_sub5|                      ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|add_sub_eub:add_sub5                                                                 ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe17|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17|dffpipe_1a3:dffpipe31                            ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe24|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24|dffpipe_1a3:dffpipe31                            ;
+;             |altsyncram_93v:altsyncram1|                ; 0 (0)       ; 0            ; 2560        ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1                                                           ;
+;             |cntr_tu7:cntr4|                            ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 7 (7)            ; 7 (7)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|cntr_tu7:cntr4                                                                       ;
+;             |scfifo:scfifo14|                           ; 92 (0)      ; 85           ; 0           ; 0    ; 0            ; 7 (0)        ; 60 (0)            ; 25 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14                                                                      ;
+;                |a_fffifo:subfifo|                       ; 92 (3)      ; 85           ; 0           ; 0    ; 0            ; 7 (3)        ; 60 (0)            ; 25 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo                                                     ;
+;                   |a_fefifo:fifo_state|                 ; 7 (7)       ; 3            ; 0           ; 0    ; 0            ; 4 (4)        ; 0 (0)             ; 3 (3)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state                                 ;
+;                   |lpm_counter:rd_ptr|                  ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr                                  ;
+;                      |alt_counter_stratix:wysi_counter| ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr|alt_counter_stratix:wysi_counter ;
+;                   |lpm_ff:data_node[0][0]|              ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]                              ;
+;                   |lpm_ff:last_data_node[0]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[0]                            ;
+;                   |lpm_ff:last_data_node[1]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[1]                            ;
+;                   |lpm_ff:output_buffer|                ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 20 (20)          ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer                                ;
+;    |SD403_FIFO:inst38|                                  ; 197 (0)     ; 181          ; 2560        ; 0    ; 0            ; 16 (0)       ; 113 (0)           ; 68 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst38                                                                                                                                        ;
+;       |dcfifo:dcfifo_component|                         ; 197 (0)     ; 181          ; 2560        ; 0    ; 0            ; 16 (0)       ; 113 (0)           ; 68 (0)           ; 39 (0)          ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component                                                                                                                ;
+;          |dcfifo_uau:auto_generated|                    ; 197 (31)    ; 181          ; 2560        ; 0    ; 0            ; 16 (7)       ; 113 (11)          ; 68 (13)          ; 39 (5)          ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated                                                                                      ;
+;             |a_gray2bin_o4b:a_gray2bin3|                ; 1 (1)       ; 0            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_gray2bin_o4b:a_gray2bin3                                                           ;
+;             |a_graycounter_h06:a_graycounter2|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter2                                                     ;
+;             |a_graycounter_h06:a_graycounter8|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter8                                                     ;
+;             |a_graycounter_h06:a_graycounter9|          ; 8 (8)       ; 8            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 8 (8)            ; 8 (8)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|a_graycounter_h06:a_graycounter9                                                     ;
+;             |add_sub_eub:add_sub5|                      ; 6 (6)       ; 0            ; 0           ; 0    ; 0            ; 6 (6)        ; 0 (0)             ; 0 (0)            ; 1 (1)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|add_sub_eub:add_sub5                                                                 ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe17|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe17|dffpipe_1a3:dffpipe31                            ;
+;             |alt_synch_pipe_1a3:alt_synch_pipe24|       ; 21 (0)      ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (0)            ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24                                                  ;
+;                |dffpipe_1a3:dffpipe31|                  ; 21 (21)     ; 21           ; 0           ; 0    ; 0            ; 0 (0)        ; 21 (21)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|alt_synch_pipe_1a3:alt_synch_pipe24|dffpipe_1a3:dffpipe31                            ;
+;             |altsyncram_93v:altsyncram1|                ; 0 (0)       ; 0            ; 2560        ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1                                                           ;
+;             |cntr_tu7:cntr4|                            ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 7 (7)            ; 7 (7)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|cntr_tu7:cntr4                                                                       ;
+;             |scfifo:scfifo14|                           ; 86 (0)      ; 84           ; 0           ; 0    ; 0            ; 2 (0)        ; 60 (0)            ; 24 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14                                                                      ;
+;                |a_fffifo:subfifo|                       ; 86 (1)      ; 84           ; 0           ; 0    ; 0            ; 2 (1)        ; 60 (0)            ; 24 (0)           ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo                                                     ;
+;                   |a_fefifo:fifo_state|                 ; 3 (3)       ; 2            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 2 (2)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state                                 ;
+;                   |lpm_counter:rd_ptr|                  ; 2 (0)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (0)            ; 2 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr                                  ;
+;                      |alt_counter_stratix:wysi_counter| ; 2 (2)       ; 2            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 2 (2)            ; 2 (2)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_counter:rd_ptr|alt_counter_stratix:wysi_counter ;
+;                   |lpm_ff:data_node[0][0]|              ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]                              ;
+;                   |lpm_ff:last_data_node[0]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[0]                            ;
+;                   |lpm_ff:last_data_node[1]|            ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 20 (20)           ; 0 (0)            ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:last_data_node[1]                            ;
+;                   |lpm_ff:output_buffer|                ; 20 (20)     ; 20           ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 20 (20)          ; 0 (0)           ; |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:output_buffer                                ;
+;    |group_detector:inst4|                               ; 268 (268)   ; 141          ; 0           ; 0    ; 0            ; 127 (127)    ; 94 (94)           ; 47 (47)          ; 40 (40)         ; |SD403iss1|group_detector:inst4                                                                                                                                     ;
+;    |group_selector:inst45|                              ; 8 (8)       ; 2            ; 0           ; 0    ; 0            ; 6 (6)        ; 2 (2)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|group_selector:inst45                                                                                                                                    ;
+;    |latch7:inst22|                                      ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 7 (7)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|latch7:inst22                                                                                                                                            ;
+;    |latch7:inst5|                                       ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 7 (7)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|latch7:inst5                                                                                                                                             ;
+;    |latch7:inst7|                                       ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 7 (7)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|latch7:inst7                                                                                                                                             ;
+;    |latch7:inst8|                                       ; 7 (7)       ; 7            ; 0           ; 0    ; 0            ; 0 (0)        ; 7 (7)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|latch7:inst8                                                                                                                                             ;
+;    |reset:inst25|                                       ; 2 (2)       ; 0            ; 0           ; 0    ; 0            ; 2 (2)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|reset:inst25                                                                                                                                             ;
+;    |shift_in:inst29|                                    ; 21 (17)     ; 9            ; 0           ; 0    ; 0            ; 12 (12)      ; 5 (5)             ; 4 (0)            ; 4 (0)           ; |SD403iss1|shift_in:inst29                                                                                                                                          ;
+;       |lpm_counter:counter_rtl_2|                       ; 4 (0)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (0)            ; 4 (0)           ; |SD403iss1|shift_in:inst29|lpm_counter:counter_rtl_2                                                                                                                ;
+;          |alt_counter_stratix:wysi_counter|             ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |SD403iss1|shift_in:inst29|lpm_counter:counter_rtl_2|alt_counter_stratix:wysi_counter                                                                               ;
+;    |shifter_out_48bit:inst12|                           ; 29 (23)     ; 7            ; 0           ; 0    ; 0            ; 22 (22)      ; 0 (0)             ; 7 (1)            ; 6 (0)           ; |SD403iss1|shifter_out_48bit:inst12                                                                                                                                 ;
+;       |lpm_counter:shift_count_rtl_5|                   ; 6 (0)       ; 6            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 6 (0)            ; 6 (0)           ; |SD403iss1|shifter_out_48bit:inst12|lpm_counter:shift_count_rtl_5                                                                                                   ;
+;          |alt_counter_stratix:wysi_counter|             ; 6 (6)       ; 6            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 6 (6)            ; 6 (6)           ; |SD403iss1|shifter_out_48bit:inst12|lpm_counter:shift_count_rtl_5|alt_counter_stratix:wysi_counter                                                                  ;
+;    |start_pulse:inst27|                                 ; 6 (2)       ; 5            ; 0           ; 0    ; 0            ; 1 (1)        ; 0 (0)             ; 5 (1)            ; 4 (0)           ; |SD403iss1|start_pulse:inst27                                                                                                                                       ;
+;       |lpm_counter:start_counter_rtl_0|                 ; 4 (0)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (0)            ; 4 (0)           ; |SD403iss1|start_pulse:inst27|lpm_counter:start_counter_rtl_0                                                                                                       ;
+;          |alt_counter_stratix:wysi_counter|             ; 4 (4)       ; 4            ; 0           ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 4 (4)            ; 4 (4)           ; |SD403iss1|start_pulse:inst27|lpm_counter:start_counter_rtl_0|alt_counter_stratix:wysi_counter                                                                      ;
+;    |swap_ctl:inst51|                                    ; 3 (3)       ; 0            ; 0           ; 0    ; 0            ; 3 (3)        ; 0 (0)             ; 0 (0)            ; 0 (0)           ; |SD403iss1|swap_ctl:inst51                                                                                                                                          ;
++---------------------------------------------------------+-------------+--------------+-------------+------+--------------+--------------+-------------------+------------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/sd403iss1.map.eqn.
+
+
++--------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                           ;
++--------------------------------------------------------------------------------+-----------------+
+; File Name                                                                      ; Used in Netlist ;
++--------------------------------------------------------------------------------+-----------------+
+; start_pulse.vhd                                                                ; yes             ;
+; I2S_shifter.vhd                                                                ; yes             ;
+; SD403iss1.bdf                                                                  ; yes             ;
+; group_detector.vhd                                                             ; yes             ;
+; I2S_generator.vhd                                                              ; yes             ;
+; group selector.vhd                                                             ; yes             ;
+; shifter_out_48bit.vhd                                                          ; yes             ;
+; CHACT_FLAGS.bdf                                                                ; yes             ;
+; lactch7v.vhd                                                                   ; yes             ;
+; swap_ctl.vhd                                                                   ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/shift_in.vhd              ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/SD403_FIFO.vhd            ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/dcfifo.tdf                      ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_counter.inc                 ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/aglobal41.inc                   ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/dcfifo_uau.tdf         ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/a_gray2bin_o4b.tdf     ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/a_graycounter_h06.tdf  ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/altsyncram_93v.tdf     ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/alt_synch_pipe_1a3.tdf ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/dffpipe_1a3.tdf        ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/add_sub_eub.tdf        ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/cntr_tu7.tdf           ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/scfifo.tdf                      ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/a_regfifo.inc                   ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/a_fffifo.tdf                    ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_ff.tdf                      ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_constant.inc                ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_mux.tdf                     ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/db/mux_lgc.tdf            ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_counter.tdf                 ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/alt_counter_stratix.tdf         ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/stratix_lcell.inc               ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/a_fefifo.tdf                    ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/lpm_compare.tdf                 ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/comptree.inc                    ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/comptree.tdf                    ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/cmpchain.tdf                    ; yes             ;
+; c:/altera/quartus41sp2/libraries/megafunctions/altshift.tdf                    ; yes             ;
+; H:/SERIALBOXX/SD400/SD403/iss5pcb/Altera/v102/Altera/reset.vhd                 ; yes             ;
++--------------------------------------------------------------------------------+-----------------+
+
+
++---------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                   ;
++-----------------------------------+---------------------------+
+; Resource                          ; Usage                     ;
++-----------------------------------+---------------------------+
+; Logic cells                       ; 1,339                     ;
+; Total combinational functions     ; 673                       ;
+; Total 4-input functions           ; 225                       ;
+; Total 3-input functions           ; 158                       ;
+; Total 2-input functions           ; 141                       ;
+; Total 1-input functions           ; 142                       ;
+; Total 0-input functions           ; 7                         ;
+; Combinational cells for routing   ; 0                         ;
+; Total registers                   ; 1034                      ;
+; Total logic cells in carry chains ; 230                       ;
+; I/O pins                          ; 45                        ;
+; Total memory bits                 ; 10240                     ;
+; Maximum fan-out node              ; I2S_Generator:inst|FSYNCH ;
+; Maximum fan-out                   ; 656                       ;
+; Total fan-out                     ; 6556                      ;
+; Average fan-out                   ; 4.48                      ;
++-----------------------------------+---------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                              ;
++-----------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; Name                                                                                                      ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF  ;
++-----------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+; SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 128          ; 30           ; 128          ; 30           ; 3840 ; None ;
+; SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 128          ; 30           ; 128          ; 30           ; 3840 ; None ;
+; SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 128          ; 30           ; 128          ; 30           ; 3840 ; None ;
+; SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 128          ; 30           ; 128          ; 30           ; 3840 ; None ;
++-----------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 4.1 Build 208 09/10/2004 Service Pack 2 SJ Web Edition
+    Info: Processing started: Thu Nov 25 15:56:51 2004
+Info: Command: quartus_map --import_settings_files=on --export_settings_files=off SD403ISS1 -c sd403iss1
+Info: Found 2 design units, including 1 entities, in source file start_pulse.vhd
+    Info: Found design unit 1: start_pulse-a
+    Info: Found entity 1: start_pulse
+Info: Found 2 design units, including 1 entities, in source file I2S_shifter.vhd
+    Info: Found design unit 1: I2S_shifter-a
+    Info: Found entity 1: I2S_shifter
+Info: Found 1 design units, including 1 entities, in source file SD403iss1.bdf
+    Info: Found entity 1: SD403iss1
+Info: Found 2 design units, including 1 entities, in source file group_detector.vhd
+    Info: Found design unit 1: group_detector-a
+    Info: Found entity 1: group_detector
+Info: Found 2 design units, including 1 entities, in source file I2S_generator.vhd
+    Info: Found design unit 1: I2S_Generator-a
+    Info: Found entity 1: I2S_Generator
+Info: Found 2 design units, including 1 entities, in source file group selector.vhd
+    Info: Found design unit 1: group_selector-a
+    Info: Found entity 1: group_selector
+Info: Found 2 design units, including 1 entities, in source file quad_aes_generator.vhd
+    Info: Found design unit 1: quad_aes_Generator-a
+    Info: Found entity 1: quad_aes_Generator
+Info: Found 2 design units, including 1 entities, in source file latch8.vhd
+    Info: Found design unit 1: latch8-a
+    Info: Found entity 1: latch8
+Info: Found 2 design units, including 1 entities, in source file shifter_out_48bit.vhd
+    Info: Found design unit 1: shifter_out_48bit-a
+    Info: Found entity 1: shifter_out_48bit
+Info: Found 1 design units, including 1 entities, in source file CHACT_FLAGS.bdf
+    Info: Found entity 1: CHACT_FLAGS
+Info: Found 2 design units, including 1 entities, in source file lactch7v.vhd
+    Info: Found design unit 1: latch7-a
+    Info: Found entity 1: latch7
+Info: Found 2 design units, including 1 entities, in source file swap_ctl.vhd
+    Info: Found design unit 1: swap_ctl-a
+    Info: Found entity 1: swap_ctl
+Warning: Block or symbol GND of instance inst9 overlaps another block or symbol
+Warning: Block or symbol GND of instance inst31 overlaps another block or symbol
+Warning: Block or symbol group_detector of instance inst4 overlaps another block or symbol
+Warning: Primitive DFF of instance inst35 not used
+Warning: Primitive VCC of instance inst36 not used
+Warning: Primitive DFF of instance inst39 not used
+Warning: Primitive VCC of instance inst40 not used
+Warning: Primitive DFF of instance inst41 not used
+Warning: Primitive NOT of instance inst49 not used
+Info: Using design file shift_in.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: shift_in-a
+    Info: Found entity 1: shift_in
+Warning: VHDL Process Statement warning at shift_in.vhd(36): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(37): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(38): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(39): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(40): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(41): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(42): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(43): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(44): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(45): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(46): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(47): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(48): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(49): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(50): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(51): signal data is in statement, but is not in sensitivity list
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q0 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q0 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q1 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q1 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q2 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q2 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q3 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q3 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q4 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q4 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q5 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q5 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q6 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q6 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q7 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q7 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q8 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q8 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q9 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q9 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q10 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q10 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q11 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q11 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q12 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q12 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q13 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q13 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q14 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q14 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning: VHDL Process Statement warning at shift_in.vhd(32): signal or variable q15 may not be assigned a new value in every possible path through the Process Statement. Signal or variable q15 holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Info: Using design file SD403_FIFO.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: SD403_FIFO-SYN
+    Info: Found entity 1: SD403_FIFO
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/dcfifo.tdf
+    Info: Found entity 1: dcfifo
+Info: Found 1 design units, including 1 entities, in source file db/dcfifo_uau.tdf
+    Info: Found entity 1: dcfifo_uau
+Info: Found 1 design units, including 1 entities, in source file db/a_gray2bin_o4b.tdf
+    Info: Found entity 1: a_gray2bin_o4b
+Info: Found 1 design units, including 1 entities, in source file db/a_graycounter_h06.tdf
+    Info: Found entity 1: a_graycounter_h06
+Info: Found 1 design units, including 1 entities, in source file db/altsyncram_93v.tdf
+    Info: Found entity 1: altsyncram_93v
+Info: Found 1 design units, including 1 entities, in source file db/alt_synch_pipe_1a3.tdf
+    Info: Found entity 1: alt_synch_pipe_1a3
+Info: Found 1 design units, including 1 entities, in source file db/dffpipe_1a3.tdf
+    Info: Found entity 1: dffpipe_1a3
+Info: Found 1 design units, including 1 entities, in source file db/add_sub_eub.tdf
+    Info: Found entity 1: add_sub_eub
+Info: Found 1 design units, including 1 entities, in source file db/cntr_tu7.tdf
+    Info: Found entity 1: cntr_tu7
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/scfifo.tdf
+    Info: Found entity 1: scfifo
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/a_fffifo.tdf
+    Info: Found entity 1: a_fffifo
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/lpm_ff.tdf
+    Info: Found entity 1: lpm_ff
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/lpm_mux.tdf
+    Info: Found entity 1: lpm_mux
+Info: Found 1 design units, including 1 entities, in source file db/mux_lgc.tdf
+    Info: Found entity 1: mux_lgc
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/lpm_counter.tdf
+    Info: Found entity 1: lpm_counter
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/alt_counter_stratix.tdf
+    Info: Found entity 1: alt_counter_stratix
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/a_fefifo.tdf
+    Info: Found entity 1: a_fefifo
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/lpm_compare.tdf
+    Info: Found entity 1: lpm_compare
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/comptree.tdf
+    Info: Found entity 1: comptree
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/cmpchain.tdf
+    Info: Found entity 1: cmpchain
+Info: Found 1 design units, including 1 entities, in source file c:/altera/quartus41sp2/libraries/megafunctions/altshift.tdf
+    Info: Found entity 1: altshift
+Info: Using design file reset.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: reset-a
+    Info: Found entity 1: reset
+Warning: Block or symbol DFF of instance inst3 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst4 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst11 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst15 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst19 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst23 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst27 overlaps another block or symbol
+Warning: Block or symbol DFF of instance inst31 overlaps another block or symbol
+Warning: No clock transition on CHACT_FLAGS:inst50|inst19 register
+Warning: Reduced register CHACT_FLAGS:inst50|inst19 with stuck clock port to stuck value GND
+Warning: No clock transition on CHACT_FLAGS:inst50|inst23 register
+Warning: Reduced register CHACT_FLAGS:inst50|inst23 with stuck clock port to stuck value GND
+Warning: No clock transition on CHACT_FLAGS:inst50|inst27 register
+Warning: Reduced register CHACT_FLAGS:inst50|inst27 with stuck clock port to stuck value GND
+Warning: No clock transition on CHACT_FLAGS:inst50|inst31 register
+Warning: Reduced register CHACT_FLAGS:inst50|inst31 with stuck clock port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[42] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[41] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[40] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[39] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[31] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[10] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[9] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[8] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[7] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst37|shifter[63] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[42] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[41] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[40] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[39] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[31] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[10] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[9] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[8] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[7] with stuck data_in port to stuck value GND
+Warning: Reduced register I2S_shifter:inst20|shifter[63] with stuck data_in port to stuck value GND
+Warning: Reduced register CHACT_FLAGS:inst50|inst21 with stuck data_in port to stuck value GND
+Warning: Reduced register CHACT_FLAGS:inst50|inst25 with stuck data_in port to stuck value GND
+Warning: Reduced register CHACT_FLAGS:inst50|inst29 with stuck data_in port to stuck value GND
+Warning: Reduced register CHACT_FLAGS:inst50|inst33 with stuck data_in port to stuck value GND
+Warning: Synthesized away the following node(s):
+    Warning: Synthesized away the following RAM node(s):
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a5
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a6
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a7
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a8
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a9
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a19
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a20
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a21
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a22
+        Warning: Synthesized away node SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a29
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a5
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a6
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a7
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a8
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a9
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a19
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a20
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a21
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a22
+        Warning: Synthesized away node SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a29
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a5
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a6
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a7
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a8
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a9
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a19
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a20
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a21
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a22
+        Warning: Synthesized away node SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a29
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a5
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a6
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a7
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a8
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a9
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a19
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a20
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a21
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a22
+        Warning: Synthesized away node SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|altsyncram_93v:altsyncram1|ram_block30a29
+Info: Ignored 11 buffer(s)
+    Info: Ignored 11 SOFT buffer(s)
+Info: Duplicate registers merged to single register
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[6] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[6]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[5] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[5]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[4] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[4]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[3] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[3]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[2] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[2]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[1] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[1]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[0] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[0]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[28] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[28]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[27] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[27]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[26] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[26]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[25] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[25]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[24] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[24]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[23] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[23]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[18] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[18]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[17] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[17]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[16] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[16]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[15] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[15]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[14] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[14]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[13] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[13]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[12] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[12]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[11] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[11]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[10] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[10]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[4] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[4]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[3] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[3]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[2] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[2]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[1] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[1]
+    Info: Duplicate register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[0] merged to single register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[0]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[6] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[6]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[5] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[5]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[4] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[4]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[3] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[3]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[2] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[2]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[1] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[1]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[0] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[0]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[28] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[28]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[27] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[27]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[26] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[26]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[25] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[25]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[24] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[24]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[23] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[23]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[18] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[18]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[17] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[17]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[16] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[16]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[15] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[15]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[14] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[14]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[13] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[13]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[12] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[12]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[11] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[11]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[10] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[10]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[4] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[4]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[3] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[3]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[2] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[2]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[1] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[1]
+    Info: Duplicate register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[0] merged to single register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[0]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[6] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[6]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[5] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[5]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[4] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[4]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[3] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[3]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[2] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[2]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[1] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[1]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[0] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[0]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[28] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[28]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[27] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[27]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[26] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[26]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[25] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[25]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[24] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[24]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[23] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[23]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[18] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[18]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[17] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[17]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[16] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[16]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[15] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[15]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[14] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[14]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[13] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[13]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[12] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[12]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[11] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[11]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[10] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[10]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[4] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[4]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[3] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[3]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[2] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[2]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[1] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[1]
+    Info: Duplicate register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[0] merged to single register SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[0]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[6] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[6]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[5] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[5]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[4] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[4]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[3] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[3]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[2] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[2]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[1] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[1]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe20a[0] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|dffe19a[0]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[28] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[28]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[27] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[27]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[26] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[26]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[25] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[25]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[24] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[24]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[23] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[23]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[18] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[18]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[17] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[17]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[16] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[16]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[15] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[15]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[14] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[14]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[13] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[13]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[12] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[12]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[11] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[11]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[10] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[10]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[4] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[4]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[3] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[3]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[2] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[2]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[1] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[1]
+    Info: Duplicate register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][1]|dffs[0] merged to single register SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|lpm_ff:data_node[0][0]|dffs[0]
+Info: Inferred 6 megafunctions from design logic
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=4) from the following logic: start_pulse:inst27|start_counter[0]~4
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=8) from the following logic: I2S_Generator:inst|counter[0]~8
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=4) from the following logic: shift_in:inst29|counter[0]~0
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=6) from the following logic: I2S_shifter:inst20|shift_count[0]~0
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=6) from the following logic: I2S_shifter:inst37|shift_count[0]~0
+    Info: Inferred lpm_counter megafunction (LPM_WIDTH=6) from the following logic: shifter_out_48bit:inst12|shift_count[0]~0
+Info: State machine |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull contains 3 states and 2 state bits
+Info: State machine |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull contains 3 states and 2 state bits
+Info: State machine |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull contains 3 states and 2 state bits
+Info: State machine |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull contains 3 states and 2 state bits
+Info: Selected Auto state machine encoding method for state machine |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Info: Encoding result for state machine |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+    Info: Completed encoding using 3 state bits
+        Info: Encoded state bit SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull~30
+        Info: Encoded state bit SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_full
+        Info: Encoded state bit SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_non_empty
+    Info: State |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty uses code string 000
+    Info: State |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle uses code string 101
+    Info: State |SD403iss1|SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_full uses code string 011
+Info: Selected Auto state machine encoding method for state machine |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Info: Encoding result for state machine |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+    Info: Completed encoding using 3 state bits
+        Info: Encoded state bit SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull~30
+        Info: Encoded state bit SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_full
+        Info: Encoded state bit SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_non_empty
+    Info: State |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty uses code string 000
+    Info: State |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle uses code string 101
+    Info: State |SD403iss1|SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_full uses code string 011
+Info: Selected Auto state machine encoding method for state machine |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Info: Encoding result for state machine |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+    Info: Completed encoding using 3 state bits
+        Info: Encoded state bit SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull~30
+        Info: Encoded state bit SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_full
+        Info: Encoded state bit SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_non_empty
+    Info: State |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty uses code string 000
+    Info: State |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle uses code string 101
+    Info: State |SD403iss1|SD403_FIFO:inst21|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_full uses code string 011
+Info: Selected Auto state machine encoding method for state machine |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+Info: Encoding result for state machine |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull
+    Info: Completed encoding using 3 state bits
+        Info: Encoded state bit SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|sm_emptyfull~30
+        Info: Encoded state bit SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_full
+        Info: Encoded state bit SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_non_empty
+    Info: State |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_empty uses code string 000
+    Info: State |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_middle uses code string 101
+    Info: State |SD403iss1|SD403_FIFO:inst10|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|state_full uses code string 011
+Warning: Feature Netlist Optimizations is not available with your current license
+Info: Ignored 120 buffer(s)
+    Info: Ignored 120 SOFT buffer(s)
+Warning: Reduced register SD403_FIFO:inst38|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_full with stuck data_in port to stuck value GND
+Warning: Reduced register SD403_FIFO:inst19|dcfifo:dcfifo_component|dcfifo_uau:auto_generated|scfifo:scfifo14|a_fffifo:subfifo|a_fefifo:fifo_state|b_full with stuck data_in port to stuck value GND
+Warning: Output pins are stuck at VCC or GND
+    Warning: Pin vbit1 stuck at GND
+    Warning: Pin vbit2 stuck at GND
+    Warning: Pin ubit1 stuck at GND
+    Warning: Pin ubit2 stuck at GND
+Warning: Design contains 2 input pin(s) that do not drive logic
+    Warning: No output dependent on input pin altera2
+    Warning: No output dependent on input pin altera3
+Info: Implemented 1464 device resources after synthesis - the final resource count might be different
+    Info: Implemented 23 input pins
+    Info: Implemented 22 output pins
+    Info: Implemented 1339 logic cells
+    Info: Implemented 80 RAM segments
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 134 warnings
+    Info: Processing ended: Thu Nov 25 15:57:16 2004
+    Info: Elapsed time: 00:00:24
+
+

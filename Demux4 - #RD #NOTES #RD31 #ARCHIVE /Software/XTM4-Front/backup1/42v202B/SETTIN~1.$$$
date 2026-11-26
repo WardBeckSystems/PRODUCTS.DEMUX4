@@ -1,0 +1,214 @@
+
+;************** analog mode  **************************
+analogmode		;process push buttons for analog mode
+;sourcea=  analog source (active,0,0,term,hp,a2,a1,a0)
+;disctl=bit 7 means mode display
+
+	btfss sourcea,7	;is it in analog mode
+	return
+
+	btfss flag0,0	;has there been a closure
+	return
+
+	bcf flag0,0	;clear closure flag
+	btfsc scan0,0
+	goto anl1up 
+	btfsc scan0,1
+	goto anl1dn
+	btfsc scan0,2
+	goto anl1mode
+	btfsc scan0,3
+	goto anl1source
+	return
+
+anl1up	
+;if in mode display toggle hp filter in and out
+;otherwise change level
+;
+	movlw 8		;mask for bit3(hp) status
+	btfsc disctl,7	;is the display showing level or modes? 1=modes
+	xorwf sourcea,f	;toggle high pass filter flag if display=modes
+	btfsc disctl,7	;is the display showing level or modes? 1=modes
+	return
+	movlw 90	;inc level if not in modes
+	subwf alvl1,w	
+	btfsc status,z
+	return		;don't inc if at +30
+	incf alvl1,f
+	return
+
+
+anl1dn	
+;if in mode display toggle term in and out
+;otherwise change level
+;
+	movlw 16		;mask for bit4(term) status
+	btfsc disctl,7		;is the display showing level or modes? 1=modes
+	xorwf sourcea,f		;toggle term flag if display=modes
+	btfsc disctl,7		;is the display showing level or modes? 1=modes
+	return
+
+	movf alvl1,w		;dec level if not in modes
+	btfsc status,z
+	return			;don't inc if at 0
+	decf alvl1,f
+	return
+
+anl1mode 
+;change display 
+
+	;movlw 128		;mask for bit7 display status
+	;xorwf disctl,f		;toggle display showing level or modes.
+	btfsc an_mode,3		;cycle to sd1 after sd7
+	goto amode0
+	bcf status,0
+	rlf an_mode,f
+	goto an_table
+
+amode0
+	clrf an_mode
+	bsf an_mode,0
+	goto an_table
+
+an_table
+	btfsc an_mode,0
+	goto normal_analog
+	btfsc an_mode,1
+	goto low_impedance
+	btfsc an_mode,2
+	goto filter_in
+	btfsc an_mode,3
+	goto imp_filter
+
+normal_analog
+	bcf sourcea,4	;hiz
+	bcf sourcea,3	;hp out
+	return
+low_impedance
+	bsf sourcea,4	;600r
+	bcf sourcea,3	;hp out
+	return
+filter_in
+	bcf sourcea,4	;hiz
+	bsf sourcea,3	;hp in
+	return
+imp_filter
+	bsf sourcea,4	;600r
+	bsf sourcea,3	;hp in
+	return
+
+anl1source
+;cycle soureces a0,a1,d0,d1
+
+	btfsc disctl,7		;is the display showing level or modes? 1=modes
+	return		;
+
+	btfsc sourcea,0		;is it a1
+	goto fromatod		;exit analog mode
+	bsf sourcea,0
+	return
+fromatod
+;assuming lock
+	clrf uart0
+	bcf disctl,0		;assume lock
+	movlw 20
+	movwf lockflash1
+	bcf lockflash2,0
+	bcf sourcea,7	;exit analog mode	
+	bsf sourced,7	;goto aes
+	bcf sourced,0
+	bcf sourced,1
+	bcf sourced,2
+	bcf sources1,7
+	bcf sources1,4
+	return
+
+;************* update display registers ********************************************
+
+analogdis		
+	btfss sources1,4
+	goto display
+
+	btfss sourcea,7		;is it in analog mode
+	return
+
+display
+	bsf porta,1
+
+	MOVLW CHARA		;analog mode
+	movwf dis0	
+
+	MOVLW CHAR0		;analog mode source 0 = jack 1=xlr
+	btfsc sourcea,0		;test source j or x?
+	MOVLW CHAR1		;xlr
+	movwf dis1	
+
+	movlw charblank
+	btfsc sourcea,4		;is the term on
+	movlw charzl		;yes
+	movwf dis2
+
+	movlw charblank
+	movwf dis3
+
+	movlw charblank
+	btfsc sourcea,3		;is the filter in
+	movlw charfl		;yes
+	movwf dis7
+
+;get level set characters
+
+	bsf	PCLATH,0
+	bsf	PCLATH,1	;PCLATH = FXX
+	bsf	PCLATH,2
+	bsf	PCLATH,3
+	bcf	PCLATH,4
+	movf alvl1,w
+	call table1
+	movwf dis5
+	movwf msblvl
+	bcf dis5,7
+	bcf dis5,6
+	movf alvl1,w
+	call table2
+	MOVWF dis6
+
+	movlw charplus
+	MOVWF dis4
+	movlw charminus
+	btfss msblvl,7
+	MOVWF dis4
+	movlw charblank
+	btfsc msblvl,6
+	MOVWF dis4
+
+	bCf	PCLATH,0
+	bCf	PCLATH,1	;PCLATH = 0XX
+	bCf	PCLATH,2
+	bCf	PCLATH,3
+	bcf	PCLATH,4
+	btfss disctl,7		;is it in display mode
+	return
+
+;display modes if in display mode
+
+	movlw charblank		;blank if in mode set
+	movwf dis1
+	movlw charh		;term out
+	btfsc sourcea,4
+	movlw charl		;term in
+	movwf dis2
+	movlw charz
+	movwf dis3
+	movlw charblank		;blank if in mode set
+	movwf dis4
+	movlw charh
+	movwf dis5
+
+	movlw charp
+	movwf dis6
+	movlw chari		;hp in
+	btfss sourcea,3
+	movlw charo		;hp out
+	movwf dis7
+	return

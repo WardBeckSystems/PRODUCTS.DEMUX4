@@ -1,0 +1,718 @@
+                        .module demuxer.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\Demux4\atmel\V020201-XTM4\demuxer.c
+ 0000                   .dbfunc e getHdChannelActive _getHdChannelActive fc
+ 0000           ;            reg -> R20
+ 0000           ;             gr -> R22
+                        .even
+ 0000           _getHdChannelActive::
+ 0000 0E940000          xcall push_xgsetF00C
+ 0004 602F              mov R22,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 7
+ 0006           ; #include "demuxer.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * check hd group 1 to 8 channel active
+ 0006           ;  */
+ 0006           ; uint8 getHdChannelActive(uint8 gr)
+ 0006           ; {
+ 0006                   .dbline 8
+ 0006           ;    uint8 reg = 0;
+ 0006 4427              clr R20
+ 0008                   .dbline 10
+ 0008           ;       
+ 0008           ;    if (gr == 1)
+ 0008 6130              cpi R22,1
+ 000A 31F4              brne L2
+ 000C           X0:
+ 000C                   .dbline 11
+ 000C           ;    {
+ 000C                   .dbline 12
+ 000C           ;         reg = xRead(X_REG_HD_DEMUX_STAT1);
+ 000C 06E2              ldi R16,38
+ 000E 0E940000          xcall _xRead
+ 0012 402F              mov R20,R16
+ 0014                   .dbline 13
+ 0014           ;         reg >>= HD_GR1_ACTIVE_CHAN;
+ 0014                   .dbline 14
+ 0014           ;         reg &= 0x0F;
+ 0014 4F70              andi R20,15
+ 0016                   .dbline 15
+ 0016           ;    }
+ 0016 4DC0              xjmp L3
+ 0018           L2:
+ 0018                   .dbline 16
+ 0018           ;    else if (gr == 2)
+ 0018 6230              cpi R22,2
+ 001A 51F4              brne L4
+ 001C           X1:
+ 001C                   .dbline 17
+ 001C           ;    {
+ 001C                   .dbline 18
+ 001C           ;         reg = xRead(X_REG_HD_DEMUX_STAT1);
+ 001C 06E2              ldi R16,38
+ 001E 0E940000          xcall _xRead
+ 0022 402F              mov R20,R16
+ 0024                   .dbline 19
+ 0024           ;         reg >>= HD_GR2_ACTIVE_CHAN;
+ 0024 842F              mov R24,R20
+ 0026 8295              swap R24
+ 0028 8F70              andi R24,#0x0F
+ 002A 482F              mov R20,R24
+ 002C                   .dbline 20
+ 002C           ;         reg &= 0x0F;
+ 002C 4F70              andi R20,15
+ 002E                   .dbline 21
+ 002E           ;    }
+ 002E 41C0              xjmp L5
+ 0030           L4:
+ 0030                   .dbline 22
+ 0030           ;    else if (gr == 3)
+ 0030 6330              cpi R22,3
+ 0032 39F4              brne L6
+ 0034           X2:
+ 0034                   .dbline 23
+ 0034           ;    {
+ 0034                   .dbline 24
+ 0034           ;         reg = xRead(X_REG_HD_DEMUX_STAT2);
+ 0034 07E2              ldi R16,39
+ 0036 0E940000          xcall _xRead
+ 003A A02E              mov R10,R16
+ 003C 4A2D              mov R20,R10
+ 003E                   .dbline 25
+ 003E           ;         reg >>= HD_GR3_ACTIVE_CHAN;
+ 003E                   .dbline 26
+ 003E           ;         reg &= 0x0F;
+ 003E 4F70              andi R20,15
+ 0040                   .dbline 27
+ 0040           ;    }
+ 0040 38C0              xjmp L7
+ 0042           L6:
+ 0042                   .dbline 28
+ 0042           ;    else if (gr == 4)
+ 0042 6430              cpi R22,4
+ 0044 59F4              brne L8
+ 0046           X3:
+ 0046                   .dbline 29
+ 0046           ;    {
+ 0046                   .dbline 30
+ 0046           ;         reg = xRead(X_REG_HD_DEMUX_STAT2);
+ 0046 07E2              ldi R16,39
+ 0048 0E940000          xcall _xRead
+ 004C A02E              mov R10,R16
+ 004E 4A2D              mov R20,R10
+ 0050                   .dbline 31
+ 0050           ;         reg >>= HD_GR4_ACTIVE_CHAN;
+ 0050 842F              mov R24,R20
+ 0052 8295              swap R24
+ 0054 8F70              andi R24,#0x0F
+ 0056 482F              mov R20,R24
+ 0058                   .dbline 32
+ 0058           ;         reg &= 0x0F;
+ 0058 4F70              andi R20,15
+ 005A                   .dbline 33
+ 005A           ;    }
+ 005A 2BC0              xjmp L9
+ 005C           L8:
+ 005C                   .dbline 34
+ 005C           ;    else if (gr == 5)
+ 005C 6530              cpi R22,5
+ 005E 39F4              brne L10
+ 0060           X4:
+ 0060                   .dbline 35
+ 0060           ;    {
+ 0060                   .dbline 36
+ 0060           ;         reg = xRead(X_REG_HD_DEMUX_STAT3);
+ 0060 08E2              ldi R16,40
+ 0062 0E940000          xcall _xRead
+ 0066 A02E              mov R10,R16
+ 0068 4A2D              mov R20,R10
+ 006A                   .dbline 37
+ 006A           ;         reg >>= HD_GR5_ACTIVE_CHAN;
+ 006A                   .dbline 38
+ 006A           ;         reg &= 0x0F;
+ 006A 4F70              andi R20,15
+ 006C                   .dbline 39
+ 006C           ;    }
+ 006C 22C0              xjmp L11
+ 006E           L10:
+ 006E                   .dbline 40
+ 006E           ;    else if (gr == 6)
+ 006E 6630              cpi R22,6
+ 0070 59F4              brne L12
+ 0072           X5:
+ 0072                   .dbline 41
+ 0072           ;    {
+ 0072                   .dbline 42
+ 0072           ;         reg = xRead(X_REG_HD_DEMUX_STAT3);
+ 0072 08E2              ldi R16,40
+ 0074 0E940000          xcall _xRead
+ 0078 A02E              mov R10,R16
+ 007A 4A2D              mov R20,R10
+ 007C                   .dbline 43
+ 007C           ;         reg >>= HD_GR6_ACTIVE_CHAN;
+ 007C 842F              mov R24,R20
+ 007E 8295              swap R24
+ 0080 8F70              andi R24,#0x0F
+ 0082 482F              mov R20,R24
+ 0084                   .dbline 44
+ 0084           ;         reg &= 0x0F;
+ 0084 4F70              andi R20,15
+ 0086                   .dbline 45
+ 0086           ;    }
+ 0086 15C0              xjmp L13
+ 0088           L12:
+ 0088                   .dbline 46
+ 0088           ;    else if (gr == 7)
+ 0088 6730              cpi R22,7
+ 008A 39F4              brne L14
+ 008C           X6:
+ 008C                   .dbline 47
+ 008C           ;    {
+ 008C                   .dbline 48
+ 008C           ;         reg = xRead(X_REG_HD_DEMUX_STAT4);
+ 008C 09E2              ldi R16,41
+ 008E 0E940000          xcall _xRead
+ 0092 A02E              mov R10,R16
+ 0094 4A2D              mov R20,R10
+ 0096                   .dbline 49
+ 0096           ;         reg >>= HD_GR7_ACTIVE_CHAN;
+ 0096                   .dbline 50
+ 0096           ;         reg &= 0x0F;
+ 0096 4F70              andi R20,15
+ 0098                   .dbline 51
+ 0098           ;    }
+ 0098 0CC0              xjmp L15
+ 009A           L14:
+ 009A                   .dbline 52
+ 009A           ;    else if (gr == 8)
+ 009A 6830              cpi R22,8
+ 009C 51F4              brne L16
+ 009E           X7:
+ 009E                   .dbline 53
+ 009E           ;    {
+ 009E                   .dbline 54
+ 009E           ;         reg = xRead(X_REG_HD_DEMUX_STAT4);
+ 009E 09E2              ldi R16,41
+ 00A0 0E940000          xcall _xRead
+ 00A4 A02E              mov R10,R16
+ 00A6 4A2D              mov R20,R10
+ 00A8                   .dbline 55
+ 00A8           ;         reg >>= HD_GR8_ACTIVE_CHAN;
+ 00A8 842F              mov R24,R20
+ 00AA 8295              swap R24
+ 00AC 8F70              andi R24,#0x0F
+ 00AE 482F              mov R20,R24
+ 00B0                   .dbline 56
+ 00B0           ;         reg &= 0x0F;
+ 00B0 4F70              andi R20,15
+ 00B2                   .dbline 57
+ 00B2           ;    }
+ 00B2           L16:
+ 00B2           L15:
+ 00B2           L13:
+ 00B2           L11:
+ 00B2           L9:
+ 00B2           L7:
+ 00B2           L5:
+ 00B2           L3:
+ 00B2                   .dbline 59
+ 00B2           ;       
+ 00B2           ;    return reg;
+ 00B2 042F              mov R16,R20
+ 00B4                   .dbline -2
+ 00B4           L1:
+ 00B4                   .dbline 0 ; func end
+ 00B4 0C940000          xjmp pop_xgsetF00C
+ 00B8                   .dbsym r reg 20 c
+ 00B8                   .dbsym r gr 22 c
+ 00B8                   .dbend
+ 00B8                   .dbfunc e setDmxGroupSelect _setDmxGroupSelect fV
+ 00B8           ;           mask -> R22
+ 00B8           ;            reg -> R20
+ 00B8           ;         rmwReg -> R10
+ 00B8           ;            sel -> R20
+ 00B8           ;             gr -> R12
+                        .even
+ 00B8           _setDmxGroupSelect::
+ 00B8 0E940000          xcall push_xgsetF03C
+ 00BC 422F              mov R20,R18
+ 00BE C02E              mov R12,R16
+ 00C0                   .dbline -1
+ 00C0                   .dbline 66
+ 00C0           ; }
+ 00C0           ; 
+ 00C0           ; /**
+ 00C0           ;  * set demux group 1 or 2 group selector
+ 00C0           ;  */
+ 00C0           ; void setDmxGroupSelect(uint8 gr, uint8 sel)
+ 00C0           ; {
+ 00C0                   .dbline 71
+ 00C0           ;    uint8 reg;
+ 00C0           ;    uint8 rmwReg;
+ 00C0           ;    uint8 mask; 
+ 00C0           ;       
+ 00C0           ;    reg = sel & 0x03;
+ 00C0 4370              andi R20,3
+ 00C2                   .dbline 73
+ 00C2           ;       
+ 00C2           ;    if (gr == 1)
+ 00C2 8C2D              mov R24,R12
+ 00C4 8130              cpi R24,1
+ 00C6 71F4              brne L19
+ 00C8           X8:
+ 00C8                   .dbline 74
+ 00C8           ;    {
+ 00C8                   .dbline 75
+ 00C8           ;       reg <<= DMX_GR1_SELECT;
+ 00C8                   .dbline 76
+ 00C8           ;         mask = 0x03 << DMX_GR1_SELECT;
+ 00C8 63E0              ldi R22,3
+ 00CA                   .dbline 77
+ 00CA           ;         rmwReg = xRead(X_REG_DEMUX_CTRL1);
+ 00CA 0AE2              ldi R16,42
+ 00CC 0E940000          xcall _xRead
+ 00D0 A02E              mov R10,R16
+ 00D2                   .dbline 78
+ 00D2           ;         rmwReg &= ~mask;
+ 00D2 262E              mov R2,R22
+ 00D4 2094              com R2
+ 00D6 A220              and R10,R2
+ 00D8                   .dbline 79
+ 00D8           ;         rmwReg |= reg;
+ 00D8 A42A              or R10,R20
+ 00DA                   .dbline 80
+ 00DA           ;         xWrite(X_REG_DEMUX_CTRL1, rmwReg);
+ 00DA 2A2D              mov R18,R10
+ 00DC 0AE2              ldi R16,42
+ 00DE 0E940000          xcall _xWrite
+ 00E2                   .dbline 81
+ 00E2           ;    }
+ 00E2 12C0              xjmp L20
+ 00E4           L19:
+ 00E4                   .dbline 82
+ 00E4           ;    else if (gr == 2)
+ 00E4 8C2D              mov R24,R12
+ 00E6 8230              cpi R24,2
+ 00E8 79F4              brne L21
+ 00EA           X9:
+ 00EA                   .dbline 83
+ 00EA           ;    {
+ 00EA                   .dbline 84
+ 00EA           ;       reg <<= DMX_GR2_SELECT;
+ 00EA 440F              lsl R20
+ 00EC 440F              lsl R20
+ 00EE                   .dbline 85
+ 00EE           ;         mask = 0x03 << DMX_GR2_SELECT;
+ 00EE 6CE0              ldi R22,12
+ 00F0                   .dbline 86
+ 00F0           ;         rmwReg = xRead(X_REG_DEMUX_CTRL1);
+ 00F0 0AE2              ldi R16,42
+ 00F2 0E940000          xcall _xRead
+ 00F6 A02E              mov R10,R16
+ 00F8                   .dbline 87
+ 00F8           ;         rmwReg &= ~mask;
+ 00F8 262E              mov R2,R22
+ 00FA 2094              com R2
+ 00FC A220              and R10,R2
+ 00FE                   .dbline 88
+ 00FE           ;         rmwReg |= reg;
+ 00FE A42A              or R10,R20
+ 0100                   .dbline 89
+ 0100           ;         xWrite(X_REG_DEMUX_CTRL1, rmwReg);
+ 0100 2A2D              mov R18,R10
+ 0102 0AE2              ldi R16,42
+ 0104 0E940000          xcall _xWrite
+ 0108                   .dbline 90
+ 0108           ;    }
+ 0108           L21:
+ 0108           L20:
+ 0108                   .dbline -2
+ 0108           L18:
+ 0108                   .dbline 0 ; func end
+ 0108 0C940000          xjmp pop_xgsetF03C
+ 010C                   .dbsym r mask 22 c
+ 010C                   .dbsym r reg 20 c
+ 010C                   .dbsym r rmwReg 10 c
+ 010C                   .dbsym r sel 20 c
+ 010C                   .dbsym r gr 12 c
+ 010C                   .dbend
+ 010C                   .dbfunc e setDemuxReset _setDemuxReset fV
+ 010C           ;         rmwReg -> R20
+ 010C           ;             gr -> R22
+                        .even
+ 010C           _setDemuxReset::
+ 010C 4A93              st -y,R20
+ 010E 6A93              st -y,R22
+ 0110 602F              mov R22,R16
+ 0112                   .dbline -1
+ 0112                   .dbline 97
+ 0112           ; }
+ 0112           ; 
+ 0112           ; /**
+ 0112           ;  * assert group 1 or 2 demuxer reset
+ 0112           ;  */
+ 0112           ; void setDemuxReset(uint8 gr)
+ 0112           ; {
+ 0112                   .dbline 98
+ 0112           ;    uint8 rmwReg = xRead(X_REG_DEMUX_CTRL3);
+ 0112 0CE2              ldi R16,44
+ 0114 0E940000          xcall _xRead
+ 0118 402F              mov R20,R16
+ 011A                   .dbline 100
+ 011A           ;    
+ 011A           ;    if (gr == 1)
+ 011A 6130              cpi R22,1
+ 011C 11F4              brne L24
+ 011E           X10:
+ 011E                   .dbline 101
+ 011E           ;       rmwReg |= DMX_GR1_RESET;
+ 011E 4160              ori R20,1
+ 0120 03C0              xjmp L25
+ 0122           L24:
+ 0122                   .dbline 102
+ 0122           ;    else if (gr == 2)
+ 0122 6230              cpi R22,2
+ 0124 09F4              brne L26
+ 0126           X11:
+ 0126                   .dbline 103
+ 0126           ;       rmwReg |= DMX_GR2_RESET;
+ 0126 4260              ori R20,2
+ 0128           L26:
+ 0128           L25:
+ 0128                   .dbline 105
+ 0128           ; 
+ 0128           ;    xWrite(X_REG_DEMUX_CTRL3, rmwReg);   
+ 0128 242F              mov R18,R20
+ 012A 0CE2              ldi R16,44
+ 012C 0E940000          xcall _xWrite
+ 0130                   .dbline -2
+ 0130           L23:
+ 0130                   .dbline 0 ; func end
+ 0130 6991              ld R22,y+
+ 0132 4991              ld R20,y+
+ 0134 0895              ret
+ 0136                   .dbsym r rmwReg 20 c
+ 0136                   .dbsym r gr 22 c
+ 0136                   .dbend
+ 0136                   .dbfunc e clearDemuxReset _clearDemuxReset fV
+ 0136           ;         rmwReg -> R20
+ 0136           ;             gr -> R22
+                        .even
+ 0136           _clearDemuxReset::
+ 0136 4A93              st -y,R20
+ 0138 6A93              st -y,R22
+ 013A 602F              mov R22,R16
+ 013C                   .dbline -1
+ 013C                   .dbline 112
+ 013C           ; }
+ 013C           ; 
+ 013C           ; /**
+ 013C           ;  * clear group 1 or 2 demuxer reset
+ 013C           ;  */
+ 013C           ; void clearDemuxReset(uint8 gr)
+ 013C           ; {
+ 013C                   .dbline 113
+ 013C           ;    uint8 rmwReg = xRead(X_REG_DEMUX_CTRL3);
+ 013C 0CE2              ldi R16,44
+ 013E 0E940000          xcall _xRead
+ 0142 402F              mov R20,R16
+ 0144                   .dbline 115
+ 0144           ;    
+ 0144           ;    if (gr == 1)
+ 0144 6130              cpi R22,1
+ 0146 11F4              brne L29
+ 0148           X12:
+ 0148                   .dbline 116
+ 0148           ;       rmwReg &= ~DMX_GR1_RESET;
+ 0148 4E7F              andi R20,254
+ 014A 03C0              xjmp L30
+ 014C           L29:
+ 014C                   .dbline 117
+ 014C           ;    else if (gr == 2)
+ 014C 6230              cpi R22,2
+ 014E 09F4              brne L31
+ 0150           X13:
+ 0150                   .dbline 118
+ 0150           ;       rmwReg &= ~DMX_GR2_RESET;
+ 0150 4D7F              andi R20,253
+ 0152           L31:
+ 0152           L30:
+ 0152                   .dbline 120
+ 0152           ; 
+ 0152           ;    xWrite(X_REG_DEMUX_CTRL3, rmwReg);   
+ 0152 242F              mov R18,R20
+ 0154 0CE2              ldi R16,44
+ 0156 0E940000          xcall _xWrite
+ 015A                   .dbline -2
+ 015A           L28:
+ 015A                   .dbline 0 ; func end
+ 015A 6991              ld R22,y+
+ 015C 4991              ld R20,y+
+ 015E 0895              ret
+ 0160                   .dbsym r rmwReg 20 c
+ 0160                   .dbsym r gr 22 c
+ 0160                   .dbend
+ 0160                   .dbfunc e setSwapAes _setSwapAes fV
+ 0160           ;         rmwReg -> R20
+                        .even
+ 0160           _setSwapAes::
+ 0160 4A93              st -y,R20
+ 0162                   .dbline -1
+ 0162                   .dbline 127
+ 0162           ; }
+ 0162           ; 
+ 0162           ; /**
+ 0162           ;  * set Swap AES 
+ 0162           ;  */
+ 0162           ; void setSwapAes(void)
+ 0162           ; {
+ 0162                   .dbline 128
+ 0162           ;    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+ 0162 0EE2              ldi R16,46
+ 0164 0E940000          xcall _xRead
+ 0168 402F              mov R20,R16
+ 016A                   .dbline 130
+ 016A           ;    
+ 016A           ;    rmwReg |= SWAP_AES;   
+ 016A 4160              ori R20,1
+ 016C                   .dbline 131
+ 016C           ;    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+ 016C 242F              mov R18,R20
+ 016E 0EE2              ldi R16,46
+ 0170 0E940000          xcall _xWrite
+ 0174                   .dbline -2
+ 0174           L33:
+ 0174                   .dbline 0 ; func end
+ 0174 4991              ld R20,y+
+ 0176 0895              ret
+ 0178                   .dbsym r rmwReg 20 c
+ 0178                   .dbend
+ 0178                   .dbfunc e clearSwapAes _clearSwapAes fV
+ 0178           ;         rmwReg -> R20
+                        .even
+ 0178           _clearSwapAes::
+ 0178 4A93              st -y,R20
+ 017A                   .dbline -1
+ 017A                   .dbline 138
+ 017A           ; }
+ 017A           ; 
+ 017A           ; /**
+ 017A           ;  * clear Swap AES
+ 017A           ;  */
+ 017A           ; void clearSwapAes(void)
+ 017A           ; {
+ 017A                   .dbline 139
+ 017A           ;    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+ 017A 0EE2              ldi R16,46
+ 017C 0E940000          xcall _xRead
+ 0180 402F              mov R20,R16
+ 0182                   .dbline 141
+ 0182           ;    
+ 0182           ;    rmwReg &= ~SWAP_AES;   
+ 0182 4E7F              andi R20,254
+ 0184                   .dbline 142
+ 0184           ;    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+ 0184 242F              mov R18,R20
+ 0186 0EE2              ldi R16,46
+ 0188 0E940000          xcall _xWrite
+ 018C                   .dbline -2
+ 018C           L34:
+ 018C                   .dbline 0 ; func end
+ 018C 4991              ld R20,y+
+ 018E 0895              ret
+ 0190                   .dbsym r rmwReg 20 c
+ 0190                   .dbend
+ 0190                   .dbfunc e getAudioDetect _getAudioDetect fc
+ 0190           ;            reg -> R20
+ 0190           ;             gr -> R22
+                        .even
+ 0190           _getAudioDetect::
+ 0190 4A93              st -y,R20
+ 0192 6A93              st -y,R22
+ 0194 602F              mov R22,R16
+ 0196                   .dbline -1
+ 0196                   .dbline 149
+ 0196           ; }
+ 0196           ; 
+ 0196           ; /**
+ 0196           ;  * check demux audio detect
+ 0196           ;  */
+ 0196           ; uint8 getAudioDetect(uint8 gr)
+ 0196           ; {
+ 0196                   .dbline 150
+ 0196           ;    uint8 reg = 0;
+ 0196 4427              clr R20
+ 0198                   .dbline 152
+ 0198           ;       
+ 0198           ;    if (gr == 1)
+ 0198 6130              cpi R22,1
+ 019A 31F4              brne L36
+ 019C           X14:
+ 019C                   .dbline 153
+ 019C           ;    {
+ 019C                   .dbline 154
+ 019C           ;         reg = xRead(X_REG_HD_DEMUX_STAT1);
+ 019C 06E2              ldi R16,38
+ 019E 0E940000          xcall _xRead
+ 01A2 402F              mov R20,R16
+ 01A4                   .dbline 155
+ 01A4           ;         reg &= DMX_GR1_DETECTED;
+ 01A4 4170              andi R20,1
+ 01A6                   .dbline 156
+ 01A6           ;    }
+ 01A6 08C0              xjmp L37
+ 01A8           L36:
+ 01A8                   .dbline 157
+ 01A8           ;    else if (gr == 2)
+ 01A8 6230              cpi R22,2
+ 01AA 31F4              brne L38
+ 01AC           X15:
+ 01AC                   .dbline 158
+ 01AC           ;    {
+ 01AC                   .dbline 159
+ 01AC           ;         reg = xRead(X_REG_HD_DEMUX_STAT1);
+ 01AC 06E2              ldi R16,38
+ 01AE 0E940000          xcall _xRead
+ 01B2 402F              mov R20,R16
+ 01B4                   .dbline 160
+ 01B4           ;         reg &= DMX_GR2_DETECTED;
+ 01B4 4270              andi R20,2
+ 01B6                   .dbline 161
+ 01B6           ;         reg >>= 1;
+ 01B6 4695              lsr R20
+ 01B8                   .dbline 162
+ 01B8           ;    }
+ 01B8           L38:
+ 01B8           L37:
+ 01B8                   .dbline 164
+ 01B8           ;       
+ 01B8           ;    return reg;
+ 01B8 042F              mov R16,R20
+ 01BA                   .dbline -2
+ 01BA           L35:
+ 01BA                   .dbline 0 ; func end
+ 01BA 6991              ld R22,y+
+ 01BC 4991              ld R20,y+
+ 01BE 0895              ret
+ 01C0                   .dbsym r reg 20 c
+ 01C0                   .dbsym r gr 22 c
+ 01C0                   .dbend
+ 01C0                   .dbfunc e setAesGenReset _setAesGenReset fV
+ 01C0           ;         rmwReg -> R20
+ 01C0           ;             gr -> R22
+                        .even
+ 01C0           _setAesGenReset::
+ 01C0 4A93              st -y,R20
+ 01C2 6A93              st -y,R22
+ 01C4 602F              mov R22,R16
+ 01C6                   .dbline -1
+ 01C6                   .dbline 170
+ 01C6           ; }
+ 01C6           ; 
+ 01C6           ; /**
+ 01C6           ;  */
+ 01C6           ; void setAesGenReset(uint8 gr)
+ 01C6           ; {
+ 01C6                   .dbline 171
+ 01C6           ;    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+ 01C6 0EE2              ldi R16,46
+ 01C8 0E940000          xcall _xRead
+ 01CC 402F              mov R20,R16
+ 01CE                   .dbline 173
+ 01CE           ;    
+ 01CE           ;    if (gr == 1)
+ 01CE 6130              cpi R22,1
+ 01D0 11F4              brne L41
+ 01D2           X16:
+ 01D2                   .dbline 174
+ 01D2           ;       rmwReg |= RST_GR1_AES;
+ 01D2 4260              ori R20,2
+ 01D4 03C0              xjmp L42
+ 01D6           L41:
+ 01D6                   .dbline 175
+ 01D6           ;    else if (gr == 2)   
+ 01D6 6230              cpi R22,2
+ 01D8 09F4              brne L43
+ 01DA           X17:
+ 01DA                   .dbline 176
+ 01DA           ;       rmwReg |= RST_GR2_AES;
+ 01DA 4460              ori R20,4
+ 01DC           L43:
+ 01DC           L42:
+ 01DC                   .dbline 178
+ 01DC           ; 
+ 01DC           ;    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+ 01DC 242F              mov R18,R20
+ 01DE 0EE2              ldi R16,46
+ 01E0 0E940000          xcall _xWrite
+ 01E4                   .dbline -2
+ 01E4           L40:
+ 01E4                   .dbline 0 ; func end
+ 01E4 6991              ld R22,y+
+ 01E6 4991              ld R20,y+
+ 01E8 0895              ret
+ 01EA                   .dbsym r rmwReg 20 c
+ 01EA                   .dbsym r gr 22 c
+ 01EA                   .dbend
+ 01EA                   .dbfunc e clearAesGenReset _clearAesGenReset fV
+ 01EA           ;         rmwReg -> R20
+ 01EA           ;             gr -> R22
+                        .even
+ 01EA           _clearAesGenReset::
+ 01EA 4A93              st -y,R20
+ 01EC 6A93              st -y,R22
+ 01EE 602F              mov R22,R16
+ 01F0                   .dbline -1
+ 01F0                   .dbline 184
+ 01F0           ; }
+ 01F0           ; 
+ 01F0           ; /**
+ 01F0           ;  */
+ 01F0           ; void clearAesGenReset(uint8 gr)
+ 01F0           ; {
+ 01F0                   .dbline 185
+ 01F0           ;    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+ 01F0 0EE2              ldi R16,46
+ 01F2 0E940000          xcall _xRead
+ 01F6 402F              mov R20,R16
+ 01F8                   .dbline 187
+ 01F8           ;    
+ 01F8           ;    if (gr == 1)
+ 01F8 6130              cpi R22,1
+ 01FA 11F4              brne L46
+ 01FC           X18:
+ 01FC                   .dbline 188
+ 01FC           ;       rmwReg &= ~RST_GR1_AES;
+ 01FC 4D7F              andi R20,253
+ 01FE 03C0              xjmp L47
+ 0200           L46:
+ 0200                   .dbline 189
+ 0200           ;    else if (gr == 2)   
+ 0200 6230              cpi R22,2
+ 0202 09F4              brne L48
+ 0204           X19:
+ 0204                   .dbline 190
+ 0204           ;       rmwReg &= ~RST_GR2_AES;
+ 0204 4B7F              andi R20,251
+ 0206           L48:
+ 0206           L47:
+ 0206                   .dbline 192
+ 0206           ; 
+ 0206           ;    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+ 0206 242F              mov R18,R20
+ 0208 0EE2              ldi R16,46
+ 020A 0E940000          xcall _xWrite
+ 020E                   .dbline -2
+ 020E           L45:
+ 020E                   .dbline 0 ; func end
+ 020E 6991              ld R22,y+
+ 0210 4991              ld R20,y+
+ 0212 0895              ret
+ 0214                   .dbsym r rmwReg 20 c
+ 0214                   .dbsym r gr 22 c
+ 0214                   .dbend
+ 0214           ; }
+ 0214           ; 
+ 0214           ; 

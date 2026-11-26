@@ -1,0 +1,56 @@
+--a_graycounter DEVICE_FAMILY="Cyclone" WIDTH=7 aclr clk_en clock q
+--VERSION_BEGIN 9.0SP2 cbx_a_gray2bin 2008:05:19:09:32:04:SJ cbx_a_graycounter 2008:05:19:09:39:53:SJ cbx_cycloneii 2008:05:19:10:57:37:SJ cbx_flex10ke 2008:05:19:10:53:03:SJ cbx_mgl 2009:02:26:16:06:21:SJ cbx_stratix 2008:09:18:16:08:35:SJ cbx_stratixii 2008:11:14:16:08:42:SJ  VERSION_END
+
+
+-- Copyright (C) 1991-2009 Altera Corporation
+--  Your use of Altera Corporation's design tools, logic functions 
+--  and other software and tools, and its AMPP partner logic 
+--  functions, and any output files from any of the foregoing 
+--  (including device programming or simulation files), and any 
+--  associated documentation or information are expressly subject 
+--  to the terms and conditions of the Altera Program License 
+--  Subscription Agreement, Altera MegaCore Function License 
+--  Agreement, or other applicable license agreement, including, 
+--  without limitation, that your use is for the sole purpose of 
+--  programming logic devices manufactured by Altera and sold by 
+--  Altera or its authorized distributors.  Please refer to the 
+--  applicable agreement for further details.
+
+
+
+--synthesis_resources = lut 8 
+SUBDESIGN a_graycounter_i06
+( 
+	aclr	:	input;
+	clk_en	:	input;
+	clock	:	input;
+	q[6..0]	:	output;
+) 
+VARIABLE 
+	counter14a[6..0] : dffeas;
+	parity13 : dffeas;
+	cnt_en	: NODE;
+	counter_cout[6..0]	: WIRE;
+	parity_cout	: WIRE;
+	sclr	: NODE;
+	updown	: NODE;
+
+BEGIN 
+	counter14a[].clk = clock;
+	counter14a[].clrn = ( (! aclr), (! aclr), (! aclr), (! aclr), (! aclr), (! aclr), (! aclr));
+	counter14a[].d = ( (counter14a[6].q $ counter_cout[5..5]), (counter14a[5].q $ (counter14a[4].q & counter_cout[4..4])), (counter14a[4].q $ (counter14a[3].q & counter_cout[3..3])), (counter14a[3].q $ (counter14a[2].q & counter_cout[2..2])), (counter14a[2].q $ (counter14a[1].q & counter_cout[1..1])), (counter14a[1].q $ (counter14a[0].q & counter_cout[0..0])), ((cnt_en & (counter14a[0].q $ (! parity_cout))) # ((! cnt_en) & counter14a[0].q)));
+	counter14a[].ena = clk_en;
+	counter14a[].sclr = sclr;
+	parity13.clk = clock;
+	parity13.clrn = (! aclr);
+	parity13.d = (parity13.q $ cnt_en);
+	parity13.ena = clk_en;
+	parity13.sclr = sclr;
+	cnt_en = VCC;
+	counter_cout[] = ( B"0", (counter_cout[4..4] & (! counter14a[4].q)), (counter_cout[3..3] & (! counter14a[3].q)), (counter_cout[2..2] & (! counter14a[2].q)), (counter_cout[1..1] & (! counter14a[1].q)), (counter_cout[0..0] & (! counter14a[0].q)), (cnt_en & parity_cout));
+	parity_cout = ((parity13.q $ (! updown)) & cnt_en);
+	q[] = counter14a[].q;
+	sclr = GND;
+	updown = VCC;
+END;
+--VALID FILE

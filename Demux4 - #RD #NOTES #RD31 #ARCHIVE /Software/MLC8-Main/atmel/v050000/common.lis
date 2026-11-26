@@ -1,0 +1,96 @@
+                        .module common.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\MLC8\mianboard\v050000\common.c
+ 0000                   .dbfunc e EEPROM_initialization _EEPROM_initialization fV
+                        .even
+ 0000           _EEPROM_initialization::
+ 0000                   .dbline -1
+ 0000                   .dbline 74
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; 
+ 0000           ; #define UP                                        1
+ 0000           ; #define DOWN                              2
+ 0000           ; 
+ 0000           ; #define AES75                                         1
+ 0000           ; #define AES110                                                2
+ 0000           ; #define ANALOG                                                3
+ 0000           ; #define SDI12                                         4
+ 0000           ; #define SDI34                                         5
+ 0000           ; //Ali-Add Start
+ 0000           ; #define SDI56                                         6
+ 0000           ; #define SDI78                                         7
+ 0000           ; //Ali-Add End
+ 0000           ; #define ASSIGNS                                               0
+ 0000           ; #define INTERNAL                                      0
+ 0000           ; #define NO                                                    0
+ 0000           ; #define YES                                                   1
+ 0000           ; #define SOURCE_SCREEN                         1
+ 0000           ; 
+ 0000           ; /*extern unsigned char source;
+ 0000           ; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled, sdi12_enabled, sdi34_enabled;
+ 0000           ; extern unsigned char inputs_enabled;
+ 0000           ; extern unsigned char screen_display;
+ 0000           ; extern unsigned char audio_source;
+ 0000           ; extern unsigned char refresh;
+ 0000           ; extern unsigned char screen;
+ 0000           ; extern unsigned char audio_source_max, audio_source_min;
+ 0000           ; extern unsigned char analog_available;
+ 0000           ; */
+ 0000           ; /****************************************************************/
+ 0000           ; /*    This section for initialization and useful subroutines          */
+ 0000           ; /****************************************************************
+ 0000           ; void wait_ms(int time)
+ 0000           ; {
+ 0000           ;       int i;
+ 0000           ;       
+ 0000           ;       while(time){
+ 0000           ;                         for(i=0;i<100;i++)
+ 0000           ;                                 WDR();                  // this loop equals one ms
+ 0000           ;                         
+ 0000           ;                         --time;
+ 0000           ;                         }
+ 0000           ;                         
+ 0000           ; }      
+ 0000           ; /*************************************************************
+ 0000           ; void wait_us(int time)
+ 0000           ; {
+ 0000           ;       int i;
+ 0000           ;       
+ 0000           ;       while(time){
+ 0000           ;                         for(i=0;i<=1;i++)
+ 0000           ;                                 WDR();                  // this loop equals one us
+ 0000           ;                         
+ 0000           ;                         --time;
+ 0000           ;                         }
+ 0000           ;                         
+ 0000           ; }                     
+ 0000           ; /****************************************************************
+ 0000           ; //Watchdog initialisation
+ 0000           ; // prescale: 16K cycles
+ 0000           ; 
+ 0000           ; void watchdog_init(void)
+ 0000           ; {
+ 0000           ;        WDR();                                 //this prevents a timeout on enabling
+ 0000           ;        WDTCR = 0x08;                  //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0000           ; }
+ 0000           ; /***************************************************************/
+ 0000           ; /*    This is the section for the EEPROM subroutines                     */
+ 0000           ; /***************************************************************/
+ 0000           ; void EEPROM_initialization(void)
+ 0000           ; {
+ 0000                   .dbline 76
+ 0000           ;  // Reset the EEPROM control and data registers
+ 0000           ;  EEDR = 0;
+ 0000 2224              clr R2
+ 0002 2DBA              out 0x1d,R2
+ 0004                   .dbline 77
+ 0004           ;  EECR = 0;
+ 0004 2CBA              out 0x1c,R2
+ 0006                   .dbline -2
+ 0006           L1:
+ 0006                   .dbline 0 ; func end
+ 0006 0895              ret
+ 0008                   .dbend
+ 0008           ; }

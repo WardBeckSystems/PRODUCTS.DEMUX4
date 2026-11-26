@@ -1,0 +1,107 @@
+                        .module xilinx.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\Demux4\atmel\V020201-XTM4\xilinx.c
+ 0000                   .dbfunc e initXilinxPins _initXilinxPins fV
+                        .even
+ 0000           _initXilinxPins::
+ 0000                   .dbline -1
+ 0000                   .dbline 7
+ 0000           ; #include "xilinx.h"
+ 0000           ; 
+ 0000           ; /**
+ 0000           ;  * initialize pins for controlling fpga
+ 0000           ;  */
+ 0000           ; void initXilinxPins(void)
+ 0000           ; {
+ 0000                   .dbline 8
+ 0000           ;    XILINX_RESET_PORT &= ~XILINX_RESET_BIT;
+ 0000 9098              cbi 0x12,0
+ 0002                   .dbline 9
+ 0002           ;    XILINX_RESET_DDR  |=  XILINX_RESET_BIT;
+ 0002 889A              sbi 0x11,0
+ 0004                   .dbline 11
+ 0004           ;    
+ 0004           ;    NOP();
+ 0004 0000              nop
+ 0006                   .dbline 13
+ 0006           ;    
+ 0006           ;    XILINX_READY_PORT &= ~XILINX_READY_BIT;
+ 0006 80916500          lds R24,101
+ 000A 877F              andi R24,247
+ 000C 80936500          sts 101,R24
+ 0010                   .dbline 14
+ 0010           ;    XILINX_READY_DDR  &= ~XILINX_READY_BIT;
+ 0010 80916400          lds R24,100
+ 0014 877F              andi R24,247
+ 0016 80936400          sts 100,R24
+ 001A                   .dbline 16
+ 001A           ;    
+ 001A           ;    NOP();
+ 001A 0000              nop
+ 001C                   .dbline -2
+ 001C           L1:
+ 001C                   .dbline 0 ; func end
+ 001C 0895              ret
+ 001E                   .dbend
+ 001E                   .dbfunc e isFpgaReady _isFpgaReady fc
+                        .even
+ 001E           _isFpgaReady::
+ 001E                   .dbline -1
+ 001E                   .dbline 23
+ 001E           ; }
+ 001E           ; 
+ 001E           ; /**
+ 001E           ;  * Check if fpga is Configured
+ 001E           ;  */
+ 001E           ; uint8 isFpgaReady(void)
+ 001E           ; {
+ 001E                   .dbline 24
+ 001E           ;    return (XILINX_READY_PIN & XILINX_READY_BIT); 
+ 001E 00916300          lds R16,99
+ 0022 0870              andi R16,8
+ 0024                   .dbline -2
+ 0024           L2:
+ 0024                   .dbline 0 ; func end
+ 0024 0895              ret
+ 0026                   .dbend
+ 0026                   .dbfunc e enableFpga _enableFpga fV
+                        .even
+ 0026           _enableFpga::
+ 0026                   .dbline -1
+ 0026                   .dbline 31
+ 0026           ; }
+ 0026           ; 
+ 0026           ; /**
+ 0026           ;  *  take the fpga out of reset
+ 0026           ;  */
+ 0026           ; void enableFpga(void)
+ 0026           ; {
+ 0026                   .dbline 32
+ 0026           ;    XILINX_RESET_PORT &= ~XILINX_RESET_BIT;
+ 0026 9098              cbi 0x12,0
+ 0028                   .dbline -2
+ 0028           L3:
+ 0028                   .dbline 0 ; func end
+ 0028 0895              ret
+ 002A                   .dbend
+ 002A                   .dbfunc e disableFpga _disableFpga fV
+                        .even
+ 002A           _disableFpga::
+ 002A                   .dbline -1
+ 002A                   .dbline 39
+ 002A           ; }
+ 002A           ; 
+ 002A           ; /**
+ 002A           ;  *  put the fpga in reset
+ 002A           ;  */
+ 002A           ; void disableFpga(void)
+ 002A           ; {
+ 002A                   .dbline 40
+ 002A           ;    XILINX_RESET_PORT |= XILINX_RESET_BIT;
+ 002A 909A              sbi 0x12,0
+ 002C                   .dbline -2
+ 002C           L4:
+ 002C                   .dbline 0 ; func end
+ 002C 0895              ret
+ 002E                   .dbend
+ 002E           ; }

@@ -1,0 +1,274 @@
+                        .module exaudio.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\RD31-Demux4\Software\Atmel\V010000\exaudio.c
+ 0000                   .dbfunc e setGrpOneOutput _setGrpOneOutput fV
+ 0000           ;         rmwReg -> R20
+                        .even
+ 0000           _setGrpOneOutput::
+ 0000 AA92              st -y,R10
+ 0002 4A93              st -y,R20
+ 0004                   .dbline -1
+ 0004                   .dbline 7
+ 0004           ; #include "exaudio.h"
+ 0004           ; 
+ 0004           ; /**
+ 0004           ;  * set group 1 (ex AES1 and ex AES2) as output
+ 0004           ;  */
+ 0004           ; void setGrpOneOutput(void)
+ 0004           ; {
+ 0004                   .dbline 10
+ 0004           ;    uint8 rmwReg;
+ 0004           ;    
+ 0004           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+ 0004 0AE0              ldi R16,10
+ 0006 0E940000          xcall _xRead
+ 000A 402F              mov R20,R16
+ 000C                   .dbline 11
+ 000C           ;    rmwReg &= ~(Q2_ON);
+ 000C 4E7F              andi R20,254
+ 000E                   .dbline 12
+ 000E           ;    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+ 000E 242F              mov R18,R20
+ 0010 0AE0              ldi R16,10
+ 0012 0E940000          xcall _xWrite
+ 0016                   .dbline 14
+ 0016           ;    
+ 0016           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 0016 0BE0              ldi R16,11
+ 0018 0E940000          xcall _xRead
+ 001C 402F              mov R20,R16
+ 001E                   .dbline 15
+ 001E           ;    rmwReg &= ~(GRP_1_IN_EN);
+ 001E 4E7F              andi R20,254
+ 0020                   .dbline 16
+ 0020           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 0020 242F              mov R18,R20
+ 0022 0BE0              ldi R16,11
+ 0024 0E940000          xcall _xWrite
+ 0028                   .dbline 18
+ 0028           ;    
+ 0028           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 0028 0BE0              ldi R16,11
+ 002A 0E940000          xcall _xRead
+ 002E A02E              mov R10,R16
+ 0030 4A2D              mov R20,R10
+ 0032                   .dbline 19
+ 0032           ;    rmwReg |= (GRP_1_OUT_EN);
+ 0032 4061              ori R20,16
+ 0034                   .dbline 20
+ 0034           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 0034 242F              mov R18,R20
+ 0036 0BE0              ldi R16,11
+ 0038 0E940000          xcall _xWrite
+ 003C                   .dbline -2
+ 003C           L1:
+ 003C                   .dbline 0 ; func end
+ 003C 4991              ld R20,y+
+ 003E A990              ld R10,y+
+ 0040 0895              ret
+ 0042                   .dbsym r rmwReg 20 c
+ 0042                   .dbend
+ 0042                   .dbfunc e setGrpOneInput _setGrpOneInput fV
+ 0042           ;         rmwReg -> R20
+                        .even
+ 0042           _setGrpOneInput::
+ 0042 AA92              st -y,R10
+ 0044 4A93              st -y,R20
+ 0046                   .dbline -1
+ 0046                   .dbline 27
+ 0046           ; }
+ 0046           ; 
+ 0046           ; /**
+ 0046           ;  * set group 1 (ex AES1 and ex AES2) as input
+ 0046           ;  */
+ 0046           ; void setGrpOneInput(void)
+ 0046           ; {
+ 0046                   .dbline 30
+ 0046           ;    uint8 rmwReg;
+ 0046           ;    
+ 0046           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 0046 0BE0              ldi R16,11
+ 0048 0E940000          xcall _xRead
+ 004C 402F              mov R20,R16
+ 004E                   .dbline 31
+ 004E           ;    rmwReg &= ~(GRP_1_OUT_EN);
+ 004E 4F7E              andi R20,239
+ 0050                   .dbline 32
+ 0050           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 0050 242F              mov R18,R20
+ 0052 0BE0              ldi R16,11
+ 0054 0E940000          xcall _xWrite
+ 0058                   .dbline 34
+ 0058           ;    
+ 0058           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 0058 0BE0              ldi R16,11
+ 005A 0E940000          xcall _xRead
+ 005E 402F              mov R20,R16
+ 0060                   .dbline 35
+ 0060           ;    rmwReg |= (GRP_1_IN_EN);
+ 0060 4160              ori R20,1
+ 0062                   .dbline 36
+ 0062           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 0062 242F              mov R18,R20
+ 0064 0BE0              ldi R16,11
+ 0066 0E940000          xcall _xWrite
+ 006A                   .dbline 38
+ 006A           ;    
+ 006A           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+ 006A 0AE0              ldi R16,10
+ 006C 0E940000          xcall _xRead
+ 0070 A02E              mov R10,R16
+ 0072 4A2D              mov R20,R10
+ 0074                   .dbline 39
+ 0074           ;    rmwReg |= (Q2_ON);
+ 0074 4160              ori R20,1
+ 0076                   .dbline 40
+ 0076           ;    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+ 0076 242F              mov R18,R20
+ 0078 0AE0              ldi R16,10
+ 007A 0E940000          xcall _xWrite
+ 007E                   .dbline -2
+ 007E           L2:
+ 007E                   .dbline 0 ; func end
+ 007E 4991              ld R20,y+
+ 0080 A990              ld R10,y+
+ 0082 0895              ret
+ 0084                   .dbsym r rmwReg 20 c
+ 0084                   .dbend
+ 0084                   .dbfunc e setGrpTwoOutput _setGrpTwoOutput fV
+ 0084           ;         rmwReg -> R20
+                        .even
+ 0084           _setGrpTwoOutput::
+ 0084 AA92              st -y,R10
+ 0086 4A93              st -y,R20
+ 0088                   .dbline -1
+ 0088                   .dbline 47
+ 0088           ; }
+ 0088           ; 
+ 0088           ; /**
+ 0088           ;  * set group 2 (ex AES1 and ex AES2) as output
+ 0088           ;  */
+ 0088           ; void setGrpTwoOutput(void)
+ 0088           ; {
+ 0088                   .dbline 50
+ 0088           ;    uint8 rmwReg;
+ 0088           ;    
+ 0088           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+ 0088 0AE0              ldi R16,10
+ 008A 0E940000          xcall _xRead
+ 008E 402F              mov R20,R16
+ 0090                   .dbline 51
+ 0090           ;    rmwReg &= ~(Q4_ON);
+ 0090 4B7F              andi R20,251
+ 0092                   .dbline 52
+ 0092           ;    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+ 0092 242F              mov R18,R20
+ 0094 0AE0              ldi R16,10
+ 0096 0E940000          xcall _xWrite
+ 009A                   .dbline 54
+ 009A           ;    
+ 009A           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 009A 0BE0              ldi R16,11
+ 009C 0E940000          xcall _xRead
+ 00A0 402F              mov R20,R16
+ 00A2                   .dbline 55
+ 00A2           ;    rmwReg &= ~(GRP_2_IN_EN);
+ 00A2 4D7F              andi R20,253
+ 00A4                   .dbline 56
+ 00A4           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 00A4 242F              mov R18,R20
+ 00A6 0BE0              ldi R16,11
+ 00A8 0E940000          xcall _xWrite
+ 00AC                   .dbline 58
+ 00AC           ;    
+ 00AC           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 00AC 0BE0              ldi R16,11
+ 00AE 0E940000          xcall _xRead
+ 00B2 A02E              mov R10,R16
+ 00B4 4A2D              mov R20,R10
+ 00B6                   .dbline 59
+ 00B6           ;    rmwReg |= (GRP_2_OUT_EN);
+ 00B6 4062              ori R20,32
+ 00B8                   .dbline 60
+ 00B8           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 00B8 242F              mov R18,R20
+ 00BA 0BE0              ldi R16,11
+ 00BC 0E940000          xcall _xWrite
+ 00C0                   .dbline -2
+ 00C0           L3:
+ 00C0                   .dbline 0 ; func end
+ 00C0 4991              ld R20,y+
+ 00C2 A990              ld R10,y+
+ 00C4 0895              ret
+ 00C6                   .dbsym r rmwReg 20 c
+ 00C6                   .dbend
+ 00C6                   .dbfunc e setGrpTwoInput _setGrpTwoInput fV
+ 00C6           ;         rmwReg -> R20
+                        .even
+ 00C6           _setGrpTwoInput::
+ 00C6 AA92              st -y,R10
+ 00C8 4A93              st -y,R20
+ 00CA                   .dbline -1
+ 00CA                   .dbline 67
+ 00CA           ; }
+ 00CA           ; 
+ 00CA           ; /**
+ 00CA           ;  * set group 2 (ex AES1 and ex AES2) as input
+ 00CA           ;  */
+ 00CA           ; void setGrpTwoInput(void)
+ 00CA           ; {
+ 00CA                   .dbline 70
+ 00CA           ;    uint8 rmwReg;
+ 00CA           ;    
+ 00CA           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 00CA 0BE0              ldi R16,11
+ 00CC 0E940000          xcall _xRead
+ 00D0 402F              mov R20,R16
+ 00D2                   .dbline 71
+ 00D2           ;    rmwReg &= ~(GRP_2_OUT_EN);
+ 00D2 4F7D              andi R20,223
+ 00D4                   .dbline 72
+ 00D4           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 00D4 242F              mov R18,R20
+ 00D6 0BE0              ldi R16,11
+ 00D8 0E940000          xcall _xWrite
+ 00DC                   .dbline 74
+ 00DC           ;    
+ 00DC           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+ 00DC 0BE0              ldi R16,11
+ 00DE 0E940000          xcall _xRead
+ 00E2 402F              mov R20,R16
+ 00E4                   .dbline 75
+ 00E4           ;    rmwReg |= (GRP_2_IN_EN);
+ 00E4 4260              ori R20,2
+ 00E6                   .dbline 76
+ 00E6           ;    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+ 00E6 242F              mov R18,R20
+ 00E8 0BE0              ldi R16,11
+ 00EA 0E940000          xcall _xWrite
+ 00EE                   .dbline 78
+ 00EE           ;    
+ 00EE           ;    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+ 00EE 0AE0              ldi R16,10
+ 00F0 0E940000          xcall _xRead
+ 00F4 A02E              mov R10,R16
+ 00F6 4A2D              mov R20,R10
+ 00F8                   .dbline 79
+ 00F8           ;    rmwReg |= (Q4_ON);
+ 00F8 4460              ori R20,4
+ 00FA                   .dbline 80
+ 00FA           ;    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+ 00FA 242F              mov R18,R20
+ 00FC 0AE0              ldi R16,10
+ 00FE 0E940000          xcall _xWrite
+ 0102                   .dbline -2
+ 0102           L4:
+ 0102                   .dbline 0 ; func end
+ 0102 4991              ld R20,y+
+ 0104 A990              ld R10,y+
+ 0106 0895              ret
+ 0108                   .dbsym r rmwReg 20 c
+ 0108                   .dbend
+ 0108           ; }
+ 0108           ; 
+ 0108           ; 

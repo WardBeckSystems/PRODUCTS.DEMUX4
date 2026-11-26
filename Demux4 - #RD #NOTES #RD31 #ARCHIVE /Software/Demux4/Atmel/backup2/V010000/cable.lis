@@ -1,0 +1,117 @@
+                        .module cable.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\RD31-Demux4\Software\Atmel\V010000\cable.c
+ 0000                   .dbfunc e getEqCD _getEqCD fc
+ 0000           ;            reg -> R20
+ 0000           ;          input -> R22
+                        .even
+ 0000           _getEqCD::
+ 0000 4A93              st -y,R20
+ 0002 6A93              st -y,R22
+ 0004 602F              mov R22,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 7
+ 0006           ; #include "cable.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * Check Carrier Detect of each cable equalizer
+ 0006           ;  */
+ 0006           ; uint8 getEqCD(uint8 input)
+ 0006           ; {
+ 0006                   .dbline 8
+ 0006           ;    uint8 reg = xRead(X_REG_CABLE_STAT);
+ 0006 09E0              ldi R16,9
+ 0008 0E940000          xcall _xRead
+ 000C 402F              mov R20,R16
+ 000E                   .dbline 10
+ 000E           ;    
+ 000E           ;    if (input == RX1)
+ 000E 6623              tst R22
+ 0010 11F4              brne L2
+ 0012           X0:
+ 0012                   .dbline 11
+ 0012           ;       reg &= EQ_1_CD;
+ 0012 4170              andi R20,1
+ 0014 05C0              xjmp L3
+ 0016           L2:
+ 0016                   .dbline 12
+ 0016           ;    else if (input == RX2)
+ 0016 6130              cpi R22,1
+ 0018 11F4              brne L4
+ 001A           X1:
+ 001A                   .dbline 13
+ 001A           ;       reg &= EQ_2_CD;
+ 001A 4270              andi R20,2
+ 001C 01C0              xjmp L5
+ 001E           L4:
+ 001E                   .dbline 15
+ 001E           ;    else 
+ 001E           ;       reg = 0xFF;
+ 001E 4FEF              ldi R20,255
+ 0020           L5:
+ 0020           L3:
+ 0020                   .dbline 16
+ 0020           ;    if (reg)
+ 0020 4423              tst R20
+ 0022 11F0              breq L6
+ 0024           X2:
+ 0024                   .dbline 17
+ 0024           ;       return UNLOCKED;
+ 0024 0027              clr R16
+ 0026 01C0              xjmp L1
+ 0028           L6:
+ 0028                   .dbline 19
+ 0028           ;    else
+ 0028           ;       return LOCKED;            
+ 0028 01E0              ldi R16,1
+ 002A                   .dbline -2
+ 002A           L1:
+ 002A                   .dbline 0 ; func end
+ 002A 6991              ld R22,y+
+ 002C 4991              ld R20,y+
+ 002E 0895              ret
+ 0030                   .dbsym r reg 20 c
+ 0030                   .dbsym r input 22 c
+ 0030                   .dbend
+ 0030                   .dbfunc e setCdEqEn _setCdEqEn fV
+ 0030           ;             en -> R10
+                        .even
+ 0030           _setCdEqEn::
+ 0030 AA92              st -y,R10
+ 0032 A02E              mov R10,R16
+ 0034                   .dbline -1
+ 0034                   .dbline 26
+ 0034           ; }
+ 0034           ; 
+ 0034           ; /**
+ 0034           ;  * Set EQ Enable of the cable driver
+ 0034           ;  */
+ 0034           ; void setCdEqEn(uint8 en)
+ 0034           ; {
+ 0034                   .dbline 27
+ 0034           ;    if (en)
+ 0034 AA20              tst R10
+ 0036 29F0              breq L9
+ 0038           X3:
+ 0038                   .dbline 28
+ 0038           ;       xWrite(X_REG_CABLE_CTRL, CD_1_EQ_EN);
+ 0038 21E0              ldi R18,1
+ 003A 0AE0              ldi R16,10
+ 003C 0E940000          xcall _xWrite
+ 0040 04C0              xjmp L10
+ 0042           L9:
+ 0042                   .dbline 30
+ 0042           ;    else
+ 0042           ;       xWrite(X_REG_CABLE_CTRL, 0);
+ 0042 2227              clr R18
+ 0044 0AE0              ldi R16,10
+ 0046 0E940000          xcall _xWrite
+ 004A           L10:
+ 004A                   .dbline -2
+ 004A           L8:
+ 004A                   .dbline 0 ; func end
+ 004A A990              ld R10,y+
+ 004C 0895              ret
+ 004E                   .dbsym r en 10 c
+ 004E                   .dbend
+ 004E           ; }

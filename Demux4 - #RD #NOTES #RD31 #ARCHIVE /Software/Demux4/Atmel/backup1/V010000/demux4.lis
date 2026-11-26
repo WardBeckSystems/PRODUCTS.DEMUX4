@@ -1,0 +1,223 @@
+                        .module demux4.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\RD31-Demux4\Software\Atmel\V010000\demux4.c
+ 0000                   .dbfunc e initPorts _initPorts fV
+                        .even
+ 0000           _initPorts::
+ 0000                   .dbline -1
+ 0000                   .dbline 18
+ 0000           ; #include <iom128v.h>
+ 0000           ; #include <macros.h>
+ 0000           ; 
+ 0000           ; #include "common.h"
+ 0000           ; #include "si5324.h"
+ 0000           ; #include "si5335.h"
+ 0000           ; #include "sspi.h"
+ 0000           ; #include "xspi.h"
+ 0000           ; #include "xilinx.h"
+ 0000           ; #include "cable.h"
+ 0000           ; #include "exaudio.h"
+ 0000           ; #include "serdes.h"
+ 0000           ; 
+ 0000           ; /**
+ 0000           ;  * Initialize all Ports
+ 0000           ;  */
+ 0000           ; void initPorts(void)
+ 0000           ; {
+ 0000                   .dbline 23
+ 0000           ;    // all ports are tri-stated on bootup (DDRx = 0, PORTx = 0)
+ 0000           ; 
+ 0000           ;    // {ALTERA11|ALTERA10|ALTERA9|ALTERA8|-|-|-|-}
+ 0000           ;    // {   I    |    I   |   I   |   I   |I|I|I|I}
+ 0000           ;    PORTA = 0x00;
+ 0000 2224              clr R2
+ 0002 2BBA              out 0x1b,R2
+ 0004                   .dbline 24
+ 0004           ;    DDRA  = 0x00;
+ 0004 2ABA              out 0x1a,R2
+ 0006                   .dbline 28
+ 0006           ;    
+ 0006           ;    // {DIP8|DIP7|DIP6|DIP5|DIP4|DIP3|DIP2|DIP1}
+ 0006           ;    // { I  | I  | I  | I  | I  | I  | I  | I  }
+ 0006           ;    PORTB = 0x00;
+ 0006 28BA              out 0x18,R2
+ 0008                   .dbline 29
+ 0008           ;    DDRB  = 0x00;
+ 0008 27BA              out 0x17,R2
+ 000A                   .dbline 33
+ 000A           ;    
+ 000A           ;    // {ALTERA7|ALTERA6|ALTERA5|ALTERA4|ALTERA3|ALTERA2|ALTERA1|ALTERA0}
+ 000A           ;    // {   I   |   I   |   I   |   I   |   I   |   I   |   I   |   I   }
+ 000A           ;    PORTC = 0x00;
+ 000A 25BA              out 0x15,R2
+ 000C                   .dbline 34
+ 000C           ;    DDRC  = 0x00;
+ 000C 24BA              out 0x14,R2
+ 000E                   .dbline 38
+ 000E           ;    
+ 000E           ;    // {-|-|-|CONF_CSO_B|CONF_DIN|CONF_MOSI|CONF_CCLK|FPGA_PROG_B}
+ 000E           ;    // {I|I|I|    I     |    I   |    I    |    I    |     O     }
+ 000E           ;    PORTD = 0x00;
+ 000E 22BA              out 0x12,R2
+ 0010                   .dbline 39
+ 0010           ;    DDRD  = BIT0;
+ 0010 81E0              ldi R24,1
+ 0012 81BB              out 0x11,R24
+ 0014                   .dbline 43
+ 0014           ;    
+ 0014           ;    // {SDI_LED|GR1_LED|GR2_LED|-|U7_TX_EN|-|-|-}
+ 0014           ;    // {   O   |   O   |   O   |I|    O   |I|I|I}
+ 0014           ;    PORTE = 0x00;
+ 0014 23B8              out 0x3,R2
+ 0016                   .dbline 44
+ 0016           ;    DDRE  = (BIT7|BIT6|BIT5|BIT3);
+ 0016 88EE              ldi R24,232
+ 0018 82B9              out 0x2,R24
+ 001A                   .dbline 48
+ 001A           ;    
+ 001A           ;    // {-|-|-|-|-|-|-|-}
+ 001A           ;    // {I|I|I|I|I|I|I|I}
+ 001A           ;    PORTF = 0x00;
+ 001A 20926200          sts 98,R2
+ 001E                   .dbline 49
+ 001E           ;    DDRF  = 0x00;
+ 001E 20926100          sts 97,R2
+ 0022                   .dbline 53
+ 0022           ;    
+ 0022           ;    // {CONF_INIT_B|CONF_DONE|-|-|-}
+ 0022           ;    // {     I     |    I    |I|I|I}
+ 0022           ;    PORTG = 0x00;
+ 0022 20926500          sts 101,R2
+ 0026                   .dbline 54
+ 0026           ;    DDRG = 0x00;
+ 0026 20926400          sts 100,R2
+ 002A                   .dbline -2
+ 002A           L1:
+ 002A                   .dbline 0 ; func end
+ 002A 0895              ret
+ 002C                   .dbend
+ 002C                   .dbfunc e wait _wait fV
+ 002C           ;          delay -> R16,R17
+                        .even
+ 002C           _wait::
+ 002C                   .dbline -1
+ 002C                   .dbline 61
+ 002C           ; }
+ 002C           ; 
+ 002C           ; /**
+ 002C           ;  * wait for some time
+ 002C           ;  */
+ 002C           ; void wait(uint16 delay)
+ 002C           ; {
+ 002C 03C0              xjmp L4
+ 002E           L3:
+ 002E                   .dbline 63
+ 002E           ;    while(delay)
+ 002E           ;    {
+ 002E                   .dbline 64
+ 002E           ;       WDR();
+ 002E A895              wdr
+ 0030                   .dbline 65
+ 0030           ;         delay--;
+ 0030 0150              subi R16,1
+ 0032 1040              sbci R17,0
+ 0034                   .dbline 66
+ 0034           ;    }
+ 0034           L4:
+ 0034                   .dbline 62
+ 0034 0030              cpi R16,0
+ 0036 0107              cpc R16,R17
+ 0038 D1F7              brne L3
+ 003A           X0:
+ 003A                   .dbline -2
+ 003A           L2:
+ 003A                   .dbline 0 ; func end
+ 003A 0895              ret
+ 003C                   .dbsym r delay 16 i
+ 003C                   .dbend
+ 003C                   .dbfunc e watchDogInit _watchDogInit fV
+                        .even
+ 003C           _watchDogInit::
+ 003C                   .dbline -1
+ 003C                   .dbline 73
+ 003C           ; }
+ 003C           ; 
+ 003C           ; /**
+ 003C           ;  * Initializing WatchDog
+ 003C           ;  */
+ 003C           ; void watchDogInit(void)
+ 003C           ; {
+ 003C                   .dbline 74
+ 003C           ;    WDR(); 
+ 003C A895              wdr
+ 003E                   .dbline 75
+ 003E           ;    WDTCR = 0x0B; //120ms time-out
+ 003E 8BE0              ldi R24,11
+ 0040 81BD              out 0x21,R24
+ 0042                   .dbline -2
+ 0042           L6:
+ 0042                   .dbline 0 ; func end
+ 0042 0895              ret
+ 0044                   .dbend
+ 0044                   .dbfunc e initDevices _initDevices fV
+                        .even
+ 0044           _initDevices::
+ 0044                   .dbline -1
+ 0044                   .dbline 82
+ 0044           ; }
+ 0044           ; 
+ 0044           ; /**
+ 0044           ;  * Initializing all peripherals
+ 0044           ;  */
+ 0044           ; void initDevices(void)
+ 0044           ; {
+ 0044                   .dbline 83
+ 0044           ;    CLI(); //disable all interrupts
+ 0044 F894              cli
+ 0046                   .dbline 85
+ 0046           ; 
+ 0046           ;    initPorts();
+ 0046 DCDF              xcall _initPorts
+ 0048                   .dbline 86
+ 0048           ;    initXilinxPins();
+ 0048 0E940000          xcall _initXilinxPins
+ 004C                   .dbline 87
+ 004C           ;    xInitSpi();
+ 004C 0E940000          xcall _xInitSpi
+ 0050                   .dbline 88
+ 0050           ;    watchDogInit();
+ 0050 F5DF              xcall _watchDogInit
+ 0052                   .dbline 90
+ 0052           ;    //uart0Init();
+ 0052           ;    initSi5335();
+ 0052 0E940000          xcall _initSi5335
+ 0056                   .dbline 91
+ 0056           ;    initSi5324(1);
+ 0056 01E0              ldi R16,1
+ 0058 0E940000          xcall _initSi5324
+ 005C                   .dbline 93
+ 005C           ; 
+ 005C           ;    SEI(); //re-enable interrupts
+ 005C 7894              sei
+ 005E                   .dbline -2
+ 005E           L7:
+ 005E                   .dbline 0 ; func end
+ 005E 0895              ret
+ 0060                   .dbend
+ 0060                   .dbfunc e main _main fV
+                        .even
+ 0060           _main::
+ 0060                   .dbline -1
+ 0060                   .dbline 98
+ 0060           ; }
+ 0060           ; 
+ 0060           ; 
+ 0060           ; void main(void)
+ 0060           ; {
+ 0060                   .dbline -2
+ 0060           L8:
+ 0060                   .dbline 0 ; func end
+ 0060 0895              ret
+ 0062                   .dbend
+ 0062           ; 
+ 0062           ; }

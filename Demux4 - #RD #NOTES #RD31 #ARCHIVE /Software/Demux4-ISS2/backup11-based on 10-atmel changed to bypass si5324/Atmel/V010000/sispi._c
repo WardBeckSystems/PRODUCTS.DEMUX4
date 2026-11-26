@@ -1,0 +1,43 @@
+#include "sispi.h"
+
+/**
+ *  chip select is done by setting a register in the Altera FPGA
+ */
+static void sispiSelect(uint8 device)
+{
+   alteraWrite(ALTERA_REG_SI5324_CTRL, Si5324_1_CS);
+}
+
+/**
+ *  write a byte to the selected gspi device.
+ */
+static uint8 gspiWriteByte(uint8 data)
+{
+   uint8 ix;
+   uint8 in_data = 0;
+   // clock in data on rising edge, MSB first
+   for (ix = 0; ix < 8; ix++)
+   {
+      if ((data & BIT7) != 0)
+         GSPI_MOSI_HIGH;
+      else
+         GSPI_MOSI_LOW;
+
+      data <<= 1;
+
+      GSPI_SCLK_HIGH;
+//      _NOP();
+//      _NOP();
+//      _NOP();
+      GSPI_SCLK_LOW;
+
+      in_data <<= 1;
+      if (GSPI_MISO_READ != 0)
+         in_data |= 0x01;
+      else
+         in_data |= 0x00;
+   }
+
+   return in_data;
+}
+

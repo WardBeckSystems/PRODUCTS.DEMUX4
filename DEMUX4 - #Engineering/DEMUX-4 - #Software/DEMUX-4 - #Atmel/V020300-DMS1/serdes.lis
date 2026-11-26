@@ -1,0 +1,2852 @@
+                        .module serdes.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\Demux4\atmel\V020300-DMS1\serdes.c
+ 0000                   .dbfunc e getRxModeLocked _getRxModeLocked fc
+ 0000           ;            reg -> R20
+ 0000           ;          input -> R10
+                        .even
+ 0000           _getRxModeLocked::
+ 0000 AA92              st -y,R10
+ 0002 4A93              st -y,R20
+ 0004 A02E              mov R10,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 9
+ 0006           ; #include "serdes.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * Check if RX 1 or 2 is locked
+ 0006           ;  * input = 0 , RX1
+ 0006           ;  * input = 1 , RX2
+ 0006           ;  */
+ 0006           ; uint8 getRxModeLocked(uint8 input)
+ 0006           ; {
+ 0006                   .dbline 12
+ 0006           ;    uint8 reg;
+ 0006           ;    
+ 0006           ;    if (input)
+ 0006 AA20              tst R10
+ 0008 31F0              breq L2
+ 000A           X0:
+ 000A                   .dbline 13
+ 000A           ;    {
+ 000A                   .dbline 14
+ 000A           ;       reg = xRead(X_REG_RX2_STAT1);
+ 000A 03E1              ldi R16,19
+ 000C 0E940000          xcall _xRead
+ 0010 402F              mov R20,R16
+ 0012                   .dbline 15
+ 0012           ;         reg &= RX2_MODE_LOCKED;
+ 0012 4170              andi R20,1
+ 0014                   .dbline 16
+ 0014           ;    }
+ 0014 05C0              xjmp L3
+ 0016           L2:
+ 0016                   .dbline 18
+ 0016           ;    else
+ 0016           ;    {
+ 0016                   .dbline 19
+ 0016           ;       reg = xRead(X_REG_RX1_STAT1);
+ 0016 0DE0              ldi R16,13
+ 0018 0E940000          xcall _xRead
+ 001C 402F              mov R20,R16
+ 001E                   .dbline 20
+ 001E           ;         reg &= RX1_MODE_LOCKED;
+ 001E 4170              andi R20,1
+ 0020                   .dbline 21
+ 0020           ;    }
+ 0020           L3:
+ 0020                   .dbline 23
+ 0020           ;    
+ 0020           ;    if (reg)
+ 0020 4423              tst R20
+ 0022 11F0              breq L4
+ 0024           X1:
+ 0024                   .dbline 24
+ 0024           ;       return LOCKED;
+ 0024 01E0              ldi R16,1
+ 0026 01C0              xjmp L1
+ 0028           L4:
+ 0028                   .dbline 26
+ 0028           ;    else
+ 0028           ;       return UNLOCKED;
+ 0028 0027              clr R16
+ 002A                   .dbline -2
+ 002A           L1:
+ 002A                   .dbline 0 ; func end
+ 002A 4991              ld R20,y+
+ 002C A990              ld R10,y+
+ 002E 0895              ret
+ 0030                   .dbsym r reg 20 c
+ 0030                   .dbsym r input 10 c
+ 0030                   .dbend
+ 0030                   .dbfunc e getRxSdModeLocked _getRxSdModeLocked fc
+ 0030           ;            reg -> R20
+ 0030           ;          input -> R10
+                        .even
+ 0030           _getRxSdModeLocked::
+ 0030 AA92              st -y,R10
+ 0032 4A93              st -y,R20
+ 0034 A02E              mov R10,R16
+ 0036                   .dbline -1
+ 0036                   .dbline 35
+ 0036           ; }
+ 0036           ; 
+ 0036           ; /**
+ 0036           ;  * Check if RX 1 or 2 is locked as SD
+ 0036           ;  * input = 0 , RX1
+ 0036           ;  * input = 1 , RX2
+ 0036           ;  */
+ 0036           ; uint8 getRxSdModeLocked(uint8 input)
+ 0036           ; {
+ 0036                   .dbline 38
+ 0036           ;    uint8 reg;
+ 0036           ;    
+ 0036           ;    if (input)
+ 0036 AA20              tst R10
+ 0038 31F0              breq L7
+ 003A           X2:
+ 003A                   .dbline 39
+ 003A           ;    {
+ 003A                   .dbline 40
+ 003A           ;       reg = xRead(X_REG_RX2_STAT1);
+ 003A 03E1              ldi R16,19
+ 003C 0E940000          xcall _xRead
+ 0040 402F              mov R20,R16
+ 0042                   .dbline 41
+ 0042           ;         reg &= RX2_MODE_SD;
+ 0042 4270              andi R20,2
+ 0044                   .dbline 42
+ 0044           ;    }
+ 0044 05C0              xjmp L8
+ 0046           L7:
+ 0046                   .dbline 44
+ 0046           ;    else
+ 0046           ;    {
+ 0046                   .dbline 45
+ 0046           ;       reg = xRead(X_REG_RX1_STAT1);
+ 0046 0DE0              ldi R16,13
+ 0048 0E940000          xcall _xRead
+ 004C 402F              mov R20,R16
+ 004E                   .dbline 46
+ 004E           ;         reg &= RX1_MODE_SD;
+ 004E 4270              andi R20,2
+ 0050                   .dbline 47
+ 0050           ;    }
+ 0050           L8:
+ 0050                   .dbline 49
+ 0050           ;    
+ 0050           ;    if (reg)
+ 0050 4423              tst R20
+ 0052 11F0              breq L9
+ 0054           X3:
+ 0054                   .dbline 50
+ 0054           ;       return LOCKED;
+ 0054 01E0              ldi R16,1
+ 0056 01C0              xjmp L6
+ 0058           L9:
+ 0058                   .dbline 52
+ 0058           ;    else
+ 0058           ;       return UNLOCKED;
+ 0058 0027              clr R16
+ 005A                   .dbline -2
+ 005A           L6:
+ 005A                   .dbline 0 ; func end
+ 005A 4991              ld R20,y+
+ 005C A990              ld R10,y+
+ 005E 0895              ret
+ 0060                   .dbsym r reg 20 c
+ 0060                   .dbsym r input 10 c
+ 0060                   .dbend
+ 0060                   .dbfunc e getRxHdModeLocked _getRxHdModeLocked fc
+ 0060           ;            reg -> R20
+ 0060           ;          input -> R10
+                        .even
+ 0060           _getRxHdModeLocked::
+ 0060 AA92              st -y,R10
+ 0062 4A93              st -y,R20
+ 0064 A02E              mov R10,R16
+ 0066                   .dbline -1
+ 0066                   .dbline 61
+ 0066           ; }
+ 0066           ; 
+ 0066           ; /**
+ 0066           ;  * Check if RX 1 or 2 is locked as HD
+ 0066           ;  * input = 0 , RX1
+ 0066           ;  * input = 1 , RX2
+ 0066           ;  */
+ 0066           ; uint8 getRxHdModeLocked(uint8 input)
+ 0066           ; {
+ 0066                   .dbline 64
+ 0066           ;    uint8 reg;
+ 0066           ;    
+ 0066           ;    if (input)
+ 0066 AA20              tst R10
+ 0068 31F0              breq L12
+ 006A           X4:
+ 006A                   .dbline 65
+ 006A           ;    {
+ 006A                   .dbline 66
+ 006A           ;       reg = xRead(X_REG_RX2_STAT1);
+ 006A 03E1              ldi R16,19
+ 006C 0E940000          xcall _xRead
+ 0070 402F              mov R20,R16
+ 0072                   .dbline 67
+ 0072           ;         reg &= RX2_MODE_HD;
+ 0072 4470              andi R20,4
+ 0074                   .dbline 68
+ 0074           ;    }
+ 0074 05C0              xjmp L13
+ 0076           L12:
+ 0076                   .dbline 70
+ 0076           ;    else
+ 0076           ;    {
+ 0076                   .dbline 71
+ 0076           ;       reg = xRead(X_REG_RX1_STAT1);
+ 0076 0DE0              ldi R16,13
+ 0078 0E940000          xcall _xRead
+ 007C 402F              mov R20,R16
+ 007E                   .dbline 72
+ 007E           ;         reg &= RX1_MODE_HD;
+ 007E 4470              andi R20,4
+ 0080                   .dbline 73
+ 0080           ;    }
+ 0080           L13:
+ 0080                   .dbline 75
+ 0080           ;    
+ 0080           ;    if (reg)
+ 0080 4423              tst R20
+ 0082 11F0              breq L14
+ 0084           X5:
+ 0084                   .dbline 76
+ 0084           ;       return LOCKED;
+ 0084 01E0              ldi R16,1
+ 0086 01C0              xjmp L11
+ 0088           L14:
+ 0088                   .dbline 78
+ 0088           ;    else
+ 0088           ;       return UNLOCKED;
+ 0088 0027              clr R16
+ 008A                   .dbline -2
+ 008A           L11:
+ 008A                   .dbline 0 ; func end
+ 008A 4991              ld R20,y+
+ 008C A990              ld R10,y+
+ 008E 0895              ret
+ 0090                   .dbsym r reg 20 c
+ 0090                   .dbsym r input 10 c
+ 0090                   .dbend
+ 0090                   .dbfunc e getRx3gModeLocked _getRx3gModeLocked fc
+ 0090           ;            reg -> R20
+ 0090           ;          input -> R10
+                        .even
+ 0090           _getRx3gModeLocked::
+ 0090 AA92              st -y,R10
+ 0092 4A93              st -y,R20
+ 0094 A02E              mov R10,R16
+ 0096                   .dbline -1
+ 0096                   .dbline 87
+ 0096           ; }
+ 0096           ; 
+ 0096           ; /**
+ 0096           ;  * Check if RX 1 or 2 is locked as 3G
+ 0096           ;  * input = 0 , RX1
+ 0096           ;  * input = 1 , RX2
+ 0096           ;  */
+ 0096           ; uint8 getRx3gModeLocked(uint8 input)
+ 0096           ; {
+ 0096                   .dbline 90
+ 0096           ;    uint8 reg;
+ 0096           ;    
+ 0096           ;    if (input)
+ 0096 AA20              tst R10
+ 0098 31F0              breq L17
+ 009A           X6:
+ 009A                   .dbline 91
+ 009A           ;    {
+ 009A                   .dbline 92
+ 009A           ;       reg = xRead(X_REG_RX2_STAT1);
+ 009A 03E1              ldi R16,19
+ 009C 0E940000          xcall _xRead
+ 00A0 402F              mov R20,R16
+ 00A2                   .dbline 93
+ 00A2           ;         reg &= RX2_MODE_3G;
+ 00A2 4870              andi R20,8
+ 00A4                   .dbline 94
+ 00A4           ;    }
+ 00A4 05C0              xjmp L18
+ 00A6           L17:
+ 00A6                   .dbline 96
+ 00A6           ;    else
+ 00A6           ;    {
+ 00A6                   .dbline 97
+ 00A6           ;       reg = xRead(X_REG_RX1_STAT1);
+ 00A6 0DE0              ldi R16,13
+ 00A8 0E940000          xcall _xRead
+ 00AC 402F              mov R20,R16
+ 00AE                   .dbline 98
+ 00AE           ;         reg &= RX1_MODE_3G;
+ 00AE 4870              andi R20,8
+ 00B0                   .dbline 99
+ 00B0           ;    }
+ 00B0           L18:
+ 00B0                   .dbline 101
+ 00B0           ;    
+ 00B0           ;    if (reg)
+ 00B0 4423              tst R20
+ 00B2 11F0              breq L19
+ 00B4           X7:
+ 00B4                   .dbline 102
+ 00B4           ;       return LOCKED;
+ 00B4 01E0              ldi R16,1
+ 00B6 01C0              xjmp L16
+ 00B8           L19:
+ 00B8                   .dbline 104
+ 00B8           ;    else
+ 00B8           ;       return UNLOCKED;
+ 00B8 0027              clr R16
+ 00BA                   .dbline -2
+ 00BA           L16:
+ 00BA                   .dbline 0 ; func end
+ 00BA 4991              ld R20,y+
+ 00BC A990              ld R10,y+
+ 00BE 0895              ret
+ 00C0                   .dbsym r reg 20 c
+ 00C0                   .dbsym r input 10 c
+ 00C0                   .dbend
+ 00C0                   .dbfunc e getRxM _getRxM fc
+ 00C0           ;            reg -> R20
+ 00C0           ;          input -> R10
+                        .even
+ 00C0           _getRxM::
+ 00C0 AA92              st -y,R10
+ 00C2 4A93              st -y,R20
+ 00C4 A02E              mov R10,R16
+ 00C6                   .dbline -1
+ 00C6                   .dbline 113
+ 00C6           ; }
+ 00C6           ; 
+ 00C6           ; /**
+ 00C6           ;  * Check if RX 1 or 2 is Non integer (1/1.001)
+ 00C6           ;  * input = 0 , RX1
+ 00C6           ;  * input = 1 , RX2
+ 00C6           ;  */
+ 00C6           ; uint8 getRxM(uint8 input)
+ 00C6           ; {
+ 00C6                   .dbline 116
+ 00C6           ;    uint8 reg;
+ 00C6           ;    
+ 00C6           ;    if (input)
+ 00C6 AA20              tst R10
+ 00C8 31F0              breq L22
+ 00CA           X8:
+ 00CA                   .dbline 117
+ 00CA           ;    {
+ 00CA                   .dbline 118
+ 00CA           ;       reg = xRead(X_REG_RX2_STAT1);
+ 00CA 03E1              ldi R16,19
+ 00CC 0E940000          xcall _xRead
+ 00D0 402F              mov R20,R16
+ 00D2                   .dbline 119
+ 00D2           ;         reg &= RX2_BIT_RATE;
+ 00D2 4071              andi R20,16
+ 00D4                   .dbline 120
+ 00D4           ;    }
+ 00D4 05C0              xjmp L23
+ 00D6           L22:
+ 00D6                   .dbline 122
+ 00D6           ;    else
+ 00D6           ;    {
+ 00D6                   .dbline 123
+ 00D6           ;       reg = xRead(X_REG_RX1_STAT1);
+ 00D6 0DE0              ldi R16,13
+ 00D8 0E940000          xcall _xRead
+ 00DC 402F              mov R20,R16
+ 00DE                   .dbline 124
+ 00DE           ;         reg &= RX1_BIT_RATE;
+ 00DE 4071              andi R20,16
+ 00E0                   .dbline 125
+ 00E0           ;    }
+ 00E0           L23:
+ 00E0                   .dbline 127
+ 00E0           ;    
+ 00E0           ;    if (reg)
+ 00E0 4423              tst R20
+ 00E2 11F0              breq L24
+ 00E4           X9:
+ 00E4                   .dbline 128
+ 00E4           ;       return M_1001;
+ 00E4 01E0              ldi R16,1
+ 00E6 01C0              xjmp L21
+ 00E8           L24:
+ 00E8                   .dbline 130
+ 00E8           ;    else
+ 00E8           ;       return M_1000;
+ 00E8 0027              clr R16
+ 00EA                   .dbline -2
+ 00EA           L21:
+ 00EA                   .dbline 0 ; func end
+ 00EA 4991              ld R20,y+
+ 00EC A990              ld R10,y+
+ 00EE 0895              ret
+ 00F0                   .dbsym r reg 20 c
+ 00F0                   .dbsym r input 10 c
+ 00F0                   .dbend
+ 00F0                   .dbfunc e getRx3gbLock _getRx3gbLock fc
+ 00F0           ;            reg -> R20
+ 00F0           ;          input -> R10
+                        .even
+ 00F0           _getRx3gbLock::
+ 00F0 AA92              st -y,R10
+ 00F2 4A93              st -y,R20
+ 00F4 A02E              mov R10,R16
+ 00F6                   .dbline -1
+ 00F6                   .dbline 139
+ 00F6           ; }
+ 00F6           ; 
+ 00F6           ; /**
+ 00F6           ;  * Check if RX 1 or 2 is Locked to 3G Level B
+ 00F6           ;  * input = 0 , RX1
+ 00F6           ;  * input = 1 , RX2
+ 00F6           ;  */
+ 00F6           ; uint8 getRx3gbLock(uint8 input)
+ 00F6           ; {
+ 00F6                   .dbline 142
+ 00F6           ;    uint8 reg;
+ 00F6           ;    
+ 00F6           ;    if (input)
+ 00F6 AA20              tst R10
+ 00F8 31F0              breq L27
+ 00FA           X10:
+ 00FA                   .dbline 143
+ 00FA           ;    {
+ 00FA                   .dbline 144
+ 00FA           ;       reg = xRead(X_REG_RX2_STAT1);
+ 00FA 03E1              ldi R16,19
+ 00FC 0E940000          xcall _xRead
+ 0100 402F              mov R20,R16
+ 0102                   .dbline 145
+ 0102           ;         reg &= RX2_LEVEL_B_3G;
+ 0102 4072              andi R20,32
+ 0104                   .dbline 146
+ 0104           ;    }
+ 0104 05C0              xjmp L28
+ 0106           L27:
+ 0106                   .dbline 148
+ 0106           ;    else
+ 0106           ;    {
+ 0106                   .dbline 149
+ 0106           ;       reg = xRead(X_REG_RX1_STAT1);
+ 0106 0DE0              ldi R16,13
+ 0108 0E940000          xcall _xRead
+ 010C 402F              mov R20,R16
+ 010E                   .dbline 150
+ 010E           ;         reg &= RX1_LEVEL_B_3G;
+ 010E 4072              andi R20,32
+ 0110                   .dbline 151
+ 0110           ;    }
+ 0110           L28:
+ 0110                   .dbline 153
+ 0110           ;    
+ 0110           ;    if (reg)
+ 0110 4423              tst R20
+ 0112 11F0              breq L29
+ 0114           X11:
+ 0114                   .dbline 154
+ 0114           ;       return YES;
+ 0114 01E0              ldi R16,1
+ 0116 01C0              xjmp L26
+ 0118           L29:
+ 0118                   .dbline 156
+ 0118           ;    else
+ 0118           ;       return NO;
+ 0118 0027              clr R16
+ 011A                   .dbline -2
+ 011A           L26:
+ 011A                   .dbline 0 ; func end
+ 011A 4991              ld R20,y+
+ 011C A990              ld R10,y+
+ 011E 0895              ret
+ 0120                   .dbsym r reg 20 c
+ 0120                   .dbsym r input 10 c
+ 0120                   .dbend
+ 0120                   .dbfunc e getRxScan _getRxScan fc
+ 0120           ;            reg -> R20
+ 0120           ;          input -> R10
+                        .even
+ 0120           _getRxScan::
+ 0120 AA92              st -y,R10
+ 0122 4A93              st -y,R20
+ 0124 A02E              mov R10,R16
+ 0126                   .dbline -1
+ 0126                   .dbline 165
+ 0126           ; }
+ 0126           ; 
+ 0126           ; /**
+ 0126           ;  * Check if RX 1 or 2 is Interlaced or Progressive
+ 0126           ;  * input = 0 , RX1
+ 0126           ;  * input = 1 , RX2
+ 0126           ;  */
+ 0126           ; uint8 getRxScan(uint8 input)
+ 0126           ; {
+ 0126                   .dbline 168
+ 0126           ;    uint8 reg;
+ 0126           ;    
+ 0126           ;    if (input)
+ 0126 AA20              tst R10
+ 0128 31F0              breq L32
+ 012A           X12:
+ 012A                   .dbline 169
+ 012A           ;    {
+ 012A                   .dbline 170
+ 012A           ;       reg = xRead(X_REG_RX2_STAT1);
+ 012A 03E1              ldi R16,19
+ 012C 0E940000          xcall _xRead
+ 0130 402F              mov R20,R16
+ 0132                   .dbline 171
+ 0132           ;         reg &= RX2_T_SCAN;
+ 0132 4074              andi R20,64
+ 0134                   .dbline 172
+ 0134           ;    }
+ 0134 05C0              xjmp L33
+ 0136           L32:
+ 0136                   .dbline 174
+ 0136           ;    else
+ 0136           ;    {
+ 0136                   .dbline 175
+ 0136           ;       reg = xRead(X_REG_RX1_STAT1);
+ 0136 0DE0              ldi R16,13
+ 0138 0E940000          xcall _xRead
+ 013C 402F              mov R20,R16
+ 013E                   .dbline 176
+ 013E           ;         reg &= RX1_T_SCAN;
+ 013E 4074              andi R20,64
+ 0140                   .dbline 177
+ 0140           ;    }
+ 0140           L33:
+ 0140                   .dbline 179
+ 0140           ;    
+ 0140           ;    if (reg)
+ 0140 4423              tst R20
+ 0142 11F0              breq L34
+ 0144           X13:
+ 0144                   .dbline 180
+ 0144           ;       return PROGRESSIVE;
+ 0144 01E0              ldi R16,1
+ 0146 01C0              xjmp L31
+ 0148           L34:
+ 0148                   .dbline 182
+ 0148           ;    else
+ 0148           ;       return INTERLACED;
+ 0148 0027              clr R16
+ 014A                   .dbline -2
+ 014A           L31:
+ 014A                   .dbline 0 ; func end
+ 014A 4991              ld R20,y+
+ 014C A990              ld R10,y+
+ 014E 0895              ret
+ 0150                   .dbsym r reg 20 c
+ 0150                   .dbsym r input 10 c
+ 0150                   .dbend
+ 0150                   .dbfunc e isRxTLock _isRxTLock fc
+ 0150           ;            reg -> R20
+ 0150           ;          input -> R10
+                        .even
+ 0150           _isRxTLock::
+ 0150 AA92              st -y,R10
+ 0152 4A93              st -y,R20
+ 0154 A02E              mov R10,R16
+ 0156                   .dbline -1
+ 0156                   .dbline 191
+ 0156           ; }
+ 0156           ; 
+ 0156           ; /**
+ 0156           ;  * Check if RX 1 or 2 format is detected
+ 0156           ;  * input = 0 , RX1
+ 0156           ;  * input = 1 , RX2
+ 0156           ;  */
+ 0156           ; uint8 isRxTLock(uint8 input)
+ 0156           ; {
+ 0156                   .dbline 194
+ 0156           ;    uint8 reg;
+ 0156           ;    
+ 0156           ;    if (input)
+ 0156 AA20              tst R10
+ 0158 31F0              breq L37
+ 015A           X14:
+ 015A                   .dbline 195
+ 015A           ;    {
+ 015A                   .dbline 196
+ 015A           ;       reg = xRead(X_REG_RX2_STAT1);
+ 015A 03E1              ldi R16,19
+ 015C 0E940000          xcall _xRead
+ 0160 402F              mov R20,R16
+ 0162                   .dbline 197
+ 0162           ;         reg &= RX2_T_LOCKED;
+ 0162 4078              andi R20,128
+ 0164                   .dbline 198
+ 0164           ;    }
+ 0164 05C0              xjmp L38
+ 0166           L37:
+ 0166                   .dbline 200
+ 0166           ;    else
+ 0166           ;    {
+ 0166                   .dbline 201
+ 0166           ;       reg = xRead(X_REG_RX1_STAT1);
+ 0166 0DE0              ldi R16,13
+ 0168 0E940000          xcall _xRead
+ 016C 402F              mov R20,R16
+ 016E                   .dbline 202
+ 016E           ;         reg &= RX1_T_LOCKED;
+ 016E 4078              andi R20,128
+ 0170                   .dbline 203
+ 0170           ;    }
+ 0170           L38:
+ 0170                   .dbline 205
+ 0170           ;    
+ 0170           ;    if (reg)
+ 0170 4423              tst R20
+ 0172 11F0              breq L39
+ 0174           X15:
+ 0174                   .dbline 206
+ 0174           ;       return YES;
+ 0174 01E0              ldi R16,1
+ 0176 01C0              xjmp L36
+ 0178           L39:
+ 0178                   .dbline 208
+ 0178           ;    else
+ 0178           ;       return NO;
+ 0178 0027              clr R16
+ 017A                   .dbline -2
+ 017A           L36:
+ 017A                   .dbline 0 ; func end
+ 017A 4991              ld R20,y+
+ 017C A990              ld R10,y+
+ 017E 0895              ret
+ 0180                   .dbsym r reg 20 c
+ 0180                   .dbsym r input 10 c
+ 0180                   .dbend
+ 0180                   .dbfunc e getRxTFormat _getRxTFormat fc
+ 0180           ;            reg -> R20
+ 0180           ;          input -> R10
+                        .even
+ 0180           _getRxTFormat::
+ 0180 AA92              st -y,R10
+ 0182 4A93              st -y,R20
+ 0184 A02E              mov R10,R16
+ 0186                   .dbline -1
+ 0186                   .dbline 217
+ 0186           ; }
+ 0186           ; 
+ 0186           ; /**
+ 0186           ;  * get RX 1 or 2 format 
+ 0186           ;  * input = 0 , RX1
+ 0186           ;  * input = 1 , RX2
+ 0186           ;  */
+ 0186           ; uint8 getRxTFormat(uint8 input)
+ 0186           ; {
+ 0186                   .dbline 220
+ 0186           ;    uint8 reg;
+ 0186           ;    
+ 0186           ;    if (input)
+ 0186 AA20              tst R10
+ 0188 31F0              breq L42
+ 018A           X16:
+ 018A                   .dbline 221
+ 018A           ;    {
+ 018A                   .dbline 222
+ 018A           ;       reg = xRead(X_REG_RX2_STAT2);
+ 018A 04E1              ldi R16,20
+ 018C 0E940000          xcall _xRead
+ 0190 402F              mov R20,R16
+ 0192                   .dbline 223
+ 0192           ;         reg &= RX2_T_FAMILY;
+ 0192 4F70              andi R20,15
+ 0194                   .dbline 224
+ 0194           ;    }
+ 0194 05C0              xjmp L43
+ 0196           L42:
+ 0196                   .dbline 226
+ 0196           ;    else
+ 0196           ;    {
+ 0196                   .dbline 227
+ 0196           ;       reg = xRead(X_REG_RX1_STAT2);
+ 0196 0EE0              ldi R16,14
+ 0198 0E940000          xcall _xRead
+ 019C 402F              mov R20,R16
+ 019E                   .dbline 228
+ 019E           ;         reg &= RX1_T_FAMILY;
+ 019E 4F70              andi R20,15
+ 01A0                   .dbline 229
+ 01A0           ;    }
+ 01A0           L43:
+ 01A0                   .dbline 231
+ 01A0           ;    
+ 01A0           ;    return reg;
+ 01A0 042F              mov R16,R20
+ 01A2                   .dbline -2
+ 01A2           L41:
+ 01A2                   .dbline 0 ; func end
+ 01A2 4991              ld R20,y+
+ 01A4 A990              ld R10,y+
+ 01A6 0895              ret
+ 01A8                   .dbsym r reg 20 c
+ 01A8                   .dbsym r input 10 c
+ 01A8                   .dbend
+ 01A8                   .dbfunc e getRxTRate _getRxTRate fc
+ 01A8           ;            reg -> R20
+ 01A8           ;          input -> R10
+                        .even
+ 01A8           _getRxTRate::
+ 01A8 AA92              st -y,R10
+ 01AA 4A93              st -y,R20
+ 01AC A02E              mov R10,R16
+ 01AE                   .dbline -1
+ 01AE                   .dbline 240
+ 01AE           ; }
+ 01AE           ; 
+ 01AE           ; /**
+ 01AE           ;  * get RX 1 or 2 rate 
+ 01AE           ;  * input = 0 , RX1
+ 01AE           ;  * input = 1 , RX2
+ 01AE           ;  */
+ 01AE           ; uint8 getRxTRate(uint8 input)
+ 01AE           ; {
+ 01AE                   .dbline 243
+ 01AE           ;    uint8 reg;
+ 01AE           ;    
+ 01AE           ;    if (input)
+ 01AE AA20              tst R10
+ 01B0 31F0              breq L45
+ 01B2           X17:
+ 01B2                   .dbline 244
+ 01B2           ;    {
+ 01B2                   .dbline 245
+ 01B2           ;       reg = xRead(X_REG_RX2_STAT2);
+ 01B2 04E1              ldi R16,20
+ 01B4 0E940000          xcall _xRead
+ 01B8 402F              mov R20,R16
+ 01BA                   .dbline 246
+ 01BA           ;         reg &= RX2_T_RATE;
+ 01BA 407F              andi R20,240
+ 01BC                   .dbline 247
+ 01BC           ;    }
+ 01BC 05C0              xjmp L46
+ 01BE           L45:
+ 01BE                   .dbline 249
+ 01BE           ;    else
+ 01BE           ;    {
+ 01BE                   .dbline 250
+ 01BE           ;       reg = xRead(X_REG_RX1_STAT2);
+ 01BE 0EE0              ldi R16,14
+ 01C0 0E940000          xcall _xRead
+ 01C4 402F              mov R20,R16
+ 01C6                   .dbline 251
+ 01C6           ;         reg &= RX1_T_RATE;
+ 01C6 407F              andi R20,240
+ 01C8                   .dbline 252
+ 01C8           ;    }
+ 01C8           L46:
+ 01C8                   .dbline 254
+ 01C8           ;    
+ 01C8           ;    reg >>= 4;
+ 01C8 842F              mov R24,R20
+ 01CA 8295              swap R24
+ 01CC 8F70              andi R24,#0x0F
+ 01CE 482F              mov R20,R24
+ 01D0                   .dbline 256
+ 01D0           ;    
+ 01D0           ;    return reg;
+ 01D0 082F              mov R16,R24
+ 01D2                   .dbline -2
+ 01D2           L44:
+ 01D2                   .dbline 0 ; func end
+ 01D2 4991              ld R20,y+
+ 01D4 A990              ld R10,y+
+ 01D6 0895              ret
+ 01D8                   .dbsym r reg 20 c
+ 01D8                   .dbsym r input 10 c
+ 01D8                   .dbend
+ 01D8                   .dbfunc e getRxVpid1 _getRxVpid1 fc
+ 01D8           ;            reg -> R10
+ 01D8           ;          input -> R10
+                        .even
+ 01D8           _getRxVpid1::
+ 01D8 AA92              st -y,R10
+ 01DA A02E              mov R10,R16
+ 01DC                   .dbline -1
+ 01DC                   .dbline 265
+ 01DC           ; }
+ 01DC           ; 
+ 01DC           ; /**
+ 01DC           ;  * get RX 1 or 2 VPID BYTE 1 
+ 01DC           ;  * input = 0 , RX1
+ 01DC           ;  * input = 1 , RX2
+ 01DC           ;  */
+ 01DC           ; uint8 getRxVpid1(uint8 input)
+ 01DC           ; {
+ 01DC                   .dbline 268
+ 01DC           ;    uint8 reg;
+ 01DC           ;    
+ 01DC           ;    if (input)
+ 01DC AA20              tst R10
+ 01DE 29F0              breq L48
+ 01E0           X18:
+ 01E0                   .dbline 269
+ 01E0           ;    {
+ 01E0                   .dbline 270
+ 01E0           ;       reg = xRead(X_REG_RX2_VPID1);
+ 01E0 05E1              ldi R16,21
+ 01E2 0E940000          xcall _xRead
+ 01E6 A02E              mov R10,R16
+ 01E8                   .dbline 271
+ 01E8           ;    }
+ 01E8 04C0              xjmp L49
+ 01EA           L48:
+ 01EA                   .dbline 273
+ 01EA           ;    else
+ 01EA           ;    {
+ 01EA                   .dbline 274
+ 01EA           ;       reg = xRead(X_REG_RX1_VPID1);
+ 01EA 0FE0              ldi R16,15
+ 01EC 0E940000          xcall _xRead
+ 01F0 A02E              mov R10,R16
+ 01F2                   .dbline 275
+ 01F2           ;    }
+ 01F2           L49:
+ 01F2                   .dbline 277
+ 01F2           ;    
+ 01F2           ;    return reg;
+ 01F2 0A2D              mov R16,R10
+ 01F4                   .dbline -2
+ 01F4           L47:
+ 01F4                   .dbline 0 ; func end
+ 01F4 A990              ld R10,y+
+ 01F6 0895              ret
+ 01F8                   .dbsym r reg 10 c
+ 01F8                   .dbsym r input 10 c
+ 01F8                   .dbend
+ 01F8                   .dbfunc e getRxVpid2 _getRxVpid2 fc
+ 01F8           ;            reg -> R10
+ 01F8           ;          input -> R10
+                        .even
+ 01F8           _getRxVpid2::
+ 01F8 AA92              st -y,R10
+ 01FA A02E              mov R10,R16
+ 01FC                   .dbline -1
+ 01FC                   .dbline 286
+ 01FC           ; }
+ 01FC           ; 
+ 01FC           ; /**
+ 01FC           ;  * get RX 1 or 2 VPID BYTE 2 
+ 01FC           ;  * input = 0 , RX1
+ 01FC           ;  * input = 1 , RX2
+ 01FC           ;  */
+ 01FC           ; uint8 getRxVpid2(uint8 input)
+ 01FC           ; {
+ 01FC                   .dbline 289
+ 01FC           ;    uint8 reg;
+ 01FC           ;    
+ 01FC           ;    if (input)
+ 01FC AA20              tst R10
+ 01FE 29F0              breq L51
+ 0200           X19:
+ 0200                   .dbline 290
+ 0200           ;    {
+ 0200                   .dbline 291
+ 0200           ;       reg = xRead(X_REG_RX2_VPID2);
+ 0200 06E1              ldi R16,22
+ 0202 0E940000          xcall _xRead
+ 0206 A02E              mov R10,R16
+ 0208                   .dbline 292
+ 0208           ;    }
+ 0208 04C0              xjmp L52
+ 020A           L51:
+ 020A                   .dbline 294
+ 020A           ;    else
+ 020A           ;    {
+ 020A                   .dbline 295
+ 020A           ;       reg = xRead(X_REG_RX1_VPID2);
+ 020A 00E1              ldi R16,16
+ 020C 0E940000          xcall _xRead
+ 0210 A02E              mov R10,R16
+ 0212                   .dbline 296
+ 0212           ;    }
+ 0212           L52:
+ 0212                   .dbline 298
+ 0212           ;    
+ 0212           ;    return reg;
+ 0212 0A2D              mov R16,R10
+ 0214                   .dbline -2
+ 0214           L50:
+ 0214                   .dbline 0 ; func end
+ 0214 A990              ld R10,y+
+ 0216 0895              ret
+ 0218                   .dbsym r reg 10 c
+ 0218                   .dbsym r input 10 c
+ 0218                   .dbend
+ 0218                   .dbfunc e getRxVpid3 _getRxVpid3 fc
+ 0218           ;            reg -> R10
+ 0218           ;          input -> R10
+                        .even
+ 0218           _getRxVpid3::
+ 0218 AA92              st -y,R10
+ 021A A02E              mov R10,R16
+ 021C                   .dbline -1
+ 021C                   .dbline 307
+ 021C           ; }
+ 021C           ; 
+ 021C           ; /**
+ 021C           ;  * get RX 1 or 2 VPID BYTE 3 
+ 021C           ;  * input = 0 , RX1
+ 021C           ;  * input = 1 , RX2
+ 021C           ;  */
+ 021C           ; uint8 getRxVpid3(uint8 input)
+ 021C           ; {
+ 021C                   .dbline 310
+ 021C           ;    uint8 reg;
+ 021C           ;    
+ 021C           ;    if (input)
+ 021C AA20              tst R10
+ 021E 29F0              breq L54
+ 0220           X20:
+ 0220                   .dbline 311
+ 0220           ;    {
+ 0220                   .dbline 312
+ 0220           ;       reg = xRead(X_REG_RX2_VPID3);
+ 0220 07E1              ldi R16,23
+ 0222 0E940000          xcall _xRead
+ 0226 A02E              mov R10,R16
+ 0228                   .dbline 313
+ 0228           ;    }
+ 0228 04C0              xjmp L55
+ 022A           L54:
+ 022A                   .dbline 315
+ 022A           ;    else
+ 022A           ;    {
+ 022A                   .dbline 316
+ 022A           ;       reg = xRead(X_REG_RX1_VPID3);
+ 022A 01E1              ldi R16,17
+ 022C 0E940000          xcall _xRead
+ 0230 A02E              mov R10,R16
+ 0232                   .dbline 317
+ 0232           ;    }
+ 0232           L55:
+ 0232                   .dbline 319
+ 0232           ;    
+ 0232           ;    return reg;
+ 0232 0A2D              mov R16,R10
+ 0234                   .dbline -2
+ 0234           L53:
+ 0234                   .dbline 0 ; func end
+ 0234 A990              ld R10,y+
+ 0236 0895              ret
+ 0238                   .dbsym r reg 10 c
+ 0238                   .dbsym r input 10 c
+ 0238                   .dbend
+ 0238                   .dbfunc e getRxVpid4 _getRxVpid4 fc
+ 0238           ;            reg -> R10
+ 0238           ;          input -> R10
+                        .even
+ 0238           _getRxVpid4::
+ 0238 AA92              st -y,R10
+ 023A A02E              mov R10,R16
+ 023C                   .dbline -1
+ 023C                   .dbline 328
+ 023C           ; }
+ 023C           ; 
+ 023C           ; /**
+ 023C           ;  * get RX 1 or 2 VPID BYTE 4 
+ 023C           ;  * input = 0 , RX1
+ 023C           ;  * input = 1 , RX2
+ 023C           ;  */
+ 023C           ; uint8 getRxVpid4(uint8 input)
+ 023C           ; {
+ 023C                   .dbline 331
+ 023C           ;    uint8 reg;
+ 023C           ;    
+ 023C           ;    if (input)
+ 023C AA20              tst R10
+ 023E 29F0              breq L57
+ 0240           X21:
+ 0240                   .dbline 332
+ 0240           ;    {
+ 0240                   .dbline 333
+ 0240           ;       reg = xRead(X_REG_RX2_VPID4);
+ 0240 08E1              ldi R16,24
+ 0242 0E940000          xcall _xRead
+ 0246 A02E              mov R10,R16
+ 0248                   .dbline 334
+ 0248           ;    }
+ 0248 04C0              xjmp L58
+ 024A           L57:
+ 024A                   .dbline 336
+ 024A           ;    else
+ 024A           ;    {
+ 024A                   .dbline 337
+ 024A           ;       reg = xRead(X_REG_RX1_VPID4);
+ 024A 02E1              ldi R16,18
+ 024C 0E940000          xcall _xRead
+ 0250 A02E              mov R10,R16
+ 0252                   .dbline 338
+ 0252           ;    }
+ 0252           L58:
+ 0252                   .dbline 340
+ 0252           ;    
+ 0252           ;    return reg;
+ 0252 0A2D              mov R16,R10
+ 0254                   .dbline -2
+ 0254           L56:
+ 0254                   .dbline 0 ; func end
+ 0254 A990              ld R10,y+
+ 0256 0895              ret
+ 0258                   .dbsym r reg 10 c
+ 0258                   .dbsym r input 10 c
+ 0258                   .dbend
+ 0258                   .dbfunc e isRxVpidValid _isRxVpidValid fc
+ 0258           ;            reg -> R20
+ 0258           ;          input -> R10
+                        .even
+ 0258           _isRxVpidValid::
+ 0258 AA92              st -y,R10
+ 025A 4A93              st -y,R20
+ 025C A02E              mov R10,R16
+ 025E                   .dbline -1
+ 025E                   .dbline 349
+ 025E           ; }
+ 025E           ; 
+ 025E           ; /**
+ 025E           ;  * check if RX 1 or 2 VPID is Valid 
+ 025E           ;  * input = 0 , RX1
+ 025E           ;  * input = 1 , RX2
+ 025E           ;  */
+ 025E           ; uint8 isRxVpidValid(uint8 input)
+ 025E           ; {
+ 025E                   .dbline 350
+ 025E           ;    uint8 reg = xRead(X_REG_RX_VPID_STAT);
+ 025E 09E1              ldi R16,25
+ 0260 0E940000          xcall _xRead
+ 0264 402F              mov R20,R16
+ 0266                   .dbline 352
+ 0266           ;    
+ 0266           ;    if (input)
+ 0266 AA20              tst R10
+ 0268 11F0              breq L60
+ 026A           X22:
+ 026A                   .dbline 353
+ 026A           ;    {
+ 026A                   .dbline 354
+ 026A           ;       reg &= RX2_A_VPID_VALID;
+ 026A 4270              andi R20,2
+ 026C                   .dbline 355
+ 026C           ;    }
+ 026C 01C0              xjmp L61
+ 026E           L60:
+ 026E                   .dbline 357
+ 026E           ;    else
+ 026E           ;    {
+ 026E                   .dbline 358
+ 026E           ;       reg &= RX1_A_VPID_VALID;
+ 026E 4170              andi R20,1
+ 0270                   .dbline 359
+ 0270           ;    }
+ 0270           L61:
+ 0270                   .dbline 361
+ 0270           ;    
+ 0270           ;    if (reg)
+ 0270 4423              tst R20
+ 0272 11F0              breq L62
+ 0274           X23:
+ 0274                   .dbline 362
+ 0274           ;         return YES;
+ 0274 01E0              ldi R16,1
+ 0276 01C0              xjmp L59
+ 0278           L62:
+ 0278                   .dbline 364
+ 0278           ;    else
+ 0278           ;      return NO;
+ 0278 0027              clr R16
+ 027A                   .dbline -2
+ 027A           L59:
+ 027A                   .dbline 0 ; func end
+ 027A 4991              ld R20,y+
+ 027C A990              ld R10,y+
+ 027E 0895              ret
+ 0280                   .dbsym r reg 20 c
+ 0280                   .dbsym r input 10 c
+ 0280                   .dbend
+ 0280                   .dbfunc e setRxReset _setRxReset fV
+ 0280           ;         rmwReg -> R20
+ 0280           ;          input -> R10
+                        .even
+ 0280           _setRxReset::
+ 0280 AA92              st -y,R10
+ 0282 4A93              st -y,R20
+ 0284 A02E              mov R10,R16
+ 0286                   .dbline -1
+ 0286                   .dbline 373
+ 0286           ; }
+ 0286           ; 
+ 0286           ; /**
+ 0286           ;  * assert RX 1 or 2 rx_rst 
+ 0286           ;  * input = 0 , RX1
+ 0286           ;  * input = 1 , RX2
+ 0286           ;  */
+ 0286           ; void setRxReset(uint8 input)
+ 0286           ; {
+ 0286                   .dbline 374
+ 0286           ;    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+ 0286 0AE1              ldi R16,26
+ 0288 0E940000          xcall _xRead
+ 028C 402F              mov R20,R16
+ 028E                   .dbline 376
+ 028E           ;    
+ 028E           ;    if (input)
+ 028E AA20              tst R10
+ 0290 11F0              breq L65
+ 0292           X24:
+ 0292                   .dbline 377
+ 0292           ;    {
+ 0292                   .dbline 378
+ 0292           ;       rmwReg |= RX2_RST;
+ 0292 4260              ori R20,2
+ 0294                   .dbline 379
+ 0294           ;    }
+ 0294 01C0              xjmp L66
+ 0296           L65:
+ 0296                   .dbline 381
+ 0296           ;    else
+ 0296           ;    {
+ 0296                   .dbline 382
+ 0296           ;       rmwReg |= RX1_RST;
+ 0296 4160              ori R20,1
+ 0298                   .dbline 383
+ 0298           ;    }
+ 0298           L66:
+ 0298                   .dbline 385
+ 0298           ;    
+ 0298           ;    xWrite(X_REG_RX_CTRL,rmwReg); 
+ 0298 242F              mov R18,R20
+ 029A 0AE1              ldi R16,26
+ 029C 0E940000          xcall _xWrite
+ 02A0                   .dbline -2
+ 02A0           L64:
+ 02A0                   .dbline 0 ; func end
+ 02A0 4991              ld R20,y+
+ 02A2 A990              ld R10,y+
+ 02A4 0895              ret
+ 02A6                   .dbsym r rmwReg 20 c
+ 02A6                   .dbsym r input 10 c
+ 02A6                   .dbend
+ 02A6                   .dbfunc e clearRxReset _clearRxReset fV
+ 02A6           ;         rmwReg -> R20
+ 02A6           ;          input -> R10
+                        .even
+ 02A6           _clearRxReset::
+ 02A6 AA92              st -y,R10
+ 02A8 4A93              st -y,R20
+ 02AA A02E              mov R10,R16
+ 02AC                   .dbline -1
+ 02AC                   .dbline 394
+ 02AC           ; }
+ 02AC           ; 
+ 02AC           ; /**
+ 02AC           ;  * clear RX 1 or 2 rx_rst 
+ 02AC           ;  * input = 0 , RX1
+ 02AC           ;  * input = 1 , RX2
+ 02AC           ;  */
+ 02AC           ; void clearRxReset(uint8 input)
+ 02AC           ; {
+ 02AC                   .dbline 395
+ 02AC           ;    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+ 02AC 0AE1              ldi R16,26
+ 02AE 0E940000          xcall _xRead
+ 02B2 402F              mov R20,R16
+ 02B4                   .dbline 397
+ 02B4           ;    
+ 02B4           ;    if (input)
+ 02B4 AA20              tst R10
+ 02B6 11F0              breq L68
+ 02B8           X25:
+ 02B8                   .dbline 398
+ 02B8           ;    {
+ 02B8                   .dbline 399
+ 02B8           ;       rmwReg &= ~RX2_RST;
+ 02B8 4D7F              andi R20,253
+ 02BA                   .dbline 400
+ 02BA           ;    }
+ 02BA 01C0              xjmp L69
+ 02BC           L68:
+ 02BC                   .dbline 402
+ 02BC           ;    else
+ 02BC           ;    {
+ 02BC                   .dbline 403
+ 02BC           ;       rmwReg &= ~RX1_RST;
+ 02BC 4E7F              andi R20,254
+ 02BE                   .dbline 404
+ 02BE           ;    }
+ 02BE           L69:
+ 02BE                   .dbline 406
+ 02BE           ;    
+ 02BE           ;    xWrite(X_REG_RX_CTRL,rmwReg); 
+ 02BE 242F              mov R18,R20
+ 02C0 0AE1              ldi R16,26
+ 02C2 0E940000          xcall _xWrite
+ 02C6                   .dbline -2
+ 02C6           L67:
+ 02C6                   .dbline 0 ; func end
+ 02C6 4991              ld R20,y+
+ 02C8 A990              ld R10,y+
+ 02CA 0895              ret
+ 02CC                   .dbsym r rmwReg 20 c
+ 02CC                   .dbsym r input 10 c
+ 02CC                   .dbend
+ 02CC                   .dbfunc e setTxReset _setTxReset fV
+ 02CC           ;         rmwReg -> R20
+                        .even
+ 02CC           _setTxReset::
+ 02CC 4A93              st -y,R20
+ 02CE                   .dbline -1
+ 02CE                   .dbline 413
+ 02CE           ; }
+ 02CE           ; 
+ 02CE           ; /**
+ 02CE           ;  * assert TX 1 tx_rst 
+ 02CE           ;  */
+ 02CE           ; void setTxReset(void)
+ 02CE           ; {
+ 02CE                   .dbline 414
+ 02CE           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 02CE 0BE1              ldi R16,27
+ 02D0 0E940000          xcall _xRead
+ 02D4 402F              mov R20,R16
+ 02D6                   .dbline 416
+ 02D6           ;    
+ 02D6           ;    rmwReg |= TX1_RST;   
+ 02D6 4160              ori R20,1
+ 02D8                   .dbline 417
+ 02D8           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 02D8 242F              mov R18,R20
+ 02DA 0BE1              ldi R16,27
+ 02DC 0E940000          xcall _xWrite
+ 02E0                   .dbline -2
+ 02E0           L70:
+ 02E0                   .dbline 0 ; func end
+ 02E0 4991              ld R20,y+
+ 02E2 0895              ret
+ 02E4                   .dbsym r rmwReg 20 c
+ 02E4                   .dbend
+ 02E4                   .dbfunc e clearTxReset _clearTxReset fV
+ 02E4           ;         rmwReg -> R20
+                        .even
+ 02E4           _clearTxReset::
+ 02E4 4A93              st -y,R20
+ 02E6                   .dbline -1
+ 02E6                   .dbline 424
+ 02E6           ; }
+ 02E6           ; 
+ 02E6           ; /**
+ 02E6           ;  * clear TX 1 tx_rst 
+ 02E6           ;  */
+ 02E6           ; void clearTxReset(void)
+ 02E6           ; {
+ 02E6                   .dbline 425
+ 02E6           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 02E6 0BE1              ldi R16,27
+ 02E8 0E940000          xcall _xRead
+ 02EC 402F              mov R20,R16
+ 02EE                   .dbline 427
+ 02EE           ;    
+ 02EE           ;    rmwReg &= ~TX1_RST;   
+ 02EE 4E7F              andi R20,254
+ 02F0                   .dbline 428
+ 02F0           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 02F0 242F              mov R18,R20
+ 02F2 0BE1              ldi R16,27
+ 02F4 0E940000          xcall _xWrite
+ 02F8                   .dbline -2
+ 02F8           L71:
+ 02F8                   .dbline 0 ; func end
+ 02F8 4991              ld R20,y+
+ 02FA 0895              ret
+ 02FC                   .dbsym r rmwReg 20 c
+ 02FC                   .dbend
+ 02FC                   .dbfunc e setTxInsertLn _setTxInsertLn fV
+ 02FC           ;         rmwReg -> R20
+                        .even
+ 02FC           _setTxInsertLn::
+ 02FC 4A93              st -y,R20
+ 02FE                   .dbline -1
+ 02FE                   .dbline 435
+ 02FE           ; }
+ 02FE           ; 
+ 02FE           ; /**
+ 02FE           ;  * assert TX 1 insert line number 
+ 02FE           ;  */
+ 02FE           ; void setTxInsertLn(void)
+ 02FE           ; {
+ 02FE                   .dbline 436
+ 02FE           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 02FE 0BE1              ldi R16,27
+ 0300 0E940000          xcall _xRead
+ 0304 402F              mov R20,R16
+ 0306                   .dbline 438
+ 0306           ;    
+ 0306           ;    rmwReg |= TX1_INSERT_LN;   
+ 0306 4260              ori R20,2
+ 0308                   .dbline 439
+ 0308           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0308 242F              mov R18,R20
+ 030A 0BE1              ldi R16,27
+ 030C 0E940000          xcall _xWrite
+ 0310                   .dbline -2
+ 0310           L72:
+ 0310                   .dbline 0 ; func end
+ 0310 4991              ld R20,y+
+ 0312 0895              ret
+ 0314                   .dbsym r rmwReg 20 c
+ 0314                   .dbend
+ 0314                   .dbfunc e clearTxInsertLn _clearTxInsertLn fV
+ 0314           ;         rmwReg -> R20
+                        .even
+ 0314           _clearTxInsertLn::
+ 0314 4A93              st -y,R20
+ 0316                   .dbline -1
+ 0316                   .dbline 446
+ 0316           ; }
+ 0316           ; 
+ 0316           ; /**
+ 0316           ;  * clear TX 1 insert line number 
+ 0316           ;  */
+ 0316           ; void clearTxInsertLn(void)
+ 0316           ; {
+ 0316                   .dbline 447
+ 0316           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 0316 0BE1              ldi R16,27
+ 0318 0E940000          xcall _xRead
+ 031C 402F              mov R20,R16
+ 031E                   .dbline 449
+ 031E           ;    
+ 031E           ;    rmwReg &= ~TX1_INSERT_LN;   
+ 031E 4D7F              andi R20,253
+ 0320                   .dbline 450
+ 0320           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0320 242F              mov R18,R20
+ 0322 0BE1              ldi R16,27
+ 0324 0E940000          xcall _xWrite
+ 0328                   .dbline -2
+ 0328           L73:
+ 0328                   .dbline 0 ; func end
+ 0328 4991              ld R20,y+
+ 032A 0895              ret
+ 032C                   .dbsym r rmwReg 20 c
+ 032C                   .dbend
+ 032C                   .dbfunc e setTxInsertEdh _setTxInsertEdh fV
+ 032C           ;         rmwReg -> R20
+                        .even
+ 032C           _setTxInsertEdh::
+ 032C 4A93              st -y,R20
+ 032E                   .dbline -1
+ 032E                   .dbline 457
+ 032E           ; }
+ 032E           ; 
+ 032E           ; /**
+ 032E           ;  * assert TX 1 insert edh 
+ 032E           ;  */
+ 032E           ; void setTxInsertEdh(void)
+ 032E           ; {
+ 032E                   .dbline 458
+ 032E           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 032E 0BE1              ldi R16,27
+ 0330 0E940000          xcall _xRead
+ 0334 402F              mov R20,R16
+ 0336                   .dbline 460
+ 0336           ;    
+ 0336           ;    rmwReg |= TX1_INSERT_EDH;   
+ 0336 4460              ori R20,4
+ 0338                   .dbline 461
+ 0338           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0338 242F              mov R18,R20
+ 033A 0BE1              ldi R16,27
+ 033C 0E940000          xcall _xWrite
+ 0340                   .dbline -2
+ 0340           L74:
+ 0340                   .dbline 0 ; func end
+ 0340 4991              ld R20,y+
+ 0342 0895              ret
+ 0344                   .dbsym r rmwReg 20 c
+ 0344                   .dbend
+ 0344                   .dbfunc e clearTxInsertEdh _clearTxInsertEdh fV
+ 0344           ;         rmwReg -> R20
+                        .even
+ 0344           _clearTxInsertEdh::
+ 0344 4A93              st -y,R20
+ 0346                   .dbline -1
+ 0346                   .dbline 468
+ 0346           ; }
+ 0346           ; 
+ 0346           ; /**
+ 0346           ;  * clear TX 1 insert edh 
+ 0346           ;  */
+ 0346           ; void clearTxInsertEdh(void)
+ 0346           ; {
+ 0346                   .dbline 469
+ 0346           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 0346 0BE1              ldi R16,27
+ 0348 0E940000          xcall _xRead
+ 034C 402F              mov R20,R16
+ 034E                   .dbline 471
+ 034E           ;    
+ 034E           ;    rmwReg &= ~TX1_INSERT_EDH;   
+ 034E 4B7F              andi R20,251
+ 0350                   .dbline 472
+ 0350           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0350 242F              mov R18,R20
+ 0352 0BE1              ldi R16,27
+ 0354 0E940000          xcall _xWrite
+ 0358                   .dbline -2
+ 0358           L75:
+ 0358                   .dbline 0 ; func end
+ 0358 4991              ld R20,y+
+ 035A 0895              ret
+ 035C                   .dbsym r rmwReg 20 c
+ 035C                   .dbend
+ 035C                   .dbfunc e setTxInsertVpid _setTxInsertVpid fV
+ 035C           ;         rmwReg -> R20
+                        .even
+ 035C           _setTxInsertVpid::
+ 035C 4A93              st -y,R20
+ 035E                   .dbline -1
+ 035E                   .dbline 479
+ 035E           ; }
+ 035E           ; 
+ 035E           ; /**
+ 035E           ;  * assert TX 1 insert vpid 
+ 035E           ;  */
+ 035E           ; void setTxInsertVpid(void)
+ 035E           ; {
+ 035E                   .dbline 480
+ 035E           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 035E 0BE1              ldi R16,27
+ 0360 0E940000          xcall _xRead
+ 0364 402F              mov R20,R16
+ 0366                   .dbline 482
+ 0366           ;    
+ 0366           ;    rmwReg |= TX1_INSERT_VPID;   
+ 0366 4860              ori R20,8
+ 0368                   .dbline 483
+ 0368           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0368 242F              mov R18,R20
+ 036A 0BE1              ldi R16,27
+ 036C 0E940000          xcall _xWrite
+ 0370                   .dbline -2
+ 0370           L76:
+ 0370                   .dbline 0 ; func end
+ 0370 4991              ld R20,y+
+ 0372 0895              ret
+ 0374                   .dbsym r rmwReg 20 c
+ 0374                   .dbend
+ 0374                   .dbfunc e clearTxInsertVpid _clearTxInsertVpid fV
+ 0374           ;         rmwReg -> R20
+                        .even
+ 0374           _clearTxInsertVpid::
+ 0374 4A93              st -y,R20
+ 0376                   .dbline -1
+ 0376                   .dbline 490
+ 0376           ; }
+ 0376           ; 
+ 0376           ; /**
+ 0376           ;  * clear TX 1 insert vpid 
+ 0376           ;  */
+ 0376           ; void clearTxInsertVpid(void)
+ 0376           ; {
+ 0376                   .dbline 491
+ 0376           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 0376 0BE1              ldi R16,27
+ 0378 0E940000          xcall _xRead
+ 037C 402F              mov R20,R16
+ 037E                   .dbline 493
+ 037E           ;    
+ 037E           ;    rmwReg &= ~TX1_INSERT_VPID;   
+ 037E 477F              andi R20,247
+ 0380                   .dbline 494
+ 0380           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0380 242F              mov R18,R20
+ 0382 0BE1              ldi R16,27
+ 0384 0E940000          xcall _xWrite
+ 0388                   .dbline -2
+ 0388           L77:
+ 0388                   .dbline 0 ; func end
+ 0388 4991              ld R20,y+
+ 038A 0895              ret
+ 038C                   .dbsym r rmwReg 20 c
+ 038C                   .dbend
+ 038C                   .dbfunc e setTxOverwriteVpid _setTxOverwriteVpid fV
+ 038C           ;         rmwReg -> R20
+                        .even
+ 038C           _setTxOverwriteVpid::
+ 038C 4A93              st -y,R20
+ 038E                   .dbline -1
+ 038E                   .dbline 501
+ 038E           ; }
+ 038E           ; 
+ 038E           ; /**
+ 038E           ;  * assert TX 1 overwrite vpid 
+ 038E           ;  */
+ 038E           ; void setTxOverwriteVpid(void)
+ 038E           ; {
+ 038E                   .dbline 502
+ 038E           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 038E 0BE1              ldi R16,27
+ 0390 0E940000          xcall _xRead
+ 0394 402F              mov R20,R16
+ 0396                   .dbline 504
+ 0396           ;    
+ 0396           ;    rmwReg |= TX1_OVERWRITE_VPID;   
+ 0396 4061              ori R20,16
+ 0398                   .dbline 505
+ 0398           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0398 242F              mov R18,R20
+ 039A 0BE1              ldi R16,27
+ 039C 0E940000          xcall _xWrite
+ 03A0                   .dbline -2
+ 03A0           L78:
+ 03A0                   .dbline 0 ; func end
+ 03A0 4991              ld R20,y+
+ 03A2 0895              ret
+ 03A4                   .dbsym r rmwReg 20 c
+ 03A4                   .dbend
+ 03A4                   .dbfunc e clearTxOverwriteVpid _clearTxOverwriteVpid fV
+ 03A4           ;         rmwReg -> R20
+                        .even
+ 03A4           _clearTxOverwriteVpid::
+ 03A4 4A93              st -y,R20
+ 03A6                   .dbline -1
+ 03A6                   .dbline 512
+ 03A6           ; }
+ 03A6           ; 
+ 03A6           ; /**
+ 03A6           ;  * clear TX 1 overwrite vpid 
+ 03A6           ;  */
+ 03A6           ; void clearTxOverwriteVpid(void)
+ 03A6           ; {
+ 03A6                   .dbline 513
+ 03A6           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 03A6 0BE1              ldi R16,27
+ 03A8 0E940000          xcall _xRead
+ 03AC 402F              mov R20,R16
+ 03AE                   .dbline 515
+ 03AE           ;    
+ 03AE           ;    rmwReg &= ~TX1_OVERWRITE_VPID;   
+ 03AE 4F7E              andi R20,239
+ 03B0                   .dbline 516
+ 03B0           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 03B0 242F              mov R18,R20
+ 03B2 0BE1              ldi R16,27
+ 03B4 0E940000          xcall _xWrite
+ 03B8                   .dbline -2
+ 03B8           L79:
+ 03B8                   .dbline 0 ; func end
+ 03B8 4991              ld R20,y+
+ 03BA 0895              ret
+ 03BC                   .dbsym r rmwReg 20 c
+ 03BC                   .dbend
+ 03BC                   .dbfunc e setTxEnVpidLineF2 _setTxEnVpidLineF2 fV
+ 03BC           ;         rmwReg -> R20
+                        .even
+ 03BC           _setTxEnVpidLineF2::
+ 03BC 4A93              st -y,R20
+ 03BE                   .dbline -1
+ 03BE                   .dbline 523
+ 03BE           ; }
+ 03BE           ; 
+ 03BE           ; /**
+ 03BE           ;  * enable TX 1 vpid line for frame 2
+ 03BE           ;  */
+ 03BE           ; void setTxEnVpidLineF2(void)
+ 03BE           ; {
+ 03BE                   .dbline 524
+ 03BE           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 03BE 0BE1              ldi R16,27
+ 03C0 0E940000          xcall _xRead
+ 03C4 402F              mov R20,R16
+ 03C6                   .dbline 526
+ 03C6           ;    
+ 03C6           ;    rmwReg |= TX1_VPID_LINE_F2_EN;   
+ 03C6 4062              ori R20,32
+ 03C8                   .dbline 527
+ 03C8           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 03C8 242F              mov R18,R20
+ 03CA 0BE1              ldi R16,27
+ 03CC 0E940000          xcall _xWrite
+ 03D0                   .dbline -2
+ 03D0           L80:
+ 03D0                   .dbline 0 ; func end
+ 03D0 4991              ld R20,y+
+ 03D2 0895              ret
+ 03D4                   .dbsym r rmwReg 20 c
+ 03D4                   .dbend
+ 03D4                   .dbfunc e clearTxEnVpidLineF2 _clearTxEnVpidLineF2 fV
+ 03D4           ;         rmwReg -> R20
+                        .even
+ 03D4           _clearTxEnVpidLineF2::
+ 03D4 4A93              st -y,R20
+ 03D6                   .dbline -1
+ 03D6                   .dbline 534
+ 03D6           ; }
+ 03D6           ; 
+ 03D6           ; /**
+ 03D6           ;  * disable TX 1 vpid line for frame 2 
+ 03D6           ;  */
+ 03D6           ; void clearTxEnVpidLineF2(void)
+ 03D6           ; {
+ 03D6                   .dbline 535
+ 03D6           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 03D6 0BE1              ldi R16,27
+ 03D8 0E940000          xcall _xRead
+ 03DC 402F              mov R20,R16
+ 03DE                   .dbline 537
+ 03DE           ;    
+ 03DE           ;    rmwReg &= ~TX1_VPID_LINE_F2_EN;   
+ 03DE 4F7D              andi R20,223
+ 03E0                   .dbline 538
+ 03E0           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 03E0 242F              mov R18,R20
+ 03E2 0BE1              ldi R16,27
+ 03E4 0E940000          xcall _xWrite
+ 03E8                   .dbline -2
+ 03E8           L81:
+ 03E8                   .dbline 0 ; func end
+ 03E8 4991              ld R20,y+
+ 03EA 0895              ret
+ 03EC                   .dbsym r rmwReg 20 c
+ 03EC                   .dbend
+ 03EC                   .dbfunc e setTxInsertCrc _setTxInsertCrc fV
+ 03EC           ;         rmwReg -> R20
+                        .even
+ 03EC           _setTxInsertCrc::
+ 03EC 4A93              st -y,R20
+ 03EE                   .dbline -1
+ 03EE                   .dbline 545
+ 03EE           ; }
+ 03EE           ; 
+ 03EE           ; /**
+ 03EE           ;  * assert TX 1 insert crc 
+ 03EE           ;  */
+ 03EE           ; void setTxInsertCrc(void)
+ 03EE           ; {
+ 03EE                   .dbline 546
+ 03EE           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 03EE 0BE1              ldi R16,27
+ 03F0 0E940000          xcall _xRead
+ 03F4 402F              mov R20,R16
+ 03F6                   .dbline 548
+ 03F6           ;    
+ 03F6           ;    rmwReg |= TX1_INSERT_CRC;   
+ 03F6 4064              ori R20,64
+ 03F8                   .dbline 549
+ 03F8           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 03F8 242F              mov R18,R20
+ 03FA 0BE1              ldi R16,27
+ 03FC 0E940000          xcall _xWrite
+ 0400                   .dbline -2
+ 0400           L82:
+ 0400                   .dbline 0 ; func end
+ 0400 4991              ld R20,y+
+ 0402 0895              ret
+ 0404                   .dbsym r rmwReg 20 c
+ 0404                   .dbend
+ 0404                   .dbfunc e clearTxInsertCrc _clearTxInsertCrc fV
+ 0404           ;         rmwReg -> R20
+                        .even
+ 0404           _clearTxInsertCrc::
+ 0404 4A93              st -y,R20
+ 0406                   .dbline -1
+ 0406                   .dbline 556
+ 0406           ; }
+ 0406           ; 
+ 0406           ; /**
+ 0406           ;  * clear TX 1 insert crc 
+ 0406           ;  */
+ 0406           ; void clearTxInsertCrc(void)
+ 0406           ; {
+ 0406                   .dbline 557
+ 0406           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 0406 0BE1              ldi R16,27
+ 0408 0E940000          xcall _xRead
+ 040C 402F              mov R20,R16
+ 040E                   .dbline 559
+ 040E           ;    
+ 040E           ;    rmwReg &= ~TX1_INSERT_CRC;   
+ 040E 4F7B              andi R20,191
+ 0410                   .dbline 560
+ 0410           ;    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+ 0410 242F              mov R18,R20
+ 0412 0BE1              ldi R16,27
+ 0414 0E940000          xcall _xWrite
+ 0418                   .dbline -2
+ 0418           L83:
+ 0418                   .dbline 0 ; func end
+ 0418 4991              ld R20,y+
+ 041A 0895              ret
+ 041C                   .dbsym r rmwReg 20 c
+ 041C                   .dbend
+ 041C                   .dbfunc e setTxVpidByte1 _setTxVpidByte1 fV
+ 041C           ;           vpid -> R10
+                        .even
+ 041C           _setTxVpidByte1::
+ 041C AA92              st -y,R10
+ 041E A02E              mov R10,R16
+ 0420                   .dbline -1
+ 0420                   .dbline 567
+ 0420           ; }
+ 0420           ; 
+ 0420           ; /**
+ 0420           ;  * set TX 1 vpid byte 1 
+ 0420           ;  */
+ 0420           ; void setTxVpidByte1(uint8 vpid)
+ 0420           ; {
+ 0420                   .dbline 568
+ 0420           ;    xWrite(X_REG_TX1_VPID1,vpid); 
+ 0420 2A2D              mov R18,R10
+ 0422 0CE1              ldi R16,28
+ 0424 0E940000          xcall _xWrite
+ 0428                   .dbline -2
+ 0428           L84:
+ 0428                   .dbline 0 ; func end
+ 0428 A990              ld R10,y+
+ 042A 0895              ret
+ 042C                   .dbsym r vpid 10 c
+ 042C                   .dbend
+ 042C                   .dbfunc e setTxVpidByte2 _setTxVpidByte2 fV
+ 042C           ;           vpid -> R10
+                        .even
+ 042C           _setTxVpidByte2::
+ 042C AA92              st -y,R10
+ 042E A02E              mov R10,R16
+ 0430                   .dbline -1
+ 0430                   .dbline 575
+ 0430           ; }
+ 0430           ; 
+ 0430           ; /**
+ 0430           ;  * set TX 1 vpid byte 2 
+ 0430           ;  */
+ 0430           ; void setTxVpidByte2(uint8 vpid)
+ 0430           ; {
+ 0430                   .dbline 576
+ 0430           ;    xWrite(X_REG_TX1_VPID2,vpid); 
+ 0430 2A2D              mov R18,R10
+ 0432 0DE1              ldi R16,29
+ 0434 0E940000          xcall _xWrite
+ 0438                   .dbline -2
+ 0438           L85:
+ 0438                   .dbline 0 ; func end
+ 0438 A990              ld R10,y+
+ 043A 0895              ret
+ 043C                   .dbsym r vpid 10 c
+ 043C                   .dbend
+ 043C                   .dbfunc e setTxVpidByte3 _setTxVpidByte3 fV
+ 043C           ;           vpid -> R10
+                        .even
+ 043C           _setTxVpidByte3::
+ 043C AA92              st -y,R10
+ 043E A02E              mov R10,R16
+ 0440                   .dbline -1
+ 0440                   .dbline 583
+ 0440           ; }
+ 0440           ; 
+ 0440           ; /**
+ 0440           ;  * set TX 1 vpid byte 3 
+ 0440           ;  */
+ 0440           ; void setTxVpidByte3(uint8 vpid)
+ 0440           ; {
+ 0440                   .dbline 584
+ 0440           ;    xWrite(X_REG_TX1_VPID3,vpid); 
+ 0440 2A2D              mov R18,R10
+ 0442 0EE1              ldi R16,30
+ 0444 0E940000          xcall _xWrite
+ 0448                   .dbline -2
+ 0448           L86:
+ 0448                   .dbline 0 ; func end
+ 0448 A990              ld R10,y+
+ 044A 0895              ret
+ 044C                   .dbsym r vpid 10 c
+ 044C                   .dbend
+ 044C                   .dbfunc e setTxVpidByte4 _setTxVpidByte4 fV
+ 044C           ;           vpid -> R10
+                        .even
+ 044C           _setTxVpidByte4::
+ 044C AA92              st -y,R10
+ 044E A02E              mov R10,R16
+ 0450                   .dbline -1
+ 0450                   .dbline 591
+ 0450           ; }
+ 0450           ; 
+ 0450           ; /**
+ 0450           ;  * set TX 1 vpid byte 4 
+ 0450           ;  */
+ 0450           ; void setTxVpidByte4(uint8 vpid)
+ 0450           ; {
+ 0450                   .dbline 592
+ 0450           ;    xWrite(X_REG_TX1_VPID4,vpid); 
+ 0450 2A2D              mov R18,R10
+ 0452 0FE1              ldi R16,31
+ 0454 0E940000          xcall _xWrite
+ 0458                   .dbline -2
+ 0458           L87:
+ 0458                   .dbline 0 ; func end
+ 0458 A990              ld R10,y+
+ 045A 0895              ret
+ 045C                   .dbsym r vpid 10 c
+ 045C                   .dbend
+ 045C                   .dbfunc e setTxVpidLnf1 _setTxVpidLnf1 fV
+ 045C           ;            reg -> R10
+ 045C           ;             ln -> R20,R21
+                        .even
+ 045C           _setTxVpidLnf1::
+ 045C 0E940000          xcall push_xgset300C
+ 0460 A801              movw R20,R16
+ 0462                   .dbline -1
+ 0462                   .dbline 599
+ 0462           ; }
+ 0462           ; 
+ 0462           ; /**
+ 0462           ;  * set TX 1 vpid line number for frame 1 
+ 0462           ;  */
+ 0462           ; void setTxVpidLnf1(uint16 ln)
+ 0462           ; {
+ 0462                   .dbline 600
+ 0462           ;    uint8 reg = ln & 0xFF;
+ 0462 CA01              movw R24,R20
+ 0464 9070              andi R25,0
+ 0466                   .dbline 602
+ 0466           ;    
+ 0466           ;    xWrite(X_REG_TX1_VPID_LINE_F1_1,reg);
+ 0466 282F              mov R18,R24
+ 0468 00E2              ldi R16,32
+ 046A 0E940000          xcall _xWrite
+ 046E                   .dbline 603
+ 046E           ;    reg = (ln >> 8) & 0x07;
+ 046E CA01              movw R24,R20
+ 0470 892F              mov R24,R25
+ 0472 9927              clr R25
+ 0474 8770              andi R24,7
+ 0476 9070              andi R25,0
+ 0478 A82E              mov R10,R24
+ 047A                   .dbline 604
+ 047A           ;    xWrite(X_REG_TX1_VPID_LINE_F1_2,reg);
+ 047A 282F              mov R18,R24
+ 047C 01E2              ldi R16,33
+ 047E 0E940000          xcall _xWrite
+ 0482                   .dbline -2
+ 0482           L88:
+ 0482                   .dbline 0 ; func end
+ 0482 0C940000          xjmp pop_xgset300C
+ 0486                   .dbsym r reg 10 c
+ 0486                   .dbsym r ln 20 i
+ 0486                   .dbend
+ 0486                   .dbfunc e setTxVpidLnf2 _setTxVpidLnf2 fV
+ 0486           ;            reg -> R10
+ 0486           ;             ln -> R20,R21
+                        .even
+ 0486           _setTxVpidLnf2::
+ 0486 0E940000          xcall push_xgset300C
+ 048A A801              movw R20,R16
+ 048C                   .dbline -1
+ 048C                   .dbline 611
+ 048C           ; }
+ 048C           ; 
+ 048C           ; /**
+ 048C           ;  * set TX 1 vpid line number for frame 2 
+ 048C           ;  */
+ 048C           ; void setTxVpidLnf2(uint16 ln)
+ 048C           ; {
+ 048C                   .dbline 612
+ 048C           ;    uint8 reg = ln & 0xFF;
+ 048C CA01              movw R24,R20
+ 048E 9070              andi R25,0
+ 0490                   .dbline 614
+ 0490           ;    
+ 0490           ;    xWrite(X_REG_TX1_VPID_LINE_F2_1,reg);
+ 0490 282F              mov R18,R24
+ 0492 02E2              ldi R16,34
+ 0494 0E940000          xcall _xWrite
+ 0498                   .dbline 615
+ 0498           ;    reg = (ln >> 8) & 0x07;
+ 0498 CA01              movw R24,R20
+ 049A 892F              mov R24,R25
+ 049C 9927              clr R25
+ 049E 8770              andi R24,7
+ 04A0 9070              andi R25,0
+ 04A2 A82E              mov R10,R24
+ 04A4                   .dbline 616
+ 04A4           ;    xWrite(X_REG_TX1_VPID_LINE_F2_2,reg);
+ 04A4 282F              mov R18,R24
+ 04A6 03E2              ldi R16,35
+ 04A8 0E940000          xcall _xWrite
+ 04AC                   .dbline -2
+ 04AC           L89:
+ 04AC                   .dbline 0 ; func end
+ 04AC 0C940000          xjmp pop_xgset300C
+ 04B0                   .dbsym r reg 10 c
+ 04B0                   .dbsym r ln 20 i
+ 04B0                   .dbend
+ 04B0                   .dbfunc e getRxUserClkLock _getRxUserClkLock fc
+ 04B0           ;            reg -> R20
+ 04B0           ;          input -> R10
+                        .even
+ 04B0           _getRxUserClkLock::
+ 04B0 AA92              st -y,R10
+ 04B2 4A93              st -y,R20
+ 04B4 A02E              mov R10,R16
+ 04B6                   .dbline -1
+ 04B6                   .dbline 625
+ 04B6           ; }
+ 04B6           ; 
+ 04B6           ; /**
+ 04B6           ;  * check if RX 1 or 2 rxusrclk is locked 
+ 04B6           ;  * input = 0 , RX1
+ 04B6           ;  * input = 1 , RX2
+ 04B6           ;  */
+ 04B6           ; uint8 getRxUserClkLock(uint8 input)
+ 04B6           ; {
+ 04B6                   .dbline 626
+ 04B6           ;    uint8 reg = xRead(X_REG_GTP_STAT);
+ 04B6 04E2              ldi R16,36
+ 04B8 0E940000          xcall _xRead
+ 04BC 402F              mov R20,R16
+ 04BE                   .dbline 628
+ 04BE           ;    
+ 04BE           ;    if (input)
+ 04BE AA20              tst R10
+ 04C0 11F0              breq L91
+ 04C2           X26:
+ 04C2                   .dbline 629
+ 04C2           ;    {
+ 04C2                   .dbline 630
+ 04C2           ;       reg &= RXUSRCLK2_LOCKED;
+ 04C2 4270              andi R20,2
+ 04C4                   .dbline 631
+ 04C4           ;    }
+ 04C4 01C0              xjmp L92
+ 04C6           L91:
+ 04C6                   .dbline 633
+ 04C6           ;    else
+ 04C6           ;    {
+ 04C6                   .dbline 634
+ 04C6           ;       reg &= RXUSRCLK1_LOCKED;
+ 04C6 4170              andi R20,1
+ 04C8                   .dbline 635
+ 04C8           ;    }
+ 04C8           L92:
+ 04C8                   .dbline 637
+ 04C8           ;    
+ 04C8           ;    if (reg)
+ 04C8 4423              tst R20
+ 04CA 11F0              breq L93
+ 04CC           X27:
+ 04CC                   .dbline 638
+ 04CC           ;         return LOCKED;
+ 04CC 01E0              ldi R16,1
+ 04CE 01C0              xjmp L90
+ 04D0           L93:
+ 04D0                   .dbline 640
+ 04D0           ;    else
+ 04D0           ;      return UNLOCKED;
+ 04D0 0027              clr R16
+ 04D2                   .dbline -2
+ 04D2           L90:
+ 04D2                   .dbline 0 ; func end
+ 04D2 4991              ld R20,y+
+ 04D4 A990              ld R10,y+
+ 04D6 0895              ret
+ 04D8                   .dbsym r reg 20 c
+ 04D8                   .dbsym r input 10 c
+ 04D8                   .dbend
+ 04D8                   .dbfunc e getTxUserClkLock _getTxUserClkLock fc
+ 04D8           ;            reg -> R20
+                        .even
+ 04D8           _getTxUserClkLock::
+ 04D8 4A93              st -y,R20
+ 04DA                   .dbline -1
+ 04DA                   .dbline 649
+ 04DA           ; }
+ 04DA           ; 
+ 04DA           ; /**
+ 04DA           ;  * check if TX 1 txusrclk is locked 
+ 04DA           ;  * input = 0 , RX1
+ 04DA           ;  * input = 1 , RX2
+ 04DA           ;  */
+ 04DA           ; uint8 getTxUserClkLock(void)
+ 04DA           ; {
+ 04DA                   .dbline 650
+ 04DA           ;    uint8 reg = xRead(X_REG_GTP_STAT);
+ 04DA 04E2              ldi R16,36
+ 04DC 0E940000          xcall _xRead
+ 04E0 402F              mov R20,R16
+ 04E2                   .dbline 652
+ 04E2           ;    
+ 04E2           ;    reg &= TXUSRCLK1_LOCKED;
+ 04E2 4470              andi R20,4
+ 04E4                   .dbline 654
+ 04E4           ;    
+ 04E4           ;    if (reg)
+ 04E4 11F0              breq L96
+ 04E6           X28:
+ 04E6                   .dbline 655
+ 04E6           ;         return LOCKED;
+ 04E6 01E0              ldi R16,1
+ 04E8 01C0              xjmp L95
+ 04EA           L96:
+ 04EA                   .dbline 657
+ 04EA           ;    else
+ 04EA           ;      return UNLOCKED;
+ 04EA 0027              clr R16
+ 04EC                   .dbline -2
+ 04EC           L95:
+ 04EC                   .dbline 0 ; func end
+ 04EC 4991              ld R20,y+
+ 04EE 0895              ret
+ 04F0                   .dbsym r reg 20 c
+ 04F0                   .dbend
+ 04F0                   .dbfunc e setRxGtpReset _setRxGtpReset fV
+ 04F0           ;         rmwReg -> R20
+ 04F0           ;          input -> R10
+                        .even
+ 04F0           _setRxGtpReset::
+ 04F0 AA92              st -y,R10
+ 04F2 4A93              st -y,R20
+ 04F4 A02E              mov R10,R16
+ 04F6                   .dbline -1
+ 04F6                   .dbline 664
+ 04F6           ; }
+ 04F6           ; 
+ 04F6           ; /**
+ 04F6           ;  * assert RX 1 or 2 gtp_reset
+ 04F6           ;  */
+ 04F6           ; void setRxGtpReset(uint8 input)
+ 04F6           ; {
+ 04F6                   .dbline 665
+ 04F6           ;    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+ 04F6 05E2              ldi R16,37
+ 04F8 0E940000          xcall _xRead
+ 04FC 402F              mov R20,R16
+ 04FE                   .dbline 667
+ 04FE           ;    
+ 04FE           ;    if (input)
+ 04FE AA20              tst R10
+ 0500 11F0              breq L99
+ 0502           X29:
+ 0502                   .dbline 668
+ 0502           ;       rmwReg |= GTP1_GTPRESET0;
+ 0502 4460              ori R20,4
+ 0504 01C0              xjmp L100
+ 0506           L99:
+ 0506                   .dbline 670
+ 0506           ;    else
+ 0506           ;       rmwReg |= GTP0_GTPRESET1;
+ 0506 4260              ori R20,2
+ 0508           L100:
+ 0508                   .dbline 672
+ 0508           ;         
+ 0508           ;    xWrite(X_REG_GTP_CTRL, rmwReg);
+ 0508 242F              mov R18,R20
+ 050A 05E2              ldi R16,37
+ 050C 0E940000          xcall _xWrite
+ 0510                   .dbline -2
+ 0510           L98:
+ 0510                   .dbline 0 ; func end
+ 0510 4991              ld R20,y+
+ 0512 A990              ld R10,y+
+ 0514 0895              ret
+ 0516                   .dbsym r rmwReg 20 c
+ 0516                   .dbsym r input 10 c
+ 0516                   .dbend
+ 0516                   .dbfunc e clearRxGtpReset _clearRxGtpReset fV
+ 0516           ;         rmwReg -> R20
+ 0516           ;          input -> R10
+                        .even
+ 0516           _clearRxGtpReset::
+ 0516 AA92              st -y,R10
+ 0518 4A93              st -y,R20
+ 051A A02E              mov R10,R16
+ 051C                   .dbline -1
+ 051C                   .dbline 679
+ 051C           ; }
+ 051C           ; 
+ 051C           ; /**
+ 051C           ;  * clear RX 1 or 2 gtp_reset
+ 051C           ;  */
+ 051C           ; void clearRxGtpReset(uint8 input)
+ 051C           ; {
+ 051C                   .dbline 680
+ 051C           ;    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+ 051C 05E2              ldi R16,37
+ 051E 0E940000          xcall _xRead
+ 0522 402F              mov R20,R16
+ 0524                   .dbline 682
+ 0524           ;    
+ 0524           ;    if (input)
+ 0524 AA20              tst R10
+ 0526 11F0              breq L102
+ 0528           X30:
+ 0528                   .dbline 683
+ 0528           ;       rmwReg &= ~GTP1_GTPRESET0;
+ 0528 4B7F              andi R20,251
+ 052A 01C0              xjmp L103
+ 052C           L102:
+ 052C                   .dbline 685
+ 052C           ;    else
+ 052C           ;       rmwReg &= ~GTP0_GTPRESET1;
+ 052C 4D7F              andi R20,253
+ 052E           L103:
+ 052E                   .dbline 687
+ 052E           ;         
+ 052E           ;    xWrite(X_REG_GTP_CTRL, rmwReg);
+ 052E 242F              mov R18,R20
+ 0530 05E2              ldi R16,37
+ 0532 0E940000          xcall _xWrite
+ 0536                   .dbline -2
+ 0536           L101:
+ 0536                   .dbline 0 ; func end
+ 0536 4991              ld R20,y+
+ 0538 A990              ld R10,y+
+ 053A 0895              ret
+ 053C                   .dbsym r rmwReg 20 c
+ 053C                   .dbsym r input 10 c
+ 053C                   .dbend
+ 053C                   .dbfunc e setTxGtpReset _setTxGtpReset fV
+ 053C           ;         rmwReg -> R20
+                        .even
+ 053C           _setTxGtpReset::
+ 053C 4A93              st -y,R20
+ 053E                   .dbline -1
+ 053E                   .dbline 694
+ 053E           ; }
+ 053E           ; 
+ 053E           ; /**
+ 053E           ;  * assert TX 1 gtp_reset
+ 053E           ;  */
+ 053E           ; void setTxGtpReset(void)
+ 053E           ; {
+ 053E                   .dbline 695
+ 053E           ;    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+ 053E 05E2              ldi R16,37
+ 0540 0E940000          xcall _xRead
+ 0544 402F              mov R20,R16
+ 0546                   .dbline 697
+ 0546           ;    
+ 0546           ;    rmwReg |= GTP0_GTPRESET0;
+ 0546 4160              ori R20,1
+ 0548                   .dbline 698
+ 0548           ;    xWrite(X_REG_GTP_CTRL, rmwReg);
+ 0548 242F              mov R18,R20
+ 054A 05E2              ldi R16,37
+ 054C 0E940000          xcall _xWrite
+ 0550                   .dbline -2
+ 0550           L104:
+ 0550                   .dbline 0 ; func end
+ 0550 4991              ld R20,y+
+ 0552 0895              ret
+ 0554                   .dbsym r rmwReg 20 c
+ 0554                   .dbend
+ 0554                   .dbfunc e clearTxGtpReset _clearTxGtpReset fV
+ 0554           ;         rmwReg -> R20
+                        .even
+ 0554           _clearTxGtpReset::
+ 0554 4A93              st -y,R20
+ 0556                   .dbline -1
+ 0556                   .dbline 705
+ 0556           ; }
+ 0556           ; 
+ 0556           ; /**
+ 0556           ;  * clear TX 1 gtp_reset
+ 0556           ;  */
+ 0556           ; void clearTxGtpReset(void)
+ 0556           ; {
+ 0556                   .dbline 706
+ 0556           ;    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+ 0556 05E2              ldi R16,37
+ 0558 0E940000          xcall _xRead
+ 055C 402F              mov R20,R16
+ 055E                   .dbline 708
+ 055E           ;    
+ 055E           ;    rmwReg &= ~GTP0_GTPRESET0;
+ 055E 4E7F              andi R20,254
+ 0560                   .dbline 709
+ 0560           ;    xWrite(X_REG_GTP_CTRL, rmwReg);
+ 0560 242F              mov R18,R20
+ 0562 05E2              ldi R16,37
+ 0564 0E940000          xcall _xWrite
+ 0568                   .dbline -2
+ 0568           L105:
+ 0568                   .dbline 0 ; func end
+ 0568 4991              ld R20,y+
+ 056A 0895              ret
+ 056C                   .dbsym r rmwReg 20 c
+ 056C                   .dbend
+ 056C                   .dbfunc e getVidInfo _getVidInfo fV
+ 056C                   .dbstruct 0 5 _VidInfo
+ 056C                   .dbfield 0 standard c
+ 056C                   .dbfield 1 format c
+ 056C                   .dbfield 2 mValue c
+ 056C                   .dbfield 3 scan c
+ 056C                   .dbfield 4 rate c
+ 056C                   .dbend
+ 056C           ;         locked -> R14
+ 056C           ;           info -> R20,R21
+ 056C           ;             cd -> R12
+ 056C           ;          input -> R10
+                        .even
+ 056C           _getVidInfo::
+ 056C 0E940000          xcall push_xgset30FC
+ 0570 C22E              mov R12,R18
+ 0572 A02E              mov R10,R16
+ 0574 4885              ldd R20,y+8
+ 0576 5985              ldd R21,y+9
+ 0578                   .dbline -1
+ 0578                   .dbline 716
+ 0578           ; }
+ 0578           ; 
+ 0578           ; /**
+ 0578           ;  * Read Video information from FPGA
+ 0578           ;  */
+ 0578           ; void getVidInfo(uint8 input, uint8 cd, VidInfo *info)
+ 0578           ; {
+ 0578                   .dbline 717
+ 0578           ;    uint8 locked = getRxModeLocked(input);
+ 0578 0A2D              mov R16,R10
+ 057A 42DD              xcall _getRxModeLocked
+ 057C E02E              mov R14,R16
+ 057E                   .dbline 719
+ 057E           ;    
+ 057E           ;    if (info == NULL)
+ 057E 4030              cpi R20,0
+ 0580 4507              cpc R20,R21
+ 0582 09F4              brne L107
+ 0584           X31:
+ 0584                   .dbline 720
+ 0584           ;       return;
+ 0584 51C0              xjmp L106
+ 0586           L107:
+ 0586                   .dbline 722
+ 0586           ; 
+ 0586           ;    info -> standard = UNLOCKED;
+ 0586 2224              clr R2
+ 0588 FA01              movw R30,R20
+ 058A 2082              std z+0,R2
+ 058C                   .dbline 723
+ 058C           ;    info -> format = 0;
+ 058C 2182              std z+1,R2
+ 058E                   .dbline 724
+ 058E           ;    info -> mValue = 0;
+ 058E 2282              std z+2,R2
+ 0590                   .dbline 725
+ 0590           ;    info -> scan = 0;
+ 0590 2382              std z+3,R2
+ 0592                   .dbline 726
+ 0592           ;    info -> rate = 0;
+ 0592 2482              std z+4,R2
+ 0594                   .dbline 728
+ 0594           ;         
+ 0594           ;    if (cd && getRxModeLocked(input))
+ 0594 CC20              tst R12
+ 0596 09F4              brne X39
+ 0598 47C0              xjmp L109
+ 059A           X39:
+ 059A           X32:
+ 059A 0A2D              mov R16,R10
+ 059C 31DD              xcall _getRxModeLocked
+ 059E 0023              tst R16
+ 05A0 09F4              brne X40
+ 05A2 42C0              xjmp L109
+ 05A4           X40:
+ 05A4           X33:
+ 05A4                   .dbline 729
+ 05A4           ;    {
+ 05A4                   .dbline 730
+ 05A4           ;       if (getRxSdModeLocked(input))
+ 05A4 0A2D              mov R16,R10
+ 05A6 44DD              xcall _getRxSdModeLocked
+ 05A8 C02E              mov R12,R16
+ 05AA 0023              tst R16
+ 05AC 21F0              breq L111
+ 05AE           X34:
+ 05AE                   .dbline 731
+ 05AE           ;       {
+ 05AE                   .dbline 732
+ 05AE           ;            info -> standard = LOCK_SD;
+ 05AE 81E0              ldi R24,1
+ 05B0 FA01              movw R30,R20
+ 05B2 8083              std z+0,R24
+ 05B4                   .dbline 733
+ 05B4           ;         }
+ 05B4 1AC0              xjmp L112
+ 05B6           L111:
+ 05B6                   .dbline 734
+ 05B6           ;         else if (getRxHdModeLocked(input))
+ 05B6 0A2D              mov R16,R10
+ 05B8 53DD              xcall _getRxHdModeLocked
+ 05BA C02E              mov R12,R16
+ 05BC 0023              tst R16
+ 05BE 21F0              breq L113
+ 05C0           X35:
+ 05C0                   .dbline 735
+ 05C0           ;         {
+ 05C0                   .dbline 736
+ 05C0           ;            info -> standard = LOCK_HD;
+ 05C0 82E0              ldi R24,2
+ 05C2 FA01              movw R30,R20
+ 05C4 8083              std z+0,R24
+ 05C6                   .dbline 737
+ 05C6           ;         }
+ 05C6 11C0              xjmp L114
+ 05C8           L113:
+ 05C8                   .dbline 738
+ 05C8           ;         else if (getRx3gModeLocked(input))
+ 05C8 0A2D              mov R16,R10
+ 05CA 62DD              xcall _getRx3gModeLocked
+ 05CC C02E              mov R12,R16
+ 05CE 0023              tst R16
+ 05D0 61F0              breq L115
+ 05D2           X36:
+ 05D2                   .dbline 739
+ 05D2           ;         {
+ 05D2                   .dbline 740
+ 05D2           ;            if (getRx3gbLock(input))
+ 05D2 0A2D              mov R16,R10
+ 05D4 8DDD              xcall _getRx3gbLock
+ 05D6 C02E              mov R12,R16
+ 05D8 0023              tst R16
+ 05DA 21F0              breq L117
+ 05DC           X37:
+ 05DC                   .dbline 741
+ 05DC           ;                   info -> standard = LOCK_3GB;
+ 05DC 84E0              ldi R24,4
+ 05DE FA01              movw R30,R20
+ 05E0 8083              std z+0,R24
+ 05E2 03C0              xjmp L118
+ 05E4           L117:
+ 05E4                   .dbline 743
+ 05E4           ;                else
+ 05E4           ;                   info -> standard = LOCK_3GA;
+ 05E4 83E0              ldi R24,3
+ 05E6 FA01              movw R30,R20
+ 05E8 8083              std z+0,R24
+ 05EA           L118:
+ 05EA                   .dbline 744
+ 05EA           ;         }
+ 05EA           L115:
+ 05EA           L114:
+ 05EA           L112:
+ 05EA                   .dbline 746
+ 05EA           ;         
+ 05EA           ;         info -> mValue = getRxM(input);
+ 05EA 0A2D              mov R16,R10
+ 05EC 69DD              xcall _getRxM
+ 05EE C02E              mov R12,R16
+ 05F0 FA01              movw R30,R20
+ 05F2 C282              std z+2,R12
+ 05F4                   .dbline 748
+ 05F4           ;         
+ 05F4           ;         if (isRxTLock(input))
+ 05F4 0A2D              mov R16,R10
+ 05F6 ACDD              xcall _isRxTLock
+ 05F8 C02E              mov R12,R16
+ 05FA 0023              tst R16
+ 05FC 81F0              breq L119
+ 05FE           X38:
+ 05FE                   .dbline 749
+ 05FE           ;         {
+ 05FE                   .dbline 750
+ 05FE           ;            info -> scan = getRxScan(input);
+ 05FE 0A2D              mov R16,R10
+ 0600 8FDD              xcall _getRxScan
+ 0602 C02E              mov R12,R16
+ 0604 FA01              movw R30,R20
+ 0606 C382              std z+3,R12
+ 0608                   .dbline 751
+ 0608           ;                info -> format = getRxTFormat(input);
+ 0608 0A2D              mov R16,R10
+ 060A BADD              xcall _getRxTFormat
+ 060C C02E              mov R12,R16
+ 060E FA01              movw R30,R20
+ 0610 C182              std z+1,R12
+ 0612                   .dbline 752
+ 0612           ;                info -> rate = getRxTRate(input);
+ 0612 0A2D              mov R16,R10
+ 0614 C9DD              xcall _getRxTRate
+ 0616 A02E              mov R10,R16
+ 0618 FA01              movw R30,R20
+ 061A A482              std z+4,R10
+ 061C                   .dbline 753
+ 061C           ;         }
+ 061C 05C0              xjmp L120
+ 061E           L119:
+ 061E                   .dbline 755
+ 061E           ;         else
+ 061E           ;         {
+ 061E                   .dbline 756
+ 061E           ;            info -> scan = 0;
+ 061E 2224              clr R2
+ 0620 FA01              movw R30,R20
+ 0622 2382              std z+3,R2
+ 0624                   .dbline 757
+ 0624           ;                info -> format = 0;
+ 0624 2182              std z+1,R2
+ 0626                   .dbline 758
+ 0626           ;                info -> rate = 0;
+ 0626 2482              std z+4,R2
+ 0628                   .dbline 759
+ 0628           ;         } 
+ 0628           L120:
+ 0628                   .dbline 760
+ 0628           ;    }
+ 0628           L109:
+ 0628                   .dbline -2
+ 0628           L106:
+ 0628                   .dbline 0 ; func end
+ 0628 0C940000          xjmp pop_xgset30FC
+ 062C                   .dbsym r locked 14 c
+ 062C                   .dbsym r info 20 pS[_VidInfo]
+ 062C                   .dbsym r cd 12 c
+ 062C                   .dbsym r input 10 c
+ 062C                   .dbend
+ 062C                   .dbfunc e selectInput _selectInput fV
+ 062C           ;         rmwReg -> R20
+ 062C           ;          input -> R22
+                        .even
+ 062C           _selectInput::
+ 062C 4A93              st -y,R20
+ 062E 6A93              st -y,R22
+ 0630 602F              mov R22,R16
+ 0632                   .dbline -1
+ 0632                   .dbline 767
+ 0632           ; }
+ 0632           ; 
+ 0632           ; /**
+ 0632           ;  * Select the desired input
+ 0632           ;  */
+ 0632           ; void selectInput(uint8 input)
+ 0632           ; {
+ 0632                   .dbline 768
+ 0632           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+ 0632 0BE1              ldi R16,27
+ 0634 0E940000          xcall _xRead
+ 0638 402F              mov R20,R16
+ 063A                   .dbline 770
+ 063A           ;    
+ 063A           ;    if (input == RX2)
+ 063A 6130              cpi R22,1
+ 063C 11F4              brne L122
+ 063E           X41:
+ 063E                   .dbline 771
+ 063E           ;       rmwReg |= TX1_STREAM_SELECT;
+ 063E 4068              ori R20,128
+ 0640 01C0              xjmp L123
+ 0642           L122:
+ 0642                   .dbline 773
+ 0642           ;    else
+ 0642           ;       rmwReg &= ~TX1_STREAM_SELECT;
+ 0642 4F77              andi R20,127
+ 0644           L123:
+ 0644                   .dbline 775
+ 0644           ; 
+ 0644           ;    xWrite(X_REG_TX1_CTRL1, rmwReg);
+ 0644 242F              mov R18,R20
+ 0646 0BE1              ldi R16,27
+ 0648 0E940000          xcall _xWrite
+ 064C                   .dbline -2
+ 064C           L121:
+ 064C                   .dbline 0 ; func end
+ 064C 6991              ld R22,y+
+ 064E 4991              ld R20,y+
+ 0650 0895              ret
+ 0652                   .dbsym r rmwReg 20 c
+ 0652                   .dbsym r input 22 c
+ 0652                   .dbend
+ 0652                   .dbfunc e setRxPllReset _setRxPllReset fV
+ 0652           ;         rmwReg -> R20
+ 0652           ;          input -> R10
+                        .even
+ 0652           _setRxPllReset::
+ 0652 AA92              st -y,R10
+ 0654 4A93              st -y,R20
+ 0656 A02E              mov R10,R16
+ 0658                   .dbline -1
+ 0658                   .dbline 784
+ 0658           ; }
+ 0658           ; 
+ 0658           ; /**
+ 0658           ;  * assert RX 1 or 2 rx_pll_rst 
+ 0658           ;  * input = 0 , RX1
+ 0658           ;  * input = 1 , RX2
+ 0658           ;  */
+ 0658           ; void setRxPllReset(uint8 input)
+ 0658           ; {
+ 0658                   .dbline 785
+ 0658           ;    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+ 0658 0AE1              ldi R16,26
+ 065A 0E940000          xcall _xRead
+ 065E 402F              mov R20,R16
+ 0660                   .dbline 787
+ 0660           ;    
+ 0660           ;    if (input)
+ 0660 AA20              tst R10
+ 0662 11F0              breq L125
+ 0664           X42:
+ 0664                   .dbline 788
+ 0664           ;    {
+ 0664                   .dbline 789
+ 0664           ;       rmwReg |= RX2_PLL_RST;
+ 0664 4860              ori R20,8
+ 0666                   .dbline 790
+ 0666           ;    }
+ 0666 01C0              xjmp L126
+ 0668           L125:
+ 0668                   .dbline 792
+ 0668           ;    else
+ 0668           ;    {
+ 0668                   .dbline 793
+ 0668           ;       rmwReg |= RX1_PLL_RST;
+ 0668 4460              ori R20,4
+ 066A                   .dbline 794
+ 066A           ;    }
+ 066A           L126:
+ 066A                   .dbline 796
+ 066A           ;    
+ 066A           ;    xWrite(X_REG_RX_CTRL,rmwReg); 
+ 066A 242F              mov R18,R20
+ 066C 0AE1              ldi R16,26
+ 066E 0E940000          xcall _xWrite
+ 0672                   .dbline -2
+ 0672           L124:
+ 0672                   .dbline 0 ; func end
+ 0672 4991              ld R20,y+
+ 0674 A990              ld R10,y+
+ 0676 0895              ret
+ 0678                   .dbsym r rmwReg 20 c
+ 0678                   .dbsym r input 10 c
+ 0678                   .dbend
+ 0678                   .dbfunc e clearRxPllReset _clearRxPllReset fV
+ 0678           ;         rmwReg -> R20
+ 0678           ;          input -> R10
+                        .even
+ 0678           _clearRxPllReset::
+ 0678 AA92              st -y,R10
+ 067A 4A93              st -y,R20
+ 067C A02E              mov R10,R16
+ 067E                   .dbline -1
+ 067E                   .dbline 805
+ 067E           ; }
+ 067E           ; 
+ 067E           ; /**
+ 067E           ;  * clear RX 1 or 2 rx_pll_rst 
+ 067E           ;  * input = 0 , RX1
+ 067E           ;  * input = 1 , RX2
+ 067E           ;  */
+ 067E           ; void clearRxPllReset(uint8 input)
+ 067E           ; {
+ 067E                   .dbline 806
+ 067E           ;    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+ 067E 0AE1              ldi R16,26
+ 0680 0E940000          xcall _xRead
+ 0684 402F              mov R20,R16
+ 0686                   .dbline 808
+ 0686           ;    
+ 0686           ;    if (input)
+ 0686 AA20              tst R10
+ 0688 11F0              breq L128
+ 068A           X43:
+ 068A                   .dbline 809
+ 068A           ;    {
+ 068A                   .dbline 810
+ 068A           ;       rmwReg &= ~RX2_PLL_RST;
+ 068A 477F              andi R20,247
+ 068C                   .dbline 811
+ 068C           ;    }
+ 068C 01C0              xjmp L129
+ 068E           L128:
+ 068E                   .dbline 813
+ 068E           ;    else
+ 068E           ;    {
+ 068E                   .dbline 814
+ 068E           ;       rmwReg &= ~RX1_PLL_RST;
+ 068E 4B7F              andi R20,251
+ 0690                   .dbline 815
+ 0690           ;    }
+ 0690           L129:
+ 0690                   .dbline 817
+ 0690           ;    
+ 0690           ;    xWrite(X_REG_RX_CTRL,rmwReg); 
+ 0690 242F              mov R18,R20
+ 0692 0AE1              ldi R16,26
+ 0694 0E940000          xcall _xWrite
+ 0698                   .dbline -2
+ 0698           L127:
+ 0698                   .dbline 0 ; func end
+ 0698 4991              ld R20,y+
+ 069A A990              ld R10,y+
+ 069C 0895              ret
+ 069E                   .dbsym r rmwReg 20 c
+ 069E                   .dbsym r input 10 c
+ 069E                   .dbend
+ 069E                   .dbfunc e setVidFifoReset _setVidFifoReset fV
+ 069E           ;         rmwReg -> R20
+                        .even
+ 069E           _setVidFifoReset::
+ 069E 4A93              st -y,R20
+ 06A0                   .dbline -1
+ 06A0                   .dbline 824
+ 06A0           ; }
+ 06A0           ; 
+ 06A0           ; /**
+ 06A0           ;  * assert Vid Fifo Reset 
+ 06A0           ;  */
+ 06A0           ; void setVidFifoReset(void)
+ 06A0           ; {
+ 06A0                   .dbline 825
+ 06A0           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+ 06A0 0DE2              ldi R16,45
+ 06A2 0E940000          xcall _xRead
+ 06A6 402F              mov R20,R16
+ 06A8                   .dbline 827
+ 06A8           ;    
+ 06A8           ;    rmwReg |= TX1_VID_FIFO_RST;   
+ 06A8 4160              ori R20,1
+ 06AA                   .dbline 828
+ 06AA           ;    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+ 06AA 242F              mov R18,R20
+ 06AC 0DE2              ldi R16,45
+ 06AE 0E940000          xcall _xWrite
+ 06B2                   .dbline -2
+ 06B2           L130:
+ 06B2                   .dbline 0 ; func end
+ 06B2 4991              ld R20,y+
+ 06B4 0895              ret
+ 06B6                   .dbsym r rmwReg 20 c
+ 06B6                   .dbend
+ 06B6                   .dbfunc e clearVidFifoReset _clearVidFifoReset fV
+ 06B6           ;         rmwReg -> R20
+                        .even
+ 06B6           _clearVidFifoReset::
+ 06B6 4A93              st -y,R20
+ 06B8                   .dbline -1
+ 06B8                   .dbline 835
+ 06B8           ; }
+ 06B8           ; 
+ 06B8           ; /**
+ 06B8           ;  * clear Vid Fifo Reset
+ 06B8           ;  */
+ 06B8           ; void clearVidFifoReset(void)
+ 06B8           ; {
+ 06B8                   .dbline 836
+ 06B8           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+ 06B8 0DE2              ldi R16,45
+ 06BA 0E940000          xcall _xRead
+ 06BE 402F              mov R20,R16
+ 06C0                   .dbline 838
+ 06C0           ;    
+ 06C0           ;    rmwReg &= ~TX1_VID_FIFO_RST;   
+ 06C0 4E7F              andi R20,254
+ 06C2                   .dbline 839
+ 06C2           ;    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+ 06C2 242F              mov R18,R20
+ 06C4 0DE2              ldi R16,45
+ 06C6 0E940000          xcall _xWrite
+ 06CA                   .dbline -2
+ 06CA           L131:
+ 06CA                   .dbline 0 ; func end
+ 06CA 4991              ld R20,y+
+ 06CC 0895              ret
+ 06CE                   .dbsym r rmwReg 20 c
+ 06CE                   .dbend
+ 06CE                   .dbfunc e setTxDcmReset _setTxDcmReset fV
+ 06CE           ;         rmwReg -> R20
+                        .even
+ 06CE           _setTxDcmReset::
+ 06CE 4A93              st -y,R20
+ 06D0                   .dbline -1
+ 06D0                   .dbline 846
+ 06D0           ; }
+ 06D0           ; 
+ 06D0           ; /**
+ 06D0           ;  * assert Tx Dcm Reset 
+ 06D0           ;  */
+ 06D0           ; void setTxDcmReset(void)
+ 06D0           ; {
+ 06D0                   .dbline 847
+ 06D0           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+ 06D0 0DE2              ldi R16,45
+ 06D2 0E940000          xcall _xRead
+ 06D6 402F              mov R20,R16
+ 06D8                   .dbline 849
+ 06D8           ;    
+ 06D8           ;    rmwReg |= TX1_DCM_RESET;   
+ 06D8 4260              ori R20,2
+ 06DA                   .dbline 850
+ 06DA           ;    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+ 06DA 242F              mov R18,R20
+ 06DC 0DE2              ldi R16,45
+ 06DE 0E940000          xcall _xWrite
+ 06E2                   .dbline -2
+ 06E2           L132:
+ 06E2                   .dbline 0 ; func end
+ 06E2 4991              ld R20,y+
+ 06E4 0895              ret
+ 06E6                   .dbsym r rmwReg 20 c
+ 06E6                   .dbend
+ 06E6                   .dbfunc e clearTxDcmReset _clearTxDcmReset fV
+ 06E6           ;         rmwReg -> R20
+                        .even
+ 06E6           _clearTxDcmReset::
+ 06E6 4A93              st -y,R20
+ 06E8                   .dbline -1
+ 06E8                   .dbline 857
+ 06E8           ; }
+ 06E8           ; 
+ 06E8           ; /**
+ 06E8           ;  * clear Tx Dcm Reset
+ 06E8           ;  */
+ 06E8           ; void clearTxDcmReset(void)
+ 06E8           ; {
+ 06E8                   .dbline 858
+ 06E8           ;    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+ 06E8 0DE2              ldi R16,45
+ 06EA 0E940000          xcall _xRead
+ 06EE 402F              mov R20,R16
+ 06F0                   .dbline 860
+ 06F0           ;    
+ 06F0           ;    rmwReg &= ~TX1_DCM_RESET;   
+ 06F0 4D7F              andi R20,253
+ 06F2                   .dbline 861
+ 06F2           ;    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+ 06F2 242F              mov R18,R20
+ 06F4 0DE2              ldi R16,45
+ 06F6 0E940000          xcall _xWrite
+ 06FA                   .dbline -2
+ 06FA           L133:
+ 06FA                   .dbline 0 ; func end
+ 06FA 4991              ld R20,y+
+ 06FC 0895              ret
+ 06FE                   .dbsym r rmwReg 20 c
+ 06FE                   .dbend
+ 06FE                   .dbfunc e getVidStandard _getVidStandard fc
+ 06FE           ;       standard -> R20
+ 06FE           ;          input -> R10
+                        .even
+ 06FE           _getVidStandard::
+ 06FE 0E940000          xcall push_xgset303C
+ 0702 A02E              mov R10,R16
+ 0704                   .dbline -1
+ 0704                   .dbline 874
+ 0704           ; }
+ 0704           ; 
+ 0704           ; 
+ 0704           ; 
+ 0704           ; 
+ 0704           ; 
+ 0704           ; 
+ 0704           ; 
+ 0704           ; /**
+ 0704           ;  * Read Video standard information from FPGA
+ 0704           ;  */
+ 0704           ; uint8 getVidStandard(uint8 input)
+ 0704           ; {
+ 0704                   .dbline 877
+ 0704           ;    uint8 standard;
+ 0704           ;    
+ 0704           ;    if (getRxModeLocked(input))
+ 0704 0A2D              mov R16,R10
+ 0706 7CDC              xcall _getRxModeLocked
+ 0708 0023              tst R16
+ 070A D9F0              breq L135
+ 070C           X44:
+ 070C                   .dbline 878
+ 070C           ;    {
+ 070C                   .dbline 879
+ 070C           ;       if (getRxSdModeLocked(input))
+ 070C 0A2D              mov R16,R10
+ 070E 90DC              xcall _getRxSdModeLocked
+ 0710 0023              tst R16
+ 0712 11F0              breq L137
+ 0714           X45:
+ 0714                   .dbline 880
+ 0714           ;       {
+ 0714                   .dbline 881
+ 0714           ;            standard = LOCK_SD;
+ 0714 41E0              ldi R20,1
+ 0716                   .dbline 882
+ 0716           ;         }
+ 0716 16C0              xjmp L136
+ 0718           L137:
+ 0718                   .dbline 883
+ 0718           ;         else if (getRxHdModeLocked(input))
+ 0718 0A2D              mov R16,R10
+ 071A A2DC              xcall _getRxHdModeLocked
+ 071C C02E              mov R12,R16
+ 071E 0023              tst R16
+ 0720 11F0              breq L139
+ 0722           X46:
+ 0722                   .dbline 884
+ 0722           ;         {
+ 0722                   .dbline 885
+ 0722           ;            standard = LOCK_HD;
+ 0722 42E0              ldi R20,2
+ 0724                   .dbline 886
+ 0724           ;         }
+ 0724 0FC0              xjmp L136
+ 0726           L139:
+ 0726                   .dbline 887
+ 0726           ;         else if (getRx3gModeLocked(input))
+ 0726 0A2D              mov R16,R10
+ 0728 B3DC              xcall _getRx3gModeLocked
+ 072A C02E              mov R12,R16
+ 072C 0023              tst R16
+ 072E 51F0              breq L136
+ 0730           X47:
+ 0730                   .dbline 888
+ 0730           ;         {
+ 0730                   .dbline 889
+ 0730           ;            if (getRx3gbLock(input))
+ 0730 0A2D              mov R16,R10
+ 0732 DEDC              xcall _getRx3gbLock
+ 0734 A02E              mov R10,R16
+ 0736 0023              tst R16
+ 0738 11F0              breq L143
+ 073A           X48:
+ 073A                   .dbline 890
+ 073A           ;                   standard = LOCK_3GB;
+ 073A 44E0              ldi R20,4
+ 073C 03C0              xjmp L136
+ 073E           L143:
+ 073E                   .dbline 892
+ 073E           ;                else
+ 073E           ;                   standard = LOCK_3GA;
+ 073E 43E0              ldi R20,3
+ 0740                   .dbline 893
+ 0740           ;         }
+ 0740                   .dbline 894
+ 0740           ;    }
+ 0740 01C0              xjmp L136
+ 0742           L135:
+ 0742                   .dbline 896
+ 0742           ;    else
+ 0742           ;    {
+ 0742                   .dbline 897
+ 0742           ;       standard = UNLOCKED;
+ 0742 4427              clr R20
+ 0744                   .dbline 898
+ 0744           ;    }
+ 0744           L136:
+ 0744                   .dbline 900
+ 0744           ;    
+ 0744           ;    return standard;
+ 0744 042F              mov R16,R20
+ 0746                   .dbline -2
+ 0746           L134:
+ 0746                   .dbline 0 ; func end
+ 0746 0C940000          xjmp pop_xgset303C
+ 074A                   .dbsym r standard 20 c
+ 074A                   .dbsym r input 10 c
+ 074A                   .dbend
+ 074A           ; }

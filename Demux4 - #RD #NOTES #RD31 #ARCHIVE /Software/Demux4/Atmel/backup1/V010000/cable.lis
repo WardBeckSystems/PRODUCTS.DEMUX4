@@ -1,0 +1,101 @@
+                        .module cable.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\RD31-Demux4\Software\Atmel\V010000\cable.c
+ 0000                   .dbfunc e getEqCD _getEqCD fc
+ 0000           ;            reg -> R20
+ 0000           ;         device -> R22
+                        .even
+ 0000           _getEqCD::
+ 0000 4A93              st -y,R20
+ 0002 6A93              st -y,R22
+ 0004 602F              mov R22,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 7
+ 0006           ; #include "cable.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * Check Carrier Detect of each cable equalizer
+ 0006           ;  */
+ 0006           ; uint8 getEqCD(uint8 device)
+ 0006           ; {
+ 0006                   .dbline 8
+ 0006           ;    uint8 reg = xRead(X_REG_CABLE_STAT);
+ 0006 08E0              ldi R16,8
+ 0008 0E940000          xcall _xRead
+ 000C 402F              mov R20,R16
+ 000E                   .dbline 10
+ 000E           ;    
+ 000E           ;    if (device == 1)
+ 000E 6130              cpi R22,1
+ 0010 11F4              brne L2
+ 0012           X0:
+ 0012                   .dbline 11
+ 0012           ;       return (reg & EQ_1_CD);
+ 0012 0170              andi R16,1
+ 0014 06C0              xjmp L1
+ 0016           L2:
+ 0016                   .dbline 12
+ 0016           ;    else if (device == 2)
+ 0016 6230              cpi R22,2
+ 0018 19F4              brne L4
+ 001A           X1:
+ 001A                   .dbline 13
+ 001A           ;       return (reg & EQ_2_CD);
+ 001A 042F              mov R16,R20
+ 001C 0270              andi R16,2
+ 001E 01C0              xjmp L1
+ 0020           L4:
+ 0020                   .dbline 14
+ 0020           ;    else return 0;
+ 0020 0027              clr R16
+ 0022                   .dbline -2
+ 0022           L1:
+ 0022                   .dbline 0 ; func end
+ 0022 6991              ld R22,y+
+ 0024 4991              ld R20,y+
+ 0026 0895              ret
+ 0028                   .dbsym r reg 20 c
+ 0028                   .dbsym r device 22 c
+ 0028                   .dbend
+ 0028                   .dbfunc e setCdEqEn _setCdEqEn fV
+ 0028           ;             en -> R10
+                        .even
+ 0028           _setCdEqEn::
+ 0028 AA92              st -y,R10
+ 002A A02E              mov R10,R16
+ 002C                   .dbline -1
+ 002C                   .dbline 21
+ 002C           ; }
+ 002C           ; 
+ 002C           ; /**
+ 002C           ;  * Set EQ Enable of the cable driver
+ 002C           ;  */
+ 002C           ; void setCdEqEn(uint8 en)
+ 002C           ; {
+ 002C                   .dbline 22
+ 002C           ;    if (en)
+ 002C AA20              tst R10
+ 002E 29F0              breq L7
+ 0030           X2:
+ 0030                   .dbline 23
+ 0030           ;       xWrite(X_REG_CABLE_CTRL, CD_1_EQ_EN);
+ 0030 21E0              ldi R18,1
+ 0032 09E0              ldi R16,9
+ 0034 0E940000          xcall _xWrite
+ 0038 04C0              xjmp L8
+ 003A           L7:
+ 003A                   .dbline 25
+ 003A           ;    else
+ 003A           ;       xWrite(X_REG_CABLE_CTRL, 0);
+ 003A 2227              clr R18
+ 003C 09E0              ldi R16,9
+ 003E 0E940000          xcall _xWrite
+ 0042           L8:
+ 0042                   .dbline -2
+ 0042           L6:
+ 0042                   .dbline 0 ; func end
+ 0042 A990              ld R10,y+
+ 0044 0895              ret
+ 0046                   .dbsym r en 10 c
+ 0046                   .dbend
+ 0046           ; }

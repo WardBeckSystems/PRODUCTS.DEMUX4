@@ -1,0 +1,299 @@
+                        .module altspi.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\MLC8\mianboard\v050000\altspi.c
+ 0000                   .dbfunc s alteraRWByte _alteraRWByte fc
+ 0000           ;           temp -> R10
+ 0000           ;             ix -> R22
+ 0000           ;          idata -> R20
+ 0000           ;          odata -> R16
+                        .even
+ 0000           _alteraRWByte:
+ 0000 0E940000          xcall push_xgsetF00C
+ 0004                   .dbline -1
+ 0004                   .dbline 22
+ 0004           ; /*******************************************************************************
+ 0004           ;  * FILENAME:
+ 0004           ;  *    altspi.c
+ 0004           ;  *
+ 0004           ;  * PROJECT:
+ 0004           ;  *    M6205
+ 0004           ;  *
+ 0004           ;  * FILE DESCRIPTION:
+ 0004           ;  *    Altera Serial Peripheral Interface.
+ 0004           ;  *
+ 0004           ;  * REVISION HISTORY:
+ 0004           ;  *    Glenn Greig (12 August 2010)
+ 0004           ;  *       Created.
+ 0004           ;  ******************************************************************************/
+ 0004           ; 
+ 0004           ; #include "altspi.h"
+ 0004           ; 
+ 0004           ; /**
+ 0004           ;  *  single byte read/write to the fpga.
+ 0004           ;  */
+ 0004           ; static unsigned char alteraRWByte(unsigned char odata)
+ 0004           ; {
+ 0004                   .dbline 24
+ 0004           ;    unsigned char ix;
+ 0004           ;    unsigned char idata = 0;
+ 0004 4427              clr R20
+ 0006                   .dbline 27
+ 0006           ;    unsigned char temp;
+ 0006           ; 
+ 0006           ;    for (ix = 0; ix < 8; ix++)
+ 0006 6627              clr R22
+ 0008 11C0              xjmp L5
+ 000A           L2:
+ 000A                   .dbline 28
+ 000A           ;    {
+ 000A                   .dbline 30
+ 000A           ;       // clock out data on leading edge, MSB first
+ 000A           ;       if ((odata & BIT7) != 0)
+ 000A 07FF              sbrs R16,7
+ 000C 02C0              rjmp L6
+ 000E           X0:
+ 000E                   .dbline 31
+ 000E           ;          ALTERA_MOSI_HIGH;
+ 000E A99A              sbi 0x15,1
+ 0010 01C0              xjmp L7
+ 0012           L6:
+ 0012                   .dbline 33
+ 0012           ;       else
+ 0012           ;          ALTERA_MOSI_LOW;
+ 0012 A998              cbi 0x15,1
+ 0014           L7:
+ 0014                   .dbline 35
+ 0014           ; 
+ 0014           ;       odata <<= 1;
+ 0014 000F              lsl R16
+ 0016                   .dbline 37
+ 0016           ; 
+ 0016           ;       ALTERA_SCLK_HIGH;
+ 0016 A89A              sbi 0x15,0
+ 0018                   .dbline 38
+ 0018           ;       ALTERA_SCLK_LOW;
+ 0018 A898              cbi 0x15,0
+ 001A                   .dbline 41
+ 001A           ; 
+ 001A           ;       // clock in data following trailing edge, MSB first
+ 001A           ;       idata <<= 1;
+ 001A 440F              lsl R20
+ 001C                   .dbline 42
+ 001C           ;         temp = ALTERA_MISO_READ;
+ 001C 83B3              in R24,0x13
+ 001E 8870              andi R24,8
+ 0020 A82E              mov R10,R24
+ 0022                   .dbline 44
+ 0022           ;         
+ 0022           ;       if ((ALTERA_MISO_READ) != 0)
+ 0022 9B9B              sbis 0x13,3
+ 0024 02C0              rjmp L8
+ 0026           X1:
+ 0026                   .dbline 45
+ 0026           ;          idata |= 0x01;
+ 0026 4160              ori R20,1
+ 0028 00C0              xjmp L9
+ 002A           L8:
+ 002A                   .dbline 47
+ 002A           ;       else
+ 002A           ;          idata |= 0x00;
+ 002A           L9:
+ 002A                   .dbline 48
+ 002A           ;    }
+ 002A           L3:
+ 002A                   .dbline 27
+ 002A 6395              inc R22
+ 002C           L5:
+ 002C                   .dbline 27
+ 002C 6830              cpi R22,8
+ 002E 68F3              brlo L2
+ 0030           X2:
+ 0030                   .dbline 49
+ 0030           ;    return idata;
+ 0030 042F              mov R16,R20
+ 0032                   .dbline -2
+ 0032           L1:
+ 0032                   .dbline 0 ; func end
+ 0032 0C940000          xjmp pop_xgsetF00C
+ 0036                   .dbsym r temp 10 c
+ 0036                   .dbsym r ix 22 c
+ 0036                   .dbsym r idata 20 c
+ 0036                   .dbsym r odata 16 c
+ 0036                   .dbend
+ 0036                   .dbfunc s alteraReadWrite _alteraReadWrite fc
+ 0036           ;         regval -> R10
+ 0036           ;           data -> R10
+ 0036           ;           addr -> R12
+                        .even
+ 0036           _alteraReadWrite:
+ 0036 AA92              st -y,R10
+ 0038 CA92              st -y,R12
+ 003A A22E              mov R10,R18
+ 003C C02E              mov R12,R16
+ 003E                   .dbline -1
+ 003E                   .dbline 56
+ 003E           ; }
+ 003E           ; 
+ 003E           ; /**
+ 003E           ;  *  single register read/write operation to the fpga.
+ 003E           ;  */
+ 003E           ; static unsigned char alteraReadWrite(unsigned char addr, unsigned char data)
+ 003E           ; {
+ 003E                   .dbline 60
+ 003E           ;    // value stored in the register
+ 003E           ;    unsigned char regval;
+ 003E           ; 
+ 003E           ;    ALTERA_CS_HIGH;                     // chip select
+ 003E AA9A              sbi 0x15,2
+ 0040                   .dbline 61
+ 0040           ;    ALTERA_SCLK_LOW ;                   // clock to idle
+ 0040 A898              cbi 0x15,0
+ 0042                   .dbline 63
+ 0042           ; 
+ 0042           ;    alteraRWByte(addr);                 // write the address
+ 0042 0C2D              mov R16,R12
+ 0044 DDDF              xcall _alteraRWByte
+ 0046                   .dbline 64
+ 0046           ;    regval = alteraRWByte(data);        // write the data
+ 0046 0A2D              mov R16,R10
+ 0048 DBDF              xcall _alteraRWByte
+ 004A A02E              mov R10,R16
+ 004C                   .dbline 67
+ 004C           ; 
+ 004C           ;    // leave output pin in consistent state
+ 004C           ;    ALTERA_MOSI_LOW;
+ 004C A998              cbi 0x15,1
+ 004E                   .dbline 68
+ 004E           ;    ALTERA_CS_LOW;                      // deselect
+ 004E AA98              cbi 0x15,2
+ 0050                   .dbline 70
+ 0050           ; 
+ 0050           ;    return regval;
+ 0050                   .dbline -2
+ 0050           L10:
+ 0050                   .dbline 0 ; func end
+ 0050 C990              ld R12,y+
+ 0052 A990              ld R10,y+
+ 0054 0895              ret
+ 0056                   .dbsym r regval 10 c
+ 0056                   .dbsym r data 10 c
+ 0056                   .dbsym r addr 12 c
+ 0056                   .dbend
+ 0056                   .dbfunc e alteraRead _alteraRead fc
+ 0056           ;        address -> R20
+                        .even
+ 0056           _alteraRead::
+ 0056 4A93              st -y,R20
+ 0058 402F              mov R20,R16
+ 005A                   .dbline -1
+ 005A                   .dbline 77
+ 005A           ; }
+ 005A           ; 
+ 005A           ; /**
+ 005A           ;  *  read an 8-bit register value from the specified address
+ 005A           ;  */
+ 005A           ; unsigned char alteraRead(unsigned char address)
+ 005A           ; {
+ 005A                   .dbline 78
+ 005A           ;    return alteraReadWrite(address | ALTERA_READ_FLAG, 0);
+ 005A 2227              clr R18
+ 005C 042F              mov R16,R20
+ 005E 0068              ori R16,128
+ 0060 EADF              xcall _alteraReadWrite
+ 0062                   .dbline -2
+ 0062           L11:
+ 0062                   .dbline 0 ; func end
+ 0062 4991              ld R20,y+
+ 0064 0895              ret
+ 0066                   .dbsym r address 20 c
+ 0066                   .dbend
+ 0066                   .dbfunc e alteraWrite _alteraWrite fV
+ 0066           ;         regval -> R10
+ 0066           ;        address -> R20
+                        .even
+ 0066           _alteraWrite::
+ 0066 AA92              st -y,R10
+ 0068 4A93              st -y,R20
+ 006A A22E              mov R10,R18
+ 006C 402F              mov R20,R16
+ 006E                   .dbline -1
+ 006E                   .dbline 85
+ 006E           ; }
+ 006E           ; 
+ 006E           ; /**
+ 006E           ;  *  write an 8-bit regval to the specified address
+ 006E           ;  */
+ 006E           ; void alteraWrite(unsigned char address, unsigned char regval)
+ 006E           ; {
+ 006E                   .dbline 86
+ 006E           ;    alteraReadWrite(address & ~ALTERA_READ_FLAG, regval);
+ 006E 2A2D              mov R18,R10
+ 0070 042F              mov R16,R20
+ 0072 0F77              andi R16,127
+ 0074 E0DF              xcall _alteraReadWrite
+ 0076                   .dbline -2
+ 0076           L12:
+ 0076                   .dbline 0 ; func end
+ 0076 4991              ld R20,y+
+ 0078 A990              ld R10,y+
+ 007A 0895              ret
+ 007C                   .dbsym r regval 10 c
+ 007C                   .dbsym r address 20 c
+ 007C                   .dbend
+ 007C                   .dbfunc e alteraInitSpi _alteraInitSpi fV
+                        .even
+ 007C           _alteraInitSpi::
+ 007C                   .dbline -1
+ 007C                   .dbline 99
+ 007C           ; }
+ 007C           ; 
+ 007C           ; /******************************************************************************/
+ 007C           ; /*  initialize the io pins to talk to the altera
+ 007C           ; /*
+ 007C           ; /*                       portc0 = spicntrl_sclk
+ 007C           ; /*                       portc1 = spicntrl serial data to fpga
+ 007C           ; /*                       portc2 = spicntrl_cs
+ 007C           ; /*                       portc3 = spicntrl serial data from fpga
+ 007C           ; /*
+ 007C           ; /******************************************************************************/
+ 007C           ; void  alteraInitSpi(void)
+ 007C           ; {
+ 007C                   .dbline 102
+ 007C           ;  
+ 007C           ;    // serial data out on PD0
+ 007C           ;    PORTC &= ~BIT1;
+ 007C A998              cbi 0x15,1
+ 007E                   .dbline 103
+ 007E           ;    DDRC |= BIT1;
+ 007E A19A              sbi 0x14,1
+ 0080                   .dbline 105
+ 0080           ;    // SCLK on PE5
+ 0080           ;    PORTC &= ~BIT0;
+ 0080 A898              cbi 0x15,0
+ 0082                   .dbline 106
+ 0082           ;    DDRC |= BIT0;
+ 0082 A09A              sbi 0x14,0
+ 0084                   .dbline 108
+ 0084           ;    // CS on PE7, active high 
+ 0084           ;    PORTC &= ~BIT2;
+ 0084 AA98              cbi 0x15,2
+ 0086                   .dbline 109
+ 0086           ;    DDRC |= BIT2;
+ 0086 A29A              sbi 0x14,2
+ 0088                   .dbline 111
+ 0088           ;    // SERIAL DATA FROM FPGA
+ 0088           ;    PORTC &= ~BIT3;
+ 0088 AB98              cbi 0x15,3
+ 008A                   .dbline 112
+ 008A           ;    DDRC &= ~BIT3;
+ 008A A398              cbi 0x14,3
+ 008C                   .dbline -2
+ 008C           L13:
+ 008C                   .dbline 0 ; func end
+ 008C 0895              ret
+ 008E                   .dbend
+ 008E           ;    
+ 008E           ;    
+ 008E           ; }
+ 008E           ; 
+ 008E           ; 

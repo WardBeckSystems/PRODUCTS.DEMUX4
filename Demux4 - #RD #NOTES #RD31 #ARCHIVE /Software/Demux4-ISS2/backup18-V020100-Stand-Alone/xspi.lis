@@ -1,0 +1,298 @@
+                        .module xspi.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\xspi.c
+ 0000                   .dbfunc s xRWByte _xRWByte fc
+ 0000           ;             ix -> R22
+ 0000           ;          idata -> R20
+ 0000           ;          odata -> R10
+                        .even
+ 0000           _xRWByte:
+ 0000 0E940000          xcall push_xgsetF00C
+ 0004 A02E              mov R10,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 7
+ 0006           ; #include "xspi.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  *  single byte read/write to the fpga.
+ 0006           ;  */
+ 0006           ; static uint8 xRWByte(uint8 odata)
+ 0006           ; {
+ 0006                   .dbline 9
+ 0006           ;    uint8 ix;
+ 0006           ;    uint8 idata = 0;
+ 0006 4427              clr R20
+ 0008                   .dbline 11
+ 0008           ; 
+ 0008           ;    for (ix = 0; ix < 8; ix++)
+ 0008 6627              clr R22
+ 000A 1AC0              xjmp L5
+ 000C           L2:
+ 000C                   .dbline 12
+ 000C           ;    {
+ 000C                   .dbline 14
+ 000C           ;       // clock out data on leading edge, MSB first
+ 000C           ;       if ((odata & BIT7) != 0)
+ 000C A7FE              sbrs R10,7
+ 000E 02C0              rjmp L6
+ 0010           X0:
+ 0010                   .dbline 15
+ 0010           ;          X_MOSI_HIGH;
+ 0010 AA9A              sbi 0x15,2
+ 0012 01C0              xjmp L7
+ 0014           L6:
+ 0014                   .dbline 17
+ 0014           ;       else
+ 0014           ;          X_MOSI_LOW;
+ 0014 AA98              cbi 0x15,2
+ 0016           L7:
+ 0016                   .dbline 19
+ 0016           ; 
+ 0016           ;       odata <<= 1;
+ 0016 AA0C              lsl R10
+ 0018                   .dbline 21
+ 0018           ; 
+ 0018           ;         wait(20);
+ 0018 04E1              ldi R16,20
+ 001A 10E0              ldi R17,0
+ 001C 0E940000          xcall _wait
+ 0020                   .dbline 23
+ 0020           ; 
+ 0020           ;       X_SCLK_HIGH;
+ 0020 DC9A              sbi 0x1b,4
+ 0022                   .dbline 25
+ 0022           ;       
+ 0022           ;         wait(40);
+ 0022 08E2              ldi R16,40
+ 0024 10E0              ldi R17,0
+ 0026 0E940000          xcall _wait
+ 002A                   .dbline 27
+ 002A           ; 
+ 002A           ;         X_SCLK_LOW;
+ 002A DC98              cbi 0x1b,4
+ 002C                   .dbline 29
+ 002C           ; 
+ 002C           ;         wait(20);
+ 002C 04E1              ldi R16,20
+ 002E 10E0              ldi R17,0
+ 0030 0E940000          xcall _wait
+ 0034                   .dbline 31
+ 0034           ;       // clock in data following trailing edge, MSB first
+ 0034           ;       idata <<= 1;
+ 0034 440F              lsl R20
+ 0036                   .dbline 32
+ 0036           ;       if ((X_MISO_READ) != 0)
+ 0036 9B9B              sbis 0x13,3
+ 0038 02C0              rjmp L8
+ 003A           X1:
+ 003A                   .dbline 33
+ 003A           ;          idata |= 0x01;
+ 003A 4160              ori R20,1
+ 003C 00C0              xjmp L9
+ 003E           L8:
+ 003E                   .dbline 35
+ 003E           ;       else
+ 003E           ;          idata |= 0x00;
+ 003E           L9:
+ 003E                   .dbline 36
+ 003E           ;    }
+ 003E           L3:
+ 003E                   .dbline 11
+ 003E 6395              inc R22
+ 0040           L5:
+ 0040                   .dbline 11
+ 0040 6830              cpi R22,8
+ 0042 20F3              brlo L2
+ 0044           X2:
+ 0044                   .dbline 37
+ 0044           ;    return idata;
+ 0044 042F              mov R16,R20
+ 0046                   .dbline -2
+ 0046           L1:
+ 0046                   .dbline 0 ; func end
+ 0046 0C940000          xjmp pop_xgsetF00C
+ 004A                   .dbsym r ix 22 c
+ 004A                   .dbsym r idata 20 c
+ 004A                   .dbsym r odata 10 c
+ 004A                   .dbend
+ 004A                   .dbfunc s xReadWrite _xReadWrite fc
+ 004A           ;         regval -> R10
+ 004A           ;           data -> R10
+ 004A           ;           addr -> R12
+                        .even
+ 004A           _xReadWrite:
+ 004A AA92              st -y,R10
+ 004C CA92              st -y,R12
+ 004E A22E              mov R10,R18
+ 0050 C02E              mov R12,R16
+ 0052                   .dbline -1
+ 0052                   .dbline 44
+ 0052           ; }
+ 0052           ; 
+ 0052           ; /**
+ 0052           ;  *  single register read/write operation to the fpga.
+ 0052           ;  */
+ 0052           ; static uint8 xReadWrite(uint8 addr, uint8 data)
+ 0052           ; {
+ 0052                   .dbline 48
+ 0052           ;    // value stored in the register
+ 0052           ;    uint8 regval;
+ 0052           ; 
+ 0052           ;    X_CS_HIGH;                     // chip select
+ 0052 A99A              sbi 0x15,1
+ 0054                   .dbline 49
+ 0054           ;    X_SCLK_LOW ;                   // clock to idle
+ 0054 DC98              cbi 0x1b,4
+ 0056                   .dbline 51
+ 0056           ; 
+ 0056           ;    xRWByte(addr);                 // write the address
+ 0056 0C2D              mov R16,R12
+ 0058 D3DF              xcall _xRWByte
+ 005A                   .dbline 52
+ 005A           ;    regval = xRWByte(data);        // write the data
+ 005A 0A2D              mov R16,R10
+ 005C D1DF              xcall _xRWByte
+ 005E A02E              mov R10,R16
+ 0060                   .dbline 55
+ 0060           ; 
+ 0060           ;    // leave output pin in consistent state
+ 0060           ;    X_MOSI_LOW;
+ 0060 AA98              cbi 0x15,2
+ 0062                   .dbline 56
+ 0062           ;    X_CS_LOW;                      // deselect
+ 0062 A998              cbi 0x15,1
+ 0064                   .dbline 58
+ 0064           ; 
+ 0064           ;    return regval;
+ 0064                   .dbline -2
+ 0064           L10:
+ 0064                   .dbline 0 ; func end
+ 0064 C990              ld R12,y+
+ 0066 A990              ld R10,y+
+ 0068 0895              ret
+ 006A                   .dbsym r regval 10 c
+ 006A                   .dbsym r data 10 c
+ 006A                   .dbsym r addr 12 c
+ 006A                   .dbend
+ 006A                   .dbfunc e xRead _xRead fc
+ 006A           ;        address -> R20
+                        .even
+ 006A           _xRead::
+ 006A 4A93              st -y,R20
+ 006C 402F              mov R20,R16
+ 006E                   .dbline -1
+ 006E                   .dbline 65
+ 006E           ; }
+ 006E           ; 
+ 006E           ; /**
+ 006E           ;  *  read an 8-bit register value from the specified address
+ 006E           ;  */
+ 006E           ; uint8 xRead(uint8 address)
+ 006E           ; {
+ 006E                   .dbline 66
+ 006E           ;    return xReadWrite(address | X_READ_FLAG, 0);
+ 006E 2227              clr R18
+ 0070 042F              mov R16,R20
+ 0072 0068              ori R16,128
+ 0074 EADF              xcall _xReadWrite
+ 0076                   .dbline -2
+ 0076           L11:
+ 0076                   .dbline 0 ; func end
+ 0076 4991              ld R20,y+
+ 0078 0895              ret
+ 007A                   .dbsym r address 20 c
+ 007A                   .dbend
+ 007A                   .dbfunc e xWrite _xWrite fV
+ 007A           ;         regval -> R10
+ 007A           ;        address -> R20
+                        .even
+ 007A           _xWrite::
+ 007A AA92              st -y,R10
+ 007C 4A93              st -y,R20
+ 007E A22E              mov R10,R18
+ 0080 402F              mov R20,R16
+ 0082                   .dbline -1
+ 0082                   .dbline 73
+ 0082           ; }
+ 0082           ; 
+ 0082           ; /**
+ 0082           ;  *  write an 8-bit regval to the specified address
+ 0082           ;  */
+ 0082           ; void xWrite(uint8 address, uint8 regval)
+ 0082           ; {
+ 0082                   .dbline 74
+ 0082           ;    xReadWrite(address & ~X_READ_FLAG, regval);
+ 0082 2A2D              mov R18,R10
+ 0084 042F              mov R16,R20
+ 0086 0F77              andi R16,127
+ 0088 E0DF              xcall _xReadWrite
+ 008A                   .dbline -2
+ 008A           L12:
+ 008A                   .dbline 0 ; func end
+ 008A 4991              ld R20,y+
+ 008C A990              ld R10,y+
+ 008E 0895              ret
+ 0090                   .dbsym r regval 10 c
+ 0090                   .dbsym r address 20 c
+ 0090                   .dbend
+ 0090                   .dbfunc e initXSpi _initXSpi fV
+                        .even
+ 0090           _initXSpi::
+ 0090                   .dbline -1
+ 0090                   .dbline 81
+ 0090           ; }
+ 0090           ; 
+ 0090           ; /**
+ 0090           ;  *  initialize the io pins to talk to the fpga
+ 0090           ;  */
+ 0090           ; void  initXSpi(void)
+ 0090           ; {
+ 0090                   .dbline 83
+ 0090           ;    // init mosi, output
+ 0090           ;    X_MOSI_LOW;
+ 0090 AA98              cbi 0x15,2
+ 0092                   .dbline 84
+ 0092           ;    X_MOSI_DDR |= X_MOSI_BIT;
+ 0092 A29A              sbi 0x14,2
+ 0094                   .dbline 86
+ 0094           ;    // init sclk, output
+ 0094           ;    X_SCLK_LOW;
+ 0094 DC98              cbi 0x1b,4
+ 0096                   .dbline 87
+ 0096           ;    X_SCLK_DDR |= X_SCLK_BIT;
+ 0096 D49A              sbi 0x1a,4
+ 0098                   .dbline 89
+ 0098           ;    // init cs, output, active high 
+ 0098           ;    X_CS_LOW;
+ 0098 A998              cbi 0x15,1
+ 009A                   .dbline 90
+ 009A           ;    X_CS_DDR |= X_CS_BIT;
+ 009A A19A              sbi 0x14,1
+ 009C                   .dbline 92
+ 009C           ;    // init miso, input
+ 009C           ;    X_MISO_DDR &= ~X_MISO_BIT;
+ 009C A398              cbi 0x14,3
+ 009E                   .dbline 94
+ 009E           ;    //init spi reset, output
+ 009E           ;    X_RESET_DDR |= X_RESET_BIT;
+ 009E A09A              sbi 0x14,0
+ 00A0                   .dbline 96
+ 00A0           ;    //reset spi
+ 00A0           ;    X_RESET_ASSERT;
+ 00A0 A898              cbi 0x15,0
+ 00A2                   .dbline 97
+ 00A2           ;    wait(10);
+ 00A2 0AE0              ldi R16,10
+ 00A4 10E0              ldi R17,0
+ 00A6 0E940000          xcall _wait
+ 00AA                   .dbline 98
+ 00AA           ;    X_RESET_CLEAR;
+ 00AA A89A              sbi 0x15,0
+ 00AC                   .dbline -2
+ 00AC           L13:
+ 00AC                   .dbline 0 ; func end
+ 00AC 0895              ret
+ 00AE                   .dbend
+ 00AE           ; }
+ 00AE           ; 
+ 00AE           ; 

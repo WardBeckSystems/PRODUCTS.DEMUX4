@@ -1,0 +1,1196 @@
+                        .module si5324.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\RD31-Demux4\Software\Atmel\V010000\si5324.c
+ 0000                   .dbfunc s si5324Reset _si5324Reset fV
+ 0000           ;         rmwReg -> R20
+ 0000           ;         device -> R22
+                        .even
+ 0000           _si5324Reset:
+ 0000 4A93              st -y,R20
+ 0002 6A93              st -y,R22
+ 0004 602F              mov R22,R16
+ 0006                   .dbline -1
+ 0006                   .dbline 7
+ 0006           ; #include "si5324.h"
+ 0006           ; 
+ 0006           ; /**
+ 0006           ;  * Reset Si5324
+ 0006           ;  */
+ 0006           ; static void si5324Reset(uint8 device)
+ 0006           ; {
+ 0006                   .dbline 8
+ 0006           ;    uint8 rmwReg = xRead(X_REG_SI5324_CTRL);
+ 0006 05E0              ldi R16,5
+ 0008 0E940000          xcall _xRead
+ 000C 402F              mov R20,R16
+ 000E                   .dbline 10
+ 000E           ; 
+ 000E           ;    if (device == 1)
+ 000E 6130              cpi R22,1
+ 0010 D9F4              brne L2
+ 0012           X0:
+ 0012                   .dbline 11
+ 0012           ;    {
+ 0012                   .dbline 14
+ 0012           ; 
+ 0012           ;         //make sure reset is not asserted  
+ 0012           ;         rmwReg &= ~SI5324_1_RESET;             
+ 0012 4E7F              andi R20,254
+ 0014                   .dbline 15
+ 0014           ;         xWrite(X_REG_SI5324_CTRL, rmwReg);
+ 0014 242F              mov R18,R20
+ 0016 05E0              ldi R16,5
+ 0018 0E940000          xcall _xWrite
+ 001C                   .dbline 17
+ 001C           ; 
+ 001C           ;         wait(1000);
+ 001C 08EE              ldi R16,1000
+ 001E 13E0              ldi R17,3
+ 0020 0E940000          xcall _wait
+ 0024                   .dbline 20
+ 0024           ; 
+ 0024           ;         //assert reset
+ 0024           ;         rmwReg |= SI5324_1_RESET;              
+ 0024 4160              ori R20,1
+ 0026                   .dbline 21
+ 0026           ;         xWrite(X_REG_SI5324_CTRL, rmwReg);
+ 0026 242F              mov R18,R20
+ 0028 05E0              ldi R16,5
+ 002A 0E940000          xcall _xWrite
+ 002E                   .dbline 23
+ 002E           ; 
+ 002E           ;         wait(1000);
+ 002E 08EE              ldi R16,1000
+ 0030 13E0              ldi R17,3
+ 0032 0E940000          xcall _wait
+ 0036                   .dbline 26
+ 0036           ;    
+ 0036           ;         //take it out of reset
+ 0036           ;         rmwReg &= ~SI5324_1_RESET;             
+ 0036 4E7F              andi R20,254
+ 0038                   .dbline 27
+ 0038           ;         xWrite(X_REG_SI5324_CTRL, rmwReg);
+ 0038 242F              mov R18,R20
+ 003A 05E0              ldi R16,5
+ 003C 0E940000          xcall _xWrite
+ 0040                   .dbline 29
+ 0040           ; 
+ 0040           ;         wait(1000);
+ 0040 08EE              ldi R16,1000
+ 0042 13E0              ldi R17,3
+ 0044 0E940000          xcall _wait
+ 0048                   .dbline 30
+ 0048           ;    }
+ 0048           L2:
+ 0048                   .dbline -2
+ 0048           L1:
+ 0048                   .dbline 0 ; func end
+ 0048 6991              ld R22,y+
+ 004A 4991              ld R20,y+
+ 004C 0895              ret
+ 004E                   .dbsym r rmwReg 20 c
+ 004E                   .dbsym r device 22 c
+ 004E                   .dbend
+ 004E                   .dbfunc e readC1bStat _readC1bStat fc
+ 004E           ;           data -> R10
+ 004E           ;         device -> R20
+                        .even
+ 004E           _readC1bStat::
+ 004E AA92              st -y,R10
+ 0050 4A93              st -y,R20
+ 0052 402F              mov R20,R16
+ 0054                   .dbline -1
+ 0054                   .dbline 38
+ 0054           ; }
+ 0054           ; 
+ 0054           ; /**
+ 0054           ;  * Read C1B Status of Si5324
+ 0054           ;  * C1B = 0 => CLKIN LOS
+ 0054           ;  */
+ 0054           ; uint8 readC1bStat(uint8 device)
+ 0054           ; {
+ 0054                   .dbline 39
+ 0054           ;    uint8 data = xRead(X_REG_SI5324_STAT);
+ 0054 04E0              ldi R16,4
+ 0056 0E940000          xcall _xRead
+ 005A A02E              mov R10,R16
+ 005C                   .dbline 41
+ 005C           ;    
+ 005C           ;    if (device == 1)
+ 005C 4130              cpi R20,1
+ 005E 31F4              brne L5
+ 0060           X1:
+ 0060                   .dbline 42
+ 0060           ;    {
+ 0060                   .dbline 43
+ 0060           ;       if (data & SI5324_1_C1B)
+ 0060 00FF              sbrs R16,0
+ 0062 02C0              rjmp L7
+ 0064           X2:
+ 0064                   .dbline 44
+ 0064           ;          return 1;
+ 0064 01E0              ldi R16,1
+ 0066 03C0              xjmp L4
+ 0068           L7:
+ 0068                   .dbline 46
+ 0068           ;       else 
+ 0068           ;          return 0;
+ 0068 0027              clr R16
+ 006A 01C0              xjmp L4
+ 006C           L5:
+ 006C                   .dbline 49
+ 006C           ;    }
+ 006C           ;    else
+ 006C           ;    {
+ 006C                   .dbline 50
+ 006C           ;       return 0;
+ 006C 0027              clr R16
+ 006E                   .dbline -2
+ 006E           L4:
+ 006E                   .dbline 0 ; func end
+ 006E 4991              ld R20,y+
+ 0070 A990              ld R10,y+
+ 0072 0895              ret
+ 0074                   .dbsym r data 10 c
+ 0074                   .dbsym r device 20 c
+ 0074                   .dbend
+ 0074                   .dbfunc s si5324SetBW _si5324SetBW fV
+ 0074           ;         rmwReg -> R20
+ 0074           ;          bwReg -> R22
+ 0074           ;             bw -> R22
+ 0074           ;         device -> R20
+                        .even
+ 0074           _si5324SetBW:
+ 0074 4A93              st -y,R20
+ 0076 6A93              st -y,R22
+ 0078 622F              mov R22,R18
+ 007A 402F              mov R20,R16
+ 007C 2197              sbiw R28,1
+ 007E                   .dbline -1
+ 007E                   .dbline 58
+ 007E           ;    }
+ 007E           ; }
+ 007E           ; 
+ 007E           ; /**
+ 007E           ;  * Set Band Width of Si5324
+ 007E           ;  */
+ 007E           ; static void si5324SetBW(uint8 device, uint8 bw)
+ 007E           ; {
+ 007E                   .dbline 62
+ 007E           ;    uint8 rmwReg;
+ 007E           ;    uint8 bwReg;
+ 007E           ;    
+ 007E           ;    bwReg = bw << 4;
+ 007E 862F              mov R24,R22
+ 0080 8F70              andi R24,#0x0F
+ 0082 8295              swap R24
+ 0084 682F              mov R22,R24
+ 0086                   .dbline 63
+ 0086           ;    bwReg &= 0xF0;
+ 0086 607F              andi R22,240
+ 0088                   .dbline 65
+ 0088           ;    
+ 0088           ;    if (device == 1)
+ 0088 4130              cpi R20,1
+ 008A 61F4              brne L10
+ 008C           X3:
+ 008C                   .dbline 66
+ 008C           ;    {
+ 008C                   .dbline 67
+ 008C           ;       rmwReg = sspiRead(SI5324_1, 2);
+ 008C 22E0              ldi R18,2
+ 008E 02E0              ldi R16,2
+ 0090 0E940000          xcall _sspiRead
+ 0094 402F              mov R20,R16
+ 0096                   .dbline 68
+ 0096           ;         rmwReg &= 0x0F;
+ 0096 4F70              andi R20,15
+ 0098                   .dbline 69
+ 0098           ;         rmwReg |= bwReg;
+ 0098 462B              or R20,R22
+ 009A                   .dbline 70
+ 009A           ;         sspiWrite(SI5324_1, 2, rmwReg);
+ 009A 4883              std y+0,R20
+ 009C 22E0              ldi R18,2
+ 009E 02E0              ldi R16,2
+ 00A0 0E940000          xcall _sspiWrite
+ 00A4                   .dbline 71
+ 00A4           ;    }
+ 00A4           L10:
+ 00A4                   .dbline -2
+ 00A4           L9:
+ 00A4                   .dbline 0 ; func end
+ 00A4 2196              adiw R28,1
+ 00A6 6991              ld R22,y+
+ 00A8 4991              ld R20,y+
+ 00AA 0895              ret
+ 00AC                   .dbsym r rmwReg 20 c
+ 00AC                   .dbsym r bwReg 22 c
+ 00AC                   .dbsym r bw 22 c
+ 00AC                   .dbsym r device 20 c
+ 00AC                   .dbend
+ 00AC                   .dbfunc s si5324SetClockSelector _si5324SetClockSelector fV
+ 00AC           ;         rmwReg -> R20
+ 00AC           ;         device -> R20
+                        .even
+ 00AC           _si5324SetClockSelector:
+ 00AC 4A93              st -y,R20
+ 00AE 402F              mov R20,R16
+ 00B0 2197              sbiw R28,1
+ 00B2                   .dbline -1
+ 00B2                   .dbline 78
+ 00B2           ; } 
+ 00B2           ; 
+ 00B2           ; /**
+ 00B2           ;  * Set Clock Selection input as internal regiser not the CS_CA
+ 00B2           ;  */
+ 00B2           ; static void si5324SetClockSelector(uint8 device)
+ 00B2           ; {
+ 00B2                   .dbline 81
+ 00B2           ;    uint8 rmwReg;
+ 00B2           ; 
+ 00B2           ;    if (device == 1)
+ 00B2 4130              cpi R20,1
+ 00B4 59F4              brne L13
+ 00B6           X4:
+ 00B6                   .dbline 82
+ 00B6           ;    {
+ 00B6                   .dbline 83
+ 00B6           ;       rmwReg = sspiRead(SI5324_1, 21);
+ 00B6 25E1              ldi R18,21
+ 00B8 02E0              ldi R16,2
+ 00BA 0E940000          xcall _sspiRead
+ 00BE 402F              mov R20,R16
+ 00C0                   .dbline 84
+ 00C0           ;         rmwReg &= ~(BIT1|BIT0);
+ 00C0 4C7F              andi R20,252
+ 00C2                   .dbline 85
+ 00C2           ;         sspiWrite(SI5324_1, 21, rmwReg);
+ 00C2 4883              std y+0,R20
+ 00C4 25E1              ldi R18,21
+ 00C6 02E0              ldi R16,2
+ 00C8 0E940000          xcall _sspiWrite
+ 00CC                   .dbline 86
+ 00CC           ;    }
+ 00CC           L13:
+ 00CC                   .dbline -2
+ 00CC           L12:
+ 00CC                   .dbline 0 ; func end
+ 00CC 2196              adiw R28,1
+ 00CE 4991              ld R20,y+
+ 00D0 0895              ret
+ 00D2                   .dbsym r rmwReg 20 c
+ 00D2                   .dbsym r device 20 c
+ 00D2                   .dbend
+ 00D2                   .dbfunc s si5324SetOutLevel _si5324SetOutLevel fV
+ 00D2           ;         rmwReg -> R20
+ 00D2           ;         device -> R20
+                        .even
+ 00D2           _si5324SetOutLevel:
+ 00D2 4A93              st -y,R20
+ 00D4 402F              mov R20,R16
+ 00D6 2197              sbiw R28,1
+ 00D8                   .dbline -1
+ 00D8                   .dbline 93
+ 00D8           ; }
+ 00D8           ; 
+ 00D8           ; /**
+ 00D8           ;  * Set Output Level as LVDS
+ 00D8           ;  */
+ 00D8           ; static void si5324SetOutLevel(uint8 device)
+ 00D8           ; {
+ 00D8                   .dbline 96
+ 00D8           ;    uint8 rmwReg;
+ 00D8           ; 
+ 00D8           ;    if (device == 1)
+ 00D8 4130              cpi R20,1
+ 00DA 59F4              brne L16
+ 00DC           X5:
+ 00DC                   .dbline 97
+ 00DC           ;    {
+ 00DC                   .dbline 98
+ 00DC           ;       rmwReg = sspiRead(SI5324_1, 6);
+ 00DC 26E0              ldi R18,6
+ 00DE 02E0              ldi R16,2
+ 00E0 0E940000          xcall _sspiRead
+ 00E4 402F              mov R20,R16
+ 00E6                   .dbline 99
+ 00E6           ;         rmwReg |= 0x3F;
+ 00E6 4F63              ori R20,63
+ 00E8                   .dbline 100
+ 00E8           ;         sspiWrite(SI5324_1, 6, rmwReg);
+ 00E8 4883              std y+0,R20
+ 00EA 26E0              ldi R18,6
+ 00EC 02E0              ldi R16,2
+ 00EE 0E940000          xcall _sspiWrite
+ 00F2                   .dbline 101
+ 00F2           ;    }
+ 00F2           L16:
+ 00F2                   .dbline -2
+ 00F2           L15:
+ 00F2                   .dbline 0 ; func end
+ 00F2 2196              adiw R28,1
+ 00F4 4991              ld R20,y+
+ 00F6 0895              ret
+ 00F8                   .dbsym r rmwReg 20 c
+ 00F8                   .dbsym r device 20 c
+ 00F8                   .dbend
+ 00F8                   .dbfunc s si5324SetManualClock _si5324SetManualClock fV
+ 00F8           ;         rmwReg -> R20
+ 00F8           ;         device -> R20
+                        .even
+ 00F8           _si5324SetManualClock:
+ 00F8 4A93              st -y,R20
+ 00FA 402F              mov R20,R16
+ 00FC 2197              sbiw R28,1
+ 00FE                   .dbline -1
+ 00FE                   .dbline 108
+ 00FE           ; }
+ 00FE           ; 
+ 00FE           ; /**
+ 00FE           ;  * Set Clock Selection as manual
+ 00FE           ;  */
+ 00FE           ; static void si5324SetManualClock(uint8 device)
+ 00FE           ; {
+ 00FE                   .dbline 111
+ 00FE           ;    uint8 rmwReg;
+ 00FE           ; 
+ 00FE           ;    if (device == 1)
+ 00FE 4130              cpi R20,1
+ 0100 59F4              brne L19
+ 0102           X6:
+ 0102                   .dbline 112
+ 0102           ;    {
+ 0102                   .dbline 113
+ 0102           ;       rmwReg = sspiRead(SI5324_1, 4);
+ 0102 24E0              ldi R18,4
+ 0104 02E0              ldi R16,2
+ 0106 0E940000          xcall _sspiRead
+ 010A 402F              mov R20,R16
+ 010C                   .dbline 114
+ 010C           ;         rmwReg &= ~(BIT7|BIT6);
+ 010C 4F73              andi R20,63
+ 010E                   .dbline 115
+ 010E           ;         sspiWrite(SI5324_1, 4, rmwReg);
+ 010E 4883              std y+0,R20
+ 0110 24E0              ldi R18,4
+ 0112 02E0              ldi R16,2
+ 0114 0E940000          xcall _sspiWrite
+ 0118                   .dbline 116
+ 0118           ;    }
+ 0118           L19:
+ 0118                   .dbline -2
+ 0118           L18:
+ 0118                   .dbline 0 ; func end
+ 0118 2196              adiw R28,1
+ 011A 4991              ld R20,y+
+ 011C 0895              ret
+ 011E                   .dbsym r rmwReg 20 c
+ 011E                   .dbsym r device 20 c
+ 011E                   .dbend
+ 011E                   .dbfunc s si5324SetInBuf _si5324SetInBuf fV
+ 011E           ;         rmwReg -> R20
+ 011E           ;         device -> R20
+                        .even
+ 011E           _si5324SetInBuf:
+ 011E 4A93              st -y,R20
+ 0120 402F              mov R20,R16
+ 0122 2197              sbiw R28,1
+ 0124                   .dbline -1
+ 0124                   .dbline 123
+ 0124           ; }
+ 0124           ; 
+ 0124           ; /**
+ 0124           ;  * set input buffers
+ 0124           ;  */
+ 0124           ; static void si5324SetInBuf(uint8 device)
+ 0124           ; {
+ 0124                   .dbline 126
+ 0124           ;    uint8 rmwReg;
+ 0124           ; 
+ 0124           ;    if (device == 1)
+ 0124 4130              cpi R20,1
+ 0126 61F4              brne L22
+ 0128           X7:
+ 0128                   .dbline 127
+ 0128           ;    {
+ 0128                   .dbline 128
+ 0128           ;       rmwReg = sspiRead(SI5324_1, 11);
+ 0128 2BE0              ldi R18,11
+ 012A 02E0              ldi R16,2
+ 012C 0E940000          xcall _sspiRead
+ 0130 402F              mov R20,R16
+ 0132                   .dbline 129
+ 0132           ;         rmwReg |= BIT1;
+ 0132 4260              ori R20,2
+ 0134                   .dbline 130
+ 0134           ;         rmwReg &= ~BIT0;
+ 0134 4E7F              andi R20,254
+ 0136                   .dbline 131
+ 0136           ;         sspiWrite(SI5324_1, 11, rmwReg);
+ 0136 4883              std y+0,R20
+ 0138 2BE0              ldi R18,11
+ 013A 02E0              ldi R16,2
+ 013C 0E940000          xcall _sspiWrite
+ 0140                   .dbline 132
+ 0140           ;    }
+ 0140           L22:
+ 0140                   .dbline -2
+ 0140           L21:
+ 0140                   .dbline 0 ; func end
+ 0140 2196              adiw R28,1
+ 0142 4991              ld R20,y+
+ 0144 0895              ret
+ 0146                   .dbsym r rmwReg 20 c
+ 0146                   .dbsym r device 20 c
+ 0146                   .dbend
+ 0146                   .dbfunc s si5324SelectInput _si5324SelectInput fV
+ 0146           ;         rmwReg -> R20
+ 0146           ;         device -> R20
+                        .even
+ 0146           _si5324SelectInput:
+ 0146 4A93              st -y,R20
+ 0148 402F              mov R20,R16
+ 014A 2197              sbiw R28,1
+ 014C                   .dbline -1
+ 014C                   .dbline 139
+ 014C           ; }
+ 014C           ; 
+ 014C           ; /**
+ 014C           ;  * Select Input 1
+ 014C           ;  */
+ 014C           ; static void si5324SelectInput(uint8 device)
+ 014C           ; {
+ 014C                   .dbline 142
+ 014C           ;    uint8 rmwReg;
+ 014C           ; 
+ 014C           ;    if (device == 1)
+ 014C 4130              cpi R20,1
+ 014E 59F4              brne L25
+ 0150           X8:
+ 0150                   .dbline 143
+ 0150           ;    {
+ 0150                   .dbline 144
+ 0150           ;       rmwReg = sspiRead(SI5324_1, 3);
+ 0150 23E0              ldi R18,3
+ 0152 02E0              ldi R16,2
+ 0154 0E940000          xcall _sspiRead
+ 0158 402F              mov R20,R16
+ 015A                   .dbline 145
+ 015A           ;         rmwReg &= ~(BIT7|BIT6);
+ 015A 4F73              andi R20,63
+ 015C                   .dbline 146
+ 015C           ;         sspiWrite(SI5324_1, 3, rmwReg);
+ 015C 4883              std y+0,R20
+ 015E 23E0              ldi R18,3
+ 0160 02E0              ldi R16,2
+ 0162 0E940000          xcall _sspiWrite
+ 0166                   .dbline 147
+ 0166           ;    }
+ 0166           L25:
+ 0166                   .dbline -2
+ 0166           L24:
+ 0166                   .dbline 0 ; func end
+ 0166 2196              adiw R28,1
+ 0168 4991              ld R20,y+
+ 016A 0895              ret
+ 016C                   .dbsym r rmwReg 20 c
+ 016C                   .dbsym r device 20 c
+ 016C                   .dbend
+ 016C                   .dbfunc s si5324EnOuts _si5324EnOuts fV
+ 016C           ;         rmwReg -> R20
+ 016C           ;         device -> R20
+                        .even
+ 016C           _si5324EnOuts:
+ 016C 4A93              st -y,R20
+ 016E 402F              mov R20,R16
+ 0170 2197              sbiw R28,1
+ 0172                   .dbline -1
+ 0172                   .dbline 154
+ 0172           ; }
+ 0172           ; 
+ 0172           ; /**
+ 0172           ;  * Enable Both Outputs
+ 0172           ;  */
+ 0172           ; static void si5324EnOuts(uint8 device)
+ 0172           ; {
+ 0172                   .dbline 157
+ 0172           ;    uint8 rmwReg;
+ 0172           ; 
+ 0172           ;    if (device == 1)
+ 0172 4130              cpi R20,1
+ 0174 59F4              brne L28
+ 0176           X9:
+ 0176                   .dbline 158
+ 0176           ;    {
+ 0176                   .dbline 159
+ 0176           ;       rmwReg = sspiRead(SI5324_1, 10);
+ 0176 2AE0              ldi R18,10
+ 0178 02E0              ldi R16,2
+ 017A 0E940000          xcall _sspiRead
+ 017E 402F              mov R20,R16
+ 0180                   .dbline 160
+ 0180           ;         rmwReg &= ~(BIT3|BIT2);
+ 0180 437F              andi R20,243
+ 0182                   .dbline 161
+ 0182           ;         sspiWrite(SI5324_1, 10, rmwReg);
+ 0182 4883              std y+0,R20
+ 0184 2AE0              ldi R18,10
+ 0186 02E0              ldi R16,2
+ 0188 0E940000          xcall _sspiWrite
+ 018C                   .dbline 162
+ 018C           ;    }
+ 018C           L28:
+ 018C                   .dbline -2
+ 018C           L27:
+ 018C                   .dbline 0 ; func end
+ 018C 2196              adiw R28,1
+ 018E 4991              ld R20,y+
+ 0190 0895              ret
+ 0192                   .dbsym r rmwReg 20 c
+ 0192                   .dbsym r device 20 c
+ 0192                   .dbend
+ 0192                   .dbfunc s si5324SetN1HS _si5324SetN1HS fV
+ 0192           ;         rmwReg -> R20
+ 0192           ;        n1hsReg -> R22
+ 0192           ;           n1hs -> R10
+ 0192           ;         device -> R20
+                        .even
+ 0192           _si5324SetN1HS:
+ 0192 0E940000          xcall push_xgsetF00C
+ 0196 A22E              mov R10,R18
+ 0198 402F              mov R20,R16
+ 019A 2197              sbiw R28,1
+ 019C                   .dbline -1
+ 019C                   .dbline 169
+ 019C           ; }
+ 019C           ; 
+ 019C           ; /**
+ 019C           ;  * Set N1_HS
+ 019C           ;  */
+ 019C           ; static void si5324SetN1HS(uint8 device, uint8 n1hs)
+ 019C           ; {
+ 019C                   .dbline 173
+ 019C           ;    uint8 rmwReg;
+ 019C           ;    uint8 n1hsReg;
+ 019C           ; 
+ 019C           ;    n1hsReg = n1hs << 5;
+ 019C 6A2D              mov R22,R10
+ 019E 660F              lsl R22
+ 01A0 660F              lsl R22
+ 01A2 660F              lsl R22
+ 01A4 660F              lsl R22
+ 01A6 660F              lsl R22
+ 01A8                   .dbline 174
+ 01A8           ;    n1hsReg &= 0xE0;
+ 01A8 607E              andi R22,224
+ 01AA                   .dbline 176
+ 01AA           ;    
+ 01AA           ;    if (device == 1)
+ 01AA 4130              cpi R20,1
+ 01AC 61F4              brne L31
+ 01AE           X10:
+ 01AE                   .dbline 177
+ 01AE           ;    {
+ 01AE                   .dbline 178
+ 01AE           ;       rmwReg = sspiRead(SI5324_1, 25);
+ 01AE 29E1              ldi R18,25
+ 01B0 02E0              ldi R16,2
+ 01B2 0E940000          xcall _sspiRead
+ 01B6 402F              mov R20,R16
+ 01B8                   .dbline 179
+ 01B8           ;         rmwReg &= 0x1F;
+ 01B8 4F71              andi R20,31
+ 01BA                   .dbline 180
+ 01BA           ;         rmwReg |= n1hsReg;
+ 01BA 462B              or R20,R22
+ 01BC                   .dbline 181
+ 01BC           ;         sspiWrite(SI5324_1, 25, rmwReg);
+ 01BC 4883              std y+0,R20
+ 01BE 29E1              ldi R18,25
+ 01C0 02E0              ldi R16,2
+ 01C2 0E940000          xcall _sspiWrite
+ 01C6                   .dbline 182
+ 01C6           ;    }
+ 01C6           L31:
+ 01C6                   .dbline -2
+ 01C6           L30:
+ 01C6                   .dbline 0 ; func end
+ 01C6 2196              adiw R28,1
+ 01C8 0C940000          xjmp pop_xgsetF00C
+ 01CC                   .dbsym r rmwReg 20 c
+ 01CC                   .dbsym r n1hsReg 22 c
+ 01CC                   .dbsym r n1hs 10 c
+ 01CC                   .dbsym r device 20 c
+ 01CC                   .dbend
+ 01CC                   .dbfunc s si5324SetNC1LS _si5324SetNC1LS fV
+ 01CC           ;      nc1ls3Reg -> R22
+ 01CC           ;         rmwReg -> R20
+ 01CC           ;         nc1ls3 -> y+9
+ 01CC           ;         nc1ls2 -> y+7
+ 01CC           ;         nc1ls1 -> R10
+ 01CC           ;         device -> R20
+                        .even
+ 01CC           _si5324SetNC1LS:
+ 01CC 0E940000          xcall push_xgsetF00C
+ 01D0 A22E              mov R10,R18
+ 01D2 402F              mov R20,R16
+ 01D4 2197              sbiw R28,1
+ 01D6                   .dbline -1
+ 01D6                   .dbline 189
+ 01D6           ; }
+ 01D6           ; 
+ 01D6           ; /**
+ 01D6           ;  * Set NC1_LS
+ 01D6           ;  */
+ 01D6           ; static void si5324SetNC1LS(uint8 device, uint8 nc1ls1, uint8 nc1ls2, uint8 nc1ls3)
+ 01D6           ; {
+ 01D6                   .dbline 193
+ 01D6           ;    uint8 rmwReg;
+ 01D6           ;    uint8 nc1ls3Reg;
+ 01D6           ; 
+ 01D6           ;    nc1ls3Reg = nc1ls3 & 0x0F;
+ 01D6 6985              ldd R22,y+9
+ 01D8 6F70              andi R22,15
+ 01DA                   .dbline 195
+ 01DA           ;    
+ 01DA           ;    if (device == 1)
+ 01DA 4130              cpi R20,1
+ 01DC B9F4              brne L34
+ 01DE           X11:
+ 01DE                   .dbline 196
+ 01DE           ;    {
+ 01DE                   .dbline 197
+ 01DE           ;       rmwReg = sspiRead(SI5324_1, 31);
+ 01DE 2FE1              ldi R18,31
+ 01E0 02E0              ldi R16,2
+ 01E2 0E940000          xcall _sspiRead
+ 01E6 402F              mov R20,R16
+ 01E8                   .dbline 198
+ 01E8           ;         rmwReg &= 0xF0;
+ 01E8 407F              andi R20,240
+ 01EA                   .dbline 199
+ 01EA           ;         rmwReg |= nc1ls3Reg;
+ 01EA 462B              or R20,R22
+ 01EC                   .dbline 200
+ 01EC           ;         sspiWrite(SI5324_1, 31, rmwReg);
+ 01EC 4883              std y+0,R20
+ 01EE 2FE1              ldi R18,31
+ 01F0 02E0              ldi R16,2
+ 01F2 0E940000          xcall _sspiWrite
+ 01F6                   .dbline 201
+ 01F6           ;         sspiWrite(SI5324_1, 32, nc1ls2);
+ 01F6 0F80              ldd R0,y+7
+ 01F8 0882              std y+0,R0
+ 01FA 20E2              ldi R18,32
+ 01FC 02E0              ldi R16,2
+ 01FE 0E940000          xcall _sspiWrite
+ 0202                   .dbline 202
+ 0202           ;         sspiWrite(SI5324_1, 33, nc1ls1);
+ 0202 A882              std y+0,R10
+ 0204 21E2              ldi R18,33
+ 0206 02E0              ldi R16,2
+ 0208 0E940000          xcall _sspiWrite
+ 020C                   .dbline 203
+ 020C           ;    }
+ 020C           L34:
+ 020C                   .dbline -2
+ 020C           L33:
+ 020C                   .dbline 0 ; func end
+ 020C 2196              adiw R28,1
+ 020E 0C940000          xjmp pop_xgsetF00C
+ 0212                   .dbsym r nc1ls3Reg 22 c
+ 0212                   .dbsym r rmwReg 20 c
+ 0212                   .dbsym l nc1ls3 9 c
+ 0212                   .dbsym l nc1ls2 7 c
+ 0212                   .dbsym r nc1ls1 10 c
+ 0212                   .dbsym r device 20 c
+ 0212                   .dbend
+ 0212                   .dbfunc s si5324SetNC2LS _si5324SetNC2LS fV
+ 0212           ;      nc2ls3Reg -> R22
+ 0212           ;         rmwReg -> R20
+ 0212           ;         nc2ls3 -> y+9
+ 0212           ;         nc2ls2 -> y+7
+ 0212           ;         nc2ls1 -> R10
+ 0212           ;         device -> R20
+                        .even
+ 0212           _si5324SetNC2LS:
+ 0212 0E940000          xcall push_xgsetF00C
+ 0216 A22E              mov R10,R18
+ 0218 402F              mov R20,R16
+ 021A 2197              sbiw R28,1
+ 021C                   .dbline -1
+ 021C                   .dbline 210
+ 021C           ; }
+ 021C           ; 
+ 021C           ; /**
+ 021C           ;  * Set NC2_LS
+ 021C           ;  */
+ 021C           ; static void si5324SetNC2LS(uint8 device, uint8 nc2ls1, uint8 nc2ls2, uint8 nc2ls3)
+ 021C           ; {
+ 021C                   .dbline 214
+ 021C           ;    uint8 rmwReg;
+ 021C           ;    uint8 nc2ls3Reg;
+ 021C           ; 
+ 021C           ;    nc2ls3Reg = nc2ls3 & 0x0F;
+ 021C 6985              ldd R22,y+9
+ 021E 6F70              andi R22,15
+ 0220                   .dbline 216
+ 0220           ;    
+ 0220           ;    if (device == 1)
+ 0220 4130              cpi R20,1
+ 0222 B9F4              brne L37
+ 0224           X12:
+ 0224                   .dbline 217
+ 0224           ;    {
+ 0224                   .dbline 218
+ 0224           ;       rmwReg = sspiRead(SI5324_1, 34);
+ 0224 22E2              ldi R18,34
+ 0226 02E0              ldi R16,2
+ 0228 0E940000          xcall _sspiRead
+ 022C 402F              mov R20,R16
+ 022E                   .dbline 219
+ 022E           ;         rmwReg &= 0xF0;
+ 022E 407F              andi R20,240
+ 0230                   .dbline 220
+ 0230           ;         rmwReg |= nc2ls3Reg;
+ 0230 462B              or R20,R22
+ 0232                   .dbline 221
+ 0232           ;         sspiWrite(SI5324_1, 34, rmwReg);
+ 0232 4883              std y+0,R20
+ 0234 22E2              ldi R18,34
+ 0236 02E0              ldi R16,2
+ 0238 0E940000          xcall _sspiWrite
+ 023C                   .dbline 222
+ 023C           ;         sspiWrite(SI5324_1, 35, nc2ls2);
+ 023C 0F80              ldd R0,y+7
+ 023E 0882              std y+0,R0
+ 0240 23E2              ldi R18,35
+ 0242 02E0              ldi R16,2
+ 0244 0E940000          xcall _sspiWrite
+ 0248                   .dbline 223
+ 0248           ;         sspiWrite(SI5324_1, 36, nc2ls1);
+ 0248 A882              std y+0,R10
+ 024A 24E2              ldi R18,36
+ 024C 02E0              ldi R16,2
+ 024E 0E940000          xcall _sspiWrite
+ 0252                   .dbline 224
+ 0252           ;    }
+ 0252           L37:
+ 0252                   .dbline -2
+ 0252           L36:
+ 0252                   .dbline 0 ; func end
+ 0252 2196              adiw R28,1
+ 0254 0C940000          xjmp pop_xgsetF00C
+ 0258                   .dbsym r nc2ls3Reg 22 c
+ 0258                   .dbsym r rmwReg 20 c
+ 0258                   .dbsym l nc2ls3 9 c
+ 0258                   .dbsym l nc2ls2 7 c
+ 0258                   .dbsym r nc2ls1 10 c
+ 0258                   .dbsym r device 20 c
+ 0258                   .dbend
+ 0258                   .dbfunc s si5324SetN2HS _si5324SetN2HS fV
+ 0258           ;         rmwReg -> R20
+ 0258           ;        n2hsReg -> R22
+ 0258           ;           n2hs -> R10
+ 0258           ;         device -> R20
+                        .even
+ 0258           _si5324SetN2HS:
+ 0258 0E940000          xcall push_xgsetF00C
+ 025C A22E              mov R10,R18
+ 025E 402F              mov R20,R16
+ 0260 2197              sbiw R28,1
+ 0262                   .dbline -1
+ 0262                   .dbline 231
+ 0262           ; }
+ 0262           ; 
+ 0262           ; /**
+ 0262           ;  * Set N2_HS
+ 0262           ;  */
+ 0262           ; static void si5324SetN2HS(uint8 device, uint8 n2hs)
+ 0262           ; {
+ 0262                   .dbline 235
+ 0262           ;    uint8 rmwReg;
+ 0262           ;    uint8 n2hsReg;
+ 0262           ; 
+ 0262           ;    n2hsReg = n2hs << 5;
+ 0262 6A2D              mov R22,R10
+ 0264 660F              lsl R22
+ 0266 660F              lsl R22
+ 0268 660F              lsl R22
+ 026A 660F              lsl R22
+ 026C 660F              lsl R22
+ 026E                   .dbline 236
+ 026E           ;    n2hsReg &= 0xE0;
+ 026E 607E              andi R22,224
+ 0270                   .dbline 238
+ 0270           ;    
+ 0270           ;    if (device == 1)
+ 0270 4130              cpi R20,1
+ 0272 61F4              brne L40
+ 0274           X13:
+ 0274                   .dbline 239
+ 0274           ;    {
+ 0274                   .dbline 240
+ 0274           ;       rmwReg = sspiRead(SI5324_1, 40);
+ 0274 28E2              ldi R18,40
+ 0276 02E0              ldi R16,2
+ 0278 0E940000          xcall _sspiRead
+ 027C 402F              mov R20,R16
+ 027E                   .dbline 241
+ 027E           ;         rmwReg &= 0x1F;
+ 027E 4F71              andi R20,31
+ 0280                   .dbline 242
+ 0280           ;         rmwReg |= n2hsReg;
+ 0280 462B              or R20,R22
+ 0282                   .dbline 243
+ 0282           ;         sspiWrite(SI5324_1, 40, rmwReg);
+ 0282 4883              std y+0,R20
+ 0284 28E2              ldi R18,40
+ 0286 02E0              ldi R16,2
+ 0288 0E940000          xcall _sspiWrite
+ 028C                   .dbline 244
+ 028C           ;    }
+ 028C           L40:
+ 028C                   .dbline -2
+ 028C           L39:
+ 028C                   .dbline 0 ; func end
+ 028C 2196              adiw R28,1
+ 028E 0C940000          xjmp pop_xgsetF00C
+ 0292                   .dbsym r rmwReg 20 c
+ 0292                   .dbsym r n2hsReg 22 c
+ 0292                   .dbsym r n2hs 10 c
+ 0292                   .dbsym r device 20 c
+ 0292                   .dbend
+ 0292                   .dbfunc s si5324SetN2LS _si5324SetN2LS fV
+ 0292           ;       n2ls3Reg -> R22
+ 0292           ;         rmwReg -> R20
+ 0292           ;          n2ls3 -> y+9
+ 0292           ;          n2ls2 -> y+7
+ 0292           ;          n2ls1 -> R10
+ 0292           ;         device -> R20
+                        .even
+ 0292           _si5324SetN2LS:
+ 0292 0E940000          xcall push_xgsetF00C
+ 0296 A22E              mov R10,R18
+ 0298 402F              mov R20,R16
+ 029A 2197              sbiw R28,1
+ 029C                   .dbline -1
+ 029C                   .dbline 251
+ 029C           ; }
+ 029C           ; 
+ 029C           ; /**
+ 029C           ;  * Set N2_LS
+ 029C           ;  */
+ 029C           ; static void si5324SetN2LS(uint8 device, uint8 n2ls1, uint8 n2ls2, uint8 n2ls3)
+ 029C           ; {
+ 029C                   .dbline 255
+ 029C           ;    uint8 rmwReg;
+ 029C           ;    uint8 n2ls3Reg;
+ 029C           ; 
+ 029C           ;    n2ls3Reg = n2ls3 & 0x0F;
+ 029C 6985              ldd R22,y+9
+ 029E 6F70              andi R22,15
+ 02A0                   .dbline 257
+ 02A0           ;    
+ 02A0           ;    if (device == 1)
+ 02A0 4130              cpi R20,1
+ 02A2 B9F4              brne L43
+ 02A4           X14:
+ 02A4                   .dbline 258
+ 02A4           ;    {
+ 02A4                   .dbline 259
+ 02A4           ;       rmwReg = sspiRead(SI5324_1, 40);
+ 02A4 28E2              ldi R18,40
+ 02A6 02E0              ldi R16,2
+ 02A8 0E940000          xcall _sspiRead
+ 02AC 402F              mov R20,R16
+ 02AE                   .dbline 260
+ 02AE           ;         rmwReg &= 0xF0;
+ 02AE 407F              andi R20,240
+ 02B0                   .dbline 261
+ 02B0           ;         rmwReg |= n2ls3Reg;
+ 02B0 462B              or R20,R22
+ 02B2                   .dbline 262
+ 02B2           ;         sspiWrite(SI5324_1, 40, rmwReg);
+ 02B2 4883              std y+0,R20
+ 02B4 28E2              ldi R18,40
+ 02B6 02E0              ldi R16,2
+ 02B8 0E940000          xcall _sspiWrite
+ 02BC                   .dbline 263
+ 02BC           ;         sspiWrite(SI5324_1, 41, n2ls2);
+ 02BC 0F80              ldd R0,y+7
+ 02BE 0882              std y+0,R0
+ 02C0 29E2              ldi R18,41
+ 02C2 02E0              ldi R16,2
+ 02C4 0E940000          xcall _sspiWrite
+ 02C8                   .dbline 264
+ 02C8           ;         sspiWrite(SI5324_1, 42, n2ls1);
+ 02C8 A882              std y+0,R10
+ 02CA 2AE2              ldi R18,42
+ 02CC 02E0              ldi R16,2
+ 02CE 0E940000          xcall _sspiWrite
+ 02D2                   .dbline 265
+ 02D2           ;    }
+ 02D2           L43:
+ 02D2                   .dbline -2
+ 02D2           L42:
+ 02D2                   .dbline 0 ; func end
+ 02D2 2196              adiw R28,1
+ 02D4 0C940000          xjmp pop_xgsetF00C
+ 02D8                   .dbsym r n2ls3Reg 22 c
+ 02D8                   .dbsym r rmwReg 20 c
+ 02D8                   .dbsym l n2ls3 9 c
+ 02D8                   .dbsym l n2ls2 7 c
+ 02D8                   .dbsym r n2ls1 10 c
+ 02D8                   .dbsym r device 20 c
+ 02D8                   .dbend
+ 02D8                   .dbfunc s si5324SetN31 _si5324SetN31 fV
+ 02D8           ;        n313Reg -> R22
+ 02D8           ;         rmwReg -> R20
+ 02D8           ;           n313 -> y+9
+ 02D8           ;           n312 -> y+7
+ 02D8           ;           n311 -> R10
+ 02D8           ;         device -> R20
+                        .even
+ 02D8           _si5324SetN31:
+ 02D8 0E940000          xcall push_xgsetF00C
+ 02DC A22E              mov R10,R18
+ 02DE 402F              mov R20,R16
+ 02E0 2197              sbiw R28,1
+ 02E2                   .dbline -1
+ 02E2                   .dbline 272
+ 02E2           ; }
+ 02E2           ; 
+ 02E2           ; /**
+ 02E2           ;  * Set N31
+ 02E2           ;  */
+ 02E2           ; static void si5324SetN31(uint8 device, uint8 n311, uint8 n312, uint8 n313)
+ 02E2           ; {
+ 02E2                   .dbline 276
+ 02E2           ;    uint8 rmwReg;
+ 02E2           ;    uint8 n313Reg;
+ 02E2           ; 
+ 02E2           ;    n313Reg = n313 & 0x07;
+ 02E2 6985              ldd R22,y+9
+ 02E4 6770              andi R22,7
+ 02E6                   .dbline 278
+ 02E6           ;    
+ 02E6           ;    if (device == 1)
+ 02E6 4130              cpi R20,1
+ 02E8 B9F4              brne L46
+ 02EA           X15:
+ 02EA                   .dbline 279
+ 02EA           ;    {
+ 02EA                   .dbline 280
+ 02EA           ;       rmwReg = sspiRead(SI5324_1, 43);
+ 02EA 2BE2              ldi R18,43
+ 02EC 02E0              ldi R16,2
+ 02EE 0E940000          xcall _sspiRead
+ 02F2 402F              mov R20,R16
+ 02F4                   .dbline 281
+ 02F4           ;         rmwReg &= 0xF8;
+ 02F4 487F              andi R20,248
+ 02F6                   .dbline 282
+ 02F6           ;         rmwReg |= n313Reg;
+ 02F6 462B              or R20,R22
+ 02F8                   .dbline 283
+ 02F8           ;         sspiWrite(SI5324_1, 43, rmwReg);
+ 02F8 4883              std y+0,R20
+ 02FA 2BE2              ldi R18,43
+ 02FC 02E0              ldi R16,2
+ 02FE 0E940000          xcall _sspiWrite
+ 0302                   .dbline 284
+ 0302           ;         sspiWrite(SI5324_1, 44, n312);
+ 0302 0F80              ldd R0,y+7
+ 0304 0882              std y+0,R0
+ 0306 2CE2              ldi R18,44
+ 0308 02E0              ldi R16,2
+ 030A 0E940000          xcall _sspiWrite
+ 030E                   .dbline 285
+ 030E           ;         sspiWrite(SI5324_1, 45, n311);
+ 030E A882              std y+0,R10
+ 0310 2DE2              ldi R18,45
+ 0312 02E0              ldi R16,2
+ 0314 0E940000          xcall _sspiWrite
+ 0318                   .dbline 286
+ 0318           ;    }
+ 0318           L46:
+ 0318                   .dbline -2
+ 0318           L45:
+ 0318                   .dbline 0 ; func end
+ 0318 2196              adiw R28,1
+ 031A 0C940000          xjmp pop_xgsetF00C
+ 031E                   .dbsym r n313Reg 22 c
+ 031E                   .dbsym r rmwReg 20 c
+ 031E                   .dbsym l n313 9 c
+ 031E                   .dbsym l n312 7 c
+ 031E                   .dbsym r n311 10 c
+ 031E                   .dbsym r device 20 c
+ 031E                   .dbend
+ 031E                   .dbfunc s si5324Ical _si5324Ical fV
+ 031E           ;         rmwReg -> R20
+ 031E           ;         device -> R20
+                        .even
+ 031E           _si5324Ical:
+ 031E 4A93              st -y,R20
+ 0320 402F              mov R20,R16
+ 0322 2197              sbiw R28,1
+ 0324                   .dbline -1
+ 0324                   .dbline 293
+ 0324           ; }
+ 0324           ; 
+ 0324           ; /**
+ 0324           ;  * Start Internal Calibration
+ 0324           ;  */
+ 0324           ; static void si5324Ical(uint8 device)
+ 0324           ; {
+ 0324                   .dbline 296
+ 0324           ;    uint8 rmwReg;
+ 0324           ;    
+ 0324           ;    if (device == 1)
+ 0324 4130              cpi R20,1
+ 0326 59F4              brne L49
+ 0328           X16:
+ 0328                   .dbline 297
+ 0328           ;    {
+ 0328                   .dbline 298
+ 0328           ;       rmwReg = sspiRead(SI5324_1, 136);
+ 0328 28E8              ldi R18,136
+ 032A 02E0              ldi R16,2
+ 032C 0E940000          xcall _sspiRead
+ 0330 402F              mov R20,R16
+ 0332                   .dbline 299
+ 0332           ;         rmwReg |= BIT6;
+ 0332 4064              ori R20,64
+ 0334                   .dbline 300
+ 0334           ;         sspiWrite(SI5324_1, 136, rmwReg);
+ 0334 4883              std y+0,R20
+ 0336 28E8              ldi R18,136
+ 0338 02E0              ldi R16,2
+ 033A 0E940000          xcall _sspiWrite
+ 033E                   .dbline 301
+ 033E           ;    }
+ 033E           L49:
+ 033E                   .dbline -2
+ 033E           L48:
+ 033E                   .dbline 0 ; func end
+ 033E 2196              adiw R28,1
+ 0340 4991              ld R20,y+
+ 0342 0895              ret
+ 0344                   .dbsym r rmwReg 20 c
+ 0344                   .dbsym r device 20 c
+ 0344                   .dbend
+ 0344                   .dbfunc s si5324SetC1B _si5324SetC1B fV
+ 0344           ;         rmwReg -> R20
+ 0344           ;         device -> R20
+                        .even
+ 0344           _si5324SetC1B:
+ 0344 4A93              st -y,R20
+ 0346 402F              mov R20,R16
+ 0348 2197              sbiw R28,1
+ 034A                   .dbline -1
+ 034A                   .dbline 308
+ 034A           ; }
+ 034A           ; 
+ 034A           ; /**
+ 034A           ;  * Set C1B as output for CLKIN1 BAD
+ 034A           ;  */
+ 034A           ; static void si5324SetC1B(uint8 device)
+ 034A           ; {
+ 034A                   .dbline 311
+ 034A           ;    uint8 rmwReg;
+ 034A           ; 
+ 034A           ;    if (device == 1)
+ 034A 4130              cpi R20,1
+ 034C 61F4              brne L52
+ 034E           X17:
+ 034E                   .dbline 312
+ 034E           ;    {
+ 034E                   .dbline 313
+ 034E           ;       rmwReg = sspiRead(SI5324_1, 20);
+ 034E 24E1              ldi R18,20
+ 0350 02E0              ldi R16,2
+ 0352 0E940000          xcall _sspiRead
+ 0356 402F              mov R20,R16
+ 0358                   .dbline 314
+ 0358           ;         rmwReg |= BIT2;
+ 0358 4460              ori R20,4
+ 035A                   .dbline 315
+ 035A           ;         rmwReg &= ~BIT0;
+ 035A 4E7F              andi R20,254
+ 035C                   .dbline 316
+ 035C           ;         sspiWrite(SI5324_1, 20, rmwReg);
+ 035C 4883              std y+0,R20
+ 035E 24E1              ldi R18,20
+ 0360 02E0              ldi R16,2
+ 0362 0E940000          xcall _sspiWrite
+ 0366                   .dbline 317
+ 0366           ;    }
+ 0366           L52:
+ 0366                   .dbline -2
+ 0366           L51:
+ 0366                   .dbline 0 ; func end
+ 0366 2196              adiw R28,1
+ 0368 4991              ld R20,y+
+ 036A 0895              ret
+ 036C                   .dbsym r rmwReg 20 c
+ 036C                   .dbsym r device 20 c
+ 036C                   .dbend
+ 036C                   .dbfunc e initSi5324 _initSi5324 fV
+ 036C           ;         device -> R10
+                        .even
+ 036C           _initSi5324::
+ 036C AA92              st -y,R10
+ 036E A02E              mov R10,R16
+ 0370                   .dbline -1
+ 0370                   .dbline 324
+ 0370           ; } 
+ 0370           ; 
+ 0370           ; /**
+ 0370           ;  * Initialize Si5324
+ 0370           ;  */
+ 0370           ; void initSi5324(uint8 device)
+ 0370           ; {
+ 0370                   .dbline 325
+ 0370           ;    si5324Reset(device);
+ 0370 0A2D              mov R16,R10
+ 0372 46DE              xcall _si5324Reset
+ 0374                   .dbline 326
+ 0374           ;    si5324SetOutLevel(device);
+ 0374 0A2D              mov R16,R10
+ 0376 ADDE              xcall _si5324SetOutLevel
+ 0378                   .dbline 327
+ 0378           ;    si5324SetClockSelector(device);
+ 0378 0A2D              mov R16,R10
+ 037A 98DE              xcall _si5324SetClockSelector
+ 037C                   .dbline 328
+ 037C           ;    si5324SetManualClock(device);       
+ 037C 0A2D              mov R16,R10
+ 037E BCDE              xcall _si5324SetManualClock
+ 0380                   .dbline 329
+ 0380           ;    si5324SetInBuf(device);
+ 0380 0A2D              mov R16,R10
+ 0382 CDDE              xcall _si5324SetInBuf
+ 0384                   .dbline 330
+ 0384           ;    si5324SelectInput(device);
+ 0384 0A2D              mov R16,R10
+ 0386 DFDE              xcall _si5324SelectInput
+ 0388                   .dbline 331
+ 0388           ;    si5324EnOuts(device);
+ 0388 0A2D              mov R16,R10
+ 038A F0DE              xcall _si5324EnOuts
+ 038C                   .dbline 332
+ 038C           ;    si5324SetC1B(device);
+ 038C 0A2D              mov R16,R10
+ 038E DADF              xcall _si5324SetC1B
+ 0390                   .dbline -2
+ 0390           L54:
+ 0390                   .dbline 0 ; func end
+ 0390 A990              ld R10,y+
+ 0392 0895              ret
+ 0394                   .dbsym r device 10 c
+ 0394                   .dbend
+ 0394           ; }
+ 0394           ; 
+ 0394           ; 

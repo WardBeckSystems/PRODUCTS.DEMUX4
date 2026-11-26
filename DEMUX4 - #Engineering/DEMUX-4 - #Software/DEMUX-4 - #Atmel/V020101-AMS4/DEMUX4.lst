@@ -1,0 +1,6511 @@
+__text_start:
+__start:
+      55 EFCF      LDI	R28,0xFF
+      56 E1D0      LDI	R29,0x10
+      57 BFCD      OUT	0x3D,R28
+      58 BFDE      OUT	0x3E,R29
+      59 51CE      SUBI	R28,0x1E
+      5A 40D0      SBCI	R29,0
+      5B EA0A      LDI	R16,0xAA
+      5C 8308      STD	Y+0,R16
+      5D 2400      CLR	R0
+      5E E1EE      LDI	R30,0x1E
+      5F E0F1      LDI	R31,1
+      60 E011      LDI	R17,1
+      61 33E6      CPI	R30,0x36
+      62 07F1      CPC	R31,R17
+      63 F011      BEQ	0x0066
+      64 9201      ST	R0,Z+
+      65 CFFB      RJMP	0x0061
+      66 8300      STD	Z+0,R16
+      67 E8EC      LDI	R30,0x8C
+      68 E0F0      LDI	R31,0
+      69 E0A0      LDI	R26,0
+      6A E0B1      LDI	R27,1
+      6B E010      LDI	R17,0
+      6C E000      LDI	R16,0
+      6D BF0B      OUT	0x3B,R16
+      6E 3AEA      CPI	R30,0xAA
+      6F 07F1      CPC	R31,R17
+      70 F021      BEQ	0x0075
+      71 95C8      LPM
+      72 9631      ADIW	R30,1
+      73 920D      ST	R0,X+
+      74 CFF9      RJMP	0x006E
+      75 940E 02C7 CALL	_main
+_exit:
+      77 CFFF      RJMP	_exit
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\demux4.c
+(0001) #include <iom128v.h>
+(0002) #include <macros.h>
+(0003) 
+(0004) #include "common.h"
+(0005) #include "si5324.h"
+(0006) #include "si5335.h"
+(0007) #include "sspi.h"
+(0008) #include "xspi.h"
+(0009) #include "xilinx.h"
+(0010) #include "cable.h"
+(0011) #include "exaudio.h"
+(0012) #include "serdes.h"
+(0013) #include "demuxer.h"
+(0014) 
+(0015) #define CABLE_DEBOUNCE_VAL	15
+(0016) #define SDI_DEBOUNCE_VAL	30
+(0017) #define CLOCK_DEBOUNCE_VAL	10
+(0018) #define AUDIO_DEBOUNCE_VAL	10
+(0019) 
+(0020) /******************************************************/
+(0021) uint8 test1 = 0;
+(0022) uint8 test2 = 0;
+(0023) 
+(0024) uint8 iCal = NO;
+(0025) uint8 input = RX1;
+(0026) uint8 pInput = 0xFF;
+(0027) 
+(0028) uint8 group1 = 0;
+(0029) uint8 group2 = 1;
+(0030) uint8 pGroup1 = 0xFF;
+(0031) uint8 pGroup2 = 0xFF;
+(0032) 
+(0033) uint8 cableCd = UNLOCKED;
+(0034) uint16 cableCounter = 0; 
+(0035) 
+(0036) uint8 rxDataBuffer[10];
+(0037) uint8 *rxDataPointer = &rxDataBuffer[0];
+(0038) uint8 audio_select1;
+(0039) uint8 input_select1;
+(0040) 
+(0041) uint8 vidStandard = UNLOCKED;
+(0042) uint8 pStandard = UNLOCKED;
+(0043) 
+(0044) uint8 txClock = UNLOCKED;
+(0045) uint16 txClockCounter = 0;
+(0046) 
+(0047) uint16 rxLockCounter = 0;
+(0048) VidInfo vidInfo;
+(0049) 
+(0050) //XTM4-Add Start
+(0051) uint8 uart_rx_data0;
+(0052) uint8 uart_rx_data1;
+(0053) uint8 uart_byte1 = NO;
+(0054) uint8 uart0_tx_data;
+(0055) 
+(0056) uint8 audio_swap1;
+(0057) uint8 swapAud;
+(0058) uint8 pSwapAud = 0xFF;
+(0059) //XTM4-Add End
+(0060) 
+(0061) //AMS4-Add Start
+(0062) uint8 gr1Audio;
+(0063) uint8 gr2Audio;
+(0064) //AMS4-Add End
+(0065) 
+(0066) uint16 audio1DetectCounter = 0;
+(0067) uint16 audio2DetectCounter = 0;
+(0068) 
+(0069) uint16 unlock_counter = 0; //Failure Test-Add
+(0070) uint8  lock3gb = NO; //Failure Test-Add
+(0071) /******************************************************/
+(0072) 
+(0073) /**
+(0074)  * Initialize all Ports
+(0075)  */
+(0076) void initPorts(void)
+(0077) {
+(0078)    // all ports are tri-stated on bootup (DDRx = 0, PORTx = 0)
+(0079) 
+(0080)    // {ALTERA11|ALTERA10|ALTERA9|ALTERA8|-|-|-|-}
+(0081)    // {   I    |    I   |   I   |   I   |I|I|I|I}
+(0082)    PORTA = 0x00;
+_initPorts:
+      78 2422      CLR	R2
+      79 BA2B      OUT	0x1B,R2
+(0083)    DDRA  = 0x00;
+      7A BA2A      OUT	0x1A,R2
+(0084)    
+(0085)    // {DIP8|DIP7|DIP6|DIP5|DIP4|DIP3|DIP2|DIP1}
+(0086)    // { I  | I  | I  | I  | I  | I  | I  | I  }
+(0087)    PORTB = 0x00;
+      7B BA28      OUT	0x18,R2
+(0088)    DDRB  = 0x00;
+      7C BA27      OUT	0x17,R2
+(0089)    
+(0090)    // {ALTERA7|ALTERA6|ALTERA5|ALTERA4|ALTERA3|ALTERA2|ALTERA1|ALTERA0}
+(0091)    // {   I   |   I   |   I   |   I   |   I   |   I   |   I   |   I   }
+(0092)    PORTC = 0x00;
+      7D BA25      OUT	0x15,R2
+(0093)    DDRC  = BIT4;
+      7E E180      LDI	R24,0x10
+      7F BB84      OUT	0x14,R24
+(0094)    
+(0095)    // {-|-|-|CONF_CSO_B|CONF_DIN|CONF_MOSI|CONF_CCLK|FPGA_PROG_B}
+(0096)    // {I|I|I|    I     |    I   |    I    |    I    |     O     }
+(0097)    PORTD = 0x00;
+      80 BA22      OUT	0x12,R2
+(0098)    DDRD  = BIT0;
+      81 E081      LDI	R24,1
+      82 BB81      OUT	0x11,R24
+(0099)    
+(0100)    // {SDI_LED|GR1_LED|GR2_LED|-|U7_TX_EN|-|-|-}
+(0101)    // {   O   |   O   |   O   |I|    O   |I|I|I}
+(0102)    PORTE = 0x00;
+      83 B823      OUT	0x03,R2
+(0103)    DDRE  = (BIT7|BIT6|BIT5|BIT3);
+      84 EE88      LDI	R24,0xE8
+      85 B982      OUT	0x02,R24
+(0104)    
+(0105)    // {-|-|-|-|-|-|-|-}
+(0106)    // {I|I|I|I|I|I|I|I}
+(0107)    PORTF = 0x00;
+      86 9220 0062 STS	0x0062,R2
+(0108)    DDRF  = 0x00;
+      88 9220 0061 STS	0x0061,R2
+(0109)    
+(0110)    // {CONF_INIT_B|CONF_DONE|-|-|-}
+(0111)    // {     I     |    I    |I|I|I}
+(0112)    PORTG = 0x00;
+      8A 9220 0065 STS	0x0065,R2
+(0113)    DDRG = 0x00;
+      8C 9220 0064 STS	0x0064,R2
+      8E 9508      RET
+(0114) }
+(0115) 
+(0116) /**
+(0117)  * wait for some time
+(0118)  */
+(0119) void wait(uint16 delay)
+(0120) {
+_wait:
+  delay                --> R16
+      8F C003      RJMP	0x0093
+(0121)    while(delay)
+(0122)    {
+(0123)       WDR();
+      90 95A8      WDR
+(0124) 	  delay--;
+      91 5001      SUBI	R16,1
+      92 4010      SBCI	R17,0
+      93 3000      CPI	R16,0
+      94 0701      CPC	R16,R17
+      95 F7D1      BNE	0x0090
+      96 9508      RET
+(0125)    }
+(0126) }
+(0127) 
+(0128) /**
+(0129)  * Initializing WatchDog
+(0130)  */
+(0131) void initWatchDog(void)
+(0132) {
+(0133)    WDR(); 
+_initWatchDog:
+      97 95A8      WDR
+(0134)    WDTCR = 0x0B; //120ms time-out
+      98 E08B      LDI	R24,0xB
+      99 BD81      OUT	0x21,R24
+      9A 9508      RET
+(0135) }
+(0136) 
+(0137) /**
+(0138)  * Initializing LEDs
+(0139)  */
+(0140) void initLeds(void)
+(0141) {
+(0142)     SDI_LED_PORT &= ~SDI_LED_BIT;
+_initLeds:
+      9B 981F      CBI	0x03,7
+(0143) 	SDI_LED_DDR |= SDI_LED_BIT;
+      9C 9A17      SBI	0x02,7
+(0144) 	
+(0145) 	GR1_LED_PORT &= ~GR1_LED_BIT;
+      9D 981E      CBI	0x03,6
+(0146) 	GR1_LED_DDR |= GR1_LED_BIT;
+      9E 9A16      SBI	0x02,6
+(0147) 	
+(0148) 	GR2_LED_PORT &= ~GR2_LED_BIT;
+      9F 981D      CBI	0x03,5
+(0149) 	GR2_LED_DDR |= GR2_LED_BIT;
+      A0 9A15      SBI	0x02,5
+      A1 9508      RET
+(0150) }
+(0151) 
+(0152) /**
+(0153)  * Turn SDI LED On or Off
+(0154)  */
+(0155) void setSdiLed(uint8 on)
+(0156) {
+(0157)    if (on)
+_setSdiLed:
+  on                   --> R16
+      A2 2300      TST	R16
+      A3 F011      BEQ	0x00A6
+(0158)       SDI_LED_PORT |= SDI_LED_BIT;
+      A4 9A1F      SBI	0x03,7
+      A5 C001      RJMP	0x00A7
+(0159)    else
+(0160)       SDI_LED_PORT &= ~SDI_LED_BIT;
+      A6 981F      CBI	0x03,7
+      A7 9508      RET
+(0161) } 
+(0162)  
+(0163) /**
+(0164)  * Turn GR1 LED On or Off
+(0165)  */
+(0166) void setGr1Led(uint8 on)
+(0167) {
+(0168)    if (on)
+_setGr1Led:
+  on                   --> R16
+      A8 2300      TST	R16
+      A9 F011      BEQ	0x00AC
+(0169)       GR1_LED_PORT |= GR1_LED_BIT;
+      AA 9A1E      SBI	0x03,6
+      AB C001      RJMP	0x00AD
+(0170)    else
+(0171)       GR1_LED_PORT &= ~GR1_LED_BIT;
+      AC 981E      CBI	0x03,6
+      AD 9508      RET
+(0172) } 
+(0173)  
+(0174) /**
+(0175)  * Turn GR2 LED On or Off
+(0176)  */
+(0177) void setGr2Led(uint8 on)
+(0178) {
+(0179)    if (on)
+_setGr2Led:
+  on                   --> R16
+      AE 2300      TST	R16
+      AF F011      BEQ	0x00B2
+(0180)       GR2_LED_PORT |= GR2_LED_BIT;
+      B0 9A1D      SBI	0x03,5
+      B1 C001      RJMP	0x00B3
+(0181)    else
+(0182)       GR2_LED_PORT &= ~GR2_LED_BIT;
+      B2 981D      CBI	0x03,5
+      B3 9508      RET
+(0183) } 
+(0184) 
+(0185) //Temporary Test Pins Start
+(0186) void initTestPins(void)
+(0187) {
+(0188)    TEST_PORT = 0x00;
+_initTestPins:
+      B4 2422      CLR	R2
+      B5 BA28      OUT	0x18,R2
+(0189)    TEST_DDR  = 0xFF;
+      B6 EF8F      LDI	R24,0xFF
+      B7 BB87      OUT	0x17,R24
+      B8 9508      RET
+(0190) }
+(0191) 
+(0192) void setTestPin(uint8 tp)
+(0193) {
+(0194)    TEST_PORT |= tp;
+_setTestPin:
+  tp                   --> R16
+      B9 B228      IN	R2,0x18
+      BA 2A20      OR	R2,R16
+      BB BA28      OUT	0x18,R2
+      BC 9508      RET
+(0195) }
+(0196) 
+(0197) void clearTestPin(uint8 tp)
+(0198) {
+(0199)    TEST_PORT &= ~tp;
+_clearTestPin:
+  tp                   --> R16
+      BD 2E20      MOV	R2,R16
+      BE 9420      COM	R2
+      BF B238      IN	R3,0x18
+      C0 2032      AND	R3,R2
+      C1 BA38      OUT	0x18,R3
+      C2 9508      RET
+(0200) }
+(0201) //Temporary Test Pins End
+(0202) 
+(0203) /**
+(0204)  * Initializing UART Control Pins
+(0205)  */
+(0206) void initUartControlPin(void)
+(0207) {
+(0208)    UART_TX_RX_PORT &= ~UART_TX_RX_BIT;
+_initUartControlPin:
+      C3 981B      CBI	0x03,3
+(0209)    UART_TX_RX_DDR  |= UART_TX_RX_BIT;
+      C4 9A13      SBI	0x02,3
+      C5 9508      RET
+(0210) }
+(0211) 
+(0212) /**
+(0213)  * Initializing UART0
+(0214)  * 9600 Baud
+(0215)  * No Parity
+(0216)  * 8 Bits
+(0217)  * Transmit End and Receive End Interrupt
+(0218)  */
+(0219) void initUart0(void)
+(0220) {
+(0221)    //make sure Rx and Tx are disabled before setting up
+(0222)    UCSR0B &= ~(BIT4|BIT3); 
+_initUart0:
+      C6 B18A      IN	R24,0x0A
+      C7 7E87      ANDI	R24,0xE7
+      C8 B98A      OUT	0x0A,R24
+(0223)    //UCSR0B = 
+(0224)    // Double mode Disabled, Multi Processor Mode Disabled
+(0225)    UCSR0A &= ~(BIT1|BIT0);
+      C9 B18B      IN	R24,0x0B
+      CA 7F8C      ANDI	R24,0xFC
+      CB B98B      OUT	0x0B,R24
+(0226) 
+(0227)    // Asynchronous, No Parity, 1 Stop Bit, 8bit Data
+(0228)    UCSR0C |= (BIT2|BIT1);
+      CC 9180 0095 LDS	R24,0x0095
+      CE 6086      ORI	R24,6
+      CF 9380 0095 STS	0x0095,R24
+(0229)    
+(0230)    // 9600 Baud -> UBRR = (4.9152MHz/(16 * 9600Hz)) - 1 = 31
+(0231)    UBRR0H &= ~(BIT3|BIT2|BIT1|BIT0);
+      D1 9180 0090 LDS	R24,0x0090
+      D3 7F80      ANDI	R24,0xF0
+      D4 9380 0090 STS	0x0090,R24
+(0232)    UBRR0L = 31;
+      D6 E18F      LDI	R24,0x1F
+      D7 B989      OUT	0x09,R24
+(0233)    
+(0234)    //Rx Interrupt Enabled, Tx Interrupt Enabled, Rx Enable, Tx Enable
+(0235) //   rmwReg |= (BIT7|BIT6|BIT4|BIT3);
+(0236) //XTM4-Rem UCSR0B |= (BIT7|BIT4|BIT3);
+(0237)    UCSR0B |= (BIT7|BIT6|BIT4|BIT3); //XTM4-Add
+      D8 B18A      IN	R24,0x0A
+      D9 6D88      ORI	R24,0xD8
+      DA B98A      OUT	0x0A,R24
+      DB 9508      RET
+(0238) }
+(0239) 
+(0240) /* XTM4-Rem Start  
+(0241) void processUart(void)
+(0242) {
+(0243)    uint8 *proc_pntr = &rxDataBuffer[0];
+(0244) 
+(0245)    while (proc_pntr != &rxDataBuffer[sizeof(rxDataBuffer) + 1])
+(0246)    {
+(0247)       if (*proc_pntr == 0x88)
+(0248)          UDR0 = 0xE0;  		   //demux is present, power up test 
+(0249) 	  else if ((*proc_pntr & 0x80) != 0)
+(0250) 	  {
+(0251) 		 audio_select1 = (*proc_pntr & (BIT2 | BIT1));
+(0252) 		 input_select1 = (*proc_pntr & BIT0);
+(0253) 	  }
+(0254) 				 
+(0255) 	  *proc_pntr++ = 0;
+(0256)    }
+(0257) }
+(0258) // XTM4-Rem End */
+(0259) 
+(0260) /* XTM4-Rem Start
+(0261) #pragma interrupt_handler uart0_rx_isr:19
+(0262) void uart0_rx_isr(void)
+(0263) {
+(0264)    *rxDataPointer++ = UDR0;
+(0265)    
+(0266)    if (rxDataPointer == &rxDataBuffer[sizeof(rxDataBuffer + 1)])
+(0267)    {
+(0268)       rxDataPointer = &rxDataBuffer[0];
+(0269) 	  processUart();
+(0270)    }
+(0271)    
+(0272)    if ((UCSR0A & 0x20) != 0)
+(0273)    {
+(0274) 	  if (vidStandard == UNLOCKED) 
+(0275) 	  {
+(0276) 	     UDR0 = 0x72;
+(0277) 	  }
+(0278)       else if (vidStandard == LOCK_SD)  //SD
+(0279) 	  {
+(0280) 	     UDR0 = 0x70;
+(0281) 	  }
+(0282) 	  else  //HD
+(0283) 	  {
+(0284)          UDR0 = 0x30;
+(0285)       }
+(0286)    }
+(0287) }
+(0288) // XTM4-Rem End */
+(0289) 
+(0290) //XTM4-Add Start
+(0291) 
+(0292) void uart0RxReset(void)
+(0293) {
+(0294)    UCSR0B &= ~BIT4;
+_uart0RxReset:
+      DC 9854      CBI	0x0A,4
+(0295)    NOP();
+      DD 0000      NOP
+(0296)    UCSR0B |= BIT4;   
+      DE 9A54      SBI	0x0A,4
+      DF 9508      RET
+(0297) }
+(0298) 
+(0299) void uart0Transmit(uint8 data)
+(0300) {
+(0301)    if ((UCSR0A & 0x20) != 0)
+_uart0Transmit:
+  data                 --> R16
+      E0 9B5D      SBIS	0x0B,5
+      E1 C001      RJMP	0x00E3
+(0302)    {	  	
+(0303)       UDR0 = data;
+      E2 B90C      OUT	0x0C,R16
+(0304)    }
+      E3 9508      RET
+(0305) }
+(0306) 
+(0307) void processUart(void)
+(0308) {
+(0309)    if (uart_byte1 == NO)
+_processUart:
+      E4 9020 0115 LDS	R2,uart_byte1
+      E6 2022      TST	R2
+      E7 F451      BNE	0x00F2
+(0310)    {
+(0311)       if ((uart_rx_data0 & BIT7) != 0)
+      E8 9020 0124 LDS	R2,uart_rx_data0
+      EA FE27      SBRS	R2,7
+      EB C063      RJMP	0x014F
+(0312) 	  {
+(0313) 	     uart_rx_data1 = uart_rx_data0;
+      EC 9220 0123 STS	uart_rx_data1,R2
+(0314) 	     uart_byte1 = YES;
+      EE E081      LDI	R24,1
+      EF 9380 0115 STS	uart_byte1,R24
+(0315) 	  }
+(0316)    }
+      F1 C05D      RJMP	0x014F
+(0317)    else if ((uart_rx_data0 & BIT7) == 0)
+      F2 9020 0124 LDS	R2,uart_rx_data0
+      F4 FC27      SBRC	R2,7
+      F5 C052      RJMP	0x0148
+(0318)    {
+(0319)       uart_byte1 = NO;
+      F6 2422      CLR	R2
+      F7 9220 0115 STS	uart_byte1,R2
+(0320) 	  uart_rx_data0 = uart_rx_data1;
+      F9 9020 0123 LDS	R2,uart_rx_data1
+      FB 9220 0124 STS	uart_rx_data0,R2
+(0321) 	  
+(0322) 	  if (uart_rx_data0 == 0xFF)
+      FD 2D82      MOV	R24,R2
+      FE 3F8F      CPI	R24,0xFF
+      FF F411      BNE	0x0102
+(0323) 	  {
+(0324) 	     NOP();
+     100 0000      NOP
+(0325) 	  }
+     101 C04D      RJMP	0x014F
+(0326) 	  else if (uart_rx_data0 == 0xE8) //is demux present?
+     102 9180 0124 LDS	R24,uart_rx_data0
+     104 3E88      CPI	R24,0xE8
+     105 F449      BNE	0x010F
+(0327) 	  {
+(0328) 	     uart0_tx_data = 0xE0;
+     106 EE80      LDI	R24,0xE0
+     107 9380 0122 STS	uart0_tx_data,R24
+(0329) 		 TCNT0 = 30;
+     109 E18E      LDI	R24,0x1E
+     10A BF82      OUT	0x32,R24
+(0330)          TCCR0 |= 0x07;
+     10B B783      IN	R24,0x33
+     10C 6087      ORI	R24,7
+     10D BF83      OUT	0x33,R24
+(0331) 	  }
+     10E C040      RJMP	0x014F
+(0332) 	  else if ((uart_rx_data0 & 0xE0) == 0xE0)
+     10F 9180 0124 LDS	R24,uart_rx_data0
+     111 7E80      ANDI	R24,0xE0
+     112 3E80      CPI	R24,0xE0
+     113 F5D9      BNE	0x014F
+(0333) 	  {
+(0334) 		 audio_select1 = (uart_rx_data0 & (BIT2 | BIT1));
+     114 9180 0124 LDS	R24,uart_rx_data0
+     116 7086      ANDI	R24,6
+     117 9380 012B STS	audio_select1,R24
+(0335) 		 audio_swap1 = uart_rx_data0 & BIT0;
+     119 9180 0124 LDS	R24,uart_rx_data0
+     11B 7081      ANDI	R24,1
+     11C 9380 0121 STS	audio_swap1,R24
+(0336) 		 input_select1 = uart_rx_data0 & BIT4;
+     11E 9180 0124 LDS	R24,uart_rx_data0
+     120 7180      ANDI	R24,0x10
+     121 9380 012A STS	input_select1,R24
+(0337) 		 
+(0338) 		 if (vidStandard == UNLOCKED)
+     123 9020 010E LDS	R2,vidStandard
+     125 2022      TST	R2
+     126 F421      BNE	0x012B
+(0339) 		    uart0_tx_data = 0x02;
+     127 E082      LDI	R24,2
+     128 9380 0122 STS	uart0_tx_data,R24
+     12A C003      RJMP	0x012E
+(0340)          else
+(0341) 		    uart0_tx_data = 0x00;
+     12B 2422      CLR	R2
+     12C 9220 0122 STS	uart0_tx_data,R2
+(0342) 
+(0343) //AMS4-Add Start
+(0344) 		 if (vidStandard != UNLOCKED)
+     12E 9020 010E LDS	R2,vidStandard
+     130 2022      TST	R2
+     131 F091      BEQ	0x0144
+(0345) 		 {
+(0346) 		    if (gr1Audio == UNLOCKED)
+     132 9020 011F LDS	R2,gr1Audio
+     134 2022      TST	R2
+     135 F471      BNE	0x0144
+(0347) 			{
+(0348) 			   uart0_tx_data |= BIT2;
+     136 9180 0122 LDS	R24,uart0_tx_data
+     138 6084      ORI	R24,4
+     139 9380 0122 STS	uart0_tx_data,R24
+(0349) 			   uart0_tx_data |= BIT3;
+     13B 6088      ORI	R24,0x8
+     13C 9380 0122 STS	uart0_tx_data,R24
+(0350) 			   uart0_tx_data |= BIT4;
+     13E 6180      ORI	R24,0x10
+     13F 9380 0122 STS	uart0_tx_data,R24
+(0351) 			   uart0_tx_data |= BIT5;
+     141 6280      ORI	R24,0x20
+     142 9380 0122 STS	uart0_tx_data,R24
+(0352) 			}
+(0353) 		 }
+(0354) //AMS4-Add End */
+(0355)          TCCR0 |= 0x07;
+     144 B783      IN	R24,0x33
+     145 6087      ORI	R24,7
+     146 BF83      OUT	0x33,R24
+(0356) 	  }
+(0357)    }
+     147 C007      RJMP	0x014F
+(0358)    else
+(0359)    {
+(0360)       uart_rx_data0 = 0;
+     148 2422      CLR	R2
+     149 9220 0124 STS	uart_rx_data0,R2
+(0361) 	  uart_rx_data1 = 0;
+     14B 9220 0123 STS	uart_rx_data1,R2
+(0362) 	  uart_byte1 = NO; 
+     14D 9220 0115 STS	uart_byte1,R2
+(0363)    }
+     14F 9508      RET
+_uart0Receive:
+  dummy                --> R10
+  i                    --> R20
+     150 92AA      ST	R10,-Y
+     151 934A      ST	R20,-Y
+(0364) }
+(0365) 
+(0366) uint8 uart0Receive(void)
+(0367) {
+(0368)    uint8 dummy;
+(0369)    uint8 i;
+(0370)    
+(0371)    if ((UCSR0A & 0x80) != 0)
+     152 9B5F      SBIS	0x0B,7
+     153 C008      RJMP	0x015C
+(0372)    {
+(0373)       if ((UCSR0A & 0x1C) == 0) //check for parity, framing and buffer errors
+     154 B18B      IN	R24,0x0B
+     155 718C      ANDI	R24,0x1C
+     156 F411      BNE	0x0159
+(0374)       {
+(0375)          i = UDR0;
+     157 B14C      IN	R20,0x0C
+(0376)       }
+     158 C003      RJMP	0x015C
+(0377)       else
+(0378)       {
+(0379)          dummy = UDR0;
+     159 B0AC      IN	R10,0x0C
+(0380) 	     uart0RxReset();   
+     15A DF81      RCALL	_uart0RxReset
+(0381)          i = 0xFF;
+     15B EF4F      LDI	R20,0xFF
+(0382)       }
+(0383)    }
+(0384)    
+(0385)    return i;	  
+     15C 2F04      MOV	R16,R20
+     15D 9149      LD	R20,Y+
+     15E 90A9      LD	R10,Y+
+     15F 9508      RET
+_uart0_rx_isr:
+  dummy                --> R10
+     160 920A      ST	R0,-Y
+     161 921A      ST	R1,-Y
+     162 922A      ST	R2,-Y
+     163 923A      ST	R3,-Y
+     164 924A      ST	R4,-Y
+     165 925A      ST	R5,-Y
+     166 926A      ST	R6,-Y
+     167 927A      ST	R7,-Y
+     168 928A      ST	R8,-Y
+     169 929A      ST	R9,-Y
+     16A 930A      ST	R16,-Y
+     16B 931A      ST	R17,-Y
+     16C 932A      ST	R18,-Y
+     16D 933A      ST	R19,-Y
+     16E 938A      ST	R24,-Y
+     16F 939A      ST	R25,-Y
+     170 93AA      ST	R26,-Y
+     171 93BA      ST	R27,-Y
+     172 93EA      ST	R30,-Y
+     173 93FA      ST	R31,-Y
+     174 B60F      IN	R0,0x3F
+     175 920A      ST	R0,-Y
+     176 92AA      ST	R10,-Y
+(0386) }
+(0387) 
+(0388) 
+(0389) #pragma interrupt_handler uart0_rx_isr:19
+(0390) void uart0_rx_isr(void)
+(0391) {
+(0392)    uint8 dummy;
+(0393)    
+(0394)    if ((UCSR0A & 0x1C) == 0) //check for parity, framing and buffer errors
+     177 B18B      IN	R24,0x0B
+     178 718C      ANDI	R24,0x1C
+     179 F429      BNE	0x017F
+(0395)    {
+(0396)       uart_rx_data0 = UDR0;
+     17A B02C      IN	R2,0x0C
+     17B 9220 0124 STS	uart_rx_data0,R2
+(0397) 	  processUart();
+     17D DF66      RCALL	_processUart
+(0398)    }
+     17E C002      RJMP	0x0181
+(0399)    else
+(0400)    {
+(0401)       dummy = UDR0;
+     17F B0AC      IN	R10,0x0C
+(0402) 	  uart0RxReset();   
+     180 DF5B      RCALL	_uart0RxReset
+(0403)    }
+     181 90A9      LD	R10,Y+
+     182 9009      LD	R0,Y+
+     183 BE0F      OUT	0x3F,R0
+     184 91F9      LD	R31,Y+
+     185 91E9      LD	R30,Y+
+     186 91B9      LD	R27,Y+
+     187 91A9      LD	R26,Y+
+     188 9199      LD	R25,Y+
+     189 9189      LD	R24,Y+
+     18A 9139      LD	R19,Y+
+     18B 9129      LD	R18,Y+
+     18C 9119      LD	R17,Y+
+     18D 9109      LD	R16,Y+
+     18E 9099      LD	R9,Y+
+     18F 9089      LD	R8,Y+
+     190 9079      LD	R7,Y+
+     191 9069      LD	R6,Y+
+     192 9059      LD	R5,Y+
+     193 9049      LD	R4,Y+
+     194 9039      LD	R3,Y+
+     195 9029      LD	R2,Y+
+     196 9019      LD	R1,Y+
+     197 9009      LD	R0,Y+
+     198 9518      RETI
+_uart0_tx_isr:
+     199 920A      ST	R0,-Y
+     19A B60F      IN	R0,0x3F
+     19B 920A      ST	R0,-Y
+(0404) }
+(0405) 
+(0406) 
+(0407) #pragma interrupt_handler uart0_tx_isr:21
+(0408) void uart0_tx_isr(void)
+(0409) {
+(0410)    UART_U7_RX_EN;
+     19C 981B      CBI	0x03,3
+     19D 9009      LD	R0,Y+
+     19E BE0F      OUT	0x3F,R0
+     19F 9009      LD	R0,Y+
+     1A0 9518      RETI
+(0411) }
+(0412) 
+(0413) 
+(0414) void initTimer0(void)
+(0415) {
+(0416)    TCCR0 = 0x00;
+_initTimer0:
+     1A1 2422      CLR	R2
+     1A2 BE23      OUT	0x33,R2
+(0417)    TCNT0 = 0x00;
+     1A3 BE22      OUT	0x32,R2
+(0418)    OCR0  = 34;
+     1A4 E282      LDI	R24,0x22
+     1A5 BF81      OUT	0x31,R24
+(0419)    TIMSK |= BIT1;
+     1A6 B787      IN	R24,0x37
+     1A7 6082      ORI	R24,2
+     1A8 BF87      OUT	0x37,R24
+     1A9 9508      RET
+_timer0_ocm_isr:
+     1AA 920A      ST	R0,-Y
+     1AB 921A      ST	R1,-Y
+     1AC 922A      ST	R2,-Y
+     1AD 923A      ST	R3,-Y
+     1AE 924A      ST	R4,-Y
+     1AF 925A      ST	R5,-Y
+     1B0 926A      ST	R6,-Y
+     1B1 927A      ST	R7,-Y
+     1B2 928A      ST	R8,-Y
+     1B3 929A      ST	R9,-Y
+     1B4 930A      ST	R16,-Y
+     1B5 931A      ST	R17,-Y
+     1B6 932A      ST	R18,-Y
+     1B7 933A      ST	R19,-Y
+     1B8 938A      ST	R24,-Y
+     1B9 939A      ST	R25,-Y
+     1BA 93AA      ST	R26,-Y
+     1BB 93BA      ST	R27,-Y
+     1BC 93EA      ST	R30,-Y
+     1BD 93FA      ST	R31,-Y
+     1BE B60F      IN	R0,0x3F
+     1BF 920A      ST	R0,-Y
+(0420) }
+(0421) 
+(0422) #pragma interrupt_handler timer0_ocm_isr:16
+(0423) void timer0_ocm_isr(void)
+(0424) {
+(0425)    TCCR0 = 0x00;
+     1C0 2422      CLR	R2
+     1C1 BE23      OUT	0x33,R2
+(0426)    TCNT0 = 0x00;
+     1C2 BE22      OUT	0x32,R2
+(0427)    UART_U7_TX_EN;
+     1C3 9A1B      SBI	0x03,3
+(0428)    uart0Transmit(uart0_tx_data);
+     1C4 9100 0122 LDS	R16,uart0_tx_data
+     1C6 DF19      RCALL	_uart0Transmit
+     1C7 9009      LD	R0,Y+
+     1C8 BE0F      OUT	0x3F,R0
+     1C9 91F9      LD	R31,Y+
+     1CA 91E9      LD	R30,Y+
+     1CB 91B9      LD	R27,Y+
+     1CC 91A9      LD	R26,Y+
+     1CD 9199      LD	R25,Y+
+     1CE 9189      LD	R24,Y+
+     1CF 9139      LD	R19,Y+
+     1D0 9129      LD	R18,Y+
+     1D1 9119      LD	R17,Y+
+     1D2 9109      LD	R16,Y+
+     1D3 9099      LD	R9,Y+
+     1D4 9089      LD	R8,Y+
+     1D5 9079      LD	R7,Y+
+     1D6 9069      LD	R6,Y+
+     1D7 9059      LD	R5,Y+
+     1D8 9049      LD	R4,Y+
+     1D9 9039      LD	R3,Y+
+     1DA 9029      LD	R2,Y+
+     1DB 9019      LD	R1,Y+
+     1DC 9009      LD	R0,Y+
+     1DD 9518      RETI
+(0429) }
+(0430) //XTM4-Add End */
+(0431) 
+(0432) void getAudioGroups(void)
+(0433) {
+(0434)    group1 = audio_select1 >> 1;
+_getAudioGroups:
+     1DE 9020 012B LDS	R2,audio_select1
+     1E0 9426      LSR	R2
+     1E1 9220 0105 STS	group1,R2
+(0435)    group2 = group1 + 1;
+     1E3 2D82      MOV	R24,R2
+     1E4 5F8F      SUBI	R24,0xFF
+     1E5 9380 0106 STS	group2,R24
+(0436)    
+(0437)    if ((pGroup1 != group1) || (pGroup2 != group2))
+     1E7 9030 0107 LDS	R3,pGroup1
+     1E9 1432      CP	R3,R2
+     1EA F421      BNE	0x01EF
+     1EB 9030 0108 LDS	R3,pGroup2
+     1ED 1638      CP	R3,R24
+     1EE F051      BEQ	0x01F9
+(0438)    {
+(0439)       setDmxGroupSelect(AUDIO_GROUP1, group1);
+     1EF 9120 0105 LDS	R18,group1
+     1F1 E001      LDI	R16,1
+     1F2 940E 0CD2 CALL	_setDmxGroupSelect
+(0440) 	  setDmxGroupSelect(AUDIO_GROUP2, group2);
+     1F4 9120 0106 LDS	R18,group2
+     1F6 E002      LDI	R16,2
+     1F7 940E 0CD2 CALL	_setDmxGroupSelect
+(0441)    }
+(0442)    
+(0443)    pGroup1 = group1;
+     1F9 9020 0105 LDS	R2,group1
+     1FB 9220 0107 STS	pGroup1,R2
+(0444)    pGroup2 = group2;
+     1FD 9020 0106 LDS	R2,group2
+     1FF 9220 0108 STS	pGroup2,R2
+     201 9508      RET
+(0445) 
+(0446) //XTM4-Add Start
+(0447) /*   swapAud = audio_swap1;
+(0448)    
+(0449)    if (swapAud != pSwapAud)
+(0450)    {
+(0451)       if (swapAud)
+(0452) 	     setSwapAes();
+(0453)       else
+(0454) 	     clearSwapAes();
+(0455)    }
+(0456)    
+(0457)    pSwapAud = swapAud;*/
+(0458) //XTM4-Add End
+(0459) }
+(0460) 
+(0461) void getSelectedInput(void)
+(0462) {
+(0463) //XTM4-Rem   
+(0464) //swap RX1 with RX2 input = input_select1;
+(0465)    if (input_select1) //swap RX1 with RX2
+_getSelectedInput:
+     202 9020 012A LDS	R2,input_select1
+     204 2022      TST	R2
+     205 F021      BEQ	0x020A
+(0466)       input = RX1;
+     206 2422      CLR	R2
+     207 9220 0103 STS	input,R2
+     209 C003      RJMP	0x020D
+(0467)    else 
+(0468)       input = RX2;
+     20A E081      LDI	R24,1
+     20B 9380 0103 STS	input,R24
+     20D 9508      RET
+_processLockStatus:
+  standard             --> R10
+     20E 92AA      ST	R10,-Y
+     20F 2EA0      MOV	R10,R16
+(0469) //   input = input_select1 >> 4; //XTM4-Add
+(0470) }
+(0471) 
+(0472) /**
+(0473)  *
+(0474)  */
+(0475) void processLockStatus(uint8 standard)
+(0476) {
+(0477)    if ((standard != UNLOCKED) && (pStandard == UNLOCKED))
+     210 20AA      TST	R10
+     211 F0B1      BEQ	0x0228
+     212 9020 010F LDS	R2,pStandard
+     214 2022      TST	R2
+     215 F491      BNE	0x0228
+(0478)    {
+(0479)   	  initSi5324(1);
+     216 E001      LDI	R16,1
+     217 940E 0664 CALL	_initSi5324
+(0480) 	  si5324SetupPll(1, standard);
+     219 2D2A      MOV	R18,R10
+     21A E001      LDI	R16,1
+     21B 940E 05B3 CALL	_si5324SetupPll
+(0481) 	  iCal = YES;
+     21D E081      LDI	R24,1
+     21E 9380 0102 STS	iCal,R24
+(0482)       txClock = UNLOCKED;
+     220 2422      CLR	R2
+     221 9220 0110 STS	txClock,R2
+(0483) 	  txClockCounter = 0;
+     223 2433      CLR	R3
+     224 9230 0112 STS	txClockCounter+1,R3
+     226 9220 0111 STS	txClockCounter,R2
+(0484)    }
+(0485) 
+(0486)    pStandard = standard;
+     228 92A0 010F STS	pStandard,R10
+     22A 90A9      LD	R10,Y+
+     22B 9508      RET
+_debounceCableCd:
+  temp                 --> R20
+  cd                   --> R16
+     22C 934A      ST	R20,-Y
+(0487) }
+(0488) 
+(0489) /**
+(0490)  *
+(0491)  */
+(0492) uint8 debounceCableCd(uint8 cd)
+(0493) {
+(0494)    uint8  temp = UNLOCKED;
+     22D 2744      CLR	R20
+(0495)    
+(0496)    if (cd == UNLOCKED)
+     22E 2300      TST	R16
+     22F F439      BNE	0x0237
+(0497)    {
+(0498)       cableCounter = 0;
+     230 2422      CLR	R2
+     231 2433      CLR	R3
+     232 9230 010B STS	cableCounter+1,R3
+     234 9220 010A STS	cableCounter,R2
+(0499) 	  temp = UNLOCKED;
+(0500)    }
+     236 C011      RJMP	0x0248
+(0501)    else if (cd == LOCKED)
+     237 3001      CPI	R16,1
+     238 F479      BNE	0x0248
+(0502)    {
+(0503)       if (cableCounter < CABLE_DEBOUNCE_VAL)
+     239 9180 010A LDS	R24,cableCounter
+     23B 9190 010B LDS	R25,cableCounter+1
+     23D 308F      CPI	R24,0xF
+     23E E0E0      LDI	R30,0
+     23F 079E      CPC	R25,R30
+     240 F430      BCC	0x0247
+(0504)       {
+(0505)          cableCounter++;
+     241 9601      ADIW	R24,1
+     242 9390 010B STS	cableCounter+1,R25
+     244 9380 010A STS	cableCounter,R24
+(0506)       }	
+     246 C001      RJMP	0x0248
+(0507)       else
+(0508)       { 	
+(0509)          temp = LOCKED;
+     247 E041      LDI	R20,1
+(0510)       }
+(0511)    }
+(0512)       
+(0513)    return temp;
+     248 2F04      MOV	R16,R20
+     249 9149      LD	R20,Y+
+     24A 9508      RET
+_debounceTxClock:
+  temp                 --> R20
+  clk                  --> R16
+     24B 934A      ST	R20,-Y
+(0514) }
+(0515) 
+(0516) /**
+(0517)  *
+(0518)  */
+(0519) uint8 debounceTxClock(uint8 clk)
+(0520) {
+(0521)    uint8  temp = UNLOCKED;
+     24C 2744      CLR	R20
+(0522)    
+(0523)    if (clk == UNLOCKED)
+     24D 2300      TST	R16
+     24E F439      BNE	0x0256
+(0524)    {
+(0525)       txClockCounter = 0;
+     24F 2422      CLR	R2
+     250 2433      CLR	R3
+     251 9230 0112 STS	txClockCounter+1,R3
+     253 9220 0111 STS	txClockCounter,R2
+(0526) 	  temp = UNLOCKED;
+(0527)    }
+     255 C011      RJMP	0x0267
+(0528)    else if (clk == LOCKED)
+     256 3001      CPI	R16,1
+     257 F479      BNE	0x0267
+(0529)    {
+(0530)       if (txClockCounter < CLOCK_DEBOUNCE_VAL)
+     258 9180 0111 LDS	R24,txClockCounter
+     25A 9190 0112 LDS	R25,txClockCounter+1
+     25C 308A      CPI	R24,0xA
+     25D E0E0      LDI	R30,0
+     25E 079E      CPC	R25,R30
+     25F F430      BCC	0x0266
+(0531)       {
+(0532)          txClockCounter++;
+     260 9601      ADIW	R24,1
+     261 9390 0112 STS	txClockCounter+1,R25
+     263 9380 0111 STS	txClockCounter,R24
+(0533)       }	
+     265 C001      RJMP	0x0267
+(0534)       else
+(0535)       { 	
+(0536)          temp = LOCKED;
+     266 E041      LDI	R20,1
+(0537)       }
+(0538)    }
+(0539)    
+(0540)    return temp;
+     267 2F04      MOV	R16,R20
+     268 9149      LD	R20,Y+
+     269 9508      RET
+_debounceVidStandard:
+  temp                 --> R10
+  lock                 --> R16
+     26A 92AA      ST	R10,-Y
+(0541) }
+(0542) 
+(0543) /**
+(0544)  *
+(0545)  */
+(0546) uint8 debounceVidStandard(uint8 lock)
+(0547) {
+(0548)    uint8  temp = UNLOCKED;
+     26B 24AA      CLR	R10
+(0549)    
+(0550)    if (lock == UNLOCKED)
+     26C 2300      TST	R16
+     26D F439      BNE	0x0275
+(0551)    {
+(0552)       rxLockCounter = 0;
+     26E 2422      CLR	R2
+     26F 2433      CLR	R3
+     270 9230 0114 STS	rxLockCounter+1,R3
+     272 9220 0113 STS	rxLockCounter,R2
+(0553) 	  temp = UNLOCKED;
+(0554)    }
+     274 C011      RJMP	0x0286
+(0555)    else if (lock != UNLOCKED)
+     275 2300      TST	R16
+     276 F079      BEQ	0x0286
+(0556)    {
+(0557)       if (rxLockCounter < SDI_DEBOUNCE_VAL)
+     277 9180 0113 LDS	R24,rxLockCounter
+     279 9190 0114 LDS	R25,rxLockCounter+1
+     27B 318E      CPI	R24,0x1E
+     27C E0E0      LDI	R30,0
+     27D 079E      CPC	R25,R30
+     27E F430      BCC	0x0285
+(0558)       {
+(0559)          rxLockCounter++;
+     27F 9601      ADIW	R24,1
+     280 9390 0114 STS	rxLockCounter+1,R25
+     282 9380 0113 STS	rxLockCounter,R24
+(0560)       }	
+     284 C001      RJMP	0x0286
+(0561)       else
+(0562)       { 	
+(0563)          temp = lock;
+     285 2EA0      MOV	R10,R16
+(0564)       }
+(0565)    }
+(0566)     
+(0567)    return temp;
+     286 2D0A      MOV	R16,R10
+     287 90A9      LD	R10,Y+
+     288 9508      RET
+_debounceAudio1Detect:
+  temp                 --> R20
+  aud                  --> R16
+     289 934A      ST	R20,-Y
+(0568) }
+(0569) 
+(0570) /**
+(0571)  *
+(0572)  */
+(0573) uint8 debounceAudio1Detect(uint8 aud)
+(0574) {
+(0575)    uint8  temp = UNLOCKED;
+     28A 2744      CLR	R20
+(0576)    
+(0577)    if (aud == UNLOCKED)
+     28B 2300      TST	R16
+     28C F439      BNE	0x0294
+(0578)    {
+(0579)       audio1DetectCounter = 0;
+     28D 2422      CLR	R2
+     28E 2433      CLR	R3
+     28F 9230 0118 STS	audio1DetectCounter+1,R3
+     291 9220 0117 STS	audio1DetectCounter,R2
+(0580) 	  temp = UNLOCKED;
+(0581)    }
+     293 C011      RJMP	0x02A5
+(0582)    else if (aud == LOCKED)
+     294 3001      CPI	R16,1
+     295 F479      BNE	0x02A5
+(0583)    {
+(0584)       if (audio1DetectCounter < AUDIO_DEBOUNCE_VAL)
+     296 9180 0117 LDS	R24,audio1DetectCounter
+     298 9190 0118 LDS	R25,audio1DetectCounter+1
+     29A 308A      CPI	R24,0xA
+     29B E0E0      LDI	R30,0
+     29C 079E      CPC	R25,R30
+     29D F430      BCC	0x02A4
+(0585)       {
+(0586)          audio1DetectCounter++;
+     29E 9601      ADIW	R24,1
+     29F 9390 0118 STS	audio1DetectCounter+1,R25
+     2A1 9380 0117 STS	audio1DetectCounter,R24
+(0587)       }	
+     2A3 C001      RJMP	0x02A5
+(0588)       else
+(0589)       { 	
+(0590)          temp = LOCKED;
+     2A4 E041      LDI	R20,1
+(0591)       }
+(0592)    }   
+(0593)    
+(0594)    return temp;
+     2A5 2F04      MOV	R16,R20
+     2A6 9149      LD	R20,Y+
+     2A7 9508      RET
+_debounceAudio2Detect:
+  temp                 --> R20
+  aud                  --> R16
+     2A8 934A      ST	R20,-Y
+(0595) }
+(0596) 
+(0597) /**
+(0598)  *
+(0599)  */
+(0600) uint8 debounceAudio2Detect(uint8 aud)
+(0601) {
+(0602)    uint8  temp = UNLOCKED;
+     2A9 2744      CLR	R20
+(0603)    
+(0604)    if (aud == UNLOCKED)
+     2AA 2300      TST	R16
+     2AB F439      BNE	0x02B3
+(0605)    {
+(0606)       audio2DetectCounter = 0;
+     2AC 2422      CLR	R2
+     2AD 2433      CLR	R3
+     2AE 9230 011A STS	audio2DetectCounter+1,R3
+     2B0 9220 0119 STS	audio2DetectCounter,R2
+(0607) 	  temp = UNLOCKED;
+(0608)    }
+     2B2 C011      RJMP	0x02C4
+(0609)    else if (aud == LOCKED)
+     2B3 3001      CPI	R16,1
+     2B4 F479      BNE	0x02C4
+(0610)    {
+(0611)       if (audio2DetectCounter < AUDIO_DEBOUNCE_VAL)
+     2B5 9180 0119 LDS	R24,audio2DetectCounter
+     2B7 9190 011A LDS	R25,audio2DetectCounter+1
+     2B9 308A      CPI	R24,0xA
+     2BA E0E0      LDI	R30,0
+     2BB 079E      CPC	R25,R30
+     2BC F430      BCC	0x02C3
+(0612)       {
+(0613)          audio2DetectCounter++;
+     2BD 9601      ADIW	R24,1
+     2BE 9390 011A STS	audio2DetectCounter+1,R25
+     2C0 9380 0119 STS	audio2DetectCounter,R24
+(0614)       }	
+     2C2 C001      RJMP	0x02C4
+(0615)       else
+(0616)       { 	
+(0617)          temp = LOCKED;
+     2C3 E041      LDI	R20,1
+(0618)       }
+(0619)    }   
+(0620)    
+(0621)    return temp;
+     2C4 2F04      MOV	R16,R20
+     2C5 9149      LD	R20,Y+
+     2C6 9508      RET
+(0622) }
+(0623) 
+(0624) void main(void)
+(0625) {
+(0626)    CLI(); 	   		   		   					   	  //disable all interrupts
+_main:
+     2C7 94F8      BCLR	7
+(0627) 
+(0628)    initWatchDog();									  //initialize peripherals
+     2C8 DDCE      RCALL	_initWatchDog
+(0629)    initPorts();										  
+     2C9 DDAE      RCALL	_initPorts
+(0630)    initLeds();
+     2CA DDD0      RCALL	_initLeds
+(0631)    initUartControlPin();
+     2CB DDF7      RCALL	_initUartControlPin
+(0632)    initTimer0(); //XTM4-Add
+     2CC DED4      RCALL	_initTimer0
+(0633)    initUart0();
+     2CD DDF8      RCALL	_initUart0
+(0634)    initXilinxPins();								  
+     2CE 940E 07AE CALL	_initXilinxPins
+(0635) 
+(0636)    SEI(); 		  		   							  //re-enable interrupts
+     2D0 9478      BSET	7
+(0637) 
+(0638) //Failure Test-Add Start
+(0639)    enableFpga();
+     2D1 940E 07C1 CALL	_enableFpga
+(0640)    wait(1000);
+     2D3 EE08      LDI	R16,0xE8
+     2D4 E013      LDI	R17,3
+     2D5 DDB9      RCALL	_wait
+(0641)    disableFpga();
+     2D6 940E 07C3 CALL	_disableFpga
+(0642)    wait(10000);
+     2D8 E100      LDI	R16,0x10
+     2D9 E217      LDI	R17,0x27
+     2DA DDB4      RCALL	_wait
+(0643)    enableFpga();
+     2DB 940E 07C1 CALL	_enableFpga
+(0644)    wait(5000);
+     2DD E808      LDI	R16,0x88
+     2DE E113      LDI	R17,0x13
+     2DF DDAF      RCALL	_wait
+     2E0 C001      RJMP	0x02E2
+(0645) //Failure Test-Add Start
+(0646) 
+(0647) //#define DEBUG_MODE
+(0648)    
+(0649) #ifdef DEBUG_MODE
+(0650)    CLI();
+(0651)    enableFpga();
+(0652)    disableFpga();
+(0653)    enableFpga();
+(0654) #endif
+(0655) 
+(0656)    while (!isFpgaReady())							  //Wait for FPGA to configure
+(0657)       WDR();
+     2E1 95A8      WDR
+     2E2 940E 07BD CALL	_isFpgaReady
+     2E4 2300      TST	R16
+     2E5 F3D9      BEQ	0x02E1
+(0658) 
+(0659)    if (isFpgaReady())								  //when FPGA is configured
+     2E6 940E 07BD CALL	_isFpgaReady
+     2E8 2300      TST	R16
+     2E9 F409      BNE	0x02EB
+     2EA C10D      RJMP	0x03F8
+(0660)    {
+(0661)       initXSpi();									  //init spi interface
+     2EB 940E 079F CALL	_initXSpi
+(0662)    	  initSSpiSclk();								  //init spi clock for Si5324
+     2ED 940E 0754 CALL	_initSSpiSclk
+(0663) 	  initSi5335();									  //init Si5335
+     2EF 940E 06E7 CALL	_initSi5335
+(0664)    	  initSi5324(1);								  //init Si5324
+     2F1 E001      LDI	R16,1
+     2F2 940E 0664 CALL	_initSi5324
+(0665)    	  initExAes();									  //init external aes
+     2F4 940E 08CA CALL	_initExAes
+(0666)    }
+     2F6 C101      RJMP	0x03F8
+(0667) 
+(0668) #ifdef DEBUG_MODE
+(0669)    while(1)
+(0670)    {
+(0671)       NOP();										  
+(0672)    	  WDR();
+(0673)    
+(0674)    	  //setCdEqEn(ON);
+(0675) 
+(0676)    	  // make sure it is not reset
+(0677)   	  assertRstEqCdSr(RX1);
+(0678)    	  NOP();										  
+(0679)    	  clearRstEqCdSr(RX1);
+(0680)    	  NOP();										  
+(0681)    	  WDR();
+(0682) 
+(0683)    	  // bring it to reset
+(0684)    	  assertSetEqCdSr(); 						  //set sr latch so tx parts go in reset even if new input is locked
+(0685)    	  NOP();
+(0686)    	  clearSetEqCdSr();  						  
+(0687)    	  NOP();
+(0688)    	  WDR();
+(0689) 
+(0690)    	  // take it out of reset
+(0691)    	  assertRstEqCdSr(RX1);
+(0692)    	  NOP();										  
+(0693)    	  clearRstEqCdSr(RX1);
+(0694)    	  NOP();										  
+(0695)    	  WDR();
+(0696) 
+(0697)    	  for (test1 = 0; test1 < 0x2E; test1++)
+(0698)    	  {
+(0699)          WDR();
+(0700)       	 test2 = xRead(test1);
+(0701) 	  	 NOP();
+(0702)       }
+(0703) 
+(0704)       cableCd = getEqCD(input);  	  	              //get cable lock status 
+(0705)    	  NOP();
+(0706)    	  WDR();
+(0707) 
+(0708)       vidStandard = getVidStandard(input);	          //get sdi deserializer lock status   
+(0709)    	  NOP();
+(0710)    	  WDR();
+(0711) 
+(0712)       processLockStatus(vidStandard);				  //if locked after a nolock, calibrate clocks
+(0713)    	  NOP();
+(0714)    	  WDR();
+(0715) 
+(0716)       txClock = si5324GetLockStatus();			  //get calibation lock status
+(0717)    	  NOP();
+(0718)    	  WDR();
+(0719) 
+(0720)       for (test1 = 0; test1 < 143; test1++)
+(0721)       {
+(0722)          WDR();
+(0723) 	  
+(0724) 	     if (test1 == 12)
+(0725) 	        test1 = 19;
+(0726) 	  
+(0727) 	  	 if (test1 == 26)
+(0728) 	     	test1 = 31;
+(0729) 
+(0730) 	     if (test1 == 37)
+(0731) 	        test1 = 40;
+(0732) 
+(0733) 	     if (test1 == 49)
+(0734) 	        test1 = 55;
+(0735) 
+(0736)   	     if (test1 == 56)
+(0737) 	        test1 = 128;
+(0738) 
+(0739) 	     if (test1 == 133)
+(0740) 	        test1 = 134;
+(0741) 
+(0742) 	     if (test1 == 140)
+(0743) 	        test1 = 142;
+(0744) 
+(0745)          test2 = sspiRead(SI5324_1, test1);
+(0746) 	     NOP();
+(0747)       }
+(0748) 
+(0749)    	  setTxDcmReset(); 						  //clear dcm reset sr latch
+(0750)    	  NOP();			 
+(0751)    	  clearTxDcmReset();
+(0752)    	  NOP();			 
+(0753)    	  WDR();
+(0754) 			
+(0755)    	  setTxGtpReset();  						  //clear gtp reset sr latch
+(0756)    	  NOP();			 
+(0757)    	  clearTxGtpReset();
+(0758)    	  NOP();			 
+(0759)    	  WDR();
+(0760) 
+(0761)    	  setVidFifoReset();						  //clear vidfifo reset sr latch
+(0762)    	  NOP();			 
+(0763)    	  clearVidFifoReset();
+(0764)    	  NOP();			 
+(0765)    	  WDR();
+(0766) 			
+(0767)    	  setTxReset(); 	  						  //clear tx reset sr latch
+(0768)    	  NOP();			 
+(0769)    	  clearTxReset();
+(0770)    	  NOP();			 
+(0771)    	  WDR();
+(0772) 
+(0773)    	  for (test1 = 0; test1 < 0x2E; test1++)
+(0774)       {
+(0775)          WDR();
+(0776)          test2 = xRead(test1);
+(0777) 	  	 NOP();
+(0778)       }
+(0779) 
+(0780)       NOP();
+(0781) 
+(0782)       for (test1 = 0; test1 < 143; test1++)
+(0783)       {
+(0784)          WDR();
+(0785) 	  
+(0786) 	     if (test1 == 12)
+(0787) 	        test1 = 19;
+(0788) 	  
+(0789) 	  	 if (test1 == 26)
+(0790) 	     	test1 = 31;
+(0791) 
+(0792) 	     if (test1 == 37)
+(0793) 	        test1 = 40;
+(0794) 
+(0795) 	     if (test1 == 49)
+(0796) 	        test1 = 55;
+(0797) 
+(0798)   	     if (test1 == 56)
+(0799) 	        test1 = 128;
+(0800) 
+(0801) 	     if (test1 == 133)
+(0802) 	        test1 = 134;
+(0803) 
+(0804) 	     if (test1 == 140)
+(0805) 	        test1 = 142;
+(0806) 
+(0807)          test2 = sspiRead(SI5324_1, test1);
+(0808) 	     NOP();
+(0809)       }
+(0810)    }	  
+(0811) #endif
+(0812) 
+(0813) #ifndef DEBUG_MODE
+(0814)    while(1)		  	   	 	   	  				  	  //main loop
+(0815)    {
+(0816) 	  WDR();
+     2F7 95A8      WDR
+(0817) 	  
+(0818) 	  cableCd = getEqCD(input);  	  	              //get cable lock status 
+     2F8 9100 0103 LDS	R16,input
+     2FA 940E 07C5 CALL	_getEqCD
+     2FC 2EA0      MOV	R10,R16
+     2FD 92A0 0109 STS	cableCd,R10
+(0819) 	  
+(0820) 	  if (input != pInput)					          //check if input has changed	  
+     2FF 9020 0104 LDS	R2,pInput
+     301 9030 0103 LDS	R3,input
+     303 1432      CP	R3,R2
+     304 F079      BEQ	0x0314
+(0821) 	  {
+(0822) 	  	 cableCd = UNLOCKED;				          //assume cable unlocked even if its locked
+     305 2422      CLR	R2
+     306 9220 0109 STS	cableCd,R2
+(0823) 	  	 selectInput(input);				          //select input in FPGA
+     308 2D03      MOV	R16,R3
+     309 940E 0BE7 CALL	_selectInput
+(0824) 		 assertSetEqCdSr(); 						  //set sr latch so tx parts go in reset even if new input is locked
+     30B 940E 081A CALL	_assertSetEqCdSr
+(0825) 		 NOP();										  
+     30D 0000      NOP
+(0826) 		 clearSetEqCdSr();  						  
+     30E 940E 0826 CALL	_clearSetEqCdSr
+(0827) 		 setupSi5335(input);
+     310 9100 0103 LDS	R16,input
+     312 940E 06F1 CALL	_setupSi5335
+(0828) 	  }
+(0829) 	  pInput = input;						          //save current input for next round	 	  
+     314 9020 0103 LDS	R2,input
+     316 9220 0104 STS	pInput,R2
+(0830) 
+(0831) 	  cableCd = debounceCableCd(cableCd);             //debounce cable lock status
+     318 9100 0109 LDS	R16,cableCd
+     31A DF11      RCALL	_debounceCableCd
+     31B 2EA0      MOV	R10,R16
+     31C 92A0 0109 STS	cableCd,R10
+(0832) 	  
+(0833) 	  if (cableCd == UNLOCKED)						  //if a no lock has been read, clear sr latch
+     31E 2300      TST	R16
+     31F F431      BNE	0x0326
+(0834) 	  {
+(0835) 	     assertRstEqCdSr(RX1);
+     320 2700      CLR	R16
+     321 940E 07F0 CALL	_assertRstEqCdSr
+(0836) 	     clearRstEqCdSr(RX1);
+     323 2700      CLR	R16
+     324 940E 0805 CALL	_clearRstEqCdSr
+(0837) 	  }
+(0838) 
+(0839)       vidStandard = getVidStandard(input);	          //get sdi deserializer lock status   
+     326 9100 0103 LDS	R16,input
+     328 940E 0C50 CALL	_getVidStandard
+     32A 2EA0      MOV	R10,R16
+     32B 92A0 010E STS	vidStandard,R10
+(0840) 
+(0841) 	  if (cableCd == UNLOCKED)				          //if cable is unlocked  
+     32D 9020 0109 LDS	R2,cableCd
+     32F 2022      TST	R2
+     330 F439      BNE	0x0338
+(0842) 	  {	 			  	 					//Failure Test-Add		  			
+(0843) 	     vidStandard = UNLOCKED;			          //don't trust sdi status, assume unlocked
+     331 2422      CLR	R2
+     332 9220 010E STS	vidStandard,R2
+(0844) 		 lock3gb = YES;						//Failure Test-Add
+     334 E081      LDI	R24,1
+     335 9380 011D STS	lock3gb,R24
+(0845) 	  }	 		   							//Failure Test-Add
+     337 C003      RJMP	0x033B
+(0846) 	  else									//Failure Test-Add
+(0847) 	     lock3gb = NO;						//Failure Test-Add
+     338 2422      CLR	R2
+     339 9220 011D STS	lock3gb,R2
+(0848) 
+(0849) 	  if (vidStandard == LOCK_3GB)					  //disable 3G level B for now
+     33B 9180 010E LDS	R24,vidStandard
+     33D 3084      CPI	R24,4
+     33E F419      BNE	0x0342
+(0850) 	     vidStandard = UNLOCKED;
+     33F 2422      CLR	R2
+     340 9220 010E STS	vidStandard,R2
+(0851) 	  	 
+(0852) 	  vidStandard = debounceVidStandard(vidStandard); //debounce sdi lock status
+     342 9100 010E LDS	R16,vidStandard
+     344 DF25      RCALL	_debounceVidStandard
+     345 2EA0      MOV	R10,R16
+     346 92A0 010E STS	vidStandard,R10
+(0853) 
+(0854) 
+(0855) //Failure Test-Add Start	  
+(0856) 	  if ((vidStandard == UNLOCKED) && (cableCd == LOCKED) && (lock3gb == NO))
+     348 2300      TST	R16
+     349 F489      BNE	0x035B
+     34A 9180 0109 LDS	R24,cableCd
+     34C 3081      CPI	R24,1
+     34D F469      BNE	0x035B
+     34E 9020 011D LDS	R2,lock3gb
+     350 2022      TST	R2
+     351 F449      BNE	0x035B
+(0857) 	  {
+(0858) 	     unlock_counter++;
+     352 9180 011B LDS	R24,unlock_counter
+     354 9190 011C LDS	R25,unlock_counter+1
+     356 9601      ADIW	R24,1
+     357 9390 011C STS	unlock_counter+1,R25
+     359 9380 011B STS	unlock_counter,R24
+(0859) 	  }
+(0860) 	  	  
+(0861) 	  if (unlock_counter > 1000)
+     35B EE88      LDI	R24,0xE8
+     35C E093      LDI	R25,3
+     35D 9020 011B LDS	R2,unlock_counter
+     35F 9030 011C LDS	R3,unlock_counter+1
+     361 1582      CP	R24,R2
+     362 0593      CPC	R25,R3
+     363 F438      BCC	0x036B
+(0862) 	  {
+(0863) 	     unlock_counter = 0;
+     364 2422      CLR	R2
+     365 2433      CLR	R3
+     366 9230 011C STS	unlock_counter+1,R3
+     368 9220 011B STS	unlock_counter,R2
+(0864) 		 while(1);    //get a watchdog reset
+     36A CFFF      RJMP	0x036A
+(0865) 	  }	 	  
+(0866) //Failure Test-Add End	  
+(0867) 
+(0868) 	  if (vidStandard == UNLOCKED)					  // if sdi is unlocked
+     36B 9020 010E LDS	R2,vidStandard
+     36D 2022      TST	R2
+     36E F479      BNE	0x037E
+(0869) 	  {
+(0870) 	  	 setDemuxReset(1);	    					  //reset demux core
+     36F E001      LDI	R16,1
+     370 940E 0CFC CALL	_setDemuxReset
+(0871) 	  	 setAesGenReset(1);							  //reset aes core
+     372 E001      LDI	R16,1
+     373 940E 0D56 CALL	_setAesGenReset
+(0872) 	  	 setAesGenReset(2);							  //reset aes core
+     375 E002      LDI	R16,2
+     376 940E 0D56 CALL	_setAesGenReset
+(0873) 		 iCal = NO;	 								  //disable ical
+     378 2422      CLR	R2
+     379 9220 0102 STS	iCal,R2
+(0874) 	  	 setSdiLed(OFF);							  //turn off sdi led
+     37B 2700      CLR	R16
+     37C DD25      RCALL	_setSdiLed
+(0875) 
+(0876) //    	 setGr1Led(OFF); //Test-Add
+(0877) //	     setGr2Led(OFF); //Test-Add
+(0878) 	  }	  
+     37D C009      RJMP	0x0387
+(0879) 	  else											  //if sdi is locked
+(0880) 	  {
+(0881) 	  	 if (vidStandard != LOCK_SD)				  //if format is not SD
+     37E 9180 010E LDS	R24,vidStandard
+     380 3081      CPI	R24,1
+     381 F019      BEQ	0x0385
+(0882) 		    clearDemuxReset(1);						  //demux core out of reset
+     382 E001      LDI	R16,1
+     383 940E 0D11 CALL	_clearDemuxReset
+(0883) 
+(0884) 	     setSdiLed(ON);								  //turn on sdi led
+     385 E001      LDI	R16,1
+     386 DD1B      RCALL	_setSdiLed
+(0885)       }
+(0886) 
+(0887) 	  processLockStatus(vidStandard);				  //if locked after a nolock, calibrate clocks
+     387 9100 010E LDS	R16,vidStandard
+     389 DE84      RCALL	_processLockStatus
+(0888)       
+(0889) 	  if (iCal == YES)								  //if a calibration has started after acquiring lock
+     38A 9180 0102 LDS	R24,iCal
+     38C 3081      CPI	R24,1
+     38D F591      BNE	0x03C0
+(0890) 	  {
+(0891) 	     txClock = si5324GetLockStatus();			  //get calibation lock status
+     38E 940E 062C CALL	_si5324GetLockStatus
+     390 2EA0      MOV	R10,R16
+     391 92A0 0110 STS	txClock,R10
+(0892) 		 txClock = debounceTxClock(txClock);		  //debounce calibration lock status
+     393 DEB7      RCALL	_debounceTxClock
+     394 2EA0      MOV	R10,R16
+     395 92A0 0110 STS	txClock,R10
+(0893)  		 
+(0894) 		 if (txClock == LOCKED)						  //if calibration was successful
+     397 3001      CPI	R16,1
+     398 F539      BNE	0x03C0
+(0895) 		 {
+(0896) 		    iCal = NO;								  //disable calibration
+     399 2422      CLR	R2
+     39A 9220 0102 STS	iCal,R2
+(0897) 	  		
+(0898) 		    setTxDcmReset(); 						  //clear dcm reset sr latch
+     39C 940E 0C38 CALL	_setTxDcmReset
+(0899) 			NOP();			 
+     39E 0000      NOP
+(0900) 		 	clearTxDcmReset();
+     39F 940E 0C44 CALL	_clearTxDcmReset
+(0901) 			wait(100);
+     3A1 E604      LDI	R16,0x64
+     3A2 E010      LDI	R17,0
+     3A3 DCEB      RCALL	_wait
+(0902) 			
+(0903) 	     	setTxGtpReset();  						  //clear gtp reset sr latch
+     3A4 940E 0B6F CALL	_setTxGtpReset
+(0904) 			NOP();			 
+     3A6 0000      NOP
+(0905) 			clearTxGtpReset();
+     3A7 940E 0B7B CALL	_clearTxGtpReset
+(0906) 	  		wait(100);
+     3A9 E604      LDI	R16,0x64
+     3AA E010      LDI	R17,0
+     3AB DCE3      RCALL	_wait
+(0907) 
+(0908)  		    setVidFifoReset();						  //clear vidfifo reset sr latch
+     3AC 940E 0C20 CALL	_setVidFifoReset
+(0909) 			NOP();			  
+     3AE 0000      NOP
+(0910) 	  		clearVidFifoReset();
+     3AF 940E 0C2C CALL	_clearVidFifoReset
+(0911) 	  		wait(10);
+     3B1 E00A      LDI	R16,0xA
+     3B2 E010      LDI	R17,0
+     3B3 DCDB      RCALL	_wait
+(0912) 			
+(0913) 	  	    setTxReset(); 	  						  //clear tx reset sr latch
+     3B4 940E 0A37 CALL	_setTxReset
+(0914) 			NOP();			 									
+     3B6 0000      NOP
+(0915) 	  		clearTxReset();
+     3B7 940E 0A43 CALL	_clearTxReset
+(0916) 
+(0917) 	  	    if (vidStandard == LOCK_SD)				  //if format is SD
+     3B9 9180 010E LDS	R24,vidStandard
+     3BB 3081      CPI	R24,1
+     3BC F419      BNE	0x03C0
+(0918) 		       clearDemuxReset(1);					  //demux core out of reset
+     3BD E001      LDI	R16,1
+     3BE 940E 0D11 CALL	_clearDemuxReset
+(0919) 
+(0920) //	     	setGr1Led(ON); //Test-Add
+(0921) //	     	setGr2Led(ON); //Test-Add
+(0922) 	     }
+(0923) 	  }  	  
+(0924) 	  
+(0925) 	  gr1Audio = getAudioDetect(1);					  //get first group audio detect
+     3C0 E001      LDI	R16,1
+     3C1 940E 0D3E CALL	_getAudioDetect
+     3C3 2EA0      MOV	R10,R16
+     3C4 92A0 011F STS	gr1Audio,R10
+(0926) 	  gr2Audio = getAudioDetect(2);					  //get second group audio detect
+     3C6 E002      LDI	R16,2
+     3C7 940E 0D3E CALL	_getAudioDetect
+     3C9 2EA0      MOV	R10,R16
+     3CA 92A0 011E STS	gr2Audio,R10
+(0927) 	  gr1Audio = debounceAudio1Detect(gr1Audio);	  //debounce first group audio detect
+     3CC 9100 011F LDS	R16,gr1Audio
+     3CE DEBA      RCALL	_debounceAudio1Detect
+     3CF 2EA0      MOV	R10,R16
+     3D0 92A0 011F STS	gr1Audio,R10
+(0928) 	  gr2Audio = debounceAudio2Detect(gr2Audio);	  //debounce second group audio detect
+     3D2 9100 011E LDS	R16,gr2Audio
+     3D4 DED3      RCALL	_debounceAudio2Detect
+     3D5 2EA0      MOV	R10,R16
+     3D6 92A0 011E STS	gr2Audio,R10
+(0929) 
+(0930) 	  if (gr1Audio == LOCKED)						  //if first group audio detected
+     3D8 9180 011F LDS	R24,gr1Audio
+     3DA 3081      CPI	R24,1
+     3DB F431      BNE	0x03E2
+(0931) 	  {
+(0932) 	     clearAesGenReset(1);						  //take aes generators out of reset
+     3DC E001      LDI	R16,1
+     3DD 940E 0D6B CALL	_clearAesGenReset
+(0933) 		 setGr1Led(ON);	  
+     3DF E001      LDI	R16,1
+     3E0 DCC7      RCALL	_setGr1Led
+(0934) 	  }
+     3E1 C005      RJMP	0x03E7
+(0935) 	  else 											  //otherwise
+(0936) 	  {
+(0937) 	     setAesGenReset(1);							  //keep aes generators in reset			 
+     3E2 E001      LDI	R16,1
+     3E3 940E 0D56 CALL	_setAesGenReset
+(0938) 		 setGr1Led(OFF);	  
+     3E5 2700      CLR	R16
+     3E6 DCC1      RCALL	_setGr1Led
+(0939) 	  }
+(0940) 
+(0941) 	  if (gr2Audio == LOCKED)						  //if second group audio is detected
+     3E7 9180 011E LDS	R24,gr2Audio
+     3E9 3081      CPI	R24,1
+     3EA F431      BNE	0x03F1
+(0942) 	  {
+(0943) 	     clearAesGenReset(2);						  //take aes generators out of reset
+     3EB E002      LDI	R16,2
+     3EC 940E 0D6B CALL	_clearAesGenReset
+(0944) 		 setGr2Led(ON);
+     3EE E001      LDI	R16,1
+     3EF DCBE      RCALL	_setGr2Led
+(0945) 	  }	  
+     3F0 C005      RJMP	0x03F6
+(0946) 	  else											  //otherwise
+(0947) 	  {
+(0948) 	     setAesGenReset(2);							  //keep aes generators in reset
+     3F1 E002      LDI	R16,2
+     3F2 940E 0D56 CALL	_setAesGenReset
+(0949) 		 setGr2Led(OFF);
+     3F4 2700      CLR	R16
+     3F5 DCB8      RCALL	_setGr2Led
+(0950) 	  }
+(0951) 	  getAudioGroups();					  	   		  //get audio groups selected from uart
+     3F6 DDE7      RCALL	_getAudioGroups
+(0952) 	  getSelectedInput();							  //get input selected from uart
+     3F7 DE0A      RCALL	_getSelectedInput
+     3F8 CEFE      RJMP	0x02F7
+     3F9 9508      RET
+si5324.c:si5324Reset:
+_si5324Reset:
+  rmwReg               --> R20
+  device               --> R22
+     3FA 934A      ST	R20,-Y
+     3FB 936A      ST	R22,-Y
+     3FC 2F60      MOV	R22,R16
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\si5324.c
+(0001) #include "si5324.h"
+(0002) 
+(0003) /**
+(0004)  * Reset Si5324
+(0005)  */
+(0006) static void si5324Reset(uint8 device)
+(0007) {
+(0008)    uint8 rmwReg = xRead(X_REG_SI5324_CTRL2);
+     3FD E006      LDI	R16,6
+     3FE 940E 078C CALL	_xRead
+     400 2F40      MOV	R20,R16
+(0009) 
+(0010)    if (device == 1)
+     401 3061      CPI	R22,1
+     402 F4D9      BNE	0x041E
+(0011)    {
+(0012) 
+(0013)    	  //make sure reset is not asserted  
+(0014)   	  rmwReg &= ~SI5324_1_RESET;		 
+     403 7F4E      ANDI	R20,0xFE
+(0015)    	  xWrite(X_REG_SI5324_CTRL2, rmwReg);
+     404 2F24      MOV	R18,R20
+     405 E006      LDI	R16,6
+     406 940E 0794 CALL	_xWrite
+(0016) 
+(0017)    	  wait(1000);
+     408 EE08      LDI	R16,0xE8
+     409 E013      LDI	R17,3
+     40A 940E 008F CALL	_wait
+(0018) 
+(0019)    	  //assert reset
+(0020)    	  rmwReg |= SI5324_1_RESET;		 
+     40C 6041      ORI	R20,1
+(0021)    	  xWrite(X_REG_SI5324_CTRL2, rmwReg);
+     40D 2F24      MOV	R18,R20
+     40E E006      LDI	R16,6
+     40F 940E 0794 CALL	_xWrite
+(0022) 
+(0023)    	  wait(1000);
+     411 EE08      LDI	R16,0xE8
+     412 E013      LDI	R17,3
+     413 940E 008F CALL	_wait
+(0024)    
+(0025)    	  //take it out of reset
+(0026)    	  rmwReg &= ~SI5324_1_RESET;		 
+     415 7F4E      ANDI	R20,0xFE
+(0027)    	  xWrite(X_REG_SI5324_CTRL2, rmwReg);
+     416 2F24      MOV	R18,R20
+     417 E006      LDI	R16,6
+     418 940E 0794 CALL	_xWrite
+(0028) 
+(0029)    	  wait(1000);
+     41A EE08      LDI	R16,0xE8
+     41B E013      LDI	R17,3
+     41C 940E 008F CALL	_wait
+(0030)    }
+     41E 9169      LD	R22,Y+
+     41F 9149      LD	R20,Y+
+     420 9508      RET
+_readC1bStat:
+  data                 --> R10
+  device               --> R20
+     421 92AA      ST	R10,-Y
+     422 934A      ST	R20,-Y
+     423 2F40      MOV	R20,R16
+(0031) }
+(0032) 
+(0033) /**
+(0034)  * Read C1B Status of Si5324
+(0035)  * C1B = 0 => CLKIN LOS
+(0036)  */
+(0037) uint8 readC1bStat(uint8 device)
+(0038) {
+(0039)    uint8 data = xRead(X_REG_SI5324_STAT);
+     424 E004      LDI	R16,4
+     425 940E 078C CALL	_xRead
+     427 2EA0      MOV	R10,R16
+(0040)    
+(0041)    if (device == 1)
+     428 3041      CPI	R20,1
+     429 F431      BNE	0x0430
+(0042)    {
+(0043)       if (data & SI5324_1_C1B)
+     42A FF00      SBRS	R16,0
+     42B C002      RJMP	0x042E
+(0044)          return 1;
+     42C E001      LDI	R16,1
+     42D C003      RJMP	0x0431
+(0045)       else 
+(0046)          return 0;
+     42E 2700      CLR	R16
+     42F C001      RJMP	0x0431
+(0047)    }
+(0048)    else
+(0049)    {
+(0050)       return 0;
+     430 2700      CLR	R16
+     431 9149      LD	R20,Y+
+     432 90A9      LD	R10,Y+
+     433 9508      RET
+_si5324SetBW:
+  rmwReg               --> R20
+  bwReg                --> R22
+  bw                   --> R22
+  device               --> R20
+si5324.c:si5324SetBW:
+     434 934A      ST	R20,-Y
+     435 936A      ST	R22,-Y
+     436 2F62      MOV	R22,R18
+     437 2F40      MOV	R20,R16
+     438 9721      SBIW	R28,1
+(0051)    }
+(0052) }
+(0053) 
+(0054) /**
+(0055)  * Set Band Width of Si5324
+(0056)  */
+(0057) static void si5324SetBW(uint8 device, uint8 bw)
+(0058) {
+(0059)    uint8 rmwReg;
+(0060)    uint8 bwReg;
+(0061)    
+(0062)    bwReg = bw << 4;
+     439 2F86      MOV	R24,R22
+     43A 708F      ANDI	R24,0xF
+     43B 9582      SWAP	R24
+     43C 2F68      MOV	R22,R24
+(0063)    bwReg &= 0xF0;
+     43D 7F60      ANDI	R22,0xF0
+(0064)    
+(0065)    if (device == 1)
+     43E 3041      CPI	R20,1
+     43F F461      BNE	0x044C
+(0066)    {
+(0067)       rmwReg = sspiRead(SI5324_1, 2);
+     440 E022      LDI	R18,2
+     441 E001      LDI	R16,1
+     442 940E 073F CALL	_sspiRead
+     444 2F40      MOV	R20,R16
+(0068) 	  rmwReg &= 0x0F;
+     445 704F      ANDI	R20,0xF
+(0069) 	  rmwReg |= bwReg;
+     446 2B46      OR	R20,R22
+(0070) 	  sspiWrite(SI5324_1, 2, rmwReg);
+     447 8348      STD	Y+0,R20
+     448 E022      LDI	R18,2
+     449 E001      LDI	R16,1
+     44A 940E 072B CALL	_sspiWrite
+(0071)    }
+     44C 9621      ADIW	R28,1
+     44D 9169      LD	R22,Y+
+     44E 9149      LD	R20,Y+
+     44F 9508      RET
+_si5324SetClockSelector:
+  rmwReg               --> R20
+  device               --> R20
+si5324.c:si5324SetClockSelector:
+     450 934A      ST	R20,-Y
+     451 2F40      MOV	R20,R16
+     452 9721      SBIW	R28,1
+(0072) } 
+(0073) 
+(0074) /**
+(0075)  * Set Clock Selection input as internal regiser not the CS_CA
+(0076)  */
+(0077) static void si5324SetClockSelector(uint8 device)
+(0078) {
+(0079)    uint8 rmwReg;
+(0080) 
+(0081)    if (device == 1)
+     453 3041      CPI	R20,1
+     454 F459      BNE	0x0460
+(0082)    {
+(0083)       rmwReg = sspiRead(SI5324_1, 21);
+     455 E125      LDI	R18,0x15
+     456 E001      LDI	R16,1
+     457 940E 073F CALL	_sspiRead
+     459 2F40      MOV	R20,R16
+(0084) 	  rmwReg &= ~(BIT1|BIT0);
+     45A 7F4C      ANDI	R20,0xFC
+(0085) 	  sspiWrite(SI5324_1, 21, rmwReg);
+     45B 8348      STD	Y+0,R20
+     45C E125      LDI	R18,0x15
+     45D E001      LDI	R16,1
+     45E 940E 072B CALL	_sspiWrite
+(0086)    }
+     460 9621      ADIW	R28,1
+     461 9149      LD	R20,Y+
+     462 9508      RET
+_si5324SetOutLevel:
+  rmwReg               --> R20
+  device               --> R20
+si5324.c:si5324SetOutLevel:
+     463 934A      ST	R20,-Y
+     464 2F40      MOV	R20,R16
+     465 9721      SBIW	R28,1
+(0087) }
+(0088) 
+(0089) /**
+(0090)  * Set Output Level as LVDS
+(0091)  */
+(0092) static void si5324SetOutLevel(uint8 device)
+(0093) {
+(0094)    uint8 rmwReg;
+(0095) 
+(0096)    if (device == 1)
+     466 3041      CPI	R20,1
+     467 F461      BNE	0x0474
+(0097)    {
+(0098)       rmwReg = sspiRead(SI5324_1, 6);
+     468 E026      LDI	R18,6
+     469 E001      LDI	R16,1
+     46A 940E 073F CALL	_sspiRead
+     46C 2F40      MOV	R20,R16
+(0099) //	  rmwReg |= 0x3F;
+(0100) 	  rmwReg |= 0x39;//out2 = lvds
+     46D 6349      ORI	R20,0x39
+(0101) 	  rmwReg &= ~(BIT2|BIT1); //out1 = disabled
+     46E 7F49      ANDI	R20,0xF9
+(0102) 	  sspiWrite(SI5324_1, 6, rmwReg);
+     46F 8348      STD	Y+0,R20
+     470 E026      LDI	R18,6
+     471 E001      LDI	R16,1
+     472 940E 072B CALL	_sspiWrite
+(0103)    }
+     474 9621      ADIW	R28,1
+     475 9149      LD	R20,Y+
+     476 9508      RET
+si5324.c:si5324SetManualClock:
+_si5324SetManualClock:
+  rmwReg               --> R20
+  device               --> R20
+     477 934A      ST	R20,-Y
+     478 2F40      MOV	R20,R16
+     479 9721      SBIW	R28,1
+(0104) }
+(0105) 
+(0106) /**
+(0107)  * Set Clock Selection as manual
+(0108)  */
+(0109) static void si5324SetManualClock(uint8 device)
+(0110) {
+(0111)    uint8 rmwReg;
+(0112) 
+(0113)    if (device == 1)
+     47A 3041      CPI	R20,1
+     47B F459      BNE	0x0487
+(0114)    {
+(0115)       rmwReg = sspiRead(SI5324_1, 4);
+     47C E024      LDI	R18,4
+     47D E001      LDI	R16,1
+     47E 940E 073F CALL	_sspiRead
+     480 2F40      MOV	R20,R16
+(0116) 	  rmwReg &= ~(BIT7|BIT6);
+     481 734F      ANDI	R20,0x3F
+(0117) 	  sspiWrite(SI5324_1, 4, rmwReg);
+     482 8348      STD	Y+0,R20
+     483 E024      LDI	R18,4
+     484 E001      LDI	R16,1
+     485 940E 072B CALL	_sspiWrite
+(0118)    }
+     487 9621      ADIW	R28,1
+     488 9149      LD	R20,Y+
+     489 9508      RET
+_si5324SetInBuf:
+  rmwReg               --> R20
+  device               --> R20
+si5324.c:si5324SetInBuf:
+     48A 934A      ST	R20,-Y
+     48B 2F40      MOV	R20,R16
+     48C 9721      SBIW	R28,1
+(0119) }
+(0120) 
+(0121) /**
+(0122)  * set input buffers
+(0123)  */
+(0124) static void si5324SetInBuf(uint8 device)
+(0125) {
+(0126)    uint8 rmwReg;
+(0127) 
+(0128)    if (device == 1)
+     48D 3041      CPI	R20,1
+     48E F461      BNE	0x049B
+(0129)    {
+(0130)       rmwReg = sspiRead(SI5324_1, 11);
+     48F E02B      LDI	R18,0xB
+     490 E001      LDI	R16,1
+     491 940E 073F CALL	_sspiRead
+     493 2F40      MOV	R20,R16
+(0131) 	  rmwReg |= BIT1;
+     494 6042      ORI	R20,2
+(0132) 	  rmwReg &= ~BIT0;
+     495 7F4E      ANDI	R20,0xFE
+(0133) 	  sspiWrite(SI5324_1, 11, rmwReg);
+     496 8348      STD	Y+0,R20
+     497 E02B      LDI	R18,0xB
+     498 E001      LDI	R16,1
+     499 940E 072B CALL	_sspiWrite
+(0134)    }
+     49B 9621      ADIW	R28,1
+     49C 9149      LD	R20,Y+
+     49D 9508      RET
+si5324.c:si5324SelectInput:
+_si5324SelectInput:
+  rmwReg               --> R20
+  device               --> R20
+     49E 934A      ST	R20,-Y
+     49F 2F40      MOV	R20,R16
+     4A0 9721      SBIW	R28,1
+(0135) }
+(0136) 
+(0137) /**
+(0138)  * Select Input 1
+(0139)  */
+(0140) static void si5324SelectInput(uint8 device)
+(0141) {
+(0142)    uint8 rmwReg;
+(0143) 
+(0144)    if (device == 1)
+     4A1 3041      CPI	R20,1
+     4A2 F461      BNE	0x04AF
+(0145)    {
+(0146)       rmwReg = sspiRead(SI5324_1, 3);
+     4A3 E023      LDI	R18,3
+     4A4 E001      LDI	R16,1
+     4A5 940E 073F CALL	_sspiRead
+     4A7 2F40      MOV	R20,R16
+(0147) 	  rmwReg &= ~(BIT7|BIT6);
+     4A8 734F      ANDI	R20,0x3F
+(0148) 	  rmwReg |= BIT4; //SQ_ICAL
+     4A9 6140      ORI	R20,0x10
+(0149) 	  sspiWrite(SI5324_1, 3, rmwReg);
+     4AA 8348      STD	Y+0,R20
+     4AB E023      LDI	R18,3
+     4AC E001      LDI	R16,1
+     4AD 940E 072B CALL	_sspiWrite
+(0150)    }
+     4AF 9621      ADIW	R28,1
+     4B0 9149      LD	R20,Y+
+     4B1 9508      RET
+_si5324EnOuts:
+  rmwReg               --> R20
+  device               --> R20
+si5324.c:si5324EnOuts:
+     4B2 934A      ST	R20,-Y
+     4B3 2F40      MOV	R20,R16
+     4B4 9721      SBIW	R28,1
+(0151) }
+(0152) 
+(0153) /**
+(0154)  * Enable Both Outputs
+(0155)  */
+(0156) static void si5324EnOuts(uint8 device)
+(0157) {
+(0158)    uint8 rmwReg;
+(0159) 
+(0160)    if (device == 1)
+     4B5 3041      CPI	R20,1
+     4B6 F461      BNE	0x04C3
+(0161)    {
+(0162)       rmwReg = sspiRead(SI5324_1, 10);
+     4B7 E02A      LDI	R18,0xA
+     4B8 E001      LDI	R16,1
+     4B9 940E 073F CALL	_sspiRead
+     4BB 2F40      MOV	R20,R16
+(0163) //	  rmwReg &= ~(BIT3|BIT2);
+(0164) 	  rmwReg &= ~(BIT3); //Enable out2
+     4BC 7F47      ANDI	R20,0xF7
+(0165) 	  rmwReg |= (BIT2); //Disable out1
+     4BD 6044      ORI	R20,4
+(0166) 	  sspiWrite(SI5324_1, 10, rmwReg);
+     4BE 8348      STD	Y+0,R20
+     4BF E02A      LDI	R18,0xA
+     4C0 E001      LDI	R16,1
+     4C1 940E 072B CALL	_sspiWrite
+(0167)    }
+     4C3 9621      ADIW	R28,1
+     4C4 9149      LD	R20,Y+
+     4C5 9508      RET
+si5324.c:si5324Ical:
+_si5324Ical:
+  rmwReg               --> R20
+  device               --> R20
+     4C6 934A      ST	R20,-Y
+     4C7 2F40      MOV	R20,R16
+     4C8 9721      SBIW	R28,1
+(0168) }
+(0169) 
+(0170) /**
+(0171)  * Start Internal Calibration
+(0172)  */
+(0173) static void si5324Ical(uint8 device)
+(0174) {
+(0175)    uint8 rmwReg;
+(0176)    
+(0177)    if (device == 1)
+     4C9 3041      CPI	R20,1
+     4CA F459      BNE	0x04D6
+(0178)    {
+(0179)       rmwReg = sspiRead(SI5324_1, 136);
+     4CB E828      LDI	R18,0x88
+     4CC E001      LDI	R16,1
+     4CD 940E 073F CALL	_sspiRead
+     4CF 2F40      MOV	R20,R16
+(0180) 	  rmwReg |= BIT6;
+     4D0 6440      ORI	R20,0x40
+(0181) 	  sspiWrite(SI5324_1, 136, rmwReg);
+     4D1 8348      STD	Y+0,R20
+     4D2 E828      LDI	R18,0x88
+     4D3 E001      LDI	R16,1
+     4D4 940E 072B CALL	_sspiWrite
+(0182)    }
+     4D6 9621      ADIW	R28,1
+     4D7 9149      LD	R20,Y+
+     4D8 9508      RET
+si5324.c:si5324SetC1B:
+_si5324SetC1B:
+  rmwReg               --> R20
+  device               --> R20
+     4D9 934A      ST	R20,-Y
+     4DA 2F40      MOV	R20,R16
+     4DB 9721      SBIW	R28,1
+(0183) }
+(0184) 
+(0185) /**
+(0186)  * Set C1B as output for CLKIN1 BAD
+(0187)  */
+(0188) static void si5324SetC1B(uint8 device)
+(0189) {
+(0190)    uint8 rmwReg;
+(0191) 
+(0192)    if (device == 1)
+     4DC 3041      CPI	R20,1
+     4DD F461      BNE	0x04EA
+(0193)    {
+(0194)       rmwReg = sspiRead(SI5324_1, 20);
+     4DE E124      LDI	R18,0x14
+     4DF E001      LDI	R16,1
+     4E0 940E 073F CALL	_sspiRead
+     4E2 2F40      MOV	R20,R16
+(0195) 	  rmwReg |= BIT2;
+     4E3 6044      ORI	R20,4
+(0196) 	  rmwReg &= ~BIT0;
+     4E4 7F4E      ANDI	R20,0xFE
+(0197) 	  sspiWrite(SI5324_1, 20, rmwReg);
+     4E5 8348      STD	Y+0,R20
+     4E6 E124      LDI	R18,0x14
+     4E7 E001      LDI	R16,1
+     4E8 940E 072B CALL	_sspiWrite
+(0198)    }
+     4EA 9621      ADIW	R28,1
+     4EB 9149      LD	R20,Y+
+     4EC 9508      RET
+si5324.c:si5324SetN1HS:
+_si5324SetN1HS:
+  rmwReg               --> R20
+  n1hsReg              --> R22
+  n1hs                 --> R10
+  device               --> R20
+     4ED 940E 0D9E CALL	push_xgsetF00C
+     4EF 2EA2      MOV	R10,R18
+     4F0 2F40      MOV	R20,R16
+     4F1 9721      SBIW	R28,1
+(0199) } 
+(0200) 
+(0201) /**
+(0202)  * Set N1_HS
+(0203)  */
+(0204) static void si5324SetN1HS(uint8 device, uint8 n1hs)
+(0205) {
+(0206)    uint8 rmwReg;
+(0207)    uint8 n1hsReg;
+(0208) 
+(0209)    n1hsReg = n1hs << 5;
+     4F2 2D6A      MOV	R22,R10
+     4F3 0F66      LSL	R22
+     4F4 0F66      LSL	R22
+     4F5 0F66      LSL	R22
+     4F6 0F66      LSL	R22
+     4F7 0F66      LSL	R22
+(0210)    n1hsReg &= N1_HS_MASK;
+     4F8 7E60      ANDI	R22,0xE0
+(0211)    
+(0212)    if (device == 1)
+     4F9 3041      CPI	R20,1
+     4FA F461      BNE	0x0507
+(0213)    {
+(0214)       rmwReg = sspiRead(SI5324_1, 25);
+     4FB E129      LDI	R18,0x19
+     4FC E001      LDI	R16,1
+     4FD 940E 073F CALL	_sspiRead
+     4FF 2F40      MOV	R20,R16
+(0215) 	  rmwReg &= ~N1_HS_MASK;
+     500 714F      ANDI	R20,0x1F
+(0216) 	  rmwReg |= n1hsReg;
+     501 2B46      OR	R20,R22
+(0217) 	  sspiWrite(SI5324_1, 25, rmwReg);
+     502 8348      STD	Y+0,R20
+     503 E129      LDI	R18,0x19
+     504 E001      LDI	R16,1
+     505 940E 072B CALL	_sspiWrite
+(0218)    }
+     507 9621      ADIW	R28,1
+     508 940C 0DA5 JMP	pop_xgsetF00C
+_si5324SetNC1LS:
+  nc1ls3Reg            --> R22
+  rmwReg               --> R20
+  nc1ls3               --> Y,+9
+  nc1ls2               --> Y,+7
+  nc1ls1               --> R10
+  device               --> R20
+si5324.c:si5324SetNC1LS:
+     50A 940E 0D9E CALL	push_xgsetF00C
+     50C 2EA2      MOV	R10,R18
+     50D 2F40      MOV	R20,R16
+     50E 9721      SBIW	R28,1
+(0219) }
+(0220) 		 
+(0221) /**
+(0222)  * Set NC1_LS
+(0223)  */
+(0224) static void si5324SetNC1LS(uint8 device, uint8 nc1ls1, uint8 nc1ls2, uint8 nc1ls3)
+(0225) {
+(0226)    uint8 rmwReg;
+(0227)    uint8 nc1ls3Reg;
+(0228) 
+(0229)    nc1ls3Reg = nc1ls3 & NC1_LS_MASK;
+     50F 8569      LDD	R22,Y+9
+     510 706F      ANDI	R22,0xF
+(0230)    
+(0231)    if (device == 1)
+     511 3041      CPI	R20,1
+     512 F4B9      BNE	0x052A
+(0232)    {
+(0233)       rmwReg = sspiRead(SI5324_1, 31);
+     513 E12F      LDI	R18,0x1F
+     514 E001      LDI	R16,1
+     515 940E 073F CALL	_sspiRead
+     517 2F40      MOV	R20,R16
+(0234) 	  rmwReg &= ~NC1_LS_MASK;
+     518 7F40      ANDI	R20,0xF0
+(0235) 	  rmwReg |= nc1ls3Reg;
+     519 2B46      OR	R20,R22
+(0236) 	  sspiWrite(SI5324_1, 31, rmwReg);
+     51A 8348      STD	Y+0,R20
+     51B E12F      LDI	R18,0x1F
+     51C E001      LDI	R16,1
+     51D 940E 072B CALL	_sspiWrite
+(0237) 	  sspiWrite(SI5324_1, 32, nc1ls2);
+     51F 800F      LDD	R0,Y+7
+     520 8208      STD	Y+0,R0
+     521 E220      LDI	R18,0x20
+     522 E001      LDI	R16,1
+     523 940E 072B CALL	_sspiWrite
+(0238) 	  sspiWrite(SI5324_1, 33, nc1ls1);
+     525 82A8      STD	Y+0,R10
+     526 E221      LDI	R18,0x21
+     527 E001      LDI	R16,1
+     528 940E 072B CALL	_sspiWrite
+(0239)    }
+     52A 9621      ADIW	R28,1
+     52B 940C 0DA5 JMP	pop_xgsetF00C
+si5324.c:si5324SetNC2LS:
+_si5324SetNC2LS:
+  nc2ls3Reg            --> R22
+  rmwReg               --> R20
+  nc2ls3               --> Y,+9
+  nc2ls2               --> Y,+7
+  nc2ls1               --> R10
+  device               --> R20
+     52D 940E 0D9E CALL	push_xgsetF00C
+     52F 2EA2      MOV	R10,R18
+     530 2F40      MOV	R20,R16
+     531 9721      SBIW	R28,1
+(0240) }
+(0241) 
+(0242) /**
+(0243)  * Set NC2_LS
+(0244)  */
+(0245) static void si5324SetNC2LS(uint8 device, uint8 nc2ls1, uint8 nc2ls2, uint8 nc2ls3)
+(0246) {
+(0247)    uint8 rmwReg;
+(0248)    uint8 nc2ls3Reg;
+(0249) 
+(0250)    nc2ls3Reg = nc2ls3 & NC2_LS_MASK;
+     532 8569      LDD	R22,Y+9
+     533 706F      ANDI	R22,0xF
+(0251)    
+(0252)    if (device == 1)
+     534 3041      CPI	R20,1
+     535 F4B9      BNE	0x054D
+(0253)    {
+(0254)       rmwReg = sspiRead(SI5324_1, 34);
+     536 E222      LDI	R18,0x22
+     537 E001      LDI	R16,1
+     538 940E 073F CALL	_sspiRead
+     53A 2F40      MOV	R20,R16
+(0255) 	  rmwReg &= ~NC2_LS_MASK;
+     53B 7F40      ANDI	R20,0xF0
+(0256) 	  rmwReg |= nc2ls3Reg;
+     53C 2B46      OR	R20,R22
+(0257) 	  sspiWrite(SI5324_1, 34, rmwReg);
+     53D 8348      STD	Y+0,R20
+     53E E222      LDI	R18,0x22
+     53F E001      LDI	R16,1
+     540 940E 072B CALL	_sspiWrite
+(0258) 	  sspiWrite(SI5324_1, 35, nc2ls2);
+     542 800F      LDD	R0,Y+7
+     543 8208      STD	Y+0,R0
+     544 E223      LDI	R18,0x23
+     545 E001      LDI	R16,1
+     546 940E 072B CALL	_sspiWrite
+(0259) 	  sspiWrite(SI5324_1, 36, nc2ls1);
+     548 82A8      STD	Y+0,R10
+     549 E224      LDI	R18,0x24
+     54A E001      LDI	R16,1
+     54B 940E 072B CALL	_sspiWrite
+(0260)    }
+     54D 9621      ADIW	R28,1
+     54E 940C 0DA5 JMP	pop_xgsetF00C
+si5324.c:si5324SetN2HS:
+_si5324SetN2HS:
+  rmwReg               --> R20
+  n2hsReg              --> R22
+  n2hs                 --> R10
+  device               --> R20
+     550 940E 0D9E CALL	push_xgsetF00C
+     552 2EA2      MOV	R10,R18
+     553 2F40      MOV	R20,R16
+     554 9721      SBIW	R28,1
+(0261) }
+(0262) 
+(0263) /**
+(0264)  * Set N2_HS
+(0265)  */
+(0266) static void si5324SetN2HS(uint8 device, uint8 n2hs)
+(0267) {
+(0268)    uint8 rmwReg;
+(0269)    uint8 n2hsReg;
+(0270) 
+(0271)    n2hsReg = n2hs << 5;
+     555 2D6A      MOV	R22,R10
+     556 0F66      LSL	R22
+     557 0F66      LSL	R22
+     558 0F66      LSL	R22
+     559 0F66      LSL	R22
+     55A 0F66      LSL	R22
+(0272)    n2hsReg &= N2_HS_MASK;
+     55B 7E60      ANDI	R22,0xE0
+(0273)    
+(0274)    if (device == 1)
+     55C 3041      CPI	R20,1
+     55D F461      BNE	0x056A
+(0275)    {
+(0276)       rmwReg = sspiRead(SI5324_1, 40);
+     55E E228      LDI	R18,0x28
+     55F E001      LDI	R16,1
+     560 940E 073F CALL	_sspiRead
+     562 2F40      MOV	R20,R16
+(0277) 	  rmwReg &= ~N2_HS_MASK;
+     563 714F      ANDI	R20,0x1F
+(0278) 	  rmwReg |= n2hsReg;
+     564 2B46      OR	R20,R22
+(0279) 	  sspiWrite(SI5324_1, 40, rmwReg);
+     565 8348      STD	Y+0,R20
+     566 E228      LDI	R18,0x28
+     567 E001      LDI	R16,1
+     568 940E 072B CALL	_sspiWrite
+(0280)    }
+     56A 9621      ADIW	R28,1
+     56B 940C 0DA5 JMP	pop_xgsetF00C
+si5324.c:si5324SetN2LS:
+_si5324SetN2LS:
+  n2ls3Reg             --> R22
+  rmwReg               --> R20
+  n2ls3                --> Y,+9
+  n2ls2                --> Y,+7
+  n2ls1                --> R10
+  device               --> R20
+     56D 940E 0D9E CALL	push_xgsetF00C
+     56F 2EA2      MOV	R10,R18
+     570 2F40      MOV	R20,R16
+     571 9721      SBIW	R28,1
+(0281) }
+(0282) 
+(0283) /**
+(0284)  * Set N2_LS
+(0285)  */
+(0286) static void si5324SetN2LS(uint8 device, uint8 n2ls1, uint8 n2ls2, uint8 n2ls3)
+(0287) {
+(0288)    uint8 rmwReg;
+(0289)    uint8 n2ls3Reg;
+(0290) 
+(0291)    n2ls3Reg = n2ls3 & N2_LS_MASK;
+     572 8569      LDD	R22,Y+9
+     573 706F      ANDI	R22,0xF
+(0292)    
+(0293)    if (device == 1)
+     574 3041      CPI	R20,1
+     575 F4B9      BNE	0x058D
+(0294)    {
+(0295)       rmwReg = sspiRead(SI5324_1, 40);
+     576 E228      LDI	R18,0x28
+     577 E001      LDI	R16,1
+     578 940E 073F CALL	_sspiRead
+     57A 2F40      MOV	R20,R16
+(0296) 	  rmwReg &= ~N2_LS_MASK;
+     57B 7F40      ANDI	R20,0xF0
+(0297) 	  rmwReg |= n2ls3Reg;
+     57C 2B46      OR	R20,R22
+(0298) 	  sspiWrite(SI5324_1, 40, rmwReg);
+     57D 8348      STD	Y+0,R20
+     57E E228      LDI	R18,0x28
+     57F E001      LDI	R16,1
+     580 940E 072B CALL	_sspiWrite
+(0299) 	  sspiWrite(SI5324_1, 41, n2ls2);
+     582 800F      LDD	R0,Y+7
+     583 8208      STD	Y+0,R0
+     584 E229      LDI	R18,0x29
+     585 E001      LDI	R16,1
+     586 940E 072B CALL	_sspiWrite
+(0300) 	  sspiWrite(SI5324_1, 42, n2ls1);
+     588 82A8      STD	Y+0,R10
+     589 E22A      LDI	R18,0x2A
+     58A E001      LDI	R16,1
+     58B 940E 072B CALL	_sspiWrite
+(0301)    }
+     58D 9621      ADIW	R28,1
+     58E 940C 0DA5 JMP	pop_xgsetF00C
+_si5324SetN31:
+  n313Reg              --> R22
+  rmwReg               --> R20
+  n313                 --> Y,+9
+  n312                 --> Y,+7
+  n311                 --> R10
+  device               --> R20
+si5324.c:si5324SetN31:
+     590 940E 0D9E CALL	push_xgsetF00C
+     592 2EA2      MOV	R10,R18
+     593 2F40      MOV	R20,R16
+     594 9721      SBIW	R28,1
+(0302) }
+(0303) 
+(0304) /**
+(0305)  * Set N31
+(0306)  */
+(0307) static void si5324SetN31(uint8 device, uint8 n311, uint8 n312, uint8 n313)
+(0308) {
+(0309)    uint8 rmwReg;
+(0310)    uint8 n313Reg;
+(0311) 
+(0312)    n313Reg = n313 & N31_MASK;
+     595 8569      LDD	R22,Y+9
+     596 7067      ANDI	R22,7
+(0313)    
+(0314)    if (device == 1)
+     597 3041      CPI	R20,1
+     598 F4B9      BNE	0x05B0
+(0315)    {
+(0316)       rmwReg = sspiRead(SI5324_1, 43);
+     599 E22B      LDI	R18,0x2B
+     59A E001      LDI	R16,1
+     59B 940E 073F CALL	_sspiRead
+     59D 2F40      MOV	R20,R16
+(0317) 	  rmwReg &= ~N31_MASK;
+     59E 7F48      ANDI	R20,0xF8
+(0318) 	  rmwReg |= n313Reg;
+     59F 2B46      OR	R20,R22
+(0319) 	  sspiWrite(SI5324_1, 43, rmwReg);
+     5A0 8348      STD	Y+0,R20
+     5A1 E22B      LDI	R18,0x2B
+     5A2 E001      LDI	R16,1
+     5A3 940E 072B CALL	_sspiWrite
+(0320) 	  sspiWrite(SI5324_1, 44, n312);
+     5A5 800F      LDD	R0,Y+7
+     5A6 8208      STD	Y+0,R0
+     5A7 E22C      LDI	R18,0x2C
+     5A8 E001      LDI	R16,1
+     5A9 940E 072B CALL	_sspiWrite
+(0321) 	  sspiWrite(SI5324_1, 45, n311);
+     5AB 82A8      STD	Y+0,R10
+     5AC E22D      LDI	R18,0x2D
+     5AD E001      LDI	R16,1
+     5AE 940E 072B CALL	_sspiWrite
+(0322)    }
+     5B0 9621      ADIW	R28,1
+     5B1 940C 0DA5 JMP	pop_xgsetF00C
+_si5324SetupPll:
+  standard             --> R20
+  device               --> R10
+     5B3 92AA      ST	R10,-Y
+     5B4 934A      ST	R20,-Y
+     5B5 2F42      MOV	R20,R18
+     5B6 2EA0      MOV	R10,R16
+     5B7 9723      SBIW	R28,3
+(0323) }
+(0324) 
+(0325) /**
+(0326)  * setup pll parameters 
+(0327)  */
+(0328) void si5324SetupPll(uint8 device, uint8 standard)
+(0329) {
+(0330)    if (standard == LOCK_3GA)
+     5B8 3043      CPI	R20,3
+     5B9 F519      BNE	0x05DD
+(0331)    {
+(0332)       si5324SetBW(device, 10);
+     5BA E02A      LDI	R18,0xA
+     5BB 2D0A      MOV	R16,R10
+     5BC DE77      RCALL	_si5324SetBW
+(0333)       si5324SetN1HS(device, N1_HS_3G);
+     5BD E022      LDI	R18,2
+     5BE 2D0A      MOV	R16,R10
+     5BF DF2D      RCALL	si5324.c:si5324SetN1HS
+(0334) 	  si5324SetNC1LS(device, NC1_LS1_3G, NC1_LS2_3G, NC1_LS3_3G);
+     5C0 2422      CLR	R2
+     5C1 822A      STD	Y+2,R2
+     5C2 8228      STD	Y+0,R2
+     5C3 E02B      LDI	R18,0xB
+     5C4 2D0A      MOV	R16,R10
+     5C5 DF44      RCALL	_si5324SetNC1LS
+(0335) 	  si5324SetNC2LS(device, NC2_LS1_3G, NC2_LS2_3G, NC2_LS3_3G);
+     5C6 2422      CLR	R2
+     5C7 822A      STD	Y+2,R2
+     5C8 8228      STD	Y+0,R2
+     5C9 E025      LDI	R18,5
+     5CA 2D0A      MOV	R16,R10
+     5CB DF61      RCALL	si5324.c:si5324SetNC2LS
+(0336) 	  si5324SetN2HS(device, N2_HS_3G);
+     5CC E026      LDI	R18,6
+     5CD 2D0A      MOV	R16,R10
+     5CE DF81      RCALL	si5324.c:si5324SetN2HS
+(0337) 	  si5324SetN2LS(device, N2_LS1_3G, N2_LS2_3G, N2_LS3_3G);
+     5CF 2422      CLR	R2
+     5D0 822A      STD	Y+2,R2
+     5D1 E081      LDI	R24,1
+     5D2 8388      STD	Y+0,R24
+     5D3 E02D      LDI	R18,0xD
+     5D4 2D0A      MOV	R16,R10
+     5D5 DF97      RCALL	si5324.c:si5324SetN2LS
+(0338) 	  si5324SetN31(device, N31_1_3G, N31_2_3G, N31_3_3G);
+     5D6 2422      CLR	R2
+     5D7 822A      STD	Y+2,R2
+     5D8 8228      STD	Y+0,R2
+     5D9 E42A      LDI	R18,0x4A
+     5DA 2D0A      MOV	R16,R10
+     5DB DFB4      RCALL	_si5324SetN31
+(0339)    }
+     5DC C049      RJMP	0x0626
+(0340)    else if (standard == LOCK_HD)
+     5DD 3042      CPI	R20,2
+     5DE F519      BNE	0x0602
+(0341)    {
+(0342)       si5324SetBW(device, 10);
+     5DF E02A      LDI	R18,0xA
+     5E0 2D0A      MOV	R16,R10
+     5E1 DE52      RCALL	_si5324SetBW
+(0343)       si5324SetN1HS(device, N1_HS_HD);
+     5E2 E022      LDI	R18,2
+     5E3 2D0A      MOV	R16,R10
+     5E4 DF08      RCALL	si5324.c:si5324SetN1HS
+(0344) 	  si5324SetNC1LS(device, NC1_LS1_HD, NC1_LS2_HD, NC1_LS3_HD);
+     5E5 2422      CLR	R2
+     5E6 822A      STD	Y+2,R2
+     5E7 8228      STD	Y+0,R2
+     5E8 E02B      LDI	R18,0xB
+     5E9 2D0A      MOV	R16,R10
+     5EA DF1F      RCALL	_si5324SetNC1LS
+(0345) 	  si5324SetNC2LS(device, NC2_LS1_HD, NC2_LS2_HD, NC2_LS3_HD);
+     5EB 2422      CLR	R2
+     5EC 822A      STD	Y+2,R2
+     5ED 8228      STD	Y+0,R2
+     5EE E02B      LDI	R18,0xB
+     5EF 2D0A      MOV	R16,R10
+     5F0 DF3C      RCALL	si5324.c:si5324SetNC2LS
+(0346) 	  si5324SetN2HS(device, N2_HS_HD);
+     5F1 E024      LDI	R18,4
+     5F2 2D0A      MOV	R16,R10
+     5F3 DF5C      RCALL	si5324.c:si5324SetN2HS
+(0347) 	  si5324SetN2LS(device, N2_LS1_HD, N2_LS2_HD, N2_LS3_HD);
+     5F4 2422      CLR	R2
+     5F5 822A      STD	Y+2,R2
+     5F6 E081      LDI	R24,1
+     5F7 8388      STD	Y+0,R24
+     5F8 E525      LDI	R18,0x55
+     5F9 2D0A      MOV	R16,R10
+     5FA DF72      RCALL	si5324.c:si5324SetN2LS
+(0348) 	  si5324SetN31(device, N31_1_HD, N31_2_HD, N31_3_HD);
+     5FB 2422      CLR	R2
+     5FC 822A      STD	Y+2,R2
+     5FD 8228      STD	Y+0,R2
+     5FE E225      LDI	R18,0x25
+     5FF 2D0A      MOV	R16,R10
+     600 DF8F      RCALL	_si5324SetN31
+(0349)    }
+     601 C024      RJMP	0x0626
+(0350)    else if (standard == LOCK_SD)
+     602 3041      CPI	R20,1
+     603 F511      BNE	0x0626
+(0351)    {
+(0352)       si5324SetBW(device, 10);
+     604 E02A      LDI	R18,0xA
+     605 2D0A      MOV	R16,R10
+     606 DE2D      RCALL	_si5324SetBW
+(0353)       si5324SetN1HS(device, N1_HS_SD);
+     607 E025      LDI	R18,5
+     608 2D0A      MOV	R16,R10
+     609 DEE3      RCALL	si5324.c:si5324SetN1HS
+(0354) 	  si5324SetNC1LS(device, NC1_LS1_SD, NC1_LS2_SD, NC1_LS3_SD);
+     60A 2422      CLR	R2
+     60B 822A      STD	Y+2,R2
+     60C 8228      STD	Y+0,R2
+     60D E125      LDI	R18,0x15
+     60E 2D0A      MOV	R16,R10
+     60F DEFA      RCALL	_si5324SetNC1LS
+(0355) 	  si5324SetNC2LS(device, NC2_LS1_SD, NC2_LS2_SD, NC2_LS3_SD);
+     610 2422      CLR	R2
+     611 822A      STD	Y+2,R2
+     612 8228      STD	Y+0,R2
+     613 E023      LDI	R18,3
+     614 2D0A      MOV	R16,R10
+     615 DF17      RCALL	si5324.c:si5324SetNC2LS
+(0356) 	  si5324SetN2HS(device, N2_HS_SD);
+     616 E023      LDI	R18,3
+     617 2D0A      MOV	R16,R10
+     618 DF37      RCALL	si5324.c:si5324SetN2HS
+(0357) 	  si5324SetN2LS(device, N2_LS1_SD, N2_LS2_SD, N2_LS3_SD);
+     619 2422      CLR	R2
+     61A 822A      STD	Y+2,R2
+     61B E081      LDI	R24,1
+     61C 8388      STD	Y+0,R24
+     61D E82B      LDI	R18,0x8B
+     61E 2D0A      MOV	R16,R10
+     61F DF4D      RCALL	si5324.c:si5324SetN2LS
+(0358) 	  si5324SetN31(device, N31_1_SD, N31_2_SD, N31_3_SD);
+     620 2422      CLR	R2
+     621 822A      STD	Y+2,R2
+     622 8228      STD	Y+0,R2
+     623 E02D      LDI	R18,0xD
+     624 2D0A      MOV	R16,R10
+     625 DF6A      RCALL	_si5324SetN31
+(0359) 
+(0360) /*
+(0361)       si5324SetN1HS(device, N1_HS_HD);
+(0362) 	  si5324SetNC1LS(device, NC1_LS1_HD, NC1_LS2_HD, NC1_LS3_HD);
+(0363) 	  si5324SetNC2LS(device, 0xB, NC2_LS2_HD, NC2_LS3_HD);
+(0364) 	  si5324SetN2HS(device, 0x4);
+(0365) 	  si5324SetN2LS(device, 0x55, 0x1, N2_LS3_HD);
+(0366) 	  si5324SetN31(device, N31_1_HD, N31_2_HD, N31_3_HD);
+(0367) */
+(0368) /*
+(0369)       si5324SetN1HS(device, N1_HS_HD);
+(0370) 	  si5324SetNC1LS(device, NC1_LS1_HD, NC1_LS2_HD, NC1_LS3_HD);
+(0371) 	  si5324SetNC2LS(device, NC2_LS1_HD, NC2_LS2_HD, NC2_LS3_HD);
+(0372) 	  si5324SetN2HS(device, N2_HS_HD);
+(0373) 	  si5324SetN2LS(device, N2_LS1_HD, N2_LS2_HD, N2_LS3_HD);
+(0374) 	  si5324SetN31(device, N31_1_HD, N31_2_HD, N31_3_HD);
+(0375) */
+(0376)    }
+(0377) 
+(0378)    si5324Ical(device);
+     626 2D0A      MOV	R16,R10
+     627 DE9E      RCALL	si5324.c:si5324Ical
+     628 9623      ADIW	R28,3
+     629 9149      LD	R20,Y+
+     62A 90A9      LD	R10,Y+
+     62B 9508      RET
+_si5324GetLockStatus:
+  reg                  --> R10
+     62C 92AA      ST	R10,-Y
+(0379) }
+(0380) 
+(0381) /**
+(0382)  * return the lock status on si5324
+(0383)  */
+(0384) uint8 si5324GetLockStatus(void)
+(0385) {
+(0386)    uint8 reg = sspiRead(SI5324_1, 130);
+     62D E822      LDI	R18,0x82
+     62E E001      LDI	R16,1
+     62F 940E 073F CALL	_sspiRead
+     631 2EA0      MOV	R10,R16
+(0387)    
+(0388)    if (reg & BIT0)
+     632 FF00      SBRS	R16,0
+     633 C002      RJMP	0x0636
+(0389)       return UNLOCKED;
+     634 2700      CLR	R16
+     635 C001      RJMP	0x0637
+(0390)    else
+(0391)       return LOCKED;
+     636 E001      LDI	R16,1
+     637 90A9      LD	R10,Y+
+     638 9508      RET
+_si5324SetLockT:
+  lockt                --> R22
+  rmwReg               --> R20
+  val                  --> R22
+  device               --> R20
+si5324.c:si5324SetLockT:
+     639 934A      ST	R20,-Y
+     63A 936A      ST	R22,-Y
+     63B 2F62      MOV	R22,R18
+     63C 2F40      MOV	R20,R16
+     63D 9721      SBIW	R28,1
+(0392) }
+(0393) 
+(0394) /**
+(0395)  * Set LOCKT Value
+(0396)  */
+(0397) static void si5324SetLockT(uint8 device, uint8 val)
+(0398) {
+(0399)    uint8 rmwReg;
+(0400)    uint8 lockt = val & 0x7;
+     63E 7067      ANDI	R22,7
+(0401) 
+(0402)    if (device == 1)
+     63F 3041      CPI	R20,1
+     640 F461      BNE	0x064D
+(0403)    {
+(0404)       rmwReg = sspiRead(SI5324_1, 19);
+     641 E123      LDI	R18,0x13
+     642 E001      LDI	R16,1
+     643 940E 073F CALL	_sspiRead
+     645 2F40      MOV	R20,R16
+(0405) 	  rmwReg &= ~0x7;
+     646 7F48      ANDI	R20,0xF8
+(0406) 	  rmwReg |= lockt;
+     647 2B46      OR	R20,R22
+(0407) 	  sspiWrite(SI5324_1, 19, rmwReg);
+     648 8348      STD	Y+0,R20
+     649 E123      LDI	R18,0x13
+     64A E001      LDI	R16,1
+     64B 940E 072B CALL	_sspiWrite
+(0408)    }
+     64D 9621      ADIW	R28,1
+     64E 9169      LD	R22,Y+
+     64F 9149      LD	R20,Y+
+     650 9508      RET
+_si5324SetFastLock:
+  rmwReg               --> R20
+  device               --> R20
+si5324.c:si5324SetFastLock:
+     651 934A      ST	R20,-Y
+     652 2F40      MOV	R20,R16
+     653 9721      SBIW	R28,1
+(0409) }
+(0410) 
+(0411) /**
+(0412)  * Enable Fast Lock
+(0413)  */
+(0414) static void si5324SetFastLock(uint8 device)
+(0415) {
+(0416)    uint8 rmwReg;
+(0417) 
+(0418)    if (device == 1)
+     654 3041      CPI	R20,1
+     655 F459      BNE	0x0661
+(0419)    {
+(0420)       rmwReg = sspiRead(SI5324_1, 137);
+     656 E829      LDI	R18,0x89
+     657 E001      LDI	R16,1
+     658 940E 073F CALL	_sspiRead
+     65A 2F40      MOV	R20,R16
+(0421) 	  rmwReg |= BIT0;
+     65B 6041      ORI	R20,1
+(0422) 	  sspiWrite(SI5324_1, 137, rmwReg);
+     65C 8348      STD	Y+0,R20
+     65D E829      LDI	R18,0x89
+     65E E001      LDI	R16,1
+     65F 940E 072B CALL	_sspiWrite
+(0423)    }
+     661 9621      ADIW	R28,1
+     662 9149      LD	R20,Y+
+     663 9508      RET
+_initSi5324:
+  device               --> R10
+     664 92AA      ST	R10,-Y
+     665 2EA0      MOV	R10,R16
+(0424) }
+(0425) 
+(0426) 
+(0427) 
+(0428) 
+(0429) 
+(0430) /**
+(0431)  * Initialize Si5324
+(0432)  */
+(0433) void initSi5324(uint8 device)
+(0434) {
+(0435)    si5324Reset(device);
+     666 2D0A      MOV	R16,R10
+     667 DD92      RCALL	si5324.c:si5324Reset
+(0436)    si5324SetOutLevel(device);
+     668 2D0A      MOV	R16,R10
+     669 DDF9      RCALL	_si5324SetOutLevel
+(0437)    si5324SetClockSelector(device);
+     66A 2D0A      MOV	R16,R10
+     66B DDE4      RCALL	_si5324SetClockSelector
+(0438)    si5324SetManualClock(device);	 
+     66C 2D0A      MOV	R16,R10
+     66D DE09      RCALL	si5324.c:si5324SetManualClock
+(0439)    si5324SetInBuf(device);
+     66E 2D0A      MOV	R16,R10
+     66F DE1A      RCALL	_si5324SetInBuf
+(0440)    si5324SelectInput(device);
+     670 2D0A      MOV	R16,R10
+     671 DE2C      RCALL	si5324.c:si5324SelectInput
+(0441)    si5324EnOuts(device);
+     672 2D0A      MOV	R16,R10
+     673 DE3E      RCALL	_si5324EnOuts
+(0442)    si5324SetC1B(device);
+     674 2D0A      MOV	R16,R10
+     675 DE63      RCALL	si5324.c:si5324SetC1B
+(0443)    si5324SetLockT(device, 0x01);
+     676 E021      LDI	R18,1
+     677 2D0A      MOV	R16,R10
+     678 DFC0      RCALL	_si5324SetLockT
+(0444)    si5324SetFastLock(device);
+     679 2D0A      MOV	R16,R10
+     67A DFD6      RCALL	_si5324SetFastLock
+     67B 90A9      LD	R10,Y+
+     67C 9508      RET
+_si5335Reset:
+  rmwReg               --> R20
+     67D 934A      ST	R20,-Y
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\si5335.c
+(0001) #include "si5335.h"
+(0002) 
+(0003) /**
+(0004)  * Reset Si5335
+(0005)  */
+(0006) void si5335Reset(void)
+(0007) {
+(0008)    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+     67E E008      LDI	R16,0x8
+     67F 940E 078C CALL	_xRead
+     681 2F40      MOV	R20,R16
+(0009) 
+(0010)    //make sure reset is not asserted
+(0011)    rmwReg &= ~SI5335_RESET;		 
+     682 7F4E      ANDI	R20,0xFE
+(0012)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     683 2F24      MOV	R18,R20
+     684 E008      LDI	R16,0x8
+     685 940E 0794 CALL	_xWrite
+(0013) 
+(0014)    wait(1000);
+     687 EE08      LDI	R16,0xE8
+     688 E013      LDI	R17,3
+     689 940E 008F CALL	_wait
+(0015) 
+(0016)    //assert reset
+(0017)    rmwReg |= SI5335_RESET;		 
+     68B 6041      ORI	R20,1
+(0018)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     68C 2F24      MOV	R18,R20
+     68D E008      LDI	R16,0x8
+     68E 940E 0794 CALL	_xWrite
+(0019) 
+(0020)    wait(1000);
+     690 EE08      LDI	R16,0xE8
+     691 E013      LDI	R17,3
+     692 940E 008F CALL	_wait
+(0021)    
+(0022)    //take it out of reset
+(0023)    rmwReg &= ~SI5335_RESET;		 
+     694 7F4E      ANDI	R20,0xFE
+(0024)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     695 2F24      MOV	R18,R20
+     696 E008      LDI	R16,0x8
+     697 940E 0794 CALL	_xWrite
+     699 9149      LD	R20,Y+
+     69A 9508      RET
+_si5335SetFsPlan:
+  rmwReg               --> R20
+  fs                   --> R10
+     69B 92AA      ST	R10,-Y
+     69C 934A      ST	R20,-Y
+     69D 2EA0      MOV	R10,R16
+(0025) }
+(0026) 
+(0027) /**
+(0028)  * Set the Frequency Plan for Si5335
+(0029)  * fs = 0 : CLK3 = RX_REF_CLK_1 = 148.5MHz
+(0030)  * fs = 1 : CLK3 = RX_REF_CLK_1 = 148.35MHz
+(0031)  */
+(0032) void si5335SetFsPlan(uint8 fs)
+(0033) {
+(0034)    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+     69E E008      LDI	R16,0x8
+     69F 940E 078C CALL	_xRead
+     6A1 2F40      MOV	R20,R16
+(0035) 
+(0036)    if (fs)
+     6A2 20AA      TST	R10
+     6A3 F011      BEQ	0x06A6
+(0037)    	  rmwReg |= SI5335_FS1;
+     6A4 6140      ORI	R20,0x10
+     6A5 C001      RJMP	0x06A7
+(0038)    else
+(0039)    	  rmwReg &= ~SI5335_FS1;
+     6A6 7E4F      ANDI	R20,0xEF
+(0040)    	  		 
+(0041)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     6A7 2F24      MOV	R18,R20
+     6A8 E008      LDI	R16,0x8
+     6A9 940E 0794 CALL	_xWrite
+     6AB 9149      LD	R20,Y+
+     6AC 90A9      LD	R10,Y+
+     6AD 9508      RET
+_si5335SetAudioClock:
+  rmwReg               --> R20
+  en                   --> R10
+     6AE 92AA      ST	R10,-Y
+     6AF 934A      ST	R20,-Y
+     6B0 2EA0      MOV	R10,R16
+(0042) }
+(0043) 
+(0044) /**
+(0045)  * Enable or Disable CLK0 = 135MHz
+(0046)  * en = 1 : 135MHz is on
+(0047)  * en = 0 : 135MHz is off
+(0048)  */
+(0049) void si5335SetAudioClock(uint8 en)
+(0050) {
+(0051)    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+     6B1 E008      LDI	R16,0x8
+     6B2 940E 078C CALL	_xRead
+     6B4 2F40      MOV	R20,R16
+(0052) 
+(0053)    if (en)
+     6B5 20AA      TST	R10
+     6B6 F011      BEQ	0x06B9
+(0054)    	  rmwReg &= ~SI5335_OEB0;
+     6B7 7F4D      ANDI	R20,0xFD
+     6B8 C001      RJMP	0x06BA
+(0055)    else
+(0056)    	  rmwReg |= SI5335_OEB0;
+     6B9 6042      ORI	R20,2
+(0057)    	  		 
+(0058)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     6BA 2F24      MOV	R18,R20
+     6BB E008      LDI	R16,0x8
+     6BC 940E 0794 CALL	_xWrite
+     6BE 9149      LD	R20,Y+
+     6BF 90A9      LD	R10,Y+
+     6C0 9508      RET
+_si5335SetRxRefClk2:
+  rmwReg               --> R20
+  en                   --> R10
+     6C1 92AA      ST	R10,-Y
+     6C2 934A      ST	R20,-Y
+     6C3 2EA0      MOV	R10,R16
+(0059) }
+(0060) 
+(0061) /**
+(0062)  * Enable or Disable CLK2 = RX_REF_CLK_2 = 148.5MHz
+(0063)  * en = 1 : RX_REF_CLK_2 is on
+(0064)  * en = 0 : RX_REF_CLK_2 off
+(0065)  */
+(0066) void si5335SetRxRefClk2(uint8 en)
+(0067) {
+(0068)    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+     6C4 E008      LDI	R16,0x8
+     6C5 940E 078C CALL	_xRead
+     6C7 2F40      MOV	R20,R16
+(0069) 
+(0070)    if (en)
+     6C8 20AA      TST	R10
+     6C9 F011      BEQ	0x06CC
+(0071)    	  rmwReg &= ~SI5335_OEB2;
+     6CA 7F4B      ANDI	R20,0xFB
+     6CB C001      RJMP	0x06CD
+(0072)    else
+(0073)    	  rmwReg |= SI5335_OEB2;
+     6CC 6044      ORI	R20,4
+(0074)    	  		 
+(0075)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     6CD 2F24      MOV	R18,R20
+     6CE E008      LDI	R16,0x8
+     6CF 940E 0794 CALL	_xWrite
+     6D1 9149      LD	R20,Y+
+     6D2 90A9      LD	R10,Y+
+     6D3 9508      RET
+_si5335SetRxRefClk1:
+  rmwReg               --> R20
+  en                   --> R10
+     6D4 92AA      ST	R10,-Y
+     6D5 934A      ST	R20,-Y
+     6D6 2EA0      MOV	R10,R16
+(0076) }
+(0077) 
+(0078) /**
+(0079)  * Enable or Disable CLK3 = RX_REF_CLK_1 = 148.5MHz or 148.35
+(0080)  * en = 1 : RX_REF_CLK_1 is on
+(0081)  * en = 0 : RX_REF_CLK_1 off
+(0082)  */
+(0083) void si5335SetRxRefClk1(uint8 en)
+(0084) {
+(0085)    uint8 rmwReg = xRead(X_REG_SI5335_CTRL);
+     6D7 E008      LDI	R16,0x8
+     6D8 940E 078C CALL	_xRead
+     6DA 2F40      MOV	R20,R16
+(0086) 
+(0087)    if (en)
+     6DB 20AA      TST	R10
+     6DC F011      BEQ	0x06DF
+(0088)    	  rmwReg &= ~SI5335_OEB3;
+     6DD 7F47      ANDI	R20,0xF7
+     6DE C001      RJMP	0x06E0
+(0089)    else
+(0090)    	  rmwReg |= SI5335_OEB3;
+     6DF 6048      ORI	R20,0x8
+(0091)    	  		 
+(0092)    xWrite(X_REG_SI5335_CTRL, rmwReg);
+     6E0 2F24      MOV	R18,R20
+     6E1 E008      LDI	R16,0x8
+     6E2 940E 0794 CALL	_xWrite
+     6E4 9149      LD	R20,Y+
+     6E5 90A9      LD	R10,Y+
+     6E6 9508      RET
+(0093) }
+(0094) 
+(0095) /**
+(0096)  * Initialize Si5335
+(0097)  */
+(0098) void initSi5335(void)
+(0099) {
+(0100)    si5335SetFsPlan(0);
+_initSi5335:
+     6E7 2700      CLR	R16
+     6E8 DFB2      RCALL	_si5335SetFsPlan
+(0101)    si5335SetAudioClock(DISABLE);
+     6E9 2700      CLR	R16
+     6EA DFC3      RCALL	_si5335SetAudioClock
+(0102) //   si5335SetAudioClock(ENABLE);
+(0103)    si5335SetRxRefClk2(ENABLE);
+     6EB E001      LDI	R16,1
+     6EC DFD4      RCALL	_si5335SetRxRefClk2
+(0104)    si5335SetRxRefClk1(ENABLE);
+     6ED E001      LDI	R16,1
+     6EE DFE5      RCALL	_si5335SetRxRefClk1
+(0105)    si5335Reset();
+     6EF DF8D      RCALL	_si5335Reset
+     6F0 9508      RET
+_setupSi5335:
+  input                --> R10
+     6F1 92AA      ST	R10,-Y
+     6F2 2EA0      MOV	R10,R16
+(0106) }
+(0107) 
+(0108) /**
+(0109)  * Setup Si5335
+(0110)  */
+(0111) void setupSi5335(uint8 input)
+(0112) {
+(0113)    si5335SetFsPlan(0);
+     6F3 2700      CLR	R16
+     6F4 DFA6      RCALL	_si5335SetFsPlan
+(0114)    si5335SetAudioClock(DISABLE);
+     6F5 2700      CLR	R16
+     6F6 DFB7      RCALL	_si5335SetAudioClock
+(0115) 
+(0116)    if (input == RX1)
+     6F7 20AA      TST	R10
+     6F8 F429      BNE	0x06FE
+(0117)    {
+(0118)       si5335SetRxRefClk2(DISABLE);
+     6F9 2700      CLR	R16
+     6FA DFC6      RCALL	_si5335SetRxRefClk2
+(0119)       si5335SetRxRefClk1(ENABLE);
+     6FB E001      LDI	R16,1
+     6FC DFD7      RCALL	_si5335SetRxRefClk1
+(0120)    }
+     6FD C004      RJMP	0x0702
+(0121)    else
+(0122)    {
+(0123)       si5335SetRxRefClk1(DISABLE);
+     6FE 2700      CLR	R16
+     6FF DFD4      RCALL	_si5335SetRxRefClk1
+(0124)       si5335SetRxRefClk2(ENABLE);
+     700 E001      LDI	R16,1
+     701 DFBF      RCALL	_si5335SetRxRefClk2
+(0125)    }
+(0126)    
+(0127)    si5335Reset();
+     702 DF7A      RCALL	_si5335Reset
+     703 90A9      LD	R10,Y+
+     704 9508      RET
+sspi.c:sspiSelect:
+_sspiSelect:
+  device               --> R10
+     705 92AA      ST	R10,-Y
+     706 2EA0      MOV	R10,R16
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\sspi.c
+(0001) #include "sspi.h"
+(0002) 
+(0003) /**
+(0004)  *  chip select is done by setting a register in the Altera FPGA
+(0005)  */
+(0006) static void sspiSelect(uint8 device)
+(0007) {
+(0008)    xWrite(X_REG_SI5324_CTRL1, device);
+     707 2D2A      MOV	R18,R10
+     708 E005      LDI	R16,5
+     709 940E 0794 CALL	_xWrite
+     70B 90A9      LD	R10,Y+
+     70C 9508      RET
+sspi.c:sspiWriteByte:
+_sspiWriteByte:
+  ix                   --> R20
+  data                 --> R16
+     70D 934A      ST	R20,-Y
+(0009) }
+(0010) 
+(0011) /**
+(0012)  *  write a byte to the selected sspi device.
+(0013)  */
+(0014) static void sspiWriteByte(uint8 data)
+(0015) {
+(0016)    uint8 ix;
+(0017) 
+(0018)    // clock in data on falling edge, MSB first
+(0019)    for (ix = 0; ix < 8; ix++)
+     70E 2744      CLR	R20
+     70F C009      RJMP	0x0719
+(0020)    {
+(0021)       if ((data & BIT7) != 0)
+     710 FF07      SBRS	R16,7
+     711 C002      RJMP	0x0714
+(0022)          SSPI_MOSI_HIGH;
+     712 9AAA      SBI	0x15,2
+     713 C001      RJMP	0x0715
+(0023)       else
+(0024)          SSPI_MOSI_LOW;
+     714 98AA      CBI	0x15,2
+(0025) 
+(0026)       data <<= 1;
+     715 0F00      LSL	R16
+(0027) 
+(0028)       SSPI_SCLK_LOW;
+     716 9AAC      SBI	0x15,4
+(0029)       SSPI_SCLK_HIGH;
+     717 98AC      CBI	0x15,4
+     718 9543      INC	R20
+     719 3048      CPI	R20,0x8
+     71A F3A8      BCS	0x0710
+     71B 9149      LD	R20,Y+
+     71C 9508      RET
+(0030)    }
+(0031) }
+(0032) 
+(0033) /**
+(0034)  *  read a byte from the selected sspi device.
+(0035)  */
+(0036) static uint8 sspiReadByte(void)
+(0037) {
+(0038)    uint8 ix;
+(0039)    uint8 data = 0;
+sspi.c:sspiReadByte:
+_sspiReadByte:
+  ix                   --> R18
+  data                 --> R16
+     71D 2700      CLR	R16
+(0040) 
+(0041)    for (ix = 0; ix < 8; ix++)
+     71E 2722      CLR	R18
+     71F C008      RJMP	0x0728
+(0042)    {
+(0043)       SSPI_SCLK_LOW;
+     720 9AAC      SBI	0x15,4
+(0044)       SSPI_SCLK_HIGH;
+     721 98AC      CBI	0x15,4
+(0045) 
+(0046)       data <<= 1;
+     722 0F00      LSL	R16
+(0047) 
+(0048)       if (SSPI_MISO_READ != 0)
+     723 9B9B      SBIS	0x13,3
+     724 C002      RJMP	0x0727
+(0049)          data |= 0x01;
+     725 6001      ORI	R16,1
+     726 C000      RJMP	0x0727
+     727 9523      INC	R18
+     728 3028      CPI	R18,0x8
+     729 F3B0      BCS	0x0720
+(0050)       else
+(0051)          data |= 0x00;
+(0052) 
+(0053)    }
+(0054)    return data;
+     72A 9508      RET
+_sspiWrite:
+  data                 --> Y,+2
+  addr                 --> R10
+  device               --> R12
+     72B 92AA      ST	R10,-Y
+     72C 92CA      ST	R12,-Y
+     72D 2EA2      MOV	R10,R18
+     72E 2EC0      MOV	R12,R16
+(0055) }
+(0056) 
+(0057) /**
+(0058)  *  write a 8-bit word to the selected sspi device.
+(0059)  *
+(0060)  *  Params:
+(0061)  *     device - device to be selected
+(0062)  *     addr   - address on device
+(0063)  *     data   - value to be written
+(0064)  */
+(0065) void sspiWrite(uint8 device, uint8 addr, uint8 data)
+(0066) {
+(0067)    sspiSelect(device);
+     72F 2D0C      MOV	R16,R12
+     730 DFD4      RCALL	sspi.c:sspiSelect
+(0068) 
+(0069)    // clock idles high
+(0070)    SSPI_SCLK_HIGH;
+     731 98AC      CBI	0x15,4
+(0071) 
+(0072)    sspiWriteByte(SSPI_SET_ADDRESS);
+     732 2700      CLR	R16
+     733 DFD9      RCALL	sspi.c:sspiWriteByte
+(0073)    sspiWriteByte(addr);
+     734 2D0A      MOV	R16,R10
+     735 DFD7      RCALL	sspi.c:sspiWriteByte
+(0074) 
+(0075)    sspiWriteByte(SSPI_WRITE);
+     736 E400      LDI	R16,0x40
+     737 DFD5      RCALL	sspi.c:sspiWriteByte
+(0076)    sspiWriteByte(data);
+     738 810A      LDD	R16,Y+2
+     739 DFD3      RCALL	sspi.c:sspiWriteByte
+(0077) 
+(0078)    // deselect the device
+(0079)    sspiSelect(SI5324_NON);
+     73A 2700      CLR	R16
+     73B DFC9      RCALL	sspi.c:sspiSelect
+     73C 90C9      LD	R12,Y+
+     73D 90A9      LD	R10,Y+
+     73E 9508      RET
+_sspiRead:
+  data                 --> R10
+  addr                 --> R10
+  device               --> R12
+     73F 92AA      ST	R10,-Y
+     740 92CA      ST	R12,-Y
+     741 2EA2      MOV	R10,R18
+     742 2EC0      MOV	R12,R16
+(0080) }
+(0081) 
+(0082) /**
+(0083)  *  read a 8-bit word from the selected sspi device.
+(0084)  *
+(0085)  *  Params:
+(0086)  *     device - device to be selected
+(0087)  *     addr   - address on device
+(0088)  *  Return:
+(0089)  *     value read from the specified device and address
+(0090)  *
+(0091)  */
+(0092) uint8 sspiRead(uint8 device, uint8 addr)
+(0093) {
+(0094)    uint8 data;
+(0095)    
+(0096)    sspiSelect(device);
+     743 2D0C      MOV	R16,R12
+     744 DFC0      RCALL	sspi.c:sspiSelect
+(0097) 
+(0098)    // clock idles high
+(0099)    SSPI_SCLK_HIGH;
+     745 98AC      CBI	0x15,4
+(0100) 
+(0101)    sspiWriteByte(SSPI_SET_ADDRESS);
+     746 2700      CLR	R16
+     747 DFC5      RCALL	sspi.c:sspiWriteByte
+(0102)    sspiWriteByte(addr);
+     748 2D0A      MOV	R16,R10
+     749 DFC3      RCALL	sspi.c:sspiWriteByte
+(0103) 
+(0104)    sspiWriteByte(SSPI_READ);
+     74A E800      LDI	R16,0x80
+     74B DFC1      RCALL	sspi.c:sspiWriteByte
+(0105)    data = sspiReadByte();
+     74C DFD0      RCALL	sspi.c:sspiReadByte
+     74D 2EA0      MOV	R10,R16
+(0106) 
+(0107)    // deselect the device
+(0108)    sspiSelect(SI5324_NON);
+     74E 2700      CLR	R16
+     74F DFB5      RCALL	sspi.c:sspiSelect
+(0109)    
+(0110)    return data;
+     750 2D0A      MOV	R16,R10
+     751 90C9      LD	R12,Y+
+     752 90A9      LD	R10,Y+
+     753 9508      RET
+(0111) }
+(0112) 
+(0113) /**
+(0114)  *  initialize the io pin for Si5324 spi sclk
+(0115)  */
+(0116) void  initSSpiSclk(void)
+(0117) {
+(0118)    SSPI_SCLK_LOW;
+_initSSpiSclk:
+     754 9AAC      SBI	0x15,4
+(0119)    S_SCLK_DDR |= S_SCLK_BIT;
+     755 9AA4      SBI	0x14,4
+     756 9508      RET
+xspi.c:xRWByte:
+_xRWByte:
+  ix                   --> R22
+  idata                --> R20
+  odata                --> R10
+     757 940E 0D9E CALL	push_xgsetF00C
+     759 2EA0      MOV	R10,R16
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\xspi.c
+(0001) #include "xspi.h"
+(0002) 
+(0003) /**
+(0004)  *  single byte read/write to the fpga.
+(0005)  */
+(0006) static uint8 xRWByte(uint8 odata)
+(0007) {
+(0008)    uint8 ix;
+(0009)    uint8 idata = 0;
+     75A 2744      CLR	R20
+(0010) 
+(0011)    for (ix = 0; ix < 8; ix++)
+     75B 2766      CLR	R22
+     75C C01A      RJMP	0x0777
+(0012)    {
+(0013)       // clock out data on leading edge, MSB first
+(0014)       if ((odata & BIT7) != 0)
+     75D FEA7      SBRS	R10,7
+     75E C002      RJMP	0x0761
+(0015)          X_MOSI_HIGH;
+     75F 9AAA      SBI	0x15,2
+     760 C001      RJMP	0x0762
+(0016)       else
+(0017)          X_MOSI_LOW;
+     761 98AA      CBI	0x15,2
+(0018) 
+(0019)       odata <<= 1;
+     762 0CAA      LSL	R10
+(0020) 
+(0021) 	  wait(20);
+     763 E104      LDI	R16,0x14
+     764 E010      LDI	R17,0
+     765 940E 008F CALL	_wait
+(0022) 
+(0023)       X_SCLK_HIGH;
+     767 9ADC      SBI	0x1B,4
+(0024)       
+(0025) 	  wait(40);
+     768 E208      LDI	R16,0x28
+     769 E010      LDI	R17,0
+     76A 940E 008F CALL	_wait
+(0026) 
+(0027) 	  X_SCLK_LOW;
+     76C 98DC      CBI	0x1B,4
+(0028) 
+(0029) 	  wait(20);
+     76D E104      LDI	R16,0x14
+     76E E010      LDI	R17,0
+     76F 940E 008F CALL	_wait
+(0030)       // clock in data following trailing edge, MSB first
+(0031)       idata <<= 1;
+     771 0F44      LSL	R20
+(0032)       if ((X_MISO_READ) != 0)
+     772 9B9B      SBIS	0x13,3
+     773 C002      RJMP	0x0776
+(0033)          idata |= 0x01;
+     774 6041      ORI	R20,1
+     775 C000      RJMP	0x0776
+     776 9563      INC	R22
+     777 3068      CPI	R22,0x8
+     778 F320      BCS	0x075D
+(0034)       else
+(0035)          idata |= 0x00;
+(0036)    }
+(0037)    return idata;
+     779 2F04      MOV	R16,R20
+     77A 940C 0DA5 JMP	pop_xgsetF00C
+xspi.c:xReadWrite:
+_xReadWrite:
+  regval               --> R10
+  data                 --> R10
+  addr                 --> R12
+     77C 92AA      ST	R10,-Y
+     77D 92CA      ST	R12,-Y
+     77E 2EA2      MOV	R10,R18
+     77F 2EC0      MOV	R12,R16
+(0038) }
+(0039) 
+(0040) /**
+(0041)  *  single register read/write operation to the fpga.
+(0042)  */
+(0043) static uint8 xReadWrite(uint8 addr, uint8 data)
+(0044) {
+(0045)    // value stored in the register
+(0046)    uint8 regval;
+(0047) 
+(0048)    X_CS_HIGH;                     // chip select
+     780 9AA9      SBI	0x15,1
+(0049)    X_SCLK_LOW ;                   // clock to idle
+     781 98DC      CBI	0x1B,4
+(0050) 
+(0051)    xRWByte(addr);                 // write the address
+     782 2D0C      MOV	R16,R12
+     783 DFD3      RCALL	xspi.c:xRWByte
+(0052)    regval = xRWByte(data);        // write the data
+     784 2D0A      MOV	R16,R10
+     785 DFD1      RCALL	xspi.c:xRWByte
+     786 2EA0      MOV	R10,R16
+(0053) 
+(0054)    // leave output pin in consistent state
+(0055)    X_MOSI_LOW;
+     787 98AA      CBI	0x15,2
+(0056)    X_CS_LOW;                      // deselect
+     788 98A9      CBI	0x15,1
+(0057) 
+(0058)    return regval;
+     789 90C9      LD	R12,Y+
+     78A 90A9      LD	R10,Y+
+     78B 9508      RET
+_xRead:
+  address              --> R20
+     78C 934A      ST	R20,-Y
+     78D 2F40      MOV	R20,R16
+(0059) }
+(0060) 
+(0061) /**
+(0062)  *  read an 8-bit register value from the specified address
+(0063)  */
+(0064) uint8 xRead(uint8 address)
+(0065) {
+(0066)    return xReadWrite(address | X_READ_FLAG, 0);
+     78E 2722      CLR	R18
+     78F 2F04      MOV	R16,R20
+     790 6800      ORI	R16,0x80
+     791 DFEA      RCALL	xspi.c:xReadWrite
+     792 9149      LD	R20,Y+
+     793 9508      RET
+_xWrite:
+  regval               --> R10
+  address              --> R20
+     794 92AA      ST	R10,-Y
+     795 934A      ST	R20,-Y
+     796 2EA2      MOV	R10,R18
+     797 2F40      MOV	R20,R16
+(0067) }
+(0068) 
+(0069) /**
+(0070)  *  write an 8-bit regval to the specified address
+(0071)  */
+(0072) void xWrite(uint8 address, uint8 regval)
+(0073) {
+(0074)    xReadWrite(address & ~X_READ_FLAG, regval);
+     798 2D2A      MOV	R18,R10
+     799 2F04      MOV	R16,R20
+     79A 770F      ANDI	R16,0x7F
+     79B DFE0      RCALL	xspi.c:xReadWrite
+     79C 9149      LD	R20,Y+
+     79D 90A9      LD	R10,Y+
+     79E 9508      RET
+(0075) }
+(0076) 
+(0077) /**
+(0078)  *  initialize the io pins to talk to the fpga
+(0079)  */
+(0080) void  initXSpi(void)
+(0081) {
+(0082)    // init mosi, output
+(0083)    X_MOSI_LOW;
+_initXSpi:
+     79F 98AA      CBI	0x15,2
+(0084)    X_MOSI_DDR |= X_MOSI_BIT;
+     7A0 9AA2      SBI	0x14,2
+(0085)    // init sclk, output
+(0086)    X_SCLK_LOW;
+     7A1 98DC      CBI	0x1B,4
+(0087)    X_SCLK_DDR |= X_SCLK_BIT;
+     7A2 9AD4      SBI	0x1A,4
+(0088)    // init cs, output, active high 
+(0089)    X_CS_LOW;
+     7A3 98A9      CBI	0x15,1
+(0090)    X_CS_DDR |= X_CS_BIT;
+     7A4 9AA1      SBI	0x14,1
+(0091)    // init miso, input
+(0092)    X_MISO_DDR &= ~X_MISO_BIT;
+     7A5 98A3      CBI	0x14,3
+(0093)    //init spi reset, output
+(0094)    X_RESET_DDR |= X_RESET_BIT;
+     7A6 9AA0      SBI	0x14,0
+(0095)    //reset spi
+(0096)    X_RESET_ASSERT;
+     7A7 98A8      CBI	0x15,0
+(0097)    wait(10);
+     7A8 E00A      LDI	R16,0xA
+     7A9 E010      LDI	R17,0
+     7AA 940E 008F CALL	_wait
+(0098)    X_RESET_CLEAR;
+     7AC 9AA8      SBI	0x15,0
+     7AD 9508      RET
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\xilinx.c
+(0001) #include "xilinx.h"
+(0002) 
+(0003) /**
+(0004)  * initialize pins for controlling fpga
+(0005)  */
+(0006) void initXilinxPins(void)
+(0007) {
+(0008)    XILINX_RESET_PORT &= ~XILINX_RESET_BIT;
+_initXilinxPins:
+     7AE 9890      CBI	0x12,0
+(0009)    XILINX_RESET_DDR  |=  XILINX_RESET_BIT;
+     7AF 9A88      SBI	0x11,0
+(0010)    
+(0011)    NOP();
+     7B0 0000      NOP
+(0012)    
+(0013)    XILINX_READY_PORT &= ~XILINX_READY_BIT;
+     7B1 9180 0065 LDS	R24,0x0065
+     7B3 7F87      ANDI	R24,0xF7
+     7B4 9380 0065 STS	0x0065,R24
+(0014)    XILINX_READY_DDR  &= ~XILINX_READY_BIT;
+     7B6 9180 0064 LDS	R24,0x0064
+     7B8 7F87      ANDI	R24,0xF7
+     7B9 9380 0064 STS	0x0064,R24
+(0015)    
+(0016)    NOP();
+     7BB 0000      NOP
+     7BC 9508      RET
+(0017) }
+(0018) 
+(0019) /**
+(0020)  * Check if fpga is Configured
+(0021)  */
+(0022) uint8 isFpgaReady(void)
+(0023) {
+(0024)    return (XILINX_READY_PIN & XILINX_READY_BIT); 
+_isFpgaReady:
+     7BD 9100 0063 LDS	R16,0x0063
+     7BF 7008      ANDI	R16,0x8
+     7C0 9508      RET
+(0025) }
+(0026) 
+(0027) /**
+(0028)  *  take the fpga out of reset
+(0029)  */
+(0030) void enableFpga(void)
+(0031) {
+(0032)    XILINX_RESET_PORT &= ~XILINX_RESET_BIT;
+_enableFpga:
+     7C1 9890      CBI	0x12,0
+     7C2 9508      RET
+(0033) }
+(0034) 
+(0035) /**
+(0036)  *  put the fpga in reset
+(0037)  */
+(0038) void disableFpga(void)
+(0039) {
+(0040)    XILINX_RESET_PORT |= XILINX_RESET_BIT;
+_disableFpga:
+     7C3 9A90      SBI	0x12,0
+     7C4 9508      RET
+_getEqCD:
+  reg                  --> R20
+  input                --> R22
+     7C5 934A      ST	R20,-Y
+     7C6 936A      ST	R22,-Y
+     7C7 2F60      MOV	R22,R16
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\cable.c
+(0001) #include "cable.h"
+(0002) 
+(0003) /**
+(0004)  * Check Carrier Detect of each cable equalizer
+(0005)  */
+(0006) uint8 getEqCD(uint8 input)
+(0007) {
+(0008)    uint8 reg = xRead(X_REG_CABLE_STAT);
+     7C8 E009      LDI	R16,0x9
+     7C9 940E 078C CALL	_xRead
+     7CB 2F40      MOV	R20,R16
+(0009)    
+(0010)    if (input == RX1)
+     7CC 2366      TST	R22
+     7CD F411      BNE	0x07D0
+(0011)       reg &= EQ_1_CD;
+     7CE 7041      ANDI	R20,1
+     7CF C005      RJMP	0x07D5
+(0012)    else if (input == RX2)
+     7D0 3061      CPI	R22,1
+     7D1 F411      BNE	0x07D4
+(0013)       reg &= EQ_2_CD;
+     7D2 7042      ANDI	R20,2
+     7D3 C001      RJMP	0x07D5
+(0014)    else 
+(0015)       reg = 0xFF;
+     7D4 EF4F      LDI	R20,0xFF
+(0016) 
+(0017)    if (reg)
+     7D5 2344      TST	R20
+     7D6 F011      BEQ	0x07D9
+(0018)       return UNLOCKED;
+     7D7 2700      CLR	R16
+     7D8 C001      RJMP	0x07DA
+(0019)    else
+(0020)       return LOCKED;   	  
+     7D9 E001      LDI	R16,1
+     7DA 9169      LD	R22,Y+
+     7DB 9149      LD	R20,Y+
+     7DC 9508      RET
+_setCdEqEn:
+  rmwReg               --> R20
+  en                   --> R10
+     7DD 92AA      ST	R10,-Y
+     7DE 934A      ST	R20,-Y
+     7DF 2EA0      MOV	R10,R16
+(0021) }
+(0022) 
+(0023) /**
+(0024)  * Set EQ Enable of the cable driver
+(0025)  */
+(0026) void setCdEqEn(uint8 en)
+(0027) {
+(0028)    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+     7E0 E00A      LDI	R16,0xA
+     7E1 940E 078C CALL	_xRead
+     7E3 2F40      MOV	R20,R16
+(0029) 
+(0030)    if (en)
+     7E4 20AA      TST	R10
+     7E5 F011      BEQ	0x07E8
+(0031)    	  rmwReg |= CD_1_EQ_EN;
+     7E6 6041      ORI	R20,1
+     7E7 C001      RJMP	0x07E9
+(0032)    else
+(0033)    	  rmwReg &= ~CD_1_EQ_EN;
+     7E8 7F4E      ANDI	R20,0xFE
+(0034) 
+(0035)    xWrite(X_REG_CABLE_CTRL, rmwReg);
+     7E9 2F24      MOV	R18,R20
+     7EA E00A      LDI	R16,0xA
+     7EB 940E 0794 CALL	_xWrite
+     7ED 9149      LD	R20,Y+
+     7EE 90A9      LD	R10,Y+
+     7EF 9508      RET
+_assertRstEqCdSr:
+  rmwReg               --> R20
+  input                --> R22
+     7F0 934A      ST	R20,-Y
+     7F1 936A      ST	R22,-Y
+     7F2 2F60      MOV	R22,R16
+(0036) }
+(0037) 
+(0038) void assertRstEqCdSr(uint8 input)
+(0039) {
+(0040)    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+     7F3 E00A      LDI	R16,0xA
+     7F4 940E 078C CALL	_xRead
+     7F6 2F40      MOV	R20,R16
+(0041) 
+(0042)    if (input == RX1)
+     7F7 2366      TST	R22
+     7F8 F411      BNE	0x07FB
+(0043)       rmwReg |= RST_EQ1_CD_SR;
+     7F9 6044      ORI	R20,4
+     7FA C003      RJMP	0x07FE
+(0044)    else if (input == RX2)
+     7FB 3061      CPI	R22,1
+     7FC F409      BNE	0x07FE
+(0045)       rmwReg |= RST_EQ2_CD_SR;
+     7FD 6048      ORI	R20,0x8
+(0046) 	  
+(0047)    xWrite(X_REG_CABLE_CTRL, rmwReg);
+     7FE 2F24      MOV	R18,R20
+     7FF E00A      LDI	R16,0xA
+     800 940E 0794 CALL	_xWrite
+     802 9169      LD	R22,Y+
+     803 9149      LD	R20,Y+
+     804 9508      RET
+_clearRstEqCdSr:
+  rmwReg               --> R20
+  input                --> R22
+     805 934A      ST	R20,-Y
+     806 936A      ST	R22,-Y
+     807 2F60      MOV	R22,R16
+(0048) }
+(0049) 
+(0050) void clearRstEqCdSr(uint8 input)
+(0051) {
+(0052)    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+     808 E00A      LDI	R16,0xA
+     809 940E 078C CALL	_xRead
+     80B 2F40      MOV	R20,R16
+(0053) 
+(0054)    if (input == RX1)
+     80C 2366      TST	R22
+     80D F411      BNE	0x0810
+(0055)       rmwReg &= ~RST_EQ1_CD_SR;
+     80E 7F4B      ANDI	R20,0xFB
+     80F C003      RJMP	0x0813
+(0056)    else if (input == RX2)
+     810 3061      CPI	R22,1
+     811 F409      BNE	0x0813
+(0057)       rmwReg &= ~RST_EQ2_CD_SR;
+     812 7F47      ANDI	R20,0xF7
+(0058) 	  
+(0059)    xWrite(X_REG_CABLE_CTRL, rmwReg);
+     813 2F24      MOV	R18,R20
+     814 E00A      LDI	R16,0xA
+     815 940E 0794 CALL	_xWrite
+     817 9169      LD	R22,Y+
+     818 9149      LD	R20,Y+
+     819 9508      RET
+_assertSetEqCdSr:
+  rmwReg               --> R20
+     81A 934A      ST	R20,-Y
+(0060) }
+(0061) 
+(0062) void assertSetEqCdSr(void)
+(0063) {
+(0064)    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+     81B E00A      LDI	R16,0xA
+     81C 940E 078C CALL	_xRead
+     81E 2F40      MOV	R20,R16
+(0065) 
+(0066)    rmwReg |= SET_EQ_CD_SR;
+     81F 6140      ORI	R20,0x10
+(0067) 
+(0068)    xWrite(X_REG_CABLE_CTRL, rmwReg);
+     820 2F24      MOV	R18,R20
+     821 E00A      LDI	R16,0xA
+     822 940E 0794 CALL	_xWrite
+     824 9149      LD	R20,Y+
+     825 9508      RET
+_clearSetEqCdSr:
+  rmwReg               --> R20
+     826 934A      ST	R20,-Y
+(0069) }
+(0070) 
+(0071) void clearSetEqCdSr(void)
+(0072) {
+(0073)    uint8 rmwReg = xRead(X_REG_CABLE_CTRL);
+     827 E00A      LDI	R16,0xA
+     828 940E 078C CALL	_xRead
+     82A 2F40      MOV	R20,R16
+(0074) 
+(0075)    rmwReg &= ~SET_EQ_CD_SR;
+     82B 7E4F      ANDI	R20,0xEF
+(0076) 	  
+(0077)    xWrite(X_REG_CABLE_CTRL, rmwReg);
+     82C 2F24      MOV	R18,R20
+     82D E00A      LDI	R16,0xA
+     82E 940E 0794 CALL	_xWrite
+     830 9149      LD	R20,Y+
+     831 9508      RET
+_setGrpOneOutput:
+  rmwReg               --> R20
+exaudio.c:setGrpOneOutput:
+     832 92AA      ST	R10,-Y
+     833 934A      ST	R20,-Y
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\exaudio.c
+(0001) #include "exaudio.h"
+(0002) 
+(0003) /**
+(0004)  * set group 1 (ex AES1 and ex AES2) as output
+(0005)  */
+(0006) static void setGrpOneOutput(void)
+(0007) {
+(0008)    uint8 rmwReg;
+(0009)    
+(0010)    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+     834 E00B      LDI	R16,0xB
+     835 940E 078C CALL	_xRead
+     837 2F40      MOV	R20,R16
+(0011)    rmwReg &= ~(Q2_ON);
+     838 7F4E      ANDI	R20,0xFE
+(0012)    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+     839 2F24      MOV	R18,R20
+     83A E00B      LDI	R16,0xB
+     83B 940E 0794 CALL	_xWrite
+(0013)    
+(0014)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     83D E00C      LDI	R16,0xC
+     83E 940E 078C CALL	_xRead
+     840 2F40      MOV	R20,R16
+(0015)    rmwReg &= ~(GRP_1_IN_EN);
+     841 7F4E      ANDI	R20,0xFE
+(0016)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     842 2F24      MOV	R18,R20
+     843 E00C      LDI	R16,0xC
+     844 940E 0794 CALL	_xWrite
+(0017)    
+(0018)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     846 E00C      LDI	R16,0xC
+     847 940E 078C CALL	_xRead
+     849 2EA0      MOV	R10,R16
+     84A 2D4A      MOV	R20,R10
+(0019)    rmwReg |= (GRP_1_OUT_EN);
+     84B 6140      ORI	R20,0x10
+(0020)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     84C 2F24      MOV	R18,R20
+     84D E00C      LDI	R16,0xC
+     84E 940E 0794 CALL	_xWrite
+     850 9149      LD	R20,Y+
+     851 90A9      LD	R10,Y+
+     852 9508      RET
+exaudio.c:setGrpOneInput:
+_setGrpOneInput:
+  rmwReg               --> R20
+     853 92AA      ST	R10,-Y
+     854 934A      ST	R20,-Y
+(0021) }
+(0022) 
+(0023) /**
+(0024)  * set group 1 (ex AES1 and ex AES2) as input
+(0025)  */
+(0026) static void setGrpOneInput(void)
+(0027) {
+(0028)    uint8 rmwReg;
+(0029)    
+(0030)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     855 E00C      LDI	R16,0xC
+     856 940E 078C CALL	_xRead
+     858 2F40      MOV	R20,R16
+(0031)    rmwReg &= ~(GRP_1_OUT_EN);
+     859 7E4F      ANDI	R20,0xEF
+(0032)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     85A 2F24      MOV	R18,R20
+     85B E00C      LDI	R16,0xC
+     85C 940E 0794 CALL	_xWrite
+(0033)    
+(0034)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     85E E00C      LDI	R16,0xC
+     85F 940E 078C CALL	_xRead
+     861 2F40      MOV	R20,R16
+(0035)    rmwReg |= (GRP_1_IN_EN);
+     862 6041      ORI	R20,1
+(0036)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     863 2F24      MOV	R18,R20
+     864 E00C      LDI	R16,0xC
+     865 940E 0794 CALL	_xWrite
+(0037)    
+(0038)    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+     867 E00B      LDI	R16,0xB
+     868 940E 078C CALL	_xRead
+     86A 2EA0      MOV	R10,R16
+     86B 2D4A      MOV	R20,R10
+(0039)    rmwReg |= (Q2_ON);
+     86C 6041      ORI	R20,1
+(0040)    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+     86D 2F24      MOV	R18,R20
+     86E E00B      LDI	R16,0xB
+     86F 940E 0794 CALL	_xWrite
+     871 9149      LD	R20,Y+
+     872 90A9      LD	R10,Y+
+     873 9508      RET
+exaudio.c:setGrpTwoOutput:
+_setGrpTwoOutput:
+  rmwReg               --> R20
+     874 92AA      ST	R10,-Y
+     875 934A      ST	R20,-Y
+(0041) }
+(0042) 
+(0043) /**
+(0044)  * set group 2 (ex AES3 and ex AES4) as output
+(0045)  */
+(0046) static void setGrpTwoOutput(void)
+(0047) {
+(0048)    uint8 rmwReg;
+(0049)    
+(0050)    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+     876 E00B      LDI	R16,0xB
+     877 940E 078C CALL	_xRead
+     879 2F40      MOV	R20,R16
+(0051)    rmwReg &= ~(Q4_ON);
+     87A 7F4B      ANDI	R20,0xFB
+(0052)    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+     87B 2F24      MOV	R18,R20
+     87C E00B      LDI	R16,0xB
+     87D 940E 0794 CALL	_xWrite
+(0053)    
+(0054)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     87F E00C      LDI	R16,0xC
+     880 940E 078C CALL	_xRead
+     882 2F40      MOV	R20,R16
+(0055)    rmwReg &= ~(GRP_2_IN_EN);
+     883 7F4D      ANDI	R20,0xFD
+(0056)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     884 2F24      MOV	R18,R20
+     885 E00C      LDI	R16,0xC
+     886 940E 0794 CALL	_xWrite
+(0057)    
+(0058)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     888 E00C      LDI	R16,0xC
+     889 940E 078C CALL	_xRead
+     88B 2EA0      MOV	R10,R16
+     88C 2D4A      MOV	R20,R10
+(0059)    rmwReg |= (GRP_2_OUT_EN);
+     88D 6240      ORI	R20,0x20
+(0060)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     88E 2F24      MOV	R18,R20
+     88F E00C      LDI	R16,0xC
+     890 940E 0794 CALL	_xWrite
+     892 9149      LD	R20,Y+
+     893 90A9      LD	R10,Y+
+     894 9508      RET
+_setGrpTwoInput:
+  rmwReg               --> R20
+exaudio.c:setGrpTwoInput:
+     895 92AA      ST	R10,-Y
+     896 934A      ST	R20,-Y
+(0061) }
+(0062) 
+(0063) /**
+(0064)  * set group 2 (ex AES3 and ex AES4) as input
+(0065)  */
+(0066) static void setGrpTwoInput(void)
+(0067) {
+(0068)    uint8 rmwReg;
+(0069)    
+(0070)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     897 E00C      LDI	R16,0xC
+     898 940E 078C CALL	_xRead
+     89A 2F40      MOV	R20,R16
+(0071)    rmwReg &= ~(GRP_2_OUT_EN);
+     89B 7D4F      ANDI	R20,0xDF
+(0072)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     89C 2F24      MOV	R18,R20
+     89D E00C      LDI	R16,0xC
+     89E 940E 0794 CALL	_xWrite
+(0073)    
+(0074)    rmwReg = xRead(X_REG_EX_AUD_CTRL_B);
+     8A0 E00C      LDI	R16,0xC
+     8A1 940E 078C CALL	_xRead
+     8A3 2F40      MOV	R20,R16
+(0075)    rmwReg |= (GRP_2_IN_EN);
+     8A4 6042      ORI	R20,2
+(0076)    xWrite(X_REG_EX_AUD_CTRL_B, rmwReg);
+     8A5 2F24      MOV	R18,R20
+     8A6 E00C      LDI	R16,0xC
+     8A7 940E 0794 CALL	_xWrite
+(0077)    
+(0078)    rmwReg = xRead(X_REG_EX_AUD_CTRL_A);
+     8A9 E00B      LDI	R16,0xB
+     8AA 940E 078C CALL	_xRead
+     8AC 2EA0      MOV	R10,R16
+     8AD 2D4A      MOV	R20,R10
+(0079)    rmwReg |= (Q4_ON);
+     8AE 6044      ORI	R20,4
+(0080)    xWrite(X_REG_EX_AUD_CTRL_A, rmwReg);
+     8AF 2F24      MOV	R18,R20
+     8B0 E00B      LDI	R16,0xB
+     8B1 940E 0794 CALL	_xWrite
+     8B3 9149      LD	R20,Y+
+     8B4 90A9      LD	R10,Y+
+     8B5 9508      RET
+_setAudGrpInOut:
+  io                   --> R10
+  gr                   --> R12
+     8B6 92AA      ST	R10,-Y
+     8B7 92CA      ST	R12,-Y
+     8B8 2EA2      MOV	R10,R18
+     8B9 2EC0      MOV	R12,R16
+(0081) }
+(0082) 
+(0083) /**
+(0084)  * Set External Audio Group 1 or 2 as In or Out
+(0085)  */
+(0086) void setAudGrpInOut(uint8 gr, uint8 io)
+(0087) {
+(0088)    if (gr)
+     8BA 20CC      TST	R12
+     8BB F031      BEQ	0x08C2
+(0089)    {
+(0090)       if (io)
+     8BC 20AA      TST	R10
+     8BD F011      BEQ	0x08C0
+(0091) 	  {
+(0092) 	     setGrpTwoOutput();
+     8BE DFB5      RCALL	exaudio.c:setGrpTwoOutput
+(0093) 	  }
+     8BF C007      RJMP	0x08C7
+(0094) 	  else
+(0095) 	  {
+(0096) 	     setGrpTwoInput();
+     8C0 DFD4      RCALL	_setGrpTwoInput
+(0097) 	  }
+(0098)    }
+     8C1 C005      RJMP	0x08C7
+(0099)    else
+(0100)    {
+(0101)       if (io)
+     8C2 20AA      TST	R10
+     8C3 F011      BEQ	0x08C6
+(0102) 	  {
+(0103) 	     setGrpOneOutput();
+     8C4 DF6D      RCALL	_setGrpOneOutput
+(0104) 	  }
+     8C5 C001      RJMP	0x08C7
+(0105) 	  else
+(0106) 	  {
+(0107) 	     setGrpOneInput();
+     8C6 DF8C      RCALL	exaudio.c:setGrpOneInput
+(0108) 	  }
+(0109)    }
+     8C7 90C9      LD	R12,Y+
+     8C8 90A9      LD	R10,Y+
+     8C9 9508      RET
+(0110) }
+(0111) 
+(0112) /**
+(0113)  * Initialize EX AES1 and EX AES3 as output
+(0114)  */
+(0115) void initExAes(void)
+(0116) {
+(0117)   setAudGrpInOut(EX_AUD_GRP1, AES_OUTPUT);
+_initExAes:
+     8CA E021      LDI	R18,1
+     8CB 2700      CLR	R16
+     8CC DFE9      RCALL	_setAudGrpInOut
+(0118)   setAudGrpInOut(EX_AUD_GRP2, AES_OUTPUT);
+     8CD E021      LDI	R18,1
+     8CE E001      LDI	R16,1
+     8CF DFE6      RCALL	_setAudGrpInOut
+     8D0 9508      RET
+_getRxModeLocked:
+  reg                  --> R20
+  input                --> R10
+     8D1 92AA      ST	R10,-Y
+     8D2 934A      ST	R20,-Y
+     8D3 2EA0      MOV	R10,R16
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\serdes.c
+(0001) #include "serdes.h"
+(0002) 
+(0003) /**
+(0004)  * Check if RX 1 or 2 is locked
+(0005)  * input = 0 , RX1
+(0006)  * input = 1 , RX2
+(0007)  */
+(0008) uint8 getRxModeLocked(uint8 input)
+(0009) {
+(0010)    uint8 reg;
+(0011)    
+(0012)    if (input)
+     8D4 20AA      TST	R10
+     8D5 F031      BEQ	0x08DC
+(0013)    {
+(0014)       reg = xRead(X_REG_RX2_STAT1);
+     8D6 E103      LDI	R16,0x13
+     8D7 940E 078C CALL	_xRead
+     8D9 2F40      MOV	R20,R16
+(0015) 	  reg &= RX2_MODE_LOCKED;
+     8DA 7041      ANDI	R20,1
+(0016)    }
+     8DB C005      RJMP	0x08E1
+(0017)    else
+(0018)    {
+(0019)       reg = xRead(X_REG_RX1_STAT1);
+     8DC E00D      LDI	R16,0xD
+     8DD 940E 078C CALL	_xRead
+     8DF 2F40      MOV	R20,R16
+(0020) 	  reg &= RX1_MODE_LOCKED;
+     8E0 7041      ANDI	R20,1
+(0021)    }
+(0022)    
+(0023)    if (reg)
+     8E1 2344      TST	R20
+     8E2 F011      BEQ	0x08E5
+(0024)       return LOCKED;
+     8E3 E001      LDI	R16,1
+     8E4 C001      RJMP	0x08E6
+(0025)    else
+(0026)       return UNLOCKED;
+     8E5 2700      CLR	R16
+     8E6 9149      LD	R20,Y+
+     8E7 90A9      LD	R10,Y+
+     8E8 9508      RET
+_getRxSdModeLocked:
+  reg                  --> R20
+  input                --> R10
+     8E9 92AA      ST	R10,-Y
+     8EA 934A      ST	R20,-Y
+     8EB 2EA0      MOV	R10,R16
+(0027) }
+(0028) 
+(0029) /**
+(0030)  * Check if RX 1 or 2 is locked as SD
+(0031)  * input = 0 , RX1
+(0032)  * input = 1 , RX2
+(0033)  */
+(0034) uint8 getRxSdModeLocked(uint8 input)
+(0035) {
+(0036)    uint8 reg;
+(0037)    
+(0038)    if (input)
+     8EC 20AA      TST	R10
+     8ED F031      BEQ	0x08F4
+(0039)    {
+(0040)       reg = xRead(X_REG_RX2_STAT1);
+     8EE E103      LDI	R16,0x13
+     8EF 940E 078C CALL	_xRead
+     8F1 2F40      MOV	R20,R16
+(0041) 	  reg &= RX2_MODE_SD;
+     8F2 7042      ANDI	R20,2
+(0042)    }
+     8F3 C005      RJMP	0x08F9
+(0043)    else
+(0044)    {
+(0045)       reg = xRead(X_REG_RX1_STAT1);
+     8F4 E00D      LDI	R16,0xD
+     8F5 940E 078C CALL	_xRead
+     8F7 2F40      MOV	R20,R16
+(0046) 	  reg &= RX1_MODE_SD;
+     8F8 7042      ANDI	R20,2
+(0047)    }
+(0048)    
+(0049)    if (reg)
+     8F9 2344      TST	R20
+     8FA F011      BEQ	0x08FD
+(0050)       return LOCKED;
+     8FB E001      LDI	R16,1
+     8FC C001      RJMP	0x08FE
+(0051)    else
+(0052)       return UNLOCKED;
+     8FD 2700      CLR	R16
+     8FE 9149      LD	R20,Y+
+     8FF 90A9      LD	R10,Y+
+     900 9508      RET
+_getRxHdModeLocked:
+  reg                  --> R20
+  input                --> R10
+     901 92AA      ST	R10,-Y
+     902 934A      ST	R20,-Y
+     903 2EA0      MOV	R10,R16
+(0053) }
+(0054) 
+(0055) /**
+(0056)  * Check if RX 1 or 2 is locked as HD
+(0057)  * input = 0 , RX1
+(0058)  * input = 1 , RX2
+(0059)  */
+(0060) uint8 getRxHdModeLocked(uint8 input)
+(0061) {
+(0062)    uint8 reg;
+(0063)    
+(0064)    if (input)
+     904 20AA      TST	R10
+     905 F031      BEQ	0x090C
+(0065)    {
+(0066)       reg = xRead(X_REG_RX2_STAT1);
+     906 E103      LDI	R16,0x13
+     907 940E 078C CALL	_xRead
+     909 2F40      MOV	R20,R16
+(0067) 	  reg &= RX2_MODE_HD;
+     90A 7044      ANDI	R20,4
+(0068)    }
+     90B C005      RJMP	0x0911
+(0069)    else
+(0070)    {
+(0071)       reg = xRead(X_REG_RX1_STAT1);
+     90C E00D      LDI	R16,0xD
+     90D 940E 078C CALL	_xRead
+     90F 2F40      MOV	R20,R16
+(0072) 	  reg &= RX1_MODE_HD;
+     910 7044      ANDI	R20,4
+(0073)    }
+(0074)    
+(0075)    if (reg)
+     911 2344      TST	R20
+     912 F011      BEQ	0x0915
+(0076)       return LOCKED;
+     913 E001      LDI	R16,1
+     914 C001      RJMP	0x0916
+(0077)    else
+(0078)       return UNLOCKED;
+     915 2700      CLR	R16
+     916 9149      LD	R20,Y+
+     917 90A9      LD	R10,Y+
+     918 9508      RET
+_getRx3gModeLocked:
+  reg                  --> R20
+  input                --> R10
+     919 92AA      ST	R10,-Y
+     91A 934A      ST	R20,-Y
+     91B 2EA0      MOV	R10,R16
+(0079) }
+(0080) 
+(0081) /**
+(0082)  * Check if RX 1 or 2 is locked as 3G
+(0083)  * input = 0 , RX1
+(0084)  * input = 1 , RX2
+(0085)  */
+(0086) uint8 getRx3gModeLocked(uint8 input)
+(0087) {
+(0088)    uint8 reg;
+(0089)    
+(0090)    if (input)
+     91C 20AA      TST	R10
+     91D F031      BEQ	0x0924
+(0091)    {
+(0092)       reg = xRead(X_REG_RX2_STAT1);
+     91E E103      LDI	R16,0x13
+     91F 940E 078C CALL	_xRead
+     921 2F40      MOV	R20,R16
+(0093) 	  reg &= RX2_MODE_3G;
+     922 7048      ANDI	R20,0x8
+(0094)    }
+     923 C005      RJMP	0x0929
+(0095)    else
+(0096)    {
+(0097)       reg = xRead(X_REG_RX1_STAT1);
+     924 E00D      LDI	R16,0xD
+     925 940E 078C CALL	_xRead
+     927 2F40      MOV	R20,R16
+(0098) 	  reg &= RX1_MODE_3G;
+     928 7048      ANDI	R20,0x8
+(0099)    }
+(0100)    
+(0101)    if (reg)
+     929 2344      TST	R20
+     92A F011      BEQ	0x092D
+(0102)       return LOCKED;
+     92B E001      LDI	R16,1
+     92C C001      RJMP	0x092E
+(0103)    else
+(0104)       return UNLOCKED;
+     92D 2700      CLR	R16
+     92E 9149      LD	R20,Y+
+     92F 90A9      LD	R10,Y+
+     930 9508      RET
+_getRxM:
+  reg                  --> R20
+  input                --> R10
+     931 92AA      ST	R10,-Y
+     932 934A      ST	R20,-Y
+     933 2EA0      MOV	R10,R16
+(0105) }
+(0106) 
+(0107) /**
+(0108)  * Check if RX 1 or 2 is Non integer (1/1.001)
+(0109)  * input = 0 , RX1
+(0110)  * input = 1 , RX2
+(0111)  */
+(0112) uint8 getRxM(uint8 input)
+(0113) {
+(0114)    uint8 reg;
+(0115)    
+(0116)    if (input)
+     934 20AA      TST	R10
+     935 F031      BEQ	0x093C
+(0117)    {
+(0118)       reg = xRead(X_REG_RX2_STAT1);
+     936 E103      LDI	R16,0x13
+     937 940E 078C CALL	_xRead
+     939 2F40      MOV	R20,R16
+(0119) 	  reg &= RX2_BIT_RATE;
+     93A 7140      ANDI	R20,0x10
+(0120)    }
+     93B C005      RJMP	0x0941
+(0121)    else
+(0122)    {
+(0123)       reg = xRead(X_REG_RX1_STAT1);
+     93C E00D      LDI	R16,0xD
+     93D 940E 078C CALL	_xRead
+     93F 2F40      MOV	R20,R16
+(0124) 	  reg &= RX1_BIT_RATE;
+     940 7140      ANDI	R20,0x10
+(0125)    }
+(0126)    
+(0127)    if (reg)
+     941 2344      TST	R20
+     942 F011      BEQ	0x0945
+(0128)       return M_1001;
+     943 E001      LDI	R16,1
+     944 C001      RJMP	0x0946
+(0129)    else
+(0130)       return M_1000;
+     945 2700      CLR	R16
+     946 9149      LD	R20,Y+
+     947 90A9      LD	R10,Y+
+     948 9508      RET
+_getRx3gbLock:
+  reg                  --> R20
+  input                --> R10
+     949 92AA      ST	R10,-Y
+     94A 934A      ST	R20,-Y
+     94B 2EA0      MOV	R10,R16
+(0131) }
+(0132) 
+(0133) /**
+(0134)  * Check if RX 1 or 2 is Locked to 3G Level B
+(0135)  * input = 0 , RX1
+(0136)  * input = 1 , RX2
+(0137)  */
+(0138) uint8 getRx3gbLock(uint8 input)
+(0139) {
+(0140)    uint8 reg;
+(0141)    
+(0142)    if (input)
+     94C 20AA      TST	R10
+     94D F031      BEQ	0x0954
+(0143)    {
+(0144)       reg = xRead(X_REG_RX2_STAT1);
+     94E E103      LDI	R16,0x13
+     94F 940E 078C CALL	_xRead
+     951 2F40      MOV	R20,R16
+(0145) 	  reg &= RX2_LEVEL_B_3G;
+     952 7240      ANDI	R20,0x20
+(0146)    }
+     953 C005      RJMP	0x0959
+(0147)    else
+(0148)    {
+(0149)       reg = xRead(X_REG_RX1_STAT1);
+     954 E00D      LDI	R16,0xD
+     955 940E 078C CALL	_xRead
+     957 2F40      MOV	R20,R16
+(0150) 	  reg &= RX1_LEVEL_B_3G;
+     958 7240      ANDI	R20,0x20
+(0151)    }
+(0152)    
+(0153)    if (reg)
+     959 2344      TST	R20
+     95A F011      BEQ	0x095D
+(0154)       return YES;
+     95B E001      LDI	R16,1
+     95C C001      RJMP	0x095E
+(0155)    else
+(0156)       return NO;
+     95D 2700      CLR	R16
+     95E 9149      LD	R20,Y+
+     95F 90A9      LD	R10,Y+
+     960 9508      RET
+_getRxScan:
+  reg                  --> R20
+  input                --> R10
+     961 92AA      ST	R10,-Y
+     962 934A      ST	R20,-Y
+     963 2EA0      MOV	R10,R16
+(0157) }
+(0158) 
+(0159) /**
+(0160)  * Check if RX 1 or 2 is Interlaced or Progressive
+(0161)  * input = 0 , RX1
+(0162)  * input = 1 , RX2
+(0163)  */
+(0164) uint8 getRxScan(uint8 input)
+(0165) {
+(0166)    uint8 reg;
+(0167)    
+(0168)    if (input)
+     964 20AA      TST	R10
+     965 F031      BEQ	0x096C
+(0169)    {
+(0170)       reg = xRead(X_REG_RX2_STAT1);
+     966 E103      LDI	R16,0x13
+     967 940E 078C CALL	_xRead
+     969 2F40      MOV	R20,R16
+(0171) 	  reg &= RX2_T_SCAN;
+     96A 7440      ANDI	R20,0x40
+(0172)    }
+     96B C005      RJMP	0x0971
+(0173)    else
+(0174)    {
+(0175)       reg = xRead(X_REG_RX1_STAT1);
+     96C E00D      LDI	R16,0xD
+     96D 940E 078C CALL	_xRead
+     96F 2F40      MOV	R20,R16
+(0176) 	  reg &= RX1_T_SCAN;
+     970 7440      ANDI	R20,0x40
+(0177)    }
+(0178)    
+(0179)    if (reg)
+     971 2344      TST	R20
+     972 F011      BEQ	0x0975
+(0180)       return PROGRESSIVE;
+     973 E001      LDI	R16,1
+     974 C001      RJMP	0x0976
+(0181)    else
+(0182)       return INTERLACED;
+     975 2700      CLR	R16
+     976 9149      LD	R20,Y+
+     977 90A9      LD	R10,Y+
+     978 9508      RET
+_isRxTLock:
+  reg                  --> R20
+  input                --> R10
+     979 92AA      ST	R10,-Y
+     97A 934A      ST	R20,-Y
+     97B 2EA0      MOV	R10,R16
+(0183) }
+(0184) 
+(0185) /**
+(0186)  * Check if RX 1 or 2 format is detected
+(0187)  * input = 0 , RX1
+(0188)  * input = 1 , RX2
+(0189)  */
+(0190) uint8 isRxTLock(uint8 input)
+(0191) {
+(0192)    uint8 reg;
+(0193)    
+(0194)    if (input)
+     97C 20AA      TST	R10
+     97D F031      BEQ	0x0984
+(0195)    {
+(0196)       reg = xRead(X_REG_RX2_STAT1);
+     97E E103      LDI	R16,0x13
+     97F 940E 078C CALL	_xRead
+     981 2F40      MOV	R20,R16
+(0197) 	  reg &= RX2_T_LOCKED;
+     982 7840      ANDI	R20,0x80
+(0198)    }
+     983 C005      RJMP	0x0989
+(0199)    else
+(0200)    {
+(0201)       reg = xRead(X_REG_RX1_STAT1);
+     984 E00D      LDI	R16,0xD
+     985 940E 078C CALL	_xRead
+     987 2F40      MOV	R20,R16
+(0202) 	  reg &= RX1_T_LOCKED;
+     988 7840      ANDI	R20,0x80
+(0203)    }
+(0204)    
+(0205)    if (reg)
+     989 2344      TST	R20
+     98A F011      BEQ	0x098D
+(0206)       return YES;
+     98B E001      LDI	R16,1
+     98C C001      RJMP	0x098E
+(0207)    else
+(0208)       return NO;
+     98D 2700      CLR	R16
+     98E 9149      LD	R20,Y+
+     98F 90A9      LD	R10,Y+
+     990 9508      RET
+_getRxTFormat:
+  reg                  --> R20
+  input                --> R10
+     991 92AA      ST	R10,-Y
+     992 934A      ST	R20,-Y
+     993 2EA0      MOV	R10,R16
+(0209) }
+(0210) 
+(0211) /**
+(0212)  * get RX 1 or 2 format 
+(0213)  * input = 0 , RX1
+(0214)  * input = 1 , RX2
+(0215)  */
+(0216) uint8 getRxTFormat(uint8 input)
+(0217) {
+(0218)    uint8 reg;
+(0219)    
+(0220)    if (input)
+     994 20AA      TST	R10
+     995 F031      BEQ	0x099C
+(0221)    {
+(0222)       reg = xRead(X_REG_RX2_STAT2);
+     996 E104      LDI	R16,0x14
+     997 940E 078C CALL	_xRead
+     999 2F40      MOV	R20,R16
+(0223) 	  reg &= RX2_T_FAMILY;
+     99A 704F      ANDI	R20,0xF
+(0224)    }
+     99B C005      RJMP	0x09A1
+(0225)    else
+(0226)    {
+(0227)       reg = xRead(X_REG_RX1_STAT2);
+     99C E00E      LDI	R16,0xE
+     99D 940E 078C CALL	_xRead
+     99F 2F40      MOV	R20,R16
+(0228) 	  reg &= RX1_T_FAMILY;
+     9A0 704F      ANDI	R20,0xF
+(0229)    }
+(0230)    
+(0231)    return reg;
+     9A1 2F04      MOV	R16,R20
+     9A2 9149      LD	R20,Y+
+     9A3 90A9      LD	R10,Y+
+     9A4 9508      RET
+_getRxTRate:
+  reg                  --> R20
+  input                --> R10
+     9A5 92AA      ST	R10,-Y
+     9A6 934A      ST	R20,-Y
+     9A7 2EA0      MOV	R10,R16
+(0232) }
+(0233) 
+(0234) /**
+(0235)  * get RX 1 or 2 rate 
+(0236)  * input = 0 , RX1
+(0237)  * input = 1 , RX2
+(0238)  */
+(0239) uint8 getRxTRate(uint8 input)
+(0240) {
+(0241)    uint8 reg;
+(0242)    
+(0243)    if (input)
+     9A8 20AA      TST	R10
+     9A9 F031      BEQ	0x09B0
+(0244)    {
+(0245)       reg = xRead(X_REG_RX2_STAT2);
+     9AA E104      LDI	R16,0x14
+     9AB 940E 078C CALL	_xRead
+     9AD 2F40      MOV	R20,R16
+(0246) 	  reg &= RX2_T_RATE;
+     9AE 7F40      ANDI	R20,0xF0
+(0247)    }
+     9AF C005      RJMP	0x09B5
+(0248)    else
+(0249)    {
+(0250)       reg = xRead(X_REG_RX1_STAT2);
+     9B0 E00E      LDI	R16,0xE
+     9B1 940E 078C CALL	_xRead
+     9B3 2F40      MOV	R20,R16
+(0251) 	  reg &= RX1_T_RATE;
+     9B4 7F40      ANDI	R20,0xF0
+(0252)    }
+(0253)    
+(0254)    reg >>= 4;
+     9B5 2F84      MOV	R24,R20
+     9B6 9582      SWAP	R24
+     9B7 708F      ANDI	R24,0xF
+     9B8 2F48      MOV	R20,R24
+(0255)    
+(0256)    return reg;
+     9B9 2F08      MOV	R16,R24
+     9BA 9149      LD	R20,Y+
+     9BB 90A9      LD	R10,Y+
+     9BC 9508      RET
+_getRxVpid1:
+  reg                  --> R10
+  input                --> R10
+     9BD 92AA      ST	R10,-Y
+     9BE 2EA0      MOV	R10,R16
+(0257) }
+(0258) 
+(0259) /**
+(0260)  * get RX 1 or 2 VPID BYTE 1 
+(0261)  * input = 0 , RX1
+(0262)  * input = 1 , RX2
+(0263)  */
+(0264) uint8 getRxVpid1(uint8 input)
+(0265) {
+(0266)    uint8 reg;
+(0267)    
+(0268)    if (input)
+     9BF 20AA      TST	R10
+     9C0 F029      BEQ	0x09C6
+(0269)    {
+(0270)       reg = xRead(X_REG_RX2_VPID1);
+     9C1 E105      LDI	R16,0x15
+     9C2 940E 078C CALL	_xRead
+     9C4 2EA0      MOV	R10,R16
+(0271)    }
+     9C5 C004      RJMP	0x09CA
+(0272)    else
+(0273)    {
+(0274)       reg = xRead(X_REG_RX1_VPID1);
+     9C6 E00F      LDI	R16,0xF
+     9C7 940E 078C CALL	_xRead
+     9C9 2EA0      MOV	R10,R16
+(0275)    }
+(0276)    
+(0277)    return reg;
+     9CA 2D0A      MOV	R16,R10
+     9CB 90A9      LD	R10,Y+
+     9CC 9508      RET
+_getRxVpid2:
+  reg                  --> R10
+  input                --> R10
+     9CD 92AA      ST	R10,-Y
+     9CE 2EA0      MOV	R10,R16
+(0278) }
+(0279) 
+(0280) /**
+(0281)  * get RX 1 or 2 VPID BYTE 2 
+(0282)  * input = 0 , RX1
+(0283)  * input = 1 , RX2
+(0284)  */
+(0285) uint8 getRxVpid2(uint8 input)
+(0286) {
+(0287)    uint8 reg;
+(0288)    
+(0289)    if (input)
+     9CF 20AA      TST	R10
+     9D0 F029      BEQ	0x09D6
+(0290)    {
+(0291)       reg = xRead(X_REG_RX2_VPID2);
+     9D1 E106      LDI	R16,0x16
+     9D2 940E 078C CALL	_xRead
+     9D4 2EA0      MOV	R10,R16
+(0292)    }
+     9D5 C004      RJMP	0x09DA
+(0293)    else
+(0294)    {
+(0295)       reg = xRead(X_REG_RX1_VPID2);
+     9D6 E100      LDI	R16,0x10
+     9D7 940E 078C CALL	_xRead
+     9D9 2EA0      MOV	R10,R16
+(0296)    }
+(0297)    
+(0298)    return reg;
+     9DA 2D0A      MOV	R16,R10
+     9DB 90A9      LD	R10,Y+
+     9DC 9508      RET
+_getRxVpid3:
+  reg                  --> R10
+  input                --> R10
+     9DD 92AA      ST	R10,-Y
+     9DE 2EA0      MOV	R10,R16
+(0299) }
+(0300) 
+(0301) /**
+(0302)  * get RX 1 or 2 VPID BYTE 3 
+(0303)  * input = 0 , RX1
+(0304)  * input = 1 , RX2
+(0305)  */
+(0306) uint8 getRxVpid3(uint8 input)
+(0307) {
+(0308)    uint8 reg;
+(0309)    
+(0310)    if (input)
+     9DF 20AA      TST	R10
+     9E0 F029      BEQ	0x09E6
+(0311)    {
+(0312)       reg = xRead(X_REG_RX2_VPID3);
+     9E1 E107      LDI	R16,0x17
+     9E2 940E 078C CALL	_xRead
+     9E4 2EA0      MOV	R10,R16
+(0313)    }
+     9E5 C004      RJMP	0x09EA
+(0314)    else
+(0315)    {
+(0316)       reg = xRead(X_REG_RX1_VPID3);
+     9E6 E101      LDI	R16,0x11
+     9E7 940E 078C CALL	_xRead
+     9E9 2EA0      MOV	R10,R16
+(0317)    }
+(0318)    
+(0319)    return reg;
+     9EA 2D0A      MOV	R16,R10
+     9EB 90A9      LD	R10,Y+
+     9EC 9508      RET
+_getRxVpid4:
+  reg                  --> R10
+  input                --> R10
+     9ED 92AA      ST	R10,-Y
+     9EE 2EA0      MOV	R10,R16
+(0320) }
+(0321) 
+(0322) /**
+(0323)  * get RX 1 or 2 VPID BYTE 4 
+(0324)  * input = 0 , RX1
+(0325)  * input = 1 , RX2
+(0326)  */
+(0327) uint8 getRxVpid4(uint8 input)
+(0328) {
+(0329)    uint8 reg;
+(0330)    
+(0331)    if (input)
+     9EF 20AA      TST	R10
+     9F0 F029      BEQ	0x09F6
+(0332)    {
+(0333)       reg = xRead(X_REG_RX2_VPID4);
+     9F1 E108      LDI	R16,0x18
+     9F2 940E 078C CALL	_xRead
+     9F4 2EA0      MOV	R10,R16
+(0334)    }
+     9F5 C004      RJMP	0x09FA
+(0335)    else
+(0336)    {
+(0337)       reg = xRead(X_REG_RX1_VPID4);
+     9F6 E102      LDI	R16,0x12
+     9F7 940E 078C CALL	_xRead
+     9F9 2EA0      MOV	R10,R16
+(0338)    }
+(0339)    
+(0340)    return reg;
+     9FA 2D0A      MOV	R16,R10
+     9FB 90A9      LD	R10,Y+
+     9FC 9508      RET
+_isRxVpidValid:
+  reg                  --> R20
+  input                --> R10
+     9FD 92AA      ST	R10,-Y
+     9FE 934A      ST	R20,-Y
+     9FF 2EA0      MOV	R10,R16
+(0341) }
+(0342) 
+(0343) /**
+(0344)  * check if RX 1 or 2 VPID is Valid 
+(0345)  * input = 0 , RX1
+(0346)  * input = 1 , RX2
+(0347)  */
+(0348) uint8 isRxVpidValid(uint8 input)
+(0349) {
+(0350)    uint8 reg = xRead(X_REG_RX_VPID_STAT);
+     A00 E109      LDI	R16,0x19
+     A01 940E 078C CALL	_xRead
+     A03 2F40      MOV	R20,R16
+(0351)    
+(0352)    if (input)
+     A04 20AA      TST	R10
+     A05 F011      BEQ	0x0A08
+(0353)    {
+(0354)       reg &= RX2_A_VPID_VALID;
+     A06 7042      ANDI	R20,2
+(0355)    }
+     A07 C001      RJMP	0x0A09
+(0356)    else
+(0357)    {
+(0358)       reg &= RX1_A_VPID_VALID;
+     A08 7041      ANDI	R20,1
+(0359)    }
+(0360)    
+(0361)    if (reg)
+     A09 2344      TST	R20
+     A0A F011      BEQ	0x0A0D
+(0362)    	  return YES;
+     A0B E001      LDI	R16,1
+     A0C C001      RJMP	0x0A0E
+(0363)    else
+(0364)      return NO;
+     A0D 2700      CLR	R16
+     A0E 9149      LD	R20,Y+
+     A0F 90A9      LD	R10,Y+
+     A10 9508      RET
+_setRxReset:
+  rmwReg               --> R20
+  input                --> R10
+     A11 92AA      ST	R10,-Y
+     A12 934A      ST	R20,-Y
+     A13 2EA0      MOV	R10,R16
+(0365) }
+(0366) 
+(0367) /**
+(0368)  * assert RX 1 or 2 rx_rst 
+(0369)  * input = 0 , RX1
+(0370)  * input = 1 , RX2
+(0371)  */
+(0372) void setRxReset(uint8 input)
+(0373) {
+(0374)    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+     A14 E10A      LDI	R16,0x1A
+     A15 940E 078C CALL	_xRead
+     A17 2F40      MOV	R20,R16
+(0375)    
+(0376)    if (input)
+     A18 20AA      TST	R10
+     A19 F011      BEQ	0x0A1C
+(0377)    {
+(0378)       rmwReg |= RX2_RST;
+     A1A 6042      ORI	R20,2
+(0379)    }
+     A1B C001      RJMP	0x0A1D
+(0380)    else
+(0381)    {
+(0382)       rmwReg |= RX1_RST;
+     A1C 6041      ORI	R20,1
+(0383)    }
+(0384)    
+(0385)    xWrite(X_REG_RX_CTRL,rmwReg); 
+     A1D 2F24      MOV	R18,R20
+     A1E E10A      LDI	R16,0x1A
+     A1F 940E 0794 CALL	_xWrite
+     A21 9149      LD	R20,Y+
+     A22 90A9      LD	R10,Y+
+     A23 9508      RET
+_clearRxReset:
+  rmwReg               --> R20
+  input                --> R10
+     A24 92AA      ST	R10,-Y
+     A25 934A      ST	R20,-Y
+     A26 2EA0      MOV	R10,R16
+(0386) }
+(0387) 
+(0388) /**
+(0389)  * clear RX 1 or 2 rx_rst 
+(0390)  * input = 0 , RX1
+(0391)  * input = 1 , RX2
+(0392)  */
+(0393) void clearRxReset(uint8 input)
+(0394) {
+(0395)    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+     A27 E10A      LDI	R16,0x1A
+     A28 940E 078C CALL	_xRead
+     A2A 2F40      MOV	R20,R16
+(0396)    
+(0397)    if (input)
+     A2B 20AA      TST	R10
+     A2C F011      BEQ	0x0A2F
+(0398)    {
+(0399)       rmwReg &= ~RX2_RST;
+     A2D 7F4D      ANDI	R20,0xFD
+(0400)    }
+     A2E C001      RJMP	0x0A30
+(0401)    else
+(0402)    {
+(0403)       rmwReg &= ~RX1_RST;
+     A2F 7F4E      ANDI	R20,0xFE
+(0404)    }
+(0405)    
+(0406)    xWrite(X_REG_RX_CTRL,rmwReg); 
+     A30 2F24      MOV	R18,R20
+     A31 E10A      LDI	R16,0x1A
+     A32 940E 0794 CALL	_xWrite
+     A34 9149      LD	R20,Y+
+     A35 90A9      LD	R10,Y+
+     A36 9508      RET
+_setTxReset:
+  rmwReg               --> R20
+     A37 934A      ST	R20,-Y
+(0407) }
+(0408) 
+(0409) /**
+(0410)  * assert TX 1 tx_rst 
+(0411)  */
+(0412) void setTxReset(void)
+(0413) {
+(0414)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A38 E10B      LDI	R16,0x1B
+     A39 940E 078C CALL	_xRead
+     A3B 2F40      MOV	R20,R16
+(0415)    
+(0416)    rmwReg |= TX1_RST;   
+     A3C 6041      ORI	R20,1
+(0417)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A3D 2F24      MOV	R18,R20
+     A3E E10B      LDI	R16,0x1B
+     A3F 940E 0794 CALL	_xWrite
+     A41 9149      LD	R20,Y+
+     A42 9508      RET
+_clearTxReset:
+  rmwReg               --> R20
+     A43 934A      ST	R20,-Y
+(0418) }
+(0419) 
+(0420) /**
+(0421)  * clear TX 1 tx_rst 
+(0422)  */
+(0423) void clearTxReset(void)
+(0424) {
+(0425)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A44 E10B      LDI	R16,0x1B
+     A45 940E 078C CALL	_xRead
+     A47 2F40      MOV	R20,R16
+(0426)    
+(0427)    rmwReg &= ~TX1_RST;   
+     A48 7F4E      ANDI	R20,0xFE
+(0428)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A49 2F24      MOV	R18,R20
+     A4A E10B      LDI	R16,0x1B
+     A4B 940E 0794 CALL	_xWrite
+     A4D 9149      LD	R20,Y+
+     A4E 9508      RET
+_setTxInsertLn:
+  rmwReg               --> R20
+     A4F 934A      ST	R20,-Y
+(0429) }
+(0430) 
+(0431) /**
+(0432)  * assert TX 1 insert line number 
+(0433)  */
+(0434) void setTxInsertLn(void)
+(0435) {
+(0436)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A50 E10B      LDI	R16,0x1B
+     A51 940E 078C CALL	_xRead
+     A53 2F40      MOV	R20,R16
+(0437)    
+(0438)    rmwReg |= TX1_INSERT_LN;   
+     A54 6042      ORI	R20,2
+(0439)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A55 2F24      MOV	R18,R20
+     A56 E10B      LDI	R16,0x1B
+     A57 940E 0794 CALL	_xWrite
+     A59 9149      LD	R20,Y+
+     A5A 9508      RET
+_clearTxInsertLn:
+  rmwReg               --> R20
+     A5B 934A      ST	R20,-Y
+(0440) }
+(0441) 
+(0442) /**
+(0443)  * clear TX 1 insert line number 
+(0444)  */
+(0445) void clearTxInsertLn(void)
+(0446) {
+(0447)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A5C E10B      LDI	R16,0x1B
+     A5D 940E 078C CALL	_xRead
+     A5F 2F40      MOV	R20,R16
+(0448)    
+(0449)    rmwReg &= ~TX1_INSERT_LN;   
+     A60 7F4D      ANDI	R20,0xFD
+(0450)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A61 2F24      MOV	R18,R20
+     A62 E10B      LDI	R16,0x1B
+     A63 940E 0794 CALL	_xWrite
+     A65 9149      LD	R20,Y+
+     A66 9508      RET
+_setTxInsertEdh:
+  rmwReg               --> R20
+     A67 934A      ST	R20,-Y
+(0451) }
+(0452) 
+(0453) /**
+(0454)  * assert TX 1 insert edh 
+(0455)  */
+(0456) void setTxInsertEdh(void)
+(0457) {
+(0458)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A68 E10B      LDI	R16,0x1B
+     A69 940E 078C CALL	_xRead
+     A6B 2F40      MOV	R20,R16
+(0459)    
+(0460)    rmwReg |= TX1_INSERT_EDH;   
+     A6C 6044      ORI	R20,4
+(0461)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A6D 2F24      MOV	R18,R20
+     A6E E10B      LDI	R16,0x1B
+     A6F 940E 0794 CALL	_xWrite
+     A71 9149      LD	R20,Y+
+     A72 9508      RET
+_clearTxInsertEdh:
+  rmwReg               --> R20
+     A73 934A      ST	R20,-Y
+(0462) }
+(0463) 
+(0464) /**
+(0465)  * clear TX 1 insert edh 
+(0466)  */
+(0467) void clearTxInsertEdh(void)
+(0468) {
+(0469)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A74 E10B      LDI	R16,0x1B
+     A75 940E 078C CALL	_xRead
+     A77 2F40      MOV	R20,R16
+(0470)    
+(0471)    rmwReg &= ~TX1_INSERT_EDH;   
+     A78 7F4B      ANDI	R20,0xFB
+(0472)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A79 2F24      MOV	R18,R20
+     A7A E10B      LDI	R16,0x1B
+     A7B 940E 0794 CALL	_xWrite
+     A7D 9149      LD	R20,Y+
+     A7E 9508      RET
+_setTxInsertVpid:
+  rmwReg               --> R20
+     A7F 934A      ST	R20,-Y
+(0473) }
+(0474) 
+(0475) /**
+(0476)  * assert TX 1 insert vpid 
+(0477)  */
+(0478) void setTxInsertVpid(void)
+(0479) {
+(0480)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A80 E10B      LDI	R16,0x1B
+     A81 940E 078C CALL	_xRead
+     A83 2F40      MOV	R20,R16
+(0481)    
+(0482)    rmwReg |= TX1_INSERT_VPID;   
+     A84 6048      ORI	R20,0x8
+(0483)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A85 2F24      MOV	R18,R20
+     A86 E10B      LDI	R16,0x1B
+     A87 940E 0794 CALL	_xWrite
+     A89 9149      LD	R20,Y+
+     A8A 9508      RET
+_clearTxInsertVpid:
+  rmwReg               --> R20
+     A8B 934A      ST	R20,-Y
+(0484) }
+(0485) 
+(0486) /**
+(0487)  * clear TX 1 insert vpid 
+(0488)  */
+(0489) void clearTxInsertVpid(void)
+(0490) {
+(0491)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A8C E10B      LDI	R16,0x1B
+     A8D 940E 078C CALL	_xRead
+     A8F 2F40      MOV	R20,R16
+(0492)    
+(0493)    rmwReg &= ~TX1_INSERT_VPID;   
+     A90 7F47      ANDI	R20,0xF7
+(0494)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A91 2F24      MOV	R18,R20
+     A92 E10B      LDI	R16,0x1B
+     A93 940E 0794 CALL	_xWrite
+     A95 9149      LD	R20,Y+
+     A96 9508      RET
+_setTxOverwriteVpid:
+  rmwReg               --> R20
+     A97 934A      ST	R20,-Y
+(0495) }
+(0496) 
+(0497) /**
+(0498)  * assert TX 1 overwrite vpid 
+(0499)  */
+(0500) void setTxOverwriteVpid(void)
+(0501) {
+(0502)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     A98 E10B      LDI	R16,0x1B
+     A99 940E 078C CALL	_xRead
+     A9B 2F40      MOV	R20,R16
+(0503)    
+(0504)    rmwReg |= TX1_OVERWRITE_VPID;   
+     A9C 6140      ORI	R20,0x10
+(0505)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     A9D 2F24      MOV	R18,R20
+     A9E E10B      LDI	R16,0x1B
+     A9F 940E 0794 CALL	_xWrite
+     AA1 9149      LD	R20,Y+
+     AA2 9508      RET
+_clearTxOverwriteVpid:
+  rmwReg               --> R20
+     AA3 934A      ST	R20,-Y
+(0506) }
+(0507) 
+(0508) /**
+(0509)  * clear TX 1 overwrite vpid 
+(0510)  */
+(0511) void clearTxOverwriteVpid(void)
+(0512) {
+(0513)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     AA4 E10B      LDI	R16,0x1B
+     AA5 940E 078C CALL	_xRead
+     AA7 2F40      MOV	R20,R16
+(0514)    
+(0515)    rmwReg &= ~TX1_OVERWRITE_VPID;   
+     AA8 7E4F      ANDI	R20,0xEF
+(0516)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     AA9 2F24      MOV	R18,R20
+     AAA E10B      LDI	R16,0x1B
+     AAB 940E 0794 CALL	_xWrite
+     AAD 9149      LD	R20,Y+
+     AAE 9508      RET
+_setTxEnVpidLineF2:
+  rmwReg               --> R20
+     AAF 934A      ST	R20,-Y
+(0517) }
+(0518) 
+(0519) /**
+(0520)  * enable TX 1 vpid line for frame 2
+(0521)  */
+(0522) void setTxEnVpidLineF2(void)
+(0523) {
+(0524)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     AB0 E10B      LDI	R16,0x1B
+     AB1 940E 078C CALL	_xRead
+     AB3 2F40      MOV	R20,R16
+(0525)    
+(0526)    rmwReg |= TX1_VPID_LINE_F2_EN;   
+     AB4 6240      ORI	R20,0x20
+(0527)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     AB5 2F24      MOV	R18,R20
+     AB6 E10B      LDI	R16,0x1B
+     AB7 940E 0794 CALL	_xWrite
+     AB9 9149      LD	R20,Y+
+     ABA 9508      RET
+_clearTxEnVpidLineF2:
+  rmwReg               --> R20
+     ABB 934A      ST	R20,-Y
+(0528) }
+(0529) 
+(0530) /**
+(0531)  * disable TX 1 vpid line for frame 2 
+(0532)  */
+(0533) void clearTxEnVpidLineF2(void)
+(0534) {
+(0535)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     ABC E10B      LDI	R16,0x1B
+     ABD 940E 078C CALL	_xRead
+     ABF 2F40      MOV	R20,R16
+(0536)    
+(0537)    rmwReg &= ~TX1_VPID_LINE_F2_EN;   
+     AC0 7D4F      ANDI	R20,0xDF
+(0538)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     AC1 2F24      MOV	R18,R20
+     AC2 E10B      LDI	R16,0x1B
+     AC3 940E 0794 CALL	_xWrite
+     AC5 9149      LD	R20,Y+
+     AC6 9508      RET
+_setTxInsertCrc:
+  rmwReg               --> R20
+     AC7 934A      ST	R20,-Y
+(0539) }
+(0540) 
+(0541) /**
+(0542)  * assert TX 1 insert crc 
+(0543)  */
+(0544) void setTxInsertCrc(void)
+(0545) {
+(0546)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     AC8 E10B      LDI	R16,0x1B
+     AC9 940E 078C CALL	_xRead
+     ACB 2F40      MOV	R20,R16
+(0547)    
+(0548)    rmwReg |= TX1_INSERT_CRC;   
+     ACC 6440      ORI	R20,0x40
+(0549)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     ACD 2F24      MOV	R18,R20
+     ACE E10B      LDI	R16,0x1B
+     ACF 940E 0794 CALL	_xWrite
+     AD1 9149      LD	R20,Y+
+     AD2 9508      RET
+_clearTxInsertCrc:
+  rmwReg               --> R20
+     AD3 934A      ST	R20,-Y
+(0550) }
+(0551) 
+(0552) /**
+(0553)  * clear TX 1 insert crc 
+(0554)  */
+(0555) void clearTxInsertCrc(void)
+(0556) {
+(0557)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     AD4 E10B      LDI	R16,0x1B
+     AD5 940E 078C CALL	_xRead
+     AD7 2F40      MOV	R20,R16
+(0558)    
+(0559)    rmwReg &= ~TX1_INSERT_CRC;   
+     AD8 7B4F      ANDI	R20,0xBF
+(0560)    xWrite(X_REG_TX1_CTRL1,rmwReg); 
+     AD9 2F24      MOV	R18,R20
+     ADA E10B      LDI	R16,0x1B
+     ADB 940E 0794 CALL	_xWrite
+     ADD 9149      LD	R20,Y+
+     ADE 9508      RET
+_setTxVpidByte1:
+  vpid                 --> R10
+     ADF 92AA      ST	R10,-Y
+     AE0 2EA0      MOV	R10,R16
+(0561) }
+(0562) 
+(0563) /**
+(0564)  * set TX 1 vpid byte 1 
+(0565)  */
+(0566) void setTxVpidByte1(uint8 vpid)
+(0567) {
+(0568)    xWrite(X_REG_TX1_VPID1,vpid); 
+     AE1 2D2A      MOV	R18,R10
+     AE2 E10C      LDI	R16,0x1C
+     AE3 940E 0794 CALL	_xWrite
+     AE5 90A9      LD	R10,Y+
+     AE6 9508      RET
+_setTxVpidByte2:
+  vpid                 --> R10
+     AE7 92AA      ST	R10,-Y
+     AE8 2EA0      MOV	R10,R16
+(0569) }
+(0570) 
+(0571) /**
+(0572)  * set TX 1 vpid byte 2 
+(0573)  */
+(0574) void setTxVpidByte2(uint8 vpid)
+(0575) {
+(0576)    xWrite(X_REG_TX1_VPID2,vpid); 
+     AE9 2D2A      MOV	R18,R10
+     AEA E10D      LDI	R16,0x1D
+     AEB 940E 0794 CALL	_xWrite
+     AED 90A9      LD	R10,Y+
+     AEE 9508      RET
+_setTxVpidByte3:
+  vpid                 --> R10
+     AEF 92AA      ST	R10,-Y
+     AF0 2EA0      MOV	R10,R16
+(0577) }
+(0578) 
+(0579) /**
+(0580)  * set TX 1 vpid byte 3 
+(0581)  */
+(0582) void setTxVpidByte3(uint8 vpid)
+(0583) {
+(0584)    xWrite(X_REG_TX1_VPID3,vpid); 
+     AF1 2D2A      MOV	R18,R10
+     AF2 E10E      LDI	R16,0x1E
+     AF3 940E 0794 CALL	_xWrite
+     AF5 90A9      LD	R10,Y+
+     AF6 9508      RET
+_setTxVpidByte4:
+  vpid                 --> R10
+     AF7 92AA      ST	R10,-Y
+     AF8 2EA0      MOV	R10,R16
+(0585) }
+(0586) 
+(0587) /**
+(0588)  * set TX 1 vpid byte 4 
+(0589)  */
+(0590) void setTxVpidByte4(uint8 vpid)
+(0591) {
+(0592)    xWrite(X_REG_TX1_VPID4,vpid); 
+     AF9 2D2A      MOV	R18,R10
+     AFA E10F      LDI	R16,0x1F
+     AFB 940E 0794 CALL	_xWrite
+     AFD 90A9      LD	R10,Y+
+     AFE 9508      RET
+_setTxVpidLnf1:
+  reg                  --> R10
+  ln                   --> R20
+     AFF 940E 0D94 CALL	push_xgset300C
+     B01 01A8      MOVW	R20,R16
+(0593) }
+(0594) 
+(0595) /**
+(0596)  * set TX 1 vpid line number for frame 1 
+(0597)  */
+(0598) void setTxVpidLnf1(uint16 ln)
+(0599) {
+(0600)    uint8 reg = ln & 0xFF;
+     B02 01CA      MOVW	R24,R20
+     B03 7090      ANDI	R25,0
+(0601)    
+(0602)    xWrite(X_REG_TX1_VPID_LINE_F1_1,reg);
+     B04 2F28      MOV	R18,R24
+     B05 E200      LDI	R16,0x20
+     B06 940E 0794 CALL	_xWrite
+(0603)    reg = (ln >> 8) & 0x07;
+     B08 01CA      MOVW	R24,R20
+     B09 2F89      MOV	R24,R25
+     B0A 2799      CLR	R25
+     B0B 7087      ANDI	R24,7
+     B0C 7090      ANDI	R25,0
+     B0D 2EA8      MOV	R10,R24
+(0604)    xWrite(X_REG_TX1_VPID_LINE_F1_2,reg);
+     B0E 2F28      MOV	R18,R24
+     B0F E201      LDI	R16,0x21
+     B10 940E 0794 CALL	_xWrite
+     B12 940C 0D99 JMP	pop_xgset300C
+_setTxVpidLnf2:
+  reg                  --> R10
+  ln                   --> R20
+     B14 940E 0D94 CALL	push_xgset300C
+     B16 01A8      MOVW	R20,R16
+(0605) }
+(0606) 
+(0607) /**
+(0608)  * set TX 1 vpid line number for frame 2 
+(0609)  */
+(0610) void setTxVpidLnf2(uint16 ln)
+(0611) {
+(0612)    uint8 reg = ln & 0xFF;
+     B17 01CA      MOVW	R24,R20
+     B18 7090      ANDI	R25,0
+(0613)    
+(0614)    xWrite(X_REG_TX1_VPID_LINE_F2_1,reg);
+     B19 2F28      MOV	R18,R24
+     B1A E202      LDI	R16,0x22
+     B1B 940E 0794 CALL	_xWrite
+(0615)    reg = (ln >> 8) & 0x07;
+     B1D 01CA      MOVW	R24,R20
+     B1E 2F89      MOV	R24,R25
+     B1F 2799      CLR	R25
+     B20 7087      ANDI	R24,7
+     B21 7090      ANDI	R25,0
+     B22 2EA8      MOV	R10,R24
+(0616)    xWrite(X_REG_TX1_VPID_LINE_F2_2,reg);
+     B23 2F28      MOV	R18,R24
+     B24 E203      LDI	R16,0x23
+     B25 940E 0794 CALL	_xWrite
+     B27 940C 0D99 JMP	pop_xgset300C
+_getRxUserClkLock:
+  reg                  --> R20
+  input                --> R10
+     B29 92AA      ST	R10,-Y
+     B2A 934A      ST	R20,-Y
+     B2B 2EA0      MOV	R10,R16
+(0617) }
+(0618) 
+(0619) /**
+(0620)  * check if RX 1 or 2 rxusrclk is locked 
+(0621)  * input = 0 , RX1
+(0622)  * input = 1 , RX2
+(0623)  */
+(0624) uint8 getRxUserClkLock(uint8 input)
+(0625) {
+(0626)    uint8 reg = xRead(X_REG_GTP_STAT);
+     B2C E204      LDI	R16,0x24
+     B2D 940E 078C CALL	_xRead
+     B2F 2F40      MOV	R20,R16
+(0627)    
+(0628)    if (input)
+     B30 20AA      TST	R10
+     B31 F011      BEQ	0x0B34
+(0629)    {
+(0630)       reg &= RXUSRCLK2_LOCKED;
+     B32 7042      ANDI	R20,2
+(0631)    }
+     B33 C001      RJMP	0x0B35
+(0632)    else
+(0633)    {
+(0634)       reg &= RXUSRCLK1_LOCKED;
+     B34 7041      ANDI	R20,1
+(0635)    }
+(0636)    
+(0637)    if (reg)
+     B35 2344      TST	R20
+     B36 F011      BEQ	0x0B39
+(0638)    	  return LOCKED;
+     B37 E001      LDI	R16,1
+     B38 C001      RJMP	0x0B3A
+(0639)    else
+(0640)      return UNLOCKED;
+     B39 2700      CLR	R16
+     B3A 9149      LD	R20,Y+
+     B3B 90A9      LD	R10,Y+
+     B3C 9508      RET
+_getTxUserClkLock:
+  reg                  --> R20
+     B3D 934A      ST	R20,-Y
+(0641) }
+(0642) 
+(0643) /**
+(0644)  * check if TX 1 txusrclk is locked 
+(0645)  * input = 0 , RX1
+(0646)  * input = 1 , RX2
+(0647)  */
+(0648) uint8 getTxUserClkLock(void)
+(0649) {
+(0650)    uint8 reg = xRead(X_REG_GTP_STAT);
+     B3E E204      LDI	R16,0x24
+     B3F 940E 078C CALL	_xRead
+     B41 2F40      MOV	R20,R16
+(0651)    
+(0652)    reg &= TXUSRCLK1_LOCKED;
+     B42 7044      ANDI	R20,4
+(0653)    
+(0654)    if (reg)
+     B43 F011      BEQ	0x0B46
+(0655)    	  return LOCKED;
+     B44 E001      LDI	R16,1
+     B45 C001      RJMP	0x0B47
+(0656)    else
+(0657)      return UNLOCKED;
+     B46 2700      CLR	R16
+     B47 9149      LD	R20,Y+
+     B48 9508      RET
+_setRxGtpReset:
+  rmwReg               --> R20
+  input                --> R10
+     B49 92AA      ST	R10,-Y
+     B4A 934A      ST	R20,-Y
+     B4B 2EA0      MOV	R10,R16
+(0658) }
+(0659) 
+(0660) /**
+(0661)  * assert RX 1 or 2 gtp_reset
+(0662)  */
+(0663) void setRxGtpReset(uint8 input)
+(0664) {
+(0665)    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+     B4C E205      LDI	R16,0x25
+     B4D 940E 078C CALL	_xRead
+     B4F 2F40      MOV	R20,R16
+(0666)    
+(0667)    if (input)
+     B50 20AA      TST	R10
+     B51 F011      BEQ	0x0B54
+(0668)       rmwReg |= GTP1_GTPRESET0;
+     B52 6044      ORI	R20,4
+     B53 C001      RJMP	0x0B55
+(0669)    else
+(0670)       rmwReg |= GTP0_GTPRESET1;
+     B54 6042      ORI	R20,2
+(0671) 	  
+(0672)    xWrite(X_REG_GTP_CTRL, rmwReg);
+     B55 2F24      MOV	R18,R20
+     B56 E205      LDI	R16,0x25
+     B57 940E 0794 CALL	_xWrite
+     B59 9149      LD	R20,Y+
+     B5A 90A9      LD	R10,Y+
+     B5B 9508      RET
+_clearRxGtpReset:
+  rmwReg               --> R20
+  input                --> R10
+     B5C 92AA      ST	R10,-Y
+     B5D 934A      ST	R20,-Y
+     B5E 2EA0      MOV	R10,R16
+(0673) }
+(0674) 
+(0675) /**
+(0676)  * clear RX 1 or 2 gtp_reset
+(0677)  */
+(0678) void clearRxGtpReset(uint8 input)
+(0679) {
+(0680)    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+     B5F E205      LDI	R16,0x25
+     B60 940E 078C CALL	_xRead
+     B62 2F40      MOV	R20,R16
+(0681)    
+(0682)    if (input)
+     B63 20AA      TST	R10
+     B64 F011      BEQ	0x0B67
+(0683)       rmwReg &= ~GTP1_GTPRESET0;
+     B65 7F4B      ANDI	R20,0xFB
+     B66 C001      RJMP	0x0B68
+(0684)    else
+(0685)       rmwReg &= ~GTP0_GTPRESET1;
+     B67 7F4D      ANDI	R20,0xFD
+(0686) 	  
+(0687)    xWrite(X_REG_GTP_CTRL, rmwReg);
+     B68 2F24      MOV	R18,R20
+     B69 E205      LDI	R16,0x25
+     B6A 940E 0794 CALL	_xWrite
+     B6C 9149      LD	R20,Y+
+     B6D 90A9      LD	R10,Y+
+     B6E 9508      RET
+_setTxGtpReset:
+  rmwReg               --> R20
+     B6F 934A      ST	R20,-Y
+(0688) }
+(0689) 
+(0690) /**
+(0691)  * assert TX 1 gtp_reset
+(0692)  */
+(0693) void setTxGtpReset(void)
+(0694) {
+(0695)    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+     B70 E205      LDI	R16,0x25
+     B71 940E 078C CALL	_xRead
+     B73 2F40      MOV	R20,R16
+(0696)    
+(0697)    rmwReg |= GTP0_GTPRESET0;
+     B74 6041      ORI	R20,1
+(0698)    xWrite(X_REG_GTP_CTRL, rmwReg);
+     B75 2F24      MOV	R18,R20
+     B76 E205      LDI	R16,0x25
+     B77 940E 0794 CALL	_xWrite
+     B79 9149      LD	R20,Y+
+     B7A 9508      RET
+_clearTxGtpReset:
+  rmwReg               --> R20
+     B7B 934A      ST	R20,-Y
+(0699) }
+(0700) 
+(0701) /**
+(0702)  * clear TX 1 gtp_reset
+(0703)  */
+(0704) void clearTxGtpReset(void)
+(0705) {
+(0706)    uint8 rmwReg = xRead(X_REG_GTP_CTRL);
+     B7C E205      LDI	R16,0x25
+     B7D 940E 078C CALL	_xRead
+     B7F 2F40      MOV	R20,R16
+(0707)    
+(0708)    rmwReg &= ~GTP0_GTPRESET0;
+     B80 7F4E      ANDI	R20,0xFE
+(0709)    xWrite(X_REG_GTP_CTRL, rmwReg);
+     B81 2F24      MOV	R18,R20
+     B82 E205      LDI	R16,0x25
+     B83 940E 0794 CALL	_xWrite
+     B85 9149      LD	R20,Y+
+     B86 9508      RET
+_getVidInfo:
+  locked               --> R14
+  info                 --> R20
+  cd                   --> R12
+  input                --> R10
+     B87 940E 0D8B CALL	push_xgset30FC
+     B89 2EC2      MOV	R12,R18
+     B8A 2EA0      MOV	R10,R16
+     B8B 8548      LDD	R20,Y+8
+     B8C 8559      LDD	R21,Y+9
+(0710) }
+(0711) 
+(0712) /**
+(0713)  * Read Video information from FPGA
+(0714)  */
+(0715) void getVidInfo(uint8 input, uint8 cd, VidInfo *info)
+(0716) {
+(0717)    uint8 locked = getRxModeLocked(input);
+     B8D 2D0A      MOV	R16,R10
+     B8E DD42      RCALL	_getRxModeLocked
+     B8F 2EE0      MOV	R14,R16
+(0718)    
+(0719)    if (info == NULL)
+     B90 3040      CPI	R20,0
+     B91 0745      CPC	R20,R21
+     B92 F409      BNE	0x0B94
+(0720)       return;
+     B93 C051      RJMP	0x0BE5
+(0721) 
+(0722)    info -> standard = UNLOCKED;
+     B94 2422      CLR	R2
+     B95 01FA      MOVW	R30,R20
+     B96 8220      STD	Z+0,R2
+(0723)    info -> format = 0;
+     B97 8221      STD	Z+1,R2
+(0724)    info -> mValue = 0;
+     B98 8222      STD	Z+2,R2
+(0725)    info -> scan = 0;
+     B99 8223      STD	Z+3,R2
+(0726)    info -> rate = 0;
+     B9A 8224      STD	Z+4,R2
+(0727) 	  
+(0728)    if (cd && getRxModeLocked(input))
+     B9B 20CC      TST	R12
+     B9C F409      BNE	0x0B9E
+     B9D C047      RJMP	0x0BE5
+     B9E 2D0A      MOV	R16,R10
+     B9F DD31      RCALL	_getRxModeLocked
+     BA0 2300      TST	R16
+     BA1 F409      BNE	0x0BA3
+     BA2 C042      RJMP	0x0BE5
+(0729)    {
+(0730)       if (getRxSdModeLocked(input))
+     BA3 2D0A      MOV	R16,R10
+     BA4 DD44      RCALL	_getRxSdModeLocked
+     BA5 2EC0      MOV	R12,R16
+     BA6 2300      TST	R16
+     BA7 F021      BEQ	0x0BAC
+(0731)       {
+(0732) 	     info -> standard = LOCK_SD;
+     BA8 E081      LDI	R24,1
+     BA9 01FA      MOVW	R30,R20
+     BAA 8380      STD	Z+0,R24
+(0733) 	  }
+     BAB C01A      RJMP	0x0BC6
+(0734) 	  else if (getRxHdModeLocked(input))
+     BAC 2D0A      MOV	R16,R10
+     BAD DD53      RCALL	_getRxHdModeLocked
+     BAE 2EC0      MOV	R12,R16
+     BAF 2300      TST	R16
+     BB0 F021      BEQ	0x0BB5
+(0735) 	  {
+(0736) 	     info -> standard = LOCK_HD;
+     BB1 E082      LDI	R24,2
+     BB2 01FA      MOVW	R30,R20
+     BB3 8380      STD	Z+0,R24
+(0737) 	  }
+     BB4 C011      RJMP	0x0BC6
+(0738) 	  else if (getRx3gModeLocked(input))
+     BB5 2D0A      MOV	R16,R10
+     BB6 DD62      RCALL	_getRx3gModeLocked
+     BB7 2EC0      MOV	R12,R16
+     BB8 2300      TST	R16
+     BB9 F061      BEQ	0x0BC6
+(0739) 	  {
+(0740) 	     if (getRx3gbLock(input))
+     BBA 2D0A      MOV	R16,R10
+     BBB DD8D      RCALL	_getRx3gbLock
+     BBC 2EC0      MOV	R12,R16
+     BBD 2300      TST	R16
+     BBE F021      BEQ	0x0BC3
+(0741) 		    info -> standard = LOCK_3GB;
+     BBF E084      LDI	R24,4
+     BC0 01FA      MOVW	R30,R20
+     BC1 8380      STD	Z+0,R24
+     BC2 C003      RJMP	0x0BC6
+(0742) 		 else
+(0743) 		    info -> standard = LOCK_3GA;
+     BC3 E083      LDI	R24,3
+     BC4 01FA      MOVW	R30,R20
+     BC5 8380      STD	Z+0,R24
+(0744) 	  }
+(0745) 	  
+(0746) 	  info -> mValue = getRxM(input);
+     BC6 2D0A      MOV	R16,R10
+     BC7 DD69      RCALL	_getRxM
+     BC8 2EC0      MOV	R12,R16
+     BC9 01FA      MOVW	R30,R20
+     BCA 82C2      STD	Z+2,R12
+(0747) 	  
+(0748) 	  if (isRxTLock(input))
+     BCB 2D0A      MOV	R16,R10
+     BCC DDAC      RCALL	_isRxTLock
+     BCD 2EC0      MOV	R12,R16
+     BCE 2300      TST	R16
+     BCF F081      BEQ	0x0BE0
+(0749) 	  {
+(0750) 	     info -> scan = getRxScan(input);
+     BD0 2D0A      MOV	R16,R10
+     BD1 DD8F      RCALL	_getRxScan
+     BD2 2EC0      MOV	R12,R16
+     BD3 01FA      MOVW	R30,R20
+     BD4 82C3      STD	Z+3,R12
+(0751) 		 info -> format = getRxTFormat(input);
+     BD5 2D0A      MOV	R16,R10
+     BD6 DDBA      RCALL	_getRxTFormat
+     BD7 2EC0      MOV	R12,R16
+     BD8 01FA      MOVW	R30,R20
+     BD9 82C1      STD	Z+1,R12
+(0752) 	  	 info -> rate = getRxTRate(input);
+     BDA 2D0A      MOV	R16,R10
+     BDB DDC9      RCALL	_getRxTRate
+     BDC 2EA0      MOV	R10,R16
+     BDD 01FA      MOVW	R30,R20
+     BDE 82A4      STD	Z+4,R10
+(0753) 	  }
+     BDF C005      RJMP	0x0BE5
+(0754) 	  else
+(0755) 	  {
+(0756) 	     info -> scan = 0;
+     BE0 2422      CLR	R2
+     BE1 01FA      MOVW	R30,R20
+     BE2 8223      STD	Z+3,R2
+(0757) 		 info -> format = 0;
+     BE3 8221      STD	Z+1,R2
+(0758) 	  	 info -> rate = 0;
+     BE4 8224      STD	Z+4,R2
+(0759) 	  } 
+(0760)    }
+     BE5 940C 0D80 JMP	pop_xgset30FC
+_selectInput:
+  rmwReg               --> R20
+  input                --> R22
+     BE7 934A      ST	R20,-Y
+     BE8 936A      ST	R22,-Y
+     BE9 2F60      MOV	R22,R16
+(0761) }
+(0762) 
+(0763) /**
+(0764)  * Select the desired input
+(0765)  */
+(0766) void selectInput(uint8 input)
+(0767) {
+(0768)    uint8 rmwReg = xRead(X_REG_TX1_CTRL1);
+     BEA E10B      LDI	R16,0x1B
+     BEB 940E 078C CALL	_xRead
+     BED 2F40      MOV	R20,R16
+(0769)    
+(0770)    if (input == RX2)
+     BEE 3061      CPI	R22,1
+     BEF F411      BNE	0x0BF2
+(0771)       rmwReg |= TX1_STREAM_SELECT;
+     BF0 6840      ORI	R20,0x80
+     BF1 C001      RJMP	0x0BF3
+(0772)    else
+(0773)       rmwReg &= ~TX1_STREAM_SELECT;
+     BF2 774F      ANDI	R20,0x7F
+(0774) 
+(0775)    xWrite(X_REG_TX1_CTRL1, rmwReg);
+     BF3 2F24      MOV	R18,R20
+     BF4 E10B      LDI	R16,0x1B
+     BF5 940E 0794 CALL	_xWrite
+     BF7 9169      LD	R22,Y+
+     BF8 9149      LD	R20,Y+
+     BF9 9508      RET
+_setRxPllReset:
+  rmwReg               --> R20
+  input                --> R10
+     BFA 92AA      ST	R10,-Y
+     BFB 934A      ST	R20,-Y
+     BFC 2EA0      MOV	R10,R16
+(0776) }
+(0777) 
+(0778) /**
+(0779)  * assert RX 1 or 2 rx_pll_rst 
+(0780)  * input = 0 , RX1
+(0781)  * input = 1 , RX2
+(0782)  */
+(0783) void setRxPllReset(uint8 input)
+(0784) {
+(0785)    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+     BFD E10A      LDI	R16,0x1A
+     BFE 940E 078C CALL	_xRead
+     C00 2F40      MOV	R20,R16
+(0786)    
+(0787)    if (input)
+     C01 20AA      TST	R10
+     C02 F011      BEQ	0x0C05
+(0788)    {
+(0789)       rmwReg |= RX2_PLL_RST;
+     C03 6048      ORI	R20,0x8
+(0790)    }
+     C04 C001      RJMP	0x0C06
+(0791)    else
+(0792)    {
+(0793)       rmwReg |= RX1_PLL_RST;
+     C05 6044      ORI	R20,4
+(0794)    }
+(0795)    
+(0796)    xWrite(X_REG_RX_CTRL,rmwReg); 
+     C06 2F24      MOV	R18,R20
+     C07 E10A      LDI	R16,0x1A
+     C08 940E 0794 CALL	_xWrite
+     C0A 9149      LD	R20,Y+
+     C0B 90A9      LD	R10,Y+
+     C0C 9508      RET
+_clearRxPllReset:
+  rmwReg               --> R20
+  input                --> R10
+     C0D 92AA      ST	R10,-Y
+     C0E 934A      ST	R20,-Y
+     C0F 2EA0      MOV	R10,R16
+(0797) }
+(0798) 
+(0799) /**
+(0800)  * clear RX 1 or 2 rx_pll_rst 
+(0801)  * input = 0 , RX1
+(0802)  * input = 1 , RX2
+(0803)  */
+(0804) void clearRxPllReset(uint8 input)
+(0805) {
+(0806)    uint8 rmwReg = xRead(X_REG_RX_CTRL);
+     C10 E10A      LDI	R16,0x1A
+     C11 940E 078C CALL	_xRead
+     C13 2F40      MOV	R20,R16
+(0807)    
+(0808)    if (input)
+     C14 20AA      TST	R10
+     C15 F011      BEQ	0x0C18
+(0809)    {
+(0810)       rmwReg &= ~RX2_PLL_RST;
+     C16 7F47      ANDI	R20,0xF7
+(0811)    }
+     C17 C001      RJMP	0x0C19
+(0812)    else
+(0813)    {
+(0814)       rmwReg &= ~RX1_PLL_RST;
+     C18 7F4B      ANDI	R20,0xFB
+(0815)    }
+(0816)    
+(0817)    xWrite(X_REG_RX_CTRL,rmwReg); 
+     C19 2F24      MOV	R18,R20
+     C1A E10A      LDI	R16,0x1A
+     C1B 940E 0794 CALL	_xWrite
+     C1D 9149      LD	R20,Y+
+     C1E 90A9      LD	R10,Y+
+     C1F 9508      RET
+_setVidFifoReset:
+  rmwReg               --> R20
+     C20 934A      ST	R20,-Y
+(0818) }
+(0819) 
+(0820) /**
+(0821)  * assert Vid Fifo Reset 
+(0822)  */
+(0823) void setVidFifoReset(void)
+(0824) {
+(0825)    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+     C21 E20D      LDI	R16,0x2D
+     C22 940E 078C CALL	_xRead
+     C24 2F40      MOV	R20,R16
+(0826)    
+(0827)    rmwReg |= TX1_VID_FIFO_RST;   
+     C25 6041      ORI	R20,1
+(0828)    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+     C26 2F24      MOV	R18,R20
+     C27 E20D      LDI	R16,0x2D
+     C28 940E 0794 CALL	_xWrite
+     C2A 9149      LD	R20,Y+
+     C2B 9508      RET
+_clearVidFifoReset:
+  rmwReg               --> R20
+     C2C 934A      ST	R20,-Y
+(0829) }
+(0830) 
+(0831) /**
+(0832)  * clear Vid Fifo Reset
+(0833)  */
+(0834) void clearVidFifoReset(void)
+(0835) {
+(0836)    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+     C2D E20D      LDI	R16,0x2D
+     C2E 940E 078C CALL	_xRead
+     C30 2F40      MOV	R20,R16
+(0837)    
+(0838)    rmwReg &= ~TX1_VID_FIFO_RST;   
+     C31 7F4E      ANDI	R20,0xFE
+(0839)    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+     C32 2F24      MOV	R18,R20
+     C33 E20D      LDI	R16,0x2D
+     C34 940E 0794 CALL	_xWrite
+     C36 9149      LD	R20,Y+
+     C37 9508      RET
+_setTxDcmReset:
+  rmwReg               --> R20
+     C38 934A      ST	R20,-Y
+(0840) }
+(0841) 
+(0842) /**
+(0843)  * assert Tx Dcm Reset 
+(0844)  */
+(0845) void setTxDcmReset(void)
+(0846) {
+(0847)    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+     C39 E20D      LDI	R16,0x2D
+     C3A 940E 078C CALL	_xRead
+     C3C 2F40      MOV	R20,R16
+(0848)    
+(0849)    rmwReg |= TX1_DCM_RESET;   
+     C3D 6042      ORI	R20,2
+(0850)    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+     C3E 2F24      MOV	R18,R20
+     C3F E20D      LDI	R16,0x2D
+     C40 940E 0794 CALL	_xWrite
+     C42 9149      LD	R20,Y+
+     C43 9508      RET
+_clearTxDcmReset:
+  rmwReg               --> R20
+     C44 934A      ST	R20,-Y
+(0851) }
+(0852) 
+(0853) /**
+(0854)  * clear Tx Dcm Reset
+(0855)  */
+(0856) void clearTxDcmReset(void)
+(0857) {
+(0858)    uint8 rmwReg = xRead(X_REG_TX1_CTRL2);
+     C45 E20D      LDI	R16,0x2D
+     C46 940E 078C CALL	_xRead
+     C48 2F40      MOV	R20,R16
+(0859)    
+(0860)    rmwReg &= ~TX1_DCM_RESET;   
+     C49 7F4D      ANDI	R20,0xFD
+(0861)    xWrite(X_REG_TX1_CTRL2,rmwReg); 
+     C4A 2F24      MOV	R18,R20
+     C4B E20D      LDI	R16,0x2D
+     C4C 940E 0794 CALL	_xWrite
+     C4E 9149      LD	R20,Y+
+     C4F 9508      RET
+_getVidStandard:
+  standard             --> R20
+  input                --> R10
+     C50 940E 0DAC CALL	push_xgset303C
+     C52 2EA0      MOV	R10,R16
+(0862) }
+(0863) 
+(0864) 
+(0865) 
+(0866) 
+(0867) 
+(0868) 
+(0869) 
+(0870) /**
+(0871)  * Read Video standard information from FPGA
+(0872)  */
+(0873) uint8 getVidStandard(uint8 input)
+(0874) {
+(0875)    uint8 standard;
+(0876)    
+(0877)    if (getRxModeLocked(input))
+     C53 2D0A      MOV	R16,R10
+     C54 DC7C      RCALL	_getRxModeLocked
+     C55 2300      TST	R16
+     C56 F0D9      BEQ	0x0C72
+(0878)    {
+(0879)       if (getRxSdModeLocked(input))
+     C57 2D0A      MOV	R16,R10
+     C58 DC90      RCALL	_getRxSdModeLocked
+     C59 2300      TST	R16
+     C5A F011      BEQ	0x0C5D
+(0880)       {
+(0881) 	     standard = LOCK_SD;
+     C5B E041      LDI	R20,1
+(0882) 	  }
+     C5C C016      RJMP	0x0C73
+(0883) 	  else if (getRxHdModeLocked(input))
+     C5D 2D0A      MOV	R16,R10
+     C5E DCA2      RCALL	_getRxHdModeLocked
+     C5F 2EC0      MOV	R12,R16
+     C60 2300      TST	R16
+     C61 F011      BEQ	0x0C64
+(0884) 	  {
+(0885) 	     standard = LOCK_HD;
+     C62 E042      LDI	R20,2
+(0886) 	  }
+     C63 C00F      RJMP	0x0C73
+(0887) 	  else if (getRx3gModeLocked(input))
+     C64 2D0A      MOV	R16,R10
+     C65 DCB3      RCALL	_getRx3gModeLocked
+     C66 2EC0      MOV	R12,R16
+     C67 2300      TST	R16
+     C68 F051      BEQ	0x0C73
+(0888) 	  {
+(0889) 	     if (getRx3gbLock(input))
+     C69 2D0A      MOV	R16,R10
+     C6A DCDE      RCALL	_getRx3gbLock
+     C6B 2EA0      MOV	R10,R16
+     C6C 2300      TST	R16
+     C6D F011      BEQ	0x0C70
+(0890) 		    standard = LOCK_3GB;
+     C6E E044      LDI	R20,4
+     C6F C003      RJMP	0x0C73
+(0891) 		 else
+(0892) 		    standard = LOCK_3GA;
+     C70 E043      LDI	R20,3
+(0893) 	  }
+(0894)    }
+     C71 C001      RJMP	0x0C73
+(0895)    else
+(0896)    {
+(0897)       standard = UNLOCKED;
+     C72 2744      CLR	R20
+(0898)    }
+(0899)    
+(0900)    return standard;
+     C73 2F04      MOV	R16,R20
+     C74 940C 0DB3 JMP	pop_xgset303C
+_getHdChannelActive:
+  reg                  --> R20
+  gr                   --> R22
+     C76 940E 0D9E CALL	push_xgsetF00C
+     C78 2F60      MOV	R22,R16
+FILE: C:\Ali\Projects\Demux4\atmel\V020100-AMS4\demuxer.c
+(0001) #include "demuxer.h"
+(0002) 
+(0003) /**
+(0004)  * check hd group 1 to 8 channel active
+(0005)  */
+(0006) uint8 getHdChannelActive(uint8 gr)
+(0007) {
+(0008)    uint8 reg = 0;
+     C79 2744      CLR	R20
+(0009) 	
+(0010)    if (gr == 1)
+     C7A 3061      CPI	R22,1
+     C7B F431      BNE	0x0C82
+(0011)    {
+(0012) 	  reg = xRead(X_REG_HD_DEMUX_STAT1);
+     C7C E206      LDI	R16,0x26
+     C7D 940E 078C CALL	_xRead
+     C7F 2F40      MOV	R20,R16
+(0013) 	  reg >>= HD_GR1_ACTIVE_CHAN;
+(0014) 	  reg &= 0x0F;
+     C80 704F      ANDI	R20,0xF
+(0015)    }
+     C81 C04D      RJMP	0x0CCF
+(0016)    else if (gr == 2)
+     C82 3062      CPI	R22,2
+     C83 F451      BNE	0x0C8E
+(0017)    {
+(0018) 	  reg = xRead(X_REG_HD_DEMUX_STAT1);
+     C84 E206      LDI	R16,0x26
+     C85 940E 078C CALL	_xRead
+     C87 2F40      MOV	R20,R16
+(0019) 	  reg >>= HD_GR2_ACTIVE_CHAN;
+     C88 2F84      MOV	R24,R20
+     C89 9582      SWAP	R24
+     C8A 708F      ANDI	R24,0xF
+     C8B 2F48      MOV	R20,R24
+(0020) 	  reg &= 0x0F;
+     C8C 704F      ANDI	R20,0xF
+(0021)    }
+     C8D C041      RJMP	0x0CCF
+(0022)    else if (gr == 3)
+     C8E 3063      CPI	R22,3
+     C8F F439      BNE	0x0C97
+(0023)    {
+(0024) 	  reg = xRead(X_REG_HD_DEMUX_STAT2);
+     C90 E207      LDI	R16,0x27
+     C91 940E 078C CALL	_xRead
+     C93 2EA0      MOV	R10,R16
+     C94 2D4A      MOV	R20,R10
+(0025) 	  reg >>= HD_GR3_ACTIVE_CHAN;
+(0026) 	  reg &= 0x0F;
+     C95 704F      ANDI	R20,0xF
+(0027)    }
+     C96 C038      RJMP	0x0CCF
+(0028)    else if (gr == 4)
+     C97 3064      CPI	R22,4
+     C98 F459      BNE	0x0CA4
+(0029)    {
+(0030) 	  reg = xRead(X_REG_HD_DEMUX_STAT2);
+     C99 E207      LDI	R16,0x27
+     C9A 940E 078C CALL	_xRead
+     C9C 2EA0      MOV	R10,R16
+     C9D 2D4A      MOV	R20,R10
+(0031) 	  reg >>= HD_GR4_ACTIVE_CHAN;
+     C9E 2F84      MOV	R24,R20
+     C9F 9582      SWAP	R24
+     CA0 708F      ANDI	R24,0xF
+     CA1 2F48      MOV	R20,R24
+(0032) 	  reg &= 0x0F;
+     CA2 704F      ANDI	R20,0xF
+(0033)    }
+     CA3 C02B      RJMP	0x0CCF
+(0034)    else if (gr == 5)
+     CA4 3065      CPI	R22,5
+     CA5 F439      BNE	0x0CAD
+(0035)    {
+(0036) 	  reg = xRead(X_REG_HD_DEMUX_STAT3);
+     CA6 E208      LDI	R16,0x28
+     CA7 940E 078C CALL	_xRead
+     CA9 2EA0      MOV	R10,R16
+     CAA 2D4A      MOV	R20,R10
+(0037) 	  reg >>= HD_GR5_ACTIVE_CHAN;
+(0038) 	  reg &= 0x0F;
+     CAB 704F      ANDI	R20,0xF
+(0039)    }
+     CAC C022      RJMP	0x0CCF
+(0040)    else if (gr == 6)
+     CAD 3066      CPI	R22,6
+     CAE F459      BNE	0x0CBA
+(0041)    {
+(0042) 	  reg = xRead(X_REG_HD_DEMUX_STAT3);
+     CAF E208      LDI	R16,0x28
+     CB0 940E 078C CALL	_xRead
+     CB2 2EA0      MOV	R10,R16
+     CB3 2D4A      MOV	R20,R10
+(0043) 	  reg >>= HD_GR6_ACTIVE_CHAN;
+     CB4 2F84      MOV	R24,R20
+     CB5 9582      SWAP	R24
+     CB6 708F      ANDI	R24,0xF
+     CB7 2F48      MOV	R20,R24
+(0044) 	  reg &= 0x0F;
+     CB8 704F      ANDI	R20,0xF
+(0045)    }
+     CB9 C015      RJMP	0x0CCF
+(0046)    else if (gr == 7)
+     CBA 3067      CPI	R22,7
+     CBB F439      BNE	0x0CC3
+(0047)    {
+(0048) 	  reg = xRead(X_REG_HD_DEMUX_STAT4);
+     CBC E209      LDI	R16,0x29
+     CBD 940E 078C CALL	_xRead
+     CBF 2EA0      MOV	R10,R16
+     CC0 2D4A      MOV	R20,R10
+(0049) 	  reg >>= HD_GR7_ACTIVE_CHAN;
+(0050) 	  reg &= 0x0F;
+     CC1 704F      ANDI	R20,0xF
+(0051)    }
+     CC2 C00C      RJMP	0x0CCF
+(0052)    else if (gr == 8)
+     CC3 3068      CPI	R22,0x8
+     CC4 F451      BNE	0x0CCF
+(0053)    {
+(0054) 	  reg = xRead(X_REG_HD_DEMUX_STAT4);
+     CC5 E209      LDI	R16,0x29
+     CC6 940E 078C CALL	_xRead
+     CC8 2EA0      MOV	R10,R16
+     CC9 2D4A      MOV	R20,R10
+(0055) 	  reg >>= HD_GR8_ACTIVE_CHAN;
+     CCA 2F84      MOV	R24,R20
+     CCB 9582      SWAP	R24
+     CCC 708F      ANDI	R24,0xF
+     CCD 2F48      MOV	R20,R24
+(0056) 	  reg &= 0x0F;
+     CCE 704F      ANDI	R20,0xF
+(0057)    }
+(0058) 	
+(0059)    return reg;
+     CCF 2F04      MOV	R16,R20
+     CD0 940C 0DA5 JMP	pop_xgsetF00C
+_setDmxGroupSelect:
+  mask                 --> R22
+  reg                  --> R20
+  rmwReg               --> R10
+  sel                  --> R20
+  gr                   --> R12
+     CD2 940E 0DBA CALL	push_xgsetF03C
+     CD4 2F42      MOV	R20,R18
+     CD5 2EC0      MOV	R12,R16
+(0060) }
+(0061) 
+(0062) /**
+(0063)  * set demux group 1 or 2 group selector
+(0064)  */
+(0065) void setDmxGroupSelect(uint8 gr, uint8 sel)
+(0066) {
+(0067)    uint8 reg;
+(0068)    uint8 rmwReg;
+(0069)    uint8 mask; 
+(0070) 	
+(0071)    reg = sel & 0x03;
+     CD6 7043      ANDI	R20,3
+(0072) 	
+(0073)    if (gr == 1)
+     CD7 2D8C      MOV	R24,R12
+     CD8 3081      CPI	R24,1
+     CD9 F471      BNE	0x0CE8
+(0074)    {
+(0075)       reg <<= DMX_GR1_SELECT;
+(0076) 	  mask = 0x03 << DMX_GR1_SELECT;
+     CDA E063      LDI	R22,3
+(0077) 	  rmwReg = xRead(X_REG_DEMUX_CTRL1);
+     CDB E20A      LDI	R16,0x2A
+     CDC 940E 078C CALL	_xRead
+     CDE 2EA0      MOV	R10,R16
+(0078) 	  rmwReg &= ~mask;
+     CDF 2E26      MOV	R2,R22
+     CE0 9420      COM	R2
+     CE1 20A2      AND	R10,R2
+(0079) 	  rmwReg |= reg;
+     CE2 2AA4      OR	R10,R20
+(0080) 	  xWrite(X_REG_DEMUX_CTRL1, rmwReg);
+     CE3 2D2A      MOV	R18,R10
+     CE4 E20A      LDI	R16,0x2A
+     CE5 940E 0794 CALL	_xWrite
+(0081)    }
+     CE7 C012      RJMP	0x0CFA
+(0082)    else if (gr == 2)
+     CE8 2D8C      MOV	R24,R12
+     CE9 3082      CPI	R24,2
+     CEA F479      BNE	0x0CFA
+(0083)    {
+(0084)       reg <<= DMX_GR2_SELECT;
+     CEB 0F44      LSL	R20
+     CEC 0F44      LSL	R20
+(0085) 	  mask = 0x03 << DMX_GR2_SELECT;
+     CED E06C      LDI	R22,0xC
+(0086) 	  rmwReg = xRead(X_REG_DEMUX_CTRL1);
+     CEE E20A      LDI	R16,0x2A
+     CEF 940E 078C CALL	_xRead
+     CF1 2EA0      MOV	R10,R16
+(0087) 	  rmwReg &= ~mask;
+     CF2 2E26      MOV	R2,R22
+     CF3 9420      COM	R2
+     CF4 20A2      AND	R10,R2
+(0088) 	  rmwReg |= reg;
+     CF5 2AA4      OR	R10,R20
+(0089) 	  xWrite(X_REG_DEMUX_CTRL1, rmwReg);
+     CF6 2D2A      MOV	R18,R10
+     CF7 E20A      LDI	R16,0x2A
+     CF8 940E 0794 CALL	_xWrite
+(0090)    }
+     CFA 940C 0DC3 JMP	pop_xgsetF03C
+_setDemuxReset:
+  rmwReg               --> R20
+  gr                   --> R22
+     CFC 934A      ST	R20,-Y
+     CFD 936A      ST	R22,-Y
+     CFE 2F60      MOV	R22,R16
+(0091) }
+(0092) 
+(0093) /**
+(0094)  * assert group 1 or 2 demuxer reset
+(0095)  */
+(0096) void setDemuxReset(uint8 gr)
+(0097) {
+(0098)    uint8 rmwReg = xRead(X_REG_DEMUX_CTRL3);
+     CFF E20C      LDI	R16,0x2C
+     D00 940E 078C CALL	_xRead
+     D02 2F40      MOV	R20,R16
+(0099)    
+(0100)    if (gr == 1)
+     D03 3061      CPI	R22,1
+     D04 F411      BNE	0x0D07
+(0101)       rmwReg |= DMX_GR1_RESET;
+     D05 6041      ORI	R20,1
+     D06 C003      RJMP	0x0D0A
+(0102)    else if (gr == 2)
+     D07 3062      CPI	R22,2
+     D08 F409      BNE	0x0D0A
+(0103)       rmwReg |= DMX_GR2_RESET;
+     D09 6042      ORI	R20,2
+(0104) 
+(0105)    xWrite(X_REG_DEMUX_CTRL3, rmwReg);   
+     D0A 2F24      MOV	R18,R20
+     D0B E20C      LDI	R16,0x2C
+     D0C 940E 0794 CALL	_xWrite
+     D0E 9169      LD	R22,Y+
+     D0F 9149      LD	R20,Y+
+     D10 9508      RET
+_clearDemuxReset:
+  rmwReg               --> R20
+  gr                   --> R22
+     D11 934A      ST	R20,-Y
+     D12 936A      ST	R22,-Y
+     D13 2F60      MOV	R22,R16
+(0106) }
+(0107) 
+(0108) /**
+(0109)  * clear group 1 or 2 demuxer reset
+(0110)  */
+(0111) void clearDemuxReset(uint8 gr)
+(0112) {
+(0113)    uint8 rmwReg = xRead(X_REG_DEMUX_CTRL3);
+     D14 E20C      LDI	R16,0x2C
+     D15 940E 078C CALL	_xRead
+     D17 2F40      MOV	R20,R16
+(0114)    
+(0115)    if (gr == 1)
+     D18 3061      CPI	R22,1
+     D19 F411      BNE	0x0D1C
+(0116)       rmwReg &= ~DMX_GR1_RESET;
+     D1A 7F4E      ANDI	R20,0xFE
+     D1B C003      RJMP	0x0D1F
+(0117)    else if (gr == 2)
+     D1C 3062      CPI	R22,2
+     D1D F409      BNE	0x0D1F
+(0118)       rmwReg &= ~DMX_GR2_RESET;
+     D1E 7F4D      ANDI	R20,0xFD
+(0119) 
+(0120)    xWrite(X_REG_DEMUX_CTRL3, rmwReg);   
+     D1F 2F24      MOV	R18,R20
+     D20 E20C      LDI	R16,0x2C
+     D21 940E 0794 CALL	_xWrite
+     D23 9169      LD	R22,Y+
+     D24 9149      LD	R20,Y+
+     D25 9508      RET
+_setSwapAes:
+  rmwReg               --> R20
+     D26 934A      ST	R20,-Y
+(0121) }
+(0122) 
+(0123) /**
+(0124)  * set Swap AES 
+(0125)  */
+(0126) void setSwapAes(void)
+(0127) {
+(0128)    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+     D27 E20E      LDI	R16,0x2E
+     D28 940E 078C CALL	_xRead
+     D2A 2F40      MOV	R20,R16
+(0129)    
+(0130)    rmwReg |= SWAP_AES;   
+     D2B 6041      ORI	R20,1
+(0131)    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+     D2C 2F24      MOV	R18,R20
+     D2D E20E      LDI	R16,0x2E
+     D2E 940E 0794 CALL	_xWrite
+     D30 9149      LD	R20,Y+
+     D31 9508      RET
+_clearSwapAes:
+  rmwReg               --> R20
+     D32 934A      ST	R20,-Y
+(0132) }
+(0133) 
+(0134) /**
+(0135)  * clear Swap AES
+(0136)  */
+(0137) void clearSwapAes(void)
+(0138) {
+(0139)    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+     D33 E20E      LDI	R16,0x2E
+     D34 940E 078C CALL	_xRead
+     D36 2F40      MOV	R20,R16
+(0140)    
+(0141)    rmwReg &= ~SWAP_AES;   
+     D37 7F4E      ANDI	R20,0xFE
+(0142)    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+     D38 2F24      MOV	R18,R20
+     D39 E20E      LDI	R16,0x2E
+     D3A 940E 0794 CALL	_xWrite
+     D3C 9149      LD	R20,Y+
+     D3D 9508      RET
+_getAudioDetect:
+  reg                  --> R20
+  gr                   --> R22
+     D3E 934A      ST	R20,-Y
+     D3F 936A      ST	R22,-Y
+     D40 2F60      MOV	R22,R16
+(0143) }
+(0144) 
+(0145) /**
+(0146)  * check demux audio detect
+(0147)  */
+(0148) uint8 getAudioDetect(uint8 gr)
+(0149) {
+(0150)    uint8 reg = 0;
+     D41 2744      CLR	R20
+(0151) 	
+(0152)    if (gr == 1)
+     D42 3061      CPI	R22,1
+     D43 F431      BNE	0x0D4A
+(0153)    {
+(0154) 	  reg = xRead(X_REG_HD_DEMUX_STAT1);
+     D44 E206      LDI	R16,0x26
+     D45 940E 078C CALL	_xRead
+     D47 2F40      MOV	R20,R16
+(0155) 	  reg &= DMX_GR1_DETECTED;
+     D48 7041      ANDI	R20,1
+(0156)    }
+     D49 C008      RJMP	0x0D52
+(0157)    else if (gr == 2)
+     D4A 3062      CPI	R22,2
+     D4B F431      BNE	0x0D52
+(0158)    {
+(0159) 	  reg = xRead(X_REG_HD_DEMUX_STAT1);
+     D4C E206      LDI	R16,0x26
+     D4D 940E 078C CALL	_xRead
+     D4F 2F40      MOV	R20,R16
+(0160) 	  reg &= DMX_GR2_DETECTED;
+     D50 7042      ANDI	R20,2
+(0161) 	  reg >>= 1;
+     D51 9546      LSR	R20
+(0162)    }
+(0163) 	
+(0164)    return reg;
+     D52 2F04      MOV	R16,R20
+     D53 9169      LD	R22,Y+
+     D54 9149      LD	R20,Y+
+     D55 9508      RET
+_setAesGenReset:
+  rmwReg               --> R20
+  gr                   --> R22
+     D56 934A      ST	R20,-Y
+     D57 936A      ST	R22,-Y
+     D58 2F60      MOV	R22,R16
+(0165) }
+(0166) 
+(0167) /**
+(0168)  */
+(0169) void setAesGenReset(uint8 gr)
+(0170) {
+(0171)    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+     D59 E20E      LDI	R16,0x2E
+     D5A 940E 078C CALL	_xRead
+     D5C 2F40      MOV	R20,R16
+(0172)    
+(0173)    if (gr == 1)
+     D5D 3061      CPI	R22,1
+     D5E F411      BNE	0x0D61
+(0174)       rmwReg |= RST_GR1_AES;
+     D5F 6042      ORI	R20,2
+     D60 C003      RJMP	0x0D64
+(0175)    else if (gr == 2)   
+     D61 3062      CPI	R22,2
+     D62 F409      BNE	0x0D64
+(0176)       rmwReg |= RST_GR2_AES;
+     D63 6044      ORI	R20,4
+(0177) 
+(0178)    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+     D64 2F24      MOV	R18,R20
+     D65 E20E      LDI	R16,0x2E
+     D66 940E 0794 CALL	_xWrite
+     D68 9169      LD	R22,Y+
+     D69 9149      LD	R20,Y+
+     D6A 9508      RET
+_clearAesGenReset:
+  rmwReg               --> R20
+  gr                   --> R22
+     D6B 934A      ST	R20,-Y
+     D6C 936A      ST	R22,-Y
+     D6D 2F60      MOV	R22,R16
+(0179) }
+(0180) 
+(0181) /**
+(0182)  */
+(0183) void clearAesGenReset(uint8 gr)
+(0184) {
+(0185)    uint8 rmwReg = xRead(X_REG_INT_AES_CTRL);
+     D6E E20E      LDI	R16,0x2E
+     D6F 940E 078C CALL	_xRead
+     D71 2F40      MOV	R20,R16
+(0186)    
+(0187)    if (gr == 1)
+     D72 3061      CPI	R22,1
+     D73 F411      BNE	0x0D76
+(0188)       rmwReg &= ~RST_GR1_AES;
+     D74 7F4D      ANDI	R20,0xFD
+     D75 C003      RJMP	0x0D79
+(0189)    else if (gr == 2)   
+     D76 3062      CPI	R22,2
+     D77 F409      BNE	0x0D79
+(0190)       rmwReg &= ~RST_GR2_AES;
+     D78 7F4B      ANDI	R20,0xFB
+(0191) 
+(0192)    xWrite(X_REG_INT_AES_CTRL,rmwReg); 
+FILE: <library>
+     D79 2F24      MOV	R18,R20
+     D7A E20E      LDI	R16,0x2E
+     D7B 940E 0794 CALL	_xWrite
+     D7D 9169      LD	R22,Y+
+     D7E 9149      LD	R20,Y+
+     D7F 9508      RET
+pop_xgset30FC:
+     D80 90A9      LD	R10,Y+
+     D81 90B9      LD	R11,Y+
+     D82 90C9      LD	R12,Y+
+     D83 90D9      LD	R13,Y+
+     D84 90E9      LD	R14,Y+
+     D85 90F9      LD	R15,Y+
+     D86 9149      LD	R20,Y+
+     D87 9159      LD	R21,Y+
+     D88 9508      RET
+push_xgsetF0FC:
+     D89 937A      ST	R23,-Y
+     D8A 936A      ST	R22,-Y
+push_xgset30FC:
+     D8B 935A      ST	R21,-Y
+     D8C 934A      ST	R20,-Y
+push_xgset00FC:
+     D8D 92FA      ST	R15,-Y
+     D8E 92EA      ST	R14,-Y
+push_xgset003C:
+     D8F 92DA      ST	R13,-Y
+     D90 92CA      ST	R12,-Y
+     D91 92BA      ST	R11,-Y
+     D92 92AA      ST	R10,-Y
+     D93 9508      RET
+push_xgset300C:
+     D94 935A      ST	R21,-Y
+     D95 934A      ST	R20,-Y
+     D96 92BA      ST	R11,-Y
+     D97 92AA      ST	R10,-Y
+     D98 9508      RET
+pop_xgset300C:
+     D99 90A9      LD	R10,Y+
+     D9A 90B9      LD	R11,Y+
+     D9B 9149      LD	R20,Y+
+     D9C 9159      LD	R21,Y+
+     D9D 9508      RET
+push_xgsetF00C:
+     D9E 937A      ST	R23,-Y
+     D9F 936A      ST	R22,-Y
+     DA0 935A      ST	R21,-Y
+     DA1 934A      ST	R20,-Y
+     DA2 92BA      ST	R11,-Y
+     DA3 92AA      ST	R10,-Y
+     DA4 9508      RET
+pop_xgsetF00C:
+     DA5 90A9      LD	R10,Y+
+     DA6 90B9      LD	R11,Y+
+     DA7 9149      LD	R20,Y+
+     DA8 9159      LD	R21,Y+
+     DA9 9169      LD	R22,Y+
+     DAA 9179      LD	R23,Y+
+     DAB 9508      RET
+push_xgset303C:
+     DAC 935A      ST	R21,-Y
+     DAD 934A      ST	R20,-Y
+     DAE 92DA      ST	R13,-Y
+     DAF 92CA      ST	R12,-Y
+     DB0 92BA      ST	R11,-Y
+     DB1 92AA      ST	R10,-Y
+     DB2 9508      RET
+pop_xgset303C:
+     DB3 90A9      LD	R10,Y+
+     DB4 90B9      LD	R11,Y+
+     DB5 90C9      LD	R12,Y+
+     DB6 90D9      LD	R13,Y+
+     DB7 9149      LD	R20,Y+
+     DB8 9159      LD	R21,Y+
+     DB9 9508      RET
+push_xgsetF03C:
+     DBA 937A      ST	R23,-Y
+     DBB 936A      ST	R22,-Y
+     DBC 935A      ST	R21,-Y
+     DBD 934A      ST	R20,-Y
+     DBE 92DA      ST	R13,-Y
+     DBF 92CA      ST	R12,-Y
+     DC0 92BA      ST	R11,-Y
+     DC1 92AA      ST	R10,-Y
+     DC2 9508      RET
+pop_xgsetF03C:
+     DC3 90A9      LD	R10,Y+
+     DC4 90B9      LD	R11,Y+
+     DC5 90C9      LD	R12,Y+
+     DC6 90D9      LD	R13,Y+
+     DC7 9149      LD	R20,Y+
+     DC8 9159      LD	R21,Y+
+     DC9 9169      LD	R22,Y+
+     DCA 9179      LD	R23,Y+
+     DCB 9508      RET

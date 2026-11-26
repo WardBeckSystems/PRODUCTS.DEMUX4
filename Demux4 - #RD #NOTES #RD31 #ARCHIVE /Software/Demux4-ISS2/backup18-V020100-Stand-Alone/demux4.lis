@@ -1,0 +1,2635 @@
+                        .module demux4.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+                        .area data(ram, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0000           _test1::
+ 0000                   .blkb 1
+                        .area idata
+ 0000 00                .byte 0
+                        .area data(ram, con, rel)
+ 0001                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0001                   .dbsym e test1 _test1 c
+ 0001           _test2::
+ 0001                   .blkb 1
+                        .area idata
+ 0001 00                .byte 0
+                        .area data(ram, con, rel)
+ 0002                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0002                   .dbsym e test2 _test2 c
+ 0002           _iCal::
+ 0002                   .blkb 1
+                        .area idata
+ 0002 00                .byte 0
+                        .area data(ram, con, rel)
+ 0003                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0003                   .dbsym e iCal _iCal c
+ 0003           _input::
+ 0003                   .blkb 1
+                        .area idata
+ 0003 00                .byte 0
+                        .area data(ram, con, rel)
+ 0004                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0004                   .dbsym e input _input c
+ 0004           _pInput::
+ 0004                   .blkb 1
+                        .area idata
+ 0004 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0005                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0005                   .dbsym e pInput _pInput c
+ 0005           _group1::
+ 0005                   .blkb 1
+                        .area idata
+ 0005 00                .byte 0
+                        .area data(ram, con, rel)
+ 0006                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0006                   .dbsym e group1 _group1 c
+ 0006           _group2::
+ 0006                   .blkb 1
+                        .area idata
+ 0006 01                .byte 1
+                        .area data(ram, con, rel)
+ 0007                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0007                   .dbsym e group2 _group2 c
+ 0007           _pGroup1::
+ 0007                   .blkb 1
+                        .area idata
+ 0007 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0008                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0008                   .dbsym e pGroup1 _pGroup1 c
+ 0008           _pGroup2::
+ 0008                   .blkb 1
+                        .area idata
+ 0008 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0009                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0009                   .dbsym e pGroup2 _pGroup2 c
+ 0009           _cableCd::
+ 0009                   .blkb 1
+                        .area idata
+ 0009 00                .byte 0
+                        .area data(ram, con, rel)
+ 000A                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 000A                   .dbsym e cableCd _cableCd c
+ 000A           _cableCounter::
+ 000A                   .blkb 2
+                        .area idata
+ 000A 0000              .word 0
+                        .area data(ram, con, rel)
+ 000C                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 000C                   .dbsym e cableCounter _cableCounter i
+ 000C           _rxDataPointer::
+ 000C                   .blkw 1
+                        .area idata
+ 000C 1100              .word _rxDataBuffer
+                        .area data(ram, con, rel)
+ 000E                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 000E                   .dbsym e rxDataPointer _rxDataPointer pc
+ 000E           _vidStandard::
+ 000E                   .blkb 1
+                        .area idata
+ 000E 00                .byte 0
+                        .area data(ram, con, rel)
+ 000F                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 000F                   .dbsym e vidStandard _vidStandard c
+ 000F           _pStandard::
+ 000F                   .blkb 1
+                        .area idata
+ 000F 00                .byte 0
+                        .area data(ram, con, rel)
+ 0010                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0010                   .dbsym e pStandard _pStandard c
+ 0010           _txClock::
+ 0010                   .blkb 1
+                        .area idata
+ 0010 00                .byte 0
+                        .area data(ram, con, rel)
+ 0011                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0011                   .dbsym e txClock _txClock c
+ 0011           _txClockCounter::
+ 0011                   .blkb 2
+                        .area idata
+ 0011 0000              .word 0
+                        .area data(ram, con, rel)
+ 0013                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0013                   .dbsym e txClockCounter _txClockCounter i
+ 0013           _rxLockCounter::
+ 0013                   .blkb 2
+                        .area idata
+ 0013 0000              .word 0
+                        .area data(ram, con, rel)
+ 0015                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0015                   .dbsym e rxLockCounter _rxLockCounter i
+ 0015           _uart_byte1::
+ 0015                   .blkb 1
+                        .area idata
+ 0015 00                .byte 0
+                        .area data(ram, con, rel)
+ 0016                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0016                   .dbsym e uart_byte1 _uart_byte1 c
+ 0016           _pSwapAud::
+ 0016                   .blkb 1
+                        .area idata
+ 0016 FF                .byte 255
+                        .area data(ram, con, rel)
+ 0017                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0017                   .dbsym e pSwapAud _pSwapAud c
+ 0017           _audio1DetectCounter::
+ 0017                   .blkb 2
+                        .area idata
+ 0017 0000              .word 0
+                        .area data(ram, con, rel)
+ 0019                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0019                   .dbsym e audio1DetectCounter _audio1DetectCounter i
+ 0019           _audio2DetectCounter::
+ 0019                   .blkb 2
+                        .area idata
+ 0019 0000              .word 0
+                        .area data(ram, con, rel)
+ 001B                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 001B                   .dbsym e audio2DetectCounter _audio2DetectCounter i
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0000                   .dbfunc e initPorts _initPorts fV
+                        .even
+ 0000           _initPorts::
+ 0000                   .dbline -1
+ 0000                   .dbline 81
+ 0000           ; #include <iom128v.h>
+ 0000           ; #include <macros.h>
+ 0000           ; 
+ 0000           ; #include "common.h"
+ 0000           ; #include "si5324.h"
+ 0000           ; #include "si5335.h"
+ 0000           ; #include "sspi.h"
+ 0000           ; #include "xspi.h"
+ 0000           ; #include "xilinx.h"
+ 0000           ; #include "cable.h"
+ 0000           ; #include "exaudio.h"
+ 0000           ; #include "serdes.h"
+ 0000           ; #include "demuxer.h"
+ 0000           ; 
+ 0000           ; #define CABLE_DEBOUNCE_VAL    15
+ 0000           ; #define SDI_DEBOUNCE_VAL      30
+ 0000           ; #define CLOCK_DEBOUNCE_VAL    10
+ 0000           ; #define AUDIO_DEBOUNCE_VAL    10
+ 0000           ; 
+ 0000           ; /******************************************************/
+ 0000           ; uint8 test1 = 0;
+ 0000           ; uint8 test2 = 0;
+ 0000           ; 
+ 0000           ; uint8 iCal = NO;
+ 0000           ; uint8 input = RX1;
+ 0000           ; uint8 pInput = 0xFF;
+ 0000           ; 
+ 0000           ; uint8 group1 = 0;
+ 0000           ; uint8 group2 = 1;
+ 0000           ; uint8 pGroup1 = 0xFF;
+ 0000           ; uint8 pGroup2 = 0xFF;
+ 0000           ; 
+ 0000           ; uint8 cableCd = UNLOCKED;
+ 0000           ; uint16 cableCounter = 0; 
+ 0000           ; 
+ 0000           ; uint8 rxDataBuffer[10];
+ 0000           ; uint8 *rxDataPointer = &rxDataBuffer[0];
+ 0000           ; uint8 audio_select1;
+ 0000           ; uint8 input_select1;
+ 0000           ; 
+ 0000           ; //STAND-ALONE add START
+ 0000           ; uchar audio_selectSA2;                                        //dip 3
+ 0000           ; uchar audio_selectSA1;                                //dip 2
+ 0000           ; uchar input_selectSA;                                 //dip 1
+ 0000           ; //STAND-ALONE add END
+ 0000           ; 
+ 0000           ; uint8 vidStandard = UNLOCKED;
+ 0000           ; uint8 pStandard = UNLOCKED;
+ 0000           ; 
+ 0000           ; uint8 txClock = UNLOCKED;
+ 0000           ; uint16 txClockCounter = 0;
+ 0000           ; 
+ 0000           ; uint16 rxLockCounter = 0;
+ 0000           ; VidInfo vidInfo;
+ 0000           ; 
+ 0000           ; //XTM4-Add Start
+ 0000           ; uint8 uart_rx_data0;
+ 0000           ; uint8 uart_rx_data1;
+ 0000           ; uint8 uart_byte1 = NO;
+ 0000           ; uint8 uart0_tx_data;
+ 0000           ; 
+ 0000           ; uint8 audio_swap1;
+ 0000           ; uint8 swapAud;
+ 0000           ; uint8 pSwapAud = 0xFF;
+ 0000           ; //XTM4-Add End
+ 0000           ; 
+ 0000           ; //AMS4-Add Start
+ 0000           ; uint8 gr1Audio;
+ 0000           ; uint8 gr2Audio;
+ 0000           ; //AMS4-Add End
+ 0000           ; 
+ 0000           ; uint16 audio1DetectCounter = 0;
+ 0000           ; uint16 audio2DetectCounter = 0;
+ 0000           ; 
+ 0000           ; /******************************************************/
+ 0000           ; 
+ 0000           ; /**
+ 0000           ;  * Initialize all Ports
+ 0000           ;  */
+ 0000           ; void initPorts(void)
+ 0000           ; {
+ 0000                   .dbline 86
+ 0000           ;    // all ports are tri-stated on bootup (DDRx = 0, PORTx = 0)
+ 0000           ; 
+ 0000           ;    // {ALTERA11|ALTERA10|ALTERA9|ALTERA8|-|-|-|-}
+ 0000           ;    // {   I    |    I   |   I   |   I   |I|I|I|I}
+ 0000           ;    PORTA = 0x00;
+ 0000 2224              clr R2
+ 0002 2BBA              out 0x1b,R2
+ 0004                   .dbline 87
+ 0004           ;    DDRA  = 0x00;
+ 0004 2ABA              out 0x1a,R2
+ 0006                   .dbline 91
+ 0006           ;    
+ 0006           ;    // {DIP8|DIP7|DIP6|DIP5|DIP4|DIP3|DIP2|DIP1}
+ 0006           ;    // { I  | I  | I  | I  | I  | I  | I  | I  }
+ 0006           ;    PORTB = 0xFF;  //STAND-ALONE add
+ 0006 8FEF              ldi R24,255
+ 0008 88BB              out 0x18,R24
+ 000A                   .dbline 92
+ 000A           ;    DDRB  = 0x00;
+ 000A 27BA              out 0x17,R2
+ 000C                   .dbline 96
+ 000C           ;    
+ 000C           ;    // {ALTERA7|ALTERA6|ALTERA5|ALTERA4|ALTERA3|ALTERA2|ALTERA1|ALTERA0}
+ 000C           ;    // {   I   |   I   |   I   |   I   |   I   |   I   |   I   |   I   }
+ 000C           ;    PORTC = 0x00;
+ 000C 25BA              out 0x15,R2
+ 000E                   .dbline 97
+ 000E           ;    DDRC  = BIT4;
+ 000E 80E1              ldi R24,16
+ 0010 84BB              out 0x14,R24
+ 0012                   .dbline 101
+ 0012           ;    
+ 0012           ;    // {-|-|-|CONF_CSO_B|CONF_DIN|CONF_MOSI|CONF_CCLK|FPGA_PROG_B}
+ 0012           ;    // {I|I|I|    I     |    I   |    I    |    I    |     O     }
+ 0012           ;    PORTD = 0x00;
+ 0012 22BA              out 0x12,R2
+ 0014                   .dbline 102
+ 0014           ;    DDRD  = BIT0;
+ 0014 81E0              ldi R24,1
+ 0016 81BB              out 0x11,R24
+ 0018                   .dbline 106
+ 0018           ;    
+ 0018           ;    // {SDI_LED|GR1_LED|GR2_LED|-|U7_TX_EN|-|-|-}
+ 0018           ;    // {   O   |   O   |   O   |I|    O   |I|I|I}
+ 0018           ;    PORTE = 0x00;
+ 0018 23B8              out 0x3,R2
+ 001A                   .dbline 107
+ 001A           ;    DDRE  = (BIT7|BIT6|BIT5|BIT3);
+ 001A 88EE              ldi R24,232
+ 001C 82B9              out 0x2,R24
+ 001E                   .dbline 111
+ 001E           ;    
+ 001E           ;    // {-|-|-|-|-|-|-|-}
+ 001E           ;    // {I|I|I|I|I|I|I|I}
+ 001E           ;    PORTF = 0x00;
+ 001E 20926200          sts 98,R2
+ 0022                   .dbline 112
+ 0022           ;    DDRF  = 0x00;
+ 0022 20926100          sts 97,R2
+ 0026                   .dbline 116
+ 0026           ;    
+ 0026           ;    // {CONF_INIT_B|CONF_DONE|-|-|-}
+ 0026           ;    // {     I     |    I    |I|I|I}
+ 0026           ;    PORTG = 0x00;
+ 0026 20926500          sts 101,R2
+ 002A                   .dbline 117
+ 002A           ;    DDRG = 0x00;
+ 002A 20926400          sts 100,R2
+ 002E                   .dbline -2
+ 002E           L1:
+ 002E                   .dbline 0 ; func end
+ 002E 0895              ret
+ 0030                   .dbend
+ 0030                   .dbfunc e wait _wait fV
+ 0030           ;          delay -> R16,R17
+                        .even
+ 0030           _wait::
+ 0030                   .dbline -1
+ 0030                   .dbline 124
+ 0030           ; }
+ 0030           ; 
+ 0030           ; /**
+ 0030           ;  * wait for some time
+ 0030           ;  */
+ 0030           ; void wait(uint16 delay)
+ 0030           ; {
+ 0030 03C0              xjmp L4
+ 0032           L3:
+ 0032                   .dbline 126
+ 0032           ;    while(delay)
+ 0032           ;    {
+ 0032                   .dbline 127
+ 0032           ;       WDR();
+ 0032 A895              wdr
+ 0034                   .dbline 128
+ 0034           ;         delay--;
+ 0034 0150              subi R16,1
+ 0036 1040              sbci R17,0
+ 0038                   .dbline 129
+ 0038           ;    }
+ 0038           L4:
+ 0038                   .dbline 125
+ 0038 0030              cpi R16,0
+ 003A 0107              cpc R16,R17
+ 003C D1F7              brne L3
+ 003E           X0:
+ 003E                   .dbline -2
+ 003E           L2:
+ 003E                   .dbline 0 ; func end
+ 003E 0895              ret
+ 0040                   .dbsym r delay 16 i
+ 0040                   .dbend
+ 0040                   .dbfunc e initWatchDog _initWatchDog fV
+                        .even
+ 0040           _initWatchDog::
+ 0040                   .dbline -1
+ 0040                   .dbline 136
+ 0040           ; }
+ 0040           ; 
+ 0040           ; /**
+ 0040           ;  * Initializing WatchDog
+ 0040           ;  */
+ 0040           ; void initWatchDog(void)
+ 0040           ; {
+ 0040                   .dbline 137
+ 0040           ;    WDR(); 
+ 0040 A895              wdr
+ 0042                   .dbline 138
+ 0042           ;    WDTCR = 0x0B; //120ms time-out
+ 0042 8BE0              ldi R24,11
+ 0044 81BD              out 0x21,R24
+ 0046                   .dbline -2
+ 0046           L6:
+ 0046                   .dbline 0 ; func end
+ 0046 0895              ret
+ 0048                   .dbend
+ 0048                   .dbfunc e initLeds _initLeds fV
+                        .even
+ 0048           _initLeds::
+ 0048                   .dbline -1
+ 0048                   .dbline 145
+ 0048           ; }
+ 0048           ; 
+ 0048           ; /**
+ 0048           ;  * Initializing LEDs
+ 0048           ;  */
+ 0048           ; void initLeds(void)
+ 0048           ; {
+ 0048                   .dbline 146
+ 0048           ;     SDI_LED_PORT &= ~SDI_LED_BIT;
+ 0048 1F98              cbi 0x3,7
+ 004A                   .dbline 147
+ 004A           ;       SDI_LED_DDR |= SDI_LED_BIT;
+ 004A 179A              sbi 0x2,7
+ 004C                   .dbline 149
+ 004C           ;       
+ 004C           ;       GR1_LED_PORT &= ~GR1_LED_BIT;
+ 004C 1E98              cbi 0x3,6
+ 004E                   .dbline 150
+ 004E           ;       GR1_LED_DDR |= GR1_LED_BIT;
+ 004E 169A              sbi 0x2,6
+ 0050                   .dbline 152
+ 0050           ;       
+ 0050           ;       GR2_LED_PORT &= ~GR2_LED_BIT;
+ 0050 1D98              cbi 0x3,5
+ 0052                   .dbline 153
+ 0052           ;       GR2_LED_DDR |= GR2_LED_BIT;
+ 0052 159A              sbi 0x2,5
+ 0054                   .dbline -2
+ 0054           L7:
+ 0054                   .dbline 0 ; func end
+ 0054 0895              ret
+ 0056                   .dbend
+ 0056                   .dbfunc e setSdiLed _setSdiLed fV
+ 0056           ;             on -> R16
+                        .even
+ 0056           _setSdiLed::
+ 0056                   .dbline -1
+ 0056                   .dbline 160
+ 0056           ; }
+ 0056           ; 
+ 0056           ; /**
+ 0056           ;  * Turn SDI LED On or Off
+ 0056           ;  */
+ 0056           ; void setSdiLed(uint8 on)
+ 0056           ; {
+ 0056                   .dbline 161
+ 0056           ;    if (on)
+ 0056 0023              tst R16
+ 0058 11F0              breq L9
+ 005A           X1:
+ 005A                   .dbline 162
+ 005A           ;       SDI_LED_PORT |= SDI_LED_BIT;
+ 005A 1F9A              sbi 0x3,7
+ 005C 01C0              xjmp L10
+ 005E           L9:
+ 005E                   .dbline 164
+ 005E           ;    else
+ 005E           ;       SDI_LED_PORT &= ~SDI_LED_BIT;
+ 005E 1F98              cbi 0x3,7
+ 0060           L10:
+ 0060                   .dbline -2
+ 0060           L8:
+ 0060                   .dbline 0 ; func end
+ 0060 0895              ret
+ 0062                   .dbsym r on 16 c
+ 0062                   .dbend
+ 0062                   .dbfunc e setGr1Led _setGr1Led fV
+ 0062           ;             on -> R16
+                        .even
+ 0062           _setGr1Led::
+ 0062                   .dbline -1
+ 0062                   .dbline 171
+ 0062           ; } 
+ 0062           ;  
+ 0062           ; /**
+ 0062           ;  * Turn GR1 LED On or Off
+ 0062           ;  */
+ 0062           ; void setGr1Led(uint8 on)
+ 0062           ; {
+ 0062                   .dbline 172
+ 0062           ;    if (on)
+ 0062 0023              tst R16
+ 0064 11F0              breq L12
+ 0066           X2:
+ 0066                   .dbline 173
+ 0066           ;       GR1_LED_PORT |= GR1_LED_BIT;
+ 0066 1E9A              sbi 0x3,6
+ 0068 01C0              xjmp L13
+ 006A           L12:
+ 006A                   .dbline 175
+ 006A           ;    else
+ 006A           ;       GR1_LED_PORT &= ~GR1_LED_BIT;
+ 006A 1E98              cbi 0x3,6
+ 006C           L13:
+ 006C                   .dbline -2
+ 006C           L11:
+ 006C                   .dbline 0 ; func end
+ 006C 0895              ret
+ 006E                   .dbsym r on 16 c
+ 006E                   .dbend
+ 006E                   .dbfunc e setGr2Led _setGr2Led fV
+ 006E           ;             on -> R16
+                        .even
+ 006E           _setGr2Led::
+ 006E                   .dbline -1
+ 006E                   .dbline 182
+ 006E           ; } 
+ 006E           ;  
+ 006E           ; /**
+ 006E           ;  * Turn GR2 LED On or Off
+ 006E           ;  */
+ 006E           ; void setGr2Led(uint8 on)
+ 006E           ; {
+ 006E                   .dbline 183
+ 006E           ;    if (on)
+ 006E 0023              tst R16
+ 0070 11F0              breq L15
+ 0072           X3:
+ 0072                   .dbline 184
+ 0072           ;       GR2_LED_PORT |= GR2_LED_BIT;
+ 0072 1D9A              sbi 0x3,5
+ 0074 01C0              xjmp L16
+ 0076           L15:
+ 0076                   .dbline 186
+ 0076           ;    else
+ 0076           ;       GR2_LED_PORT &= ~GR2_LED_BIT;
+ 0076 1D98              cbi 0x3,5
+ 0078           L16:
+ 0078                   .dbline -2
+ 0078           L14:
+ 0078                   .dbline 0 ; func end
+ 0078 0895              ret
+ 007A                   .dbsym r on 16 c
+ 007A                   .dbend
+ 007A                   .dbfunc e initTestPins _initTestPins fV
+                        .even
+ 007A           _initTestPins::
+ 007A                   .dbline -1
+ 007A                   .dbline 191
+ 007A           ; } 
+ 007A           ; 
+ 007A           ; //Temporary Test Pins Start
+ 007A           ; void initTestPins(void)
+ 007A           ; {
+ 007A                   .dbline 192
+ 007A           ;    TEST_PORT = 0x00;
+ 007A 2224              clr R2
+ 007C 28BA              out 0x18,R2
+ 007E                   .dbline 193
+ 007E           ;    TEST_DDR  = 0xFF;
+ 007E 8FEF              ldi R24,255
+ 0080 87BB              out 0x17,R24
+ 0082                   .dbline -2
+ 0082           L17:
+ 0082                   .dbline 0 ; func end
+ 0082 0895              ret
+ 0084                   .dbend
+ 0084                   .dbfunc e setTestPin _setTestPin fV
+ 0084           ;             tp -> R16
+                        .even
+ 0084           _setTestPin::
+ 0084                   .dbline -1
+ 0084                   .dbline 197
+ 0084           ; }
+ 0084           ; 
+ 0084           ; void setTestPin(uint8 tp)
+ 0084           ; {
+ 0084                   .dbline 198
+ 0084           ;    TEST_PORT |= tp;
+ 0084 28B2              in R2,0x18
+ 0086 202A              or R2,R16
+ 0088 28BA              out 0x18,R2
+ 008A                   .dbline -2
+ 008A           L18:
+ 008A                   .dbline 0 ; func end
+ 008A 0895              ret
+ 008C                   .dbsym r tp 16 c
+ 008C                   .dbend
+ 008C                   .dbfunc e clearTestPin _clearTestPin fV
+ 008C           ;             tp -> R16
+                        .even
+ 008C           _clearTestPin::
+ 008C                   .dbline -1
+ 008C                   .dbline 202
+ 008C           ; }
+ 008C           ; 
+ 008C           ; void clearTestPin(uint8 tp)
+ 008C           ; {
+ 008C                   .dbline 203
+ 008C           ;    TEST_PORT &= ~tp;
+ 008C 202E              mov R2,R16
+ 008E 2094              com R2
+ 0090 38B2              in R3,0x18
+ 0092 3220              and R3,R2
+ 0094 38BA              out 0x18,R3
+ 0096                   .dbline -2
+ 0096           L19:
+ 0096                   .dbline 0 ; func end
+ 0096 0895              ret
+ 0098                   .dbsym r tp 16 c
+ 0098                   .dbend
+ 0098                   .dbfunc e initUartControlPin _initUartControlPin fV
+                        .even
+ 0098           _initUartControlPin::
+ 0098                   .dbline -1
+ 0098                   .dbline 211
+ 0098           ; }
+ 0098           ; //Temporary Test Pins End
+ 0098           ; 
+ 0098           ; /**
+ 0098           ;  * Initializing UART Control Pins
+ 0098           ;  */
+ 0098           ; void initUartControlPin(void)
+ 0098           ; {
+ 0098                   .dbline 212
+ 0098           ;    UART_TX_RX_PORT &= ~UART_TX_RX_BIT;
+ 0098 1B98              cbi 0x3,3
+ 009A                   .dbline 213
+ 009A           ;    UART_TX_RX_DDR  |= UART_TX_RX_BIT;
+ 009A 139A              sbi 0x2,3
+ 009C                   .dbline -2
+ 009C           L20:
+ 009C                   .dbline 0 ; func end
+ 009C 0895              ret
+ 009E                   .dbend
+ 009E                   .dbfunc e initUart0 _initUart0 fV
+                        .even
+ 009E           _initUart0::
+ 009E                   .dbline -1
+ 009E                   .dbline 224
+ 009E           ; }
+ 009E           ; 
+ 009E           ; /**
+ 009E           ;  * Initializing UART0
+ 009E           ;  * 9600 Baud
+ 009E           ;  * No Parity
+ 009E           ;  * 8 Bits
+ 009E           ;  * Transmit End and Receive End Interrupt
+ 009E           ;  */
+ 009E           ; void initUart0(void)
+ 009E           ; {
+ 009E                   .dbline 226
+ 009E           ;    //make sure Rx and Tx are disabled before setting up
+ 009E           ;    UCSR0B &= ~(BIT4|BIT3); 
+ 009E 8AB1              in R24,0xa
+ 00A0 877E              andi R24,231
+ 00A2 8AB9              out 0xa,R24
+ 00A4                   .dbline 229
+ 00A4           ;    //UCSR0B = 
+ 00A4           ;    // Double mode Disabled, Multi Processor Mode Disabled
+ 00A4           ;    UCSR0A &= ~(BIT1|BIT0);
+ 00A4 8BB1              in R24,0xb
+ 00A6 8C7F              andi R24,252
+ 00A8 8BB9              out 0xb,R24
+ 00AA                   .dbline 232
+ 00AA           ; 
+ 00AA           ;    // Asynchronous, No Parity, 1 Stop Bit, 8bit Data
+ 00AA           ;    UCSR0C |= (BIT2|BIT1);
+ 00AA 80919500          lds R24,149
+ 00AE 8660              ori R24,6
+ 00B0 80939500          sts 149,R24
+ 00B4                   .dbline 235
+ 00B4           ;    
+ 00B4           ;    // 9600 Baud -> UBRR = (4.9152MHz/(16 * 9600Hz)) - 1 = 31
+ 00B4           ;    UBRR0H &= ~(BIT3|BIT2|BIT1|BIT0);
+ 00B4 80919000          lds R24,144
+ 00B8 807F              andi R24,240
+ 00BA 80939000          sts 144,R24
+ 00BE                   .dbline 236
+ 00BE           ;    UBRR0L = 31;
+ 00BE 8FE1              ldi R24,31
+ 00C0 89B9              out 0x9,R24
+ 00C2                   .dbline 241
+ 00C2           ;    
+ 00C2           ;    //Rx Interrupt Enabled, Tx Interrupt Enabled, Rx Enable, Tx Enable
+ 00C2           ; //   rmwReg |= (BIT7|BIT6|BIT4|BIT3);
+ 00C2           ; //XTM4-Rem UCSR0B |= (BIT7|BIT4|BIT3);
+ 00C2           ;    UCSR0B |= (BIT7|BIT6|BIT4|BIT3); //XTM4-Add
+ 00C2 8AB1              in R24,0xa
+ 00C4 886D              ori R24,216
+ 00C6 8AB9              out 0xa,R24
+ 00C8                   .dbline -2
+ 00C8           L21:
+ 00C8                   .dbline 0 ; func end
+ 00C8 0895              ret
+ 00CA                   .dbend
+ 00CA                   .dbfunc e uart0RxReset _uart0RxReset fV
+                        .even
+ 00CA           _uart0RxReset::
+ 00CA                   .dbline -1
+ 00CA                   .dbline 297
+ 00CA           ; }
+ 00CA           ; 
+ 00CA           ; /* XTM4-Rem Start  
+ 00CA           ; void processUart(void)
+ 00CA           ; {
+ 00CA           ;    uint8 *proc_pntr = &rxDataBuffer[0];
+ 00CA           ; 
+ 00CA           ;    while (proc_pntr != &rxDataBuffer[sizeof(rxDataBuffer) + 1])
+ 00CA           ;    {
+ 00CA           ;       if (*proc_pntr == 0x88)
+ 00CA           ;          UDR0 = 0xE0;                    //demux is present, power up test 
+ 00CA           ;         else if ((*proc_pntr & 0x80) != 0)
+ 00CA           ;         {
+ 00CA           ;                audio_select1 = (*proc_pntr & (BIT2 | BIT1));
+ 00CA           ;                input_select1 = (*proc_pntr & BIT0);
+ 00CA           ;         }
+ 00CA           ;                                
+ 00CA           ;         *proc_pntr++ = 0;
+ 00CA           ;    }
+ 00CA           ; }
+ 00CA           ; // XTM4-Rem End */
+ 00CA           ; 
+ 00CA           ; /* XTM4-Rem Start
+ 00CA           ; #pragma interrupt_handler uart0_rx_isr:19
+ 00CA           ; void uart0_rx_isr(void)
+ 00CA           ; {
+ 00CA           ;    *rxDataPointer++ = UDR0;
+ 00CA           ;    
+ 00CA           ;    if (rxDataPointer == &rxDataBuffer[sizeof(rxDataBuffer + 1)])
+ 00CA           ;    {
+ 00CA           ;       rxDataPointer = &rxDataBuffer[0];
+ 00CA           ;         processUart();
+ 00CA           ;    }
+ 00CA           ;    
+ 00CA           ;    if ((UCSR0A & 0x20) != 0)
+ 00CA           ;    {
+ 00CA           ;         if (vidStandard == UNLOCKED) 
+ 00CA           ;         {
+ 00CA           ;            UDR0 = 0x72;
+ 00CA           ;         }
+ 00CA           ;       else if (vidStandard == LOCK_SD)  //SD
+ 00CA           ;         {
+ 00CA           ;            UDR0 = 0x70;
+ 00CA           ;         }
+ 00CA           ;         else  //HD
+ 00CA           ;         {
+ 00CA           ;          UDR0 = 0x30;
+ 00CA           ;       }
+ 00CA           ;    }
+ 00CA           ; }
+ 00CA           ; // XTM4-Rem End */
+ 00CA           ; 
+ 00CA           ; //XTM4-Add Start
+ 00CA           ; 
+ 00CA           ; void uart0RxReset(void)
+ 00CA           ; {
+ 00CA                   .dbline 298
+ 00CA           ;    UCSR0B &= ~BIT4;
+ 00CA 5498              cbi 0xa,4
+ 00CC                   .dbline 299
+ 00CC           ;    NOP();
+ 00CC 0000              nop
+ 00CE                   .dbline 300
+ 00CE           ;    UCSR0B |= BIT4;   
+ 00CE 549A              sbi 0xa,4
+ 00D0                   .dbline -2
+ 00D0           L22:
+ 00D0                   .dbline 0 ; func end
+ 00D0 0895              ret
+ 00D2                   .dbend
+ 00D2                   .dbfunc e uart0Transmit _uart0Transmit fV
+ 00D2           ;           data -> R16
+                        .even
+ 00D2           _uart0Transmit::
+ 00D2                   .dbline -1
+ 00D2                   .dbline 304
+ 00D2           ; }
+ 00D2           ; 
+ 00D2           ; void uart0Transmit(uint8 data)
+ 00D2           ; {
+ 00D2                   .dbline 305
+ 00D2           ;    if ((UCSR0A & 0x20) != 0)
+ 00D2 5D9B              sbis 0xb,5
+ 00D4 01C0              rjmp L24
+ 00D6           X4:
+ 00D6                   .dbline 306
+ 00D6           ;    {          
+ 00D6                   .dbline 307
+ 00D6           ;       UDR0 = data;
+ 00D6 0CB9              out 0xc,R16
+ 00D8                   .dbline 308
+ 00D8           ;    }
+ 00D8           L24:
+ 00D8                   .dbline -2
+ 00D8           L23:
+ 00D8                   .dbline 0 ; func end
+ 00D8 0895              ret
+ 00DA                   .dbsym r data 16 c
+ 00DA                   .dbend
+ 00DA                   .dbfunc e processUart _processUart fV
+                        .even
+ 00DA           _processUart::
+ 00DA                   .dbline -1
+ 00DA                   .dbline 312
+ 00DA           ; }
+ 00DA           ; 
+ 00DA           ; void processUart(void)
+ 00DA           ; {
+ 00DA                   .dbline 313
+ 00DA           ;    if (uart_byte1 == NO)
+ 00DA 20901500          lds R2,_uart_byte1
+ 00DE 2220              tst R2
+ 00E0 51F4              brne L27
+ 00E2           X5:
+ 00E2                   .dbline 314
+ 00E2           ;    {
+ 00E2                   .dbline 315
+ 00E2           ;       if ((uart_rx_data0 & BIT7) != 0)
+ 00E2 20900600          lds R2,_uart_rx_data0
+ 00E6 27FE              sbrs R2,7
+ 00E8 63C0              rjmp L28
+ 00EA           X6:
+ 00EA                   .dbline 316
+ 00EA           ;         {
+ 00EA                   .dbline 317
+ 00EA           ;            uart_rx_data1 = uart_rx_data0;
+ 00EA 20920500          sts _uart_rx_data1,R2
+ 00EE                   .dbline 318
+ 00EE           ;            uart_byte1 = YES;
+ 00EE 81E0              ldi R24,1
+ 00F0 80931500          sts _uart_byte1,R24
+ 00F4                   .dbline 319
+ 00F4           ;         }
+ 00F4                   .dbline 320
+ 00F4           ;    }
+ 00F4 5DC0              xjmp L28
+ 00F6           L27:
+ 00F6                   .dbline 321
+ 00F6           ;    else if ((uart_rx_data0 & BIT7) == 0)
+ 00F6 20900600          lds R2,_uart_rx_data0
+ 00FA 27FC              sbrc R2,7
+ 00FC 52C0              rjmp L31
+ 00FE           X7:
+ 00FE                   .dbline 322
+ 00FE           ;    {
+ 00FE                   .dbline 323
+ 00FE           ;       uart_byte1 = NO;
+ 00FE 2224              clr R2
+ 0100 20921500          sts _uart_byte1,R2
+ 0104                   .dbline 324
+ 0104           ;         uart_rx_data0 = uart_rx_data1;
+ 0104 20900500          lds R2,_uart_rx_data1
+ 0108 20920600          sts _uart_rx_data0,R2
+ 010C                   .dbline 326
+ 010C           ;         
+ 010C           ;         if (uart_rx_data0 == 0xFF)
+ 010C 822D              mov R24,R2
+ 010E 8F3F              cpi R24,255
+ 0110 11F4              brne L33
+ 0112           X8:
+ 0112                   .dbline 327
+ 0112           ;         {
+ 0112                   .dbline 328
+ 0112           ;            NOP();
+ 0112 0000              nop
+ 0114                   .dbline 329
+ 0114           ;         }
+ 0114 4DC0              xjmp L32
+ 0116           L33:
+ 0116                   .dbline 330
+ 0116           ;         else if (uart_rx_data0 == 0xE8) //is demux present?
+ 0116 80910600          lds R24,_uart_rx_data0
+ 011A 883E              cpi R24,232
+ 011C 49F4              brne L35
+ 011E           X9:
+ 011E                   .dbline 331
+ 011E           ;         {
+ 011E                   .dbline 332
+ 011E           ;            uart0_tx_data = 0xE0;
+ 011E 80EE              ldi R24,224
+ 0120 80930400          sts _uart0_tx_data,R24
+ 0124                   .dbline 333
+ 0124           ;                TCNT0 = 30;
+ 0124 8EE1              ldi R24,30
+ 0126 82BF              out 0x32,R24
+ 0128                   .dbline 334
+ 0128           ;          TCCR0 |= 0x07;
+ 0128 83B7              in R24,0x33
+ 012A 8760              ori R24,7
+ 012C 83BF              out 0x33,R24
+ 012E                   .dbline 335
+ 012E           ;         }
+ 012E 40C0              xjmp L32
+ 0130           L35:
+ 0130                   .dbline 336
+ 0130           ;         else if ((uart_rx_data0 & 0xE0) == 0xE0)
+ 0130 80910600          lds R24,_uart_rx_data0
+ 0134 807E              andi R24,224
+ 0136 803E              cpi R24,224
+ 0138 D9F5              brne L32
+ 013A           X10:
+ 013A                   .dbline 337
+ 013A           ;         {
+ 013A                   .dbline 338
+ 013A           ;                audio_select1 = (uart_rx_data0 & (BIT2 | BIT1));
+ 013A 80910600          lds R24,_uart_rx_data0
+ 013E 8670              andi R24,6
+ 0140 80931000          sts _audio_select1,R24
+ 0144                   .dbline 339
+ 0144           ;                audio_swap1 = uart_rx_data0 & BIT0;
+ 0144 80910600          lds R24,_uart_rx_data0
+ 0148 8170              andi R24,1
+ 014A 80930300          sts _audio_swap1,R24
+ 014E                   .dbline 340
+ 014E           ;                input_select1 = uart_rx_data0 & BIT4;
+ 014E 80910600          lds R24,_uart_rx_data0
+ 0152 8071              andi R24,16
+ 0154 80930F00          sts _input_select1,R24
+ 0158                   .dbline 342
+ 0158           ;                
+ 0158           ;                if (vidStandard == UNLOCKED)
+ 0158 20900E00          lds R2,_vidStandard
+ 015C 2220              tst R2
+ 015E 21F4              brne L39
+ 0160           X11:
+ 0160                   .dbline 343
+ 0160           ;                   uart0_tx_data = 0x02;
+ 0160 82E0              ldi R24,2
+ 0162 80930400          sts _uart0_tx_data,R24
+ 0166 03C0              xjmp L40
+ 0168           L39:
+ 0168                   .dbline 345
+ 0168           ;          else
+ 0168           ;                   uart0_tx_data = 0x00;
+ 0168 2224              clr R2
+ 016A 20920400          sts _uart0_tx_data,R2
+ 016E           L40:
+ 016E                   .dbline 348
+ 016E           ; 
+ 016E           ; //AMS4-Add Start
+ 016E           ;                if (vidStandard != UNLOCKED)
+ 016E 20900E00          lds R2,_vidStandard
+ 0172 2220              tst R2
+ 0174 91F0              breq L41
+ 0176           X12:
+ 0176                   .dbline 349
+ 0176           ;                {
+ 0176                   .dbline 350
+ 0176           ;                   if (gr1Audio == UNLOCKED)
+ 0176 20900100          lds R2,_gr1Audio
+ 017A 2220              tst R2
+ 017C 71F4              brne L43
+ 017E           X13:
+ 017E                   .dbline 351
+ 017E           ;                       {
+ 017E                   .dbline 352
+ 017E           ;                          uart0_tx_data |= BIT2;
+ 017E 80910400          lds R24,_uart0_tx_data
+ 0182 8460              ori R24,4
+ 0184 80930400          sts _uart0_tx_data,R24
+ 0188                   .dbline 353
+ 0188           ;                          uart0_tx_data |= BIT3;
+ 0188 8860              ori R24,8
+ 018A 80930400          sts _uart0_tx_data,R24
+ 018E                   .dbline 354
+ 018E           ;                          uart0_tx_data |= BIT4;
+ 018E 8061              ori R24,16
+ 0190 80930400          sts _uart0_tx_data,R24
+ 0194                   .dbline 355
+ 0194           ;                          uart0_tx_data |= BIT5;
+ 0194 8062              ori R24,32
+ 0196 80930400          sts _uart0_tx_data,R24
+ 019A                   .dbline 356
+ 019A           ;                       }
+ 019A           L43:
+ 019A                   .dbline 357
+ 019A           ;                }
+ 019A           L41:
+ 019A                   .dbline 359
+ 019A           ; //AMS4-Add End */
+ 019A           ;          TCCR0 |= 0x07;
+ 019A 83B7              in R24,0x33
+ 019C 8760              ori R24,7
+ 019E 83BF              out 0x33,R24
+ 01A0                   .dbline 360
+ 01A0           ;         }
+ 01A0                   .dbline 361
+ 01A0           ;    }
+ 01A0 07C0              xjmp L32
+ 01A2           L31:
+ 01A2                   .dbline 363
+ 01A2           ;    else
+ 01A2           ;    {
+ 01A2                   .dbline 364
+ 01A2           ;       uart_rx_data0 = 0;
+ 01A2 2224              clr R2
+ 01A4 20920600          sts _uart_rx_data0,R2
+ 01A8                   .dbline 365
+ 01A8           ;         uart_rx_data1 = 0;
+ 01A8 20920500          sts _uart_rx_data1,R2
+ 01AC                   .dbline 366
+ 01AC           ;         uart_byte1 = NO; 
+ 01AC 20921500          sts _uart_byte1,R2
+ 01B0                   .dbline 367
+ 01B0           ;    }
+ 01B0           L32:
+ 01B0           L28:
+ 01B0                   .dbline -2
+ 01B0           L26:
+ 01B0                   .dbline 0 ; func end
+ 01B0 0895              ret
+ 01B2                   .dbend
+ 01B2                   .dbfunc e uart0Receive _uart0Receive fc
+ 01B2           ;          dummy -> R10
+ 01B2           ;              i -> R20
+                        .even
+ 01B2           _uart0Receive::
+ 01B2 AA92              st -y,R10
+ 01B4 4A93              st -y,R20
+ 01B6                   .dbline -1
+ 01B6                   .dbline 371
+ 01B6           ; }
+ 01B6           ; 
+ 01B6           ; uint8 uart0Receive(void)
+ 01B6           ; {
+ 01B6                   .dbline 375
+ 01B6           ;    uint8 dummy;
+ 01B6           ;    uint8 i;
+ 01B6           ;    
+ 01B6           ;    if ((UCSR0A & 0x80) != 0)
+ 01B6 5F9B              sbis 0xb,7
+ 01B8 08C0              rjmp L46
+ 01BA           X14:
+ 01BA                   .dbline 376
+ 01BA           ;    {
+ 01BA                   .dbline 377
+ 01BA           ;       if ((UCSR0A & 0x1C) == 0) //check for parity, framing and buffer errors
+ 01BA 8BB1              in R24,0xb
+ 01BC 8C71              andi R24,28
+ 01BE 11F4              brne L48
+ 01C0           X15:
+ 01C0                   .dbline 378
+ 01C0           ;       {
+ 01C0                   .dbline 379
+ 01C0           ;          i = UDR0;
+ 01C0 4CB1              in R20,0xc
+ 01C2                   .dbline 380
+ 01C2           ;       }
+ 01C2 03C0              xjmp L49
+ 01C4           L48:
+ 01C4                   .dbline 382
+ 01C4           ;       else
+ 01C4           ;       {
+ 01C4                   .dbline 383
+ 01C4           ;          dummy = UDR0;
+ 01C4 ACB0              in R10,0xc
+ 01C6                   .dbline 384
+ 01C6           ;            uart0RxReset();   
+ 01C6 81DF              xcall _uart0RxReset
+ 01C8                   .dbline 385
+ 01C8           ;          i = 0xFF;
+ 01C8 4FEF              ldi R20,255
+ 01CA                   .dbline 386
+ 01CA           ;       }
+ 01CA           L49:
+ 01CA                   .dbline 387
+ 01CA           ;    }
+ 01CA           L46:
+ 01CA                   .dbline 389
+ 01CA           ;    
+ 01CA           ;    return i;    
+ 01CA 042F              mov R16,R20
+ 01CC                   .dbline -2
+ 01CC           L45:
+ 01CC                   .dbline 0 ; func end
+ 01CC 4991              ld R20,y+
+ 01CE A990              ld R10,y+
+ 01D0 0895              ret
+ 01D2                   .dbsym r dummy 10 c
+ 01D2                   .dbsym r i 20 c
+ 01D2                   .dbend
+                        .area vector(rom, abs)
+                        .org 72
+ 0048 0C94E900          jmp _uart0_rx_isr
+                        .area text(rom, con, rel)
+ 01D2                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 01D2                   .dbfunc e uart0_rx_isr _uart0_rx_isr fV
+ 01D2           ;          dummy -> R10
+                        .even
+ 01D2           _uart0_rx_isr::
+ 01D2 0A92              st -y,R0
+ 01D4 1A92              st -y,R1
+ 01D6 2A92              st -y,R2
+ 01D8 3A92              st -y,R3
+ 01DA 4A92              st -y,R4
+ 01DC 5A92              st -y,R5
+ 01DE 6A92              st -y,R6
+ 01E0 7A92              st -y,R7
+ 01E2 8A92              st -y,R8
+ 01E4 9A92              st -y,R9
+ 01E6 0A93              st -y,R16
+ 01E8 1A93              st -y,R17
+ 01EA 2A93              st -y,R18
+ 01EC 3A93              st -y,R19
+ 01EE 8A93              st -y,R24
+ 01F0 9A93              st -y,R25
+ 01F2 AA93              st -y,R26
+ 01F4 BA93              st -y,R27
+ 01F6 EA93              st -y,R30
+ 01F8 FA93              st -y,R31
+ 01FA 0FB6              in R0,0x3f
+ 01FC 0A92              st -y,R0
+ 01FE AA92              st -y,R10
+ 0200                   .dbline -1
+ 0200                   .dbline 395
+ 0200           ; }
+ 0200           ; 
+ 0200           ; 
+ 0200           ; #pragma interrupt_handler uart0_rx_isr:19
+ 0200           ; void uart0_rx_isr(void)
+ 0200           ; {
+ 0200                   .dbline 398
+ 0200           ;    uint8 dummy;
+ 0200           ;    
+ 0200           ;    if ((UCSR0A & 0x1C) == 0) //check for parity, framing and buffer errors
+ 0200 8BB1              in R24,0xb
+ 0202 8C71              andi R24,28
+ 0204 29F4              brne L51
+ 0206           X16:
+ 0206                   .dbline 399
+ 0206           ;    {
+ 0206                   .dbline 400
+ 0206           ;       uart_rx_data0 = UDR0;
+ 0206 2CB0              in R2,0xc
+ 0208 20920600          sts _uart_rx_data0,R2
+ 020C                   .dbline 401
+ 020C           ;         processUart();
+ 020C 66DF              xcall _processUart
+ 020E                   .dbline 402
+ 020E           ;    }
+ 020E 02C0              xjmp L52
+ 0210           L51:
+ 0210                   .dbline 404
+ 0210           ;    else
+ 0210           ;    {
+ 0210                   .dbline 405
+ 0210           ;       dummy = UDR0;
+ 0210 ACB0              in R10,0xc
+ 0212                   .dbline 406
+ 0212           ;         uart0RxReset();   
+ 0212 5BDF              xcall _uart0RxReset
+ 0214                   .dbline 407
+ 0214           ;    }
+ 0214           L52:
+ 0214                   .dbline -2
+ 0214           L50:
+ 0214                   .dbline 0 ; func end
+ 0214 A990              ld R10,y+
+ 0216 0990              ld R0,y+
+ 0218 0FBE              out 0x3f,R0
+ 021A F991              ld R31,y+
+ 021C E991              ld R30,y+
+ 021E B991              ld R27,y+
+ 0220 A991              ld R26,y+
+ 0222 9991              ld R25,y+
+ 0224 8991              ld R24,y+
+ 0226 3991              ld R19,y+
+ 0228 2991              ld R18,y+
+ 022A 1991              ld R17,y+
+ 022C 0991              ld R16,y+
+ 022E 9990              ld R9,y+
+ 0230 8990              ld R8,y+
+ 0232 7990              ld R7,y+
+ 0234 6990              ld R6,y+
+ 0236 5990              ld R5,y+
+ 0238 4990              ld R4,y+
+ 023A 3990              ld R3,y+
+ 023C 2990              ld R2,y+
+ 023E 1990              ld R1,y+
+ 0240 0990              ld R0,y+
+ 0242 1895              reti
+ 0244                   .dbsym r dummy 10 c
+ 0244                   .dbend
+                        .area vector(rom, abs)
+                        .org 80
+ 0050 0C942201          jmp _uart0_tx_isr
+                        .area text(rom, con, rel)
+ 0244                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0244                   .dbfunc e uart0_tx_isr _uart0_tx_isr fV
+                        .even
+ 0244           _uart0_tx_isr::
+ 0244 0A92              st -y,R0
+ 0246 0FB6              in R0,0x3f
+ 0248 0A92              st -y,R0
+ 024A                   .dbline -1
+ 024A                   .dbline 413
+ 024A           ; }
+ 024A           ; 
+ 024A           ; 
+ 024A           ; #pragma interrupt_handler uart0_tx_isr:21
+ 024A           ; void uart0_tx_isr(void)
+ 024A           ; {
+ 024A                   .dbline 414
+ 024A           ;    UART_U7_RX_EN;
+ 024A 1B98              cbi 0x3,3
+ 024C                   .dbline -2
+ 024C           L53:
+ 024C                   .dbline 0 ; func end
+ 024C 0990              ld R0,y+
+ 024E 0FBE              out 0x3f,R0
+ 0250 0990              ld R0,y+
+ 0252 1895              reti
+ 0254                   .dbend
+ 0254                   .dbfunc e initTimer0 _initTimer0 fV
+                        .even
+ 0254           _initTimer0::
+ 0254                   .dbline -1
+ 0254                   .dbline 419
+ 0254           ; }
+ 0254           ; 
+ 0254           ; 
+ 0254           ; void initTimer0(void)
+ 0254           ; {
+ 0254                   .dbline 420
+ 0254           ;    TCCR0 = 0x00;
+ 0254 2224              clr R2
+ 0256 23BE              out 0x33,R2
+ 0258                   .dbline 421
+ 0258           ;    TCNT0 = 0x00;
+ 0258 22BE              out 0x32,R2
+ 025A                   .dbline 422
+ 025A           ;    OCR0  = 34;
+ 025A 82E2              ldi R24,34
+ 025C 81BF              out 0x31,R24
+ 025E                   .dbline 423
+ 025E           ;    TIMSK |= BIT1;
+ 025E 87B7              in R24,0x37
+ 0260 8260              ori R24,2
+ 0262 87BF              out 0x37,R24
+ 0264                   .dbline -2
+ 0264           L54:
+ 0264                   .dbline 0 ; func end
+ 0264 0895              ret
+ 0266                   .dbend
+                        .area vector(rom, abs)
+                        .org 60
+ 003C 0C943301          jmp _timer0_ocm_isr
+                        .area text(rom, con, rel)
+ 0266                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0266                   .dbfunc e timer0_ocm_isr _timer0_ocm_isr fV
+                        .even
+ 0266           _timer0_ocm_isr::
+ 0266 0A92              st -y,R0
+ 0268 1A92              st -y,R1
+ 026A 2A92              st -y,R2
+ 026C 3A92              st -y,R3
+ 026E 4A92              st -y,R4
+ 0270 5A92              st -y,R5
+ 0272 6A92              st -y,R6
+ 0274 7A92              st -y,R7
+ 0276 8A92              st -y,R8
+ 0278 9A92              st -y,R9
+ 027A 0A93              st -y,R16
+ 027C 1A93              st -y,R17
+ 027E 2A93              st -y,R18
+ 0280 3A93              st -y,R19
+ 0282 8A93              st -y,R24
+ 0284 9A93              st -y,R25
+ 0286 AA93              st -y,R26
+ 0288 BA93              st -y,R27
+ 028A EA93              st -y,R30
+ 028C FA93              st -y,R31
+ 028E 0FB6              in R0,0x3f
+ 0290 0A92              st -y,R0
+ 0292                   .dbline -1
+ 0292                   .dbline 428
+ 0292           ; }
+ 0292           ; 
+ 0292           ; #pragma interrupt_handler timer0_ocm_isr:16
+ 0292           ; void timer0_ocm_isr(void)
+ 0292           ; {
+ 0292                   .dbline 429
+ 0292           ;    TCCR0 = 0x00;
+ 0292 2224              clr R2
+ 0294 23BE              out 0x33,R2
+ 0296                   .dbline 430
+ 0296           ;    TCNT0 = 0x00;
+ 0296 22BE              out 0x32,R2
+ 0298                   .dbline 431
+ 0298           ;    UART_U7_TX_EN;
+ 0298 1B9A              sbi 0x3,3
+ 029A                   .dbline 432
+ 029A           ;    uart0Transmit(uart0_tx_data);
+ 029A 00910400          lds R16,_uart0_tx_data
+ 029E 19DF              xcall _uart0Transmit
+ 02A0                   .dbline -2
+ 02A0           L55:
+ 02A0                   .dbline 0 ; func end
+ 02A0 0990              ld R0,y+
+ 02A2 0FBE              out 0x3f,R0
+ 02A4 F991              ld R31,y+
+ 02A6 E991              ld R30,y+
+ 02A8 B991              ld R27,y+
+ 02AA A991              ld R26,y+
+ 02AC 9991              ld R25,y+
+ 02AE 8991              ld R24,y+
+ 02B0 3991              ld R19,y+
+ 02B2 2991              ld R18,y+
+ 02B4 1991              ld R17,y+
+ 02B6 0991              ld R16,y+
+ 02B8 9990              ld R9,y+
+ 02BA 8990              ld R8,y+
+ 02BC 7990              ld R7,y+
+ 02BE 6990              ld R6,y+
+ 02C0 5990              ld R5,y+
+ 02C2 4990              ld R4,y+
+ 02C4 3990              ld R3,y+
+ 02C6 2990              ld R2,y+
+ 02C8 1990              ld R1,y+
+ 02CA 0990              ld R0,y+
+ 02CC 1895              reti
+ 02CE                   .dbend
+ 02CE                   .dbfunc e getAudioGroups _getAudioGroups fV
+                        .even
+ 02CE           _getAudioGroups::
+ 02CE                   .dbline -1
+ 02CE                   .dbline 437
+ 02CE           ; }
+ 02CE           ; //XTM4-Add End */
+ 02CE           ; 
+ 02CE           ; void getAudioGroups(void)
+ 02CE           ; {
+ 02CE                   .dbline 444
+ 02CE           ; //STAND-ALONE rem START
+ 02CE           ;       //group1 = audio_select1 >> 1;
+ 02CE           ;       //group2 = group1 + 1;
+ 02CE           ; //STAND-ALONE rem END
+ 02CE           ; 
+ 02CE           ; //STAND-ALONE add START
+ 02CE           ;       audio_selectSA1 = (((~PINB & BIT2) >> 1) | ((~PINB & BIT1) << 1)) >> 1;
+ 02CE 86B3              in R24,0x16
+ 02D0 8095              com R24
+ 02D2 8270              andi R24,2
+ 02D4 282E              mov R2,R24
+ 02D6 220C              lsl R2
+ 02D8 86B3              in R24,0x16
+ 02DA 8095              com R24
+ 02DC 8470              andi R24,4
+ 02DE 8695              lsr R24
+ 02E0 8229              or R24,R2
+ 02E2 8695              lsr R24
+ 02E4 80930D00          sts _audio_selectSA1,R24
+ 02E8                   .dbline 445
+ 02E8           ;       audio_selectSA2 = audio_selectSA1 + 1;
+ 02E8 8F5F              subi R24,255    ; addi 1
+ 02EA 80930E00          sts _audio_selectSA2,R24
+ 02EE                   .dbline 448
+ 02EE           ; //STAND-ALONE add END
+ 02EE           ;    
+ 02EE           ;    if ((pGroup1 != group1) || (pGroup2 != group2))
+ 02EE 20900500          lds R2,_group1
+ 02F2 30900700          lds R3,_pGroup1
+ 02F6 3214              cp R3,R2
+ 02F8 31F4              brne L59
+ 02FA           X17:
+ 02FA 20900600          lds R2,_group2
+ 02FE 30900800          lds R3,_pGroup2
+ 0302 3214              cp R3,R2
+ 0304 51F0              breq L57
+ 0306           X18:
+ 0306           L59:
+ 0306                   .dbline 449
+ 0306           ;    {
+ 0306                   .dbline 450
+ 0306           ;       setDmxGroupSelect(AUDIO_GROUP1, group1);
+ 0306 20910500          lds R18,_group1
+ 030A 01E0              ldi R16,1
+ 030C 0E940000          xcall _setDmxGroupSelect
+ 0310                   .dbline 451
+ 0310           ;         setDmxGroupSelect(AUDIO_GROUP2, group2);
+ 0310 20910600          lds R18,_group2
+ 0314 02E0              ldi R16,2
+ 0316 0E940000          xcall _setDmxGroupSelect
+ 031A                   .dbline 452
+ 031A           ;    }
+ 031A           L57:
+ 031A                   .dbline 454
+ 031A           ;    
+ 031A           ;    pGroup1 = group1;
+ 031A 20900500          lds R2,_group1
+ 031E 20920700          sts _pGroup1,R2
+ 0322                   .dbline 455
+ 0322           ;    pGroup2 = group2;
+ 0322 20900600          lds R2,_group2
+ 0326 20920800          sts _pGroup2,R2
+ 032A                   .dbline -2
+ 032A           L56:
+ 032A                   .dbline 0 ; func end
+ 032A 0895              ret
+ 032C                   .dbend
+ 032C                   .dbfunc e getSelectedInput _getSelectedInput fV
+                        .even
+ 032C           _getSelectedInput::
+ 032C                   .dbline -1
+ 032C                   .dbline 473
+ 032C           ; 
+ 032C           ; //XTM4-Add Start
+ 032C           ; /*   swapAud = audio_swap1;
+ 032C           ;    
+ 032C           ;    if (swapAud != pSwapAud)
+ 032C           ;    {
+ 032C           ;       if (swapAud)
+ 032C           ;            setSwapAes();
+ 032C           ;       else
+ 032C           ;            clearSwapAes();
+ 032C           ;    }
+ 032C           ;    
+ 032C           ;    pSwapAud = swapAud;*/
+ 032C           ; //XTM4-Add End
+ 032C           ; }
+ 032C           ; 
+ 032C           ; void getSelectedInput(void)
+ 032C           ; {
+ 032C                   .dbline 485
+ 032C           ; /* STAND-ALONE rem START
+ 032C           ; //XTM4-Rem   
+ 032C           ; //swap RX1 with RX2 input = input_select1;
+ 032C           ;    if (input_select1) //swap RX1 with RX2
+ 032C           ;       input = RX1;
+ 032C           ;    else 
+ 032C           ;       input = RX2;
+ 032C           ; //   input = input_select1 >> 4; //XTM4-Add
+ 032C           ;        STAND-ALONE rem END */
+ 032C           ;        
+ 032C           ;        //STAND-ALONE add START
+ 032C           ;        input_selectSA = PINB & 0x01;
+ 032C 86B3              in R24,0x16
+ 032E 8170              andi R24,1
+ 0330 80930C00          sts _input_selectSA,R24
+ 0334                   .dbline 486
+ 0334           ;        if (input_selectSA)
+ 0334 8823              tst R24
+ 0336 21F0              breq L61
+ 0338           X19:
+ 0338                   .dbline 487
+ 0338           ;               input = RX2;
+ 0338 81E0              ldi R24,1
+ 033A 80930300          sts _input,R24
+ 033E 03C0              xjmp L62
+ 0340           L61:
+ 0340                   .dbline 489
+ 0340           ;        else
+ 0340           ;               input = RX1;
+ 0340 2224              clr R2
+ 0342 20920300          sts _input,R2
+ 0346           L62:
+ 0346                   .dbline -2
+ 0346           L60:
+ 0346                   .dbline 0 ; func end
+ 0346 0895              ret
+ 0348                   .dbend
+ 0348                   .dbfunc e processLockStatus _processLockStatus fV
+ 0348           ;       standard -> R10
+                        .even
+ 0348           _processLockStatus::
+ 0348 AA92              st -y,R10
+ 034A A02E              mov R10,R16
+ 034C                   .dbline -1
+ 034C                   .dbline 497
+ 034C           ;        //STAND-ALONE add END
+ 034C           ; }
+ 034C           ; 
+ 034C           ; /**
+ 034C           ;  *
+ 034C           ;  */
+ 034C           ; void processLockStatus(uint8 standard)
+ 034C           ; {
+ 034C                   .dbline 498
+ 034C           ;    if ((standard != UNLOCKED) && (pStandard == UNLOCKED))
+ 034C AA20              tst R10
+ 034E B1F0              breq L64
+ 0350           X20:
+ 0350 20900F00          lds R2,_pStandard
+ 0354 2220              tst R2
+ 0356 91F4              brne L64
+ 0358           X21:
+ 0358                   .dbline 499
+ 0358           ;    {
+ 0358                   .dbline 500
+ 0358           ;         initSi5324(1);
+ 0358 01E0              ldi R16,1
+ 035A 0E940000          xcall _initSi5324
+ 035E                   .dbline 501
+ 035E           ;         si5324SetupPll(1, standard);
+ 035E 2A2D              mov R18,R10
+ 0360 01E0              ldi R16,1
+ 0362 0E940000          xcall _si5324SetupPll
+ 0366                   .dbline 502
+ 0366           ;         iCal = YES;
+ 0366 81E0              ldi R24,1
+ 0368 80930200          sts _iCal,R24
+ 036C                   .dbline 503
+ 036C           ;       txClock = UNLOCKED;
+ 036C 2224              clr R2
+ 036E 20921000          sts _txClock,R2
+ 0372                   .dbline 504
+ 0372           ;         txClockCounter = 0;
+ 0372 3324              clr R3
+ 0374 30921200          sts _txClockCounter+1,R3
+ 0378 20921100          sts _txClockCounter,R2
+ 037C                   .dbline 505
+ 037C           ;    }
+ 037C           L64:
+ 037C                   .dbline 507
+ 037C           ; 
+ 037C           ;    pStandard = standard;
+ 037C A0920F00          sts _pStandard,R10
+ 0380                   .dbline -2
+ 0380           L63:
+ 0380                   .dbline 0 ; func end
+ 0380 A990              ld R10,y+
+ 0382 0895              ret
+ 0384                   .dbsym r standard 10 c
+ 0384                   .dbend
+ 0384                   .dbfunc e debounceCableCd _debounceCableCd fc
+ 0384           ;           temp -> R20
+ 0384           ;             cd -> R16
+                        .even
+ 0384           _debounceCableCd::
+ 0384 4A93              st -y,R20
+ 0386                   .dbline -1
+ 0386                   .dbline 514
+ 0386           ; }
+ 0386           ; 
+ 0386           ; /**
+ 0386           ;  *
+ 0386           ;  */
+ 0386           ; uint8 debounceCableCd(uint8 cd)
+ 0386           ; {
+ 0386                   .dbline 515
+ 0386           ;    uint8  temp = UNLOCKED;
+ 0386 4427              clr R20
+ 0388                   .dbline 517
+ 0388           ;    
+ 0388           ;    if (cd == UNLOCKED)
+ 0388 0023              tst R16
+ 038A 39F4              brne L67
+ 038C           X22:
+ 038C                   .dbline 518
+ 038C           ;    {
+ 038C                   .dbline 519
+ 038C           ;       cableCounter = 0;
+ 038C 2224              clr R2
+ 038E 3324              clr R3
+ 0390 30920B00          sts _cableCounter+1,R3
+ 0394 20920A00          sts _cableCounter,R2
+ 0398                   .dbline 520
+ 0398           ;         temp = UNLOCKED;
+ 0398                   .dbline 521
+ 0398           ;    }
+ 0398 11C0              xjmp L68
+ 039A           L67:
+ 039A                   .dbline 522
+ 039A           ;    else if (cd == LOCKED)
+ 039A 0130              cpi R16,1
+ 039C 79F4              brne L69
+ 039E           X23:
+ 039E                   .dbline 523
+ 039E           ;    {
+ 039E                   .dbline 524
+ 039E           ;       if (cableCounter < CABLE_DEBOUNCE_VAL)
+ 039E 80910A00          lds R24,_cableCounter
+ 03A2 90910B00          lds R25,_cableCounter+1
+ 03A6 8F30              cpi R24,15
+ 03A8 E0E0              ldi R30,0
+ 03AA 9E07              cpc R25,R30
+ 03AC 30F4              brsh L71
+ 03AE           X24:
+ 03AE                   .dbline 525
+ 03AE           ;       {
+ 03AE                   .dbline 526
+ 03AE           ;          cableCounter++;
+ 03AE 0196              adiw R24,1
+ 03B0 90930B00          sts _cableCounter+1,R25
+ 03B4 80930A00          sts _cableCounter,R24
+ 03B8                   .dbline 527
+ 03B8           ;       }       
+ 03B8 01C0              xjmp L72
+ 03BA           L71:
+ 03BA                   .dbline 529
+ 03BA           ;       else
+ 03BA           ;       {       
+ 03BA                   .dbline 530
+ 03BA           ;          temp = LOCKED;
+ 03BA 41E0              ldi R20,1
+ 03BC                   .dbline 531
+ 03BC           ;       }
+ 03BC           L72:
+ 03BC                   .dbline 532
+ 03BC           ;    }
+ 03BC           L69:
+ 03BC           L68:
+ 03BC                   .dbline 534
+ 03BC           ;       
+ 03BC           ;    return temp;
+ 03BC 042F              mov R16,R20
+ 03BE                   .dbline -2
+ 03BE           L66:
+ 03BE                   .dbline 0 ; func end
+ 03BE 4991              ld R20,y+
+ 03C0 0895              ret
+ 03C2                   .dbsym r temp 20 c
+ 03C2                   .dbsym r cd 16 c
+ 03C2                   .dbend
+ 03C2                   .dbfunc e debounceTxClock _debounceTxClock fc
+ 03C2           ;           temp -> R20
+ 03C2           ;            clk -> R16
+                        .even
+ 03C2           _debounceTxClock::
+ 03C2 4A93              st -y,R20
+ 03C4                   .dbline -1
+ 03C4                   .dbline 541
+ 03C4           ; }
+ 03C4           ; 
+ 03C4           ; /**
+ 03C4           ;  *
+ 03C4           ;  */
+ 03C4           ; uint8 debounceTxClock(uint8 clk)
+ 03C4           ; {
+ 03C4                   .dbline 542
+ 03C4           ;    uint8  temp = UNLOCKED;
+ 03C4 4427              clr R20
+ 03C6                   .dbline 544
+ 03C6           ;    
+ 03C6           ;    if (clk == UNLOCKED)
+ 03C6 0023              tst R16
+ 03C8 39F4              brne L74
+ 03CA           X25:
+ 03CA                   .dbline 545
+ 03CA           ;    {
+ 03CA                   .dbline 546
+ 03CA           ;       txClockCounter = 0;
+ 03CA 2224              clr R2
+ 03CC 3324              clr R3
+ 03CE 30921200          sts _txClockCounter+1,R3
+ 03D2 20921100          sts _txClockCounter,R2
+ 03D6                   .dbline 547
+ 03D6           ;         temp = UNLOCKED;
+ 03D6                   .dbline 548
+ 03D6           ;    }
+ 03D6 11C0              xjmp L75
+ 03D8           L74:
+ 03D8                   .dbline 549
+ 03D8           ;    else if (clk == LOCKED)
+ 03D8 0130              cpi R16,1
+ 03DA 79F4              brne L76
+ 03DC           X26:
+ 03DC                   .dbline 550
+ 03DC           ;    {
+ 03DC                   .dbline 551
+ 03DC           ;       if (txClockCounter < CLOCK_DEBOUNCE_VAL)
+ 03DC 80911100          lds R24,_txClockCounter
+ 03E0 90911200          lds R25,_txClockCounter+1
+ 03E4 8A30              cpi R24,10
+ 03E6 E0E0              ldi R30,0
+ 03E8 9E07              cpc R25,R30
+ 03EA 30F4              brsh L78
+ 03EC           X27:
+ 03EC                   .dbline 552
+ 03EC           ;       {
+ 03EC                   .dbline 553
+ 03EC           ;          txClockCounter++;
+ 03EC 0196              adiw R24,1
+ 03EE 90931200          sts _txClockCounter+1,R25
+ 03F2 80931100          sts _txClockCounter,R24
+ 03F6                   .dbline 554
+ 03F6           ;       }       
+ 03F6 01C0              xjmp L79
+ 03F8           L78:
+ 03F8                   .dbline 556
+ 03F8           ;       else
+ 03F8           ;       {       
+ 03F8                   .dbline 557
+ 03F8           ;          temp = LOCKED;
+ 03F8 41E0              ldi R20,1
+ 03FA                   .dbline 558
+ 03FA           ;       }
+ 03FA           L79:
+ 03FA                   .dbline 559
+ 03FA           ;    }
+ 03FA           L76:
+ 03FA           L75:
+ 03FA                   .dbline 561
+ 03FA           ;    
+ 03FA           ;    return temp;
+ 03FA 042F              mov R16,R20
+ 03FC                   .dbline -2
+ 03FC           L73:
+ 03FC                   .dbline 0 ; func end
+ 03FC 4991              ld R20,y+
+ 03FE 0895              ret
+ 0400                   .dbsym r temp 20 c
+ 0400                   .dbsym r clk 16 c
+ 0400                   .dbend
+ 0400                   .dbfunc e debounceVidStandard _debounceVidStandard fc
+ 0400           ;           temp -> R10
+ 0400           ;           lock -> R16
+                        .even
+ 0400           _debounceVidStandard::
+ 0400 AA92              st -y,R10
+ 0402                   .dbline -1
+ 0402                   .dbline 568
+ 0402           ; }
+ 0402           ; 
+ 0402           ; /**
+ 0402           ;  *
+ 0402           ;  */
+ 0402           ; uint8 debounceVidStandard(uint8 lock)
+ 0402           ; {
+ 0402                   .dbline 569
+ 0402           ;    uint8  temp = UNLOCKED;
+ 0402 AA24              clr R10
+ 0404                   .dbline 571
+ 0404           ;    
+ 0404           ;    if (lock == UNLOCKED)
+ 0404 0023              tst R16
+ 0406 39F4              brne L81
+ 0408           X28:
+ 0408                   .dbline 572
+ 0408           ;    {
+ 0408                   .dbline 573
+ 0408           ;       rxLockCounter = 0;
+ 0408 2224              clr R2
+ 040A 3324              clr R3
+ 040C 30921400          sts _rxLockCounter+1,R3
+ 0410 20921300          sts _rxLockCounter,R2
+ 0414                   .dbline 574
+ 0414           ;         temp = UNLOCKED;
+ 0414                   .dbline 575
+ 0414           ;    }
+ 0414 11C0              xjmp L82
+ 0416           L81:
+ 0416                   .dbline 576
+ 0416           ;    else if (lock != UNLOCKED)
+ 0416 0023              tst R16
+ 0418 79F0              breq L83
+ 041A           X29:
+ 041A                   .dbline 577
+ 041A           ;    {
+ 041A                   .dbline 578
+ 041A           ;       if (rxLockCounter < SDI_DEBOUNCE_VAL)
+ 041A 80911300          lds R24,_rxLockCounter
+ 041E 90911400          lds R25,_rxLockCounter+1
+ 0422 8E31              cpi R24,30
+ 0424 E0E0              ldi R30,0
+ 0426 9E07              cpc R25,R30
+ 0428 30F4              brsh L85
+ 042A           X30:
+ 042A                   .dbline 579
+ 042A           ;       {
+ 042A                   .dbline 580
+ 042A           ;          rxLockCounter++;
+ 042A 0196              adiw R24,1
+ 042C 90931400          sts _rxLockCounter+1,R25
+ 0430 80931300          sts _rxLockCounter,R24
+ 0434                   .dbline 581
+ 0434           ;       }       
+ 0434 01C0              xjmp L86
+ 0436           L85:
+ 0436                   .dbline 583
+ 0436           ;       else
+ 0436           ;       {       
+ 0436                   .dbline 584
+ 0436           ;          temp = lock;
+ 0436 A02E              mov R10,R16
+ 0438                   .dbline 585
+ 0438           ;       }
+ 0438           L86:
+ 0438                   .dbline 586
+ 0438           ;    }
+ 0438           L83:
+ 0438           L82:
+ 0438                   .dbline 588
+ 0438           ;     
+ 0438           ;    return temp;
+ 0438 0A2D              mov R16,R10
+ 043A                   .dbline -2
+ 043A           L80:
+ 043A                   .dbline 0 ; func end
+ 043A A990              ld R10,y+
+ 043C 0895              ret
+ 043E                   .dbsym r temp 10 c
+ 043E                   .dbsym r lock 16 c
+ 043E                   .dbend
+ 043E                   .dbfunc e debounceAudio1Detect _debounceAudio1Detect fc
+ 043E           ;           temp -> R20
+ 043E           ;            aud -> R16
+                        .even
+ 043E           _debounceAudio1Detect::
+ 043E 4A93              st -y,R20
+ 0440                   .dbline -1
+ 0440                   .dbline 595
+ 0440           ; }
+ 0440           ; 
+ 0440           ; /**
+ 0440           ;  *
+ 0440           ;  */
+ 0440           ; uint8 debounceAudio1Detect(uint8 aud)
+ 0440           ; {
+ 0440                   .dbline 596
+ 0440           ;    uint8  temp = UNLOCKED;
+ 0440 4427              clr R20
+ 0442                   .dbline 598
+ 0442           ;    
+ 0442           ;    if (aud == UNLOCKED)
+ 0442 0023              tst R16
+ 0444 39F4              brne L88
+ 0446           X31:
+ 0446                   .dbline 599
+ 0446           ;    {
+ 0446                   .dbline 600
+ 0446           ;       audio1DetectCounter = 0;
+ 0446 2224              clr R2
+ 0448 3324              clr R3
+ 044A 30921800          sts _audio1DetectCounter+1,R3
+ 044E 20921700          sts _audio1DetectCounter,R2
+ 0452                   .dbline 601
+ 0452           ;         temp = UNLOCKED;
+ 0452                   .dbline 602
+ 0452           ;    }
+ 0452 11C0              xjmp L89
+ 0454           L88:
+ 0454                   .dbline 603
+ 0454           ;    else if (aud == LOCKED)
+ 0454 0130              cpi R16,1
+ 0456 79F4              brne L90
+ 0458           X32:
+ 0458                   .dbline 604
+ 0458           ;    {
+ 0458                   .dbline 605
+ 0458           ;       if (audio1DetectCounter < AUDIO_DEBOUNCE_VAL)
+ 0458 80911700          lds R24,_audio1DetectCounter
+ 045C 90911800          lds R25,_audio1DetectCounter+1
+ 0460 8A30              cpi R24,10
+ 0462 E0E0              ldi R30,0
+ 0464 9E07              cpc R25,R30
+ 0466 30F4              brsh L92
+ 0468           X33:
+ 0468                   .dbline 606
+ 0468           ;       {
+ 0468                   .dbline 607
+ 0468           ;          audio1DetectCounter++;
+ 0468 0196              adiw R24,1
+ 046A 90931800          sts _audio1DetectCounter+1,R25
+ 046E 80931700          sts _audio1DetectCounter,R24
+ 0472                   .dbline 608
+ 0472           ;       }       
+ 0472 01C0              xjmp L93
+ 0474           L92:
+ 0474                   .dbline 610
+ 0474           ;       else
+ 0474           ;       {       
+ 0474                   .dbline 611
+ 0474           ;          temp = LOCKED;
+ 0474 41E0              ldi R20,1
+ 0476                   .dbline 612
+ 0476           ;       }
+ 0476           L93:
+ 0476                   .dbline 613
+ 0476           ;    }   
+ 0476           L90:
+ 0476           L89:
+ 0476                   .dbline 615
+ 0476           ;    
+ 0476           ;    return temp;
+ 0476 042F              mov R16,R20
+ 0478                   .dbline -2
+ 0478           L87:
+ 0478                   .dbline 0 ; func end
+ 0478 4991              ld R20,y+
+ 047A 0895              ret
+ 047C                   .dbsym r temp 20 c
+ 047C                   .dbsym r aud 16 c
+ 047C                   .dbend
+ 047C                   .dbfunc e debounceAudio2Detect _debounceAudio2Detect fc
+ 047C           ;           temp -> R20
+ 047C           ;            aud -> R16
+                        .even
+ 047C           _debounceAudio2Detect::
+ 047C 4A93              st -y,R20
+ 047E                   .dbline -1
+ 047E                   .dbline 622
+ 047E           ; }
+ 047E           ; 
+ 047E           ; /**
+ 047E           ;  *
+ 047E           ;  */
+ 047E           ; uint8 debounceAudio2Detect(uint8 aud)
+ 047E           ; {
+ 047E                   .dbline 623
+ 047E           ;    uint8  temp = UNLOCKED;
+ 047E 4427              clr R20
+ 0480                   .dbline 625
+ 0480           ;    
+ 0480           ;    if (aud == UNLOCKED)
+ 0480 0023              tst R16
+ 0482 39F4              brne L95
+ 0484           X34:
+ 0484                   .dbline 626
+ 0484           ;    {
+ 0484                   .dbline 627
+ 0484           ;       audio2DetectCounter = 0;
+ 0484 2224              clr R2
+ 0486 3324              clr R3
+ 0488 30921A00          sts _audio2DetectCounter+1,R3
+ 048C 20921900          sts _audio2DetectCounter,R2
+ 0490                   .dbline 628
+ 0490           ;         temp = UNLOCKED;
+ 0490                   .dbline 629
+ 0490           ;    }
+ 0490 11C0              xjmp L96
+ 0492           L95:
+ 0492                   .dbline 630
+ 0492           ;    else if (aud == LOCKED)
+ 0492 0130              cpi R16,1
+ 0494 79F4              brne L97
+ 0496           X35:
+ 0496                   .dbline 631
+ 0496           ;    {
+ 0496                   .dbline 632
+ 0496           ;       if (audio2DetectCounter < AUDIO_DEBOUNCE_VAL)
+ 0496 80911900          lds R24,_audio2DetectCounter
+ 049A 90911A00          lds R25,_audio2DetectCounter+1
+ 049E 8A30              cpi R24,10
+ 04A0 E0E0              ldi R30,0
+ 04A2 9E07              cpc R25,R30
+ 04A4 30F4              brsh L99
+ 04A6           X36:
+ 04A6                   .dbline 633
+ 04A6           ;       {
+ 04A6                   .dbline 634
+ 04A6           ;          audio2DetectCounter++;
+ 04A6 0196              adiw R24,1
+ 04A8 90931A00          sts _audio2DetectCounter+1,R25
+ 04AC 80931900          sts _audio2DetectCounter,R24
+ 04B0                   .dbline 635
+ 04B0           ;       }       
+ 04B0 01C0              xjmp L100
+ 04B2           L99:
+ 04B2                   .dbline 637
+ 04B2           ;       else
+ 04B2           ;       {       
+ 04B2                   .dbline 638
+ 04B2           ;          temp = LOCKED;
+ 04B2 41E0              ldi R20,1
+ 04B4                   .dbline 639
+ 04B4           ;       }
+ 04B4           L100:
+ 04B4                   .dbline 640
+ 04B4           ;    }   
+ 04B4           L97:
+ 04B4           L96:
+ 04B4                   .dbline 642
+ 04B4           ;    
+ 04B4           ;    return temp;
+ 04B4 042F              mov R16,R20
+ 04B6                   .dbline -2
+ 04B6           L94:
+ 04B6                   .dbline 0 ; func end
+ 04B6 4991              ld R20,y+
+ 04B8 0895              ret
+ 04BA                   .dbsym r temp 20 c
+ 04BA                   .dbsym r aud 16 c
+ 04BA                   .dbend
+ 04BA                   .dbfunc e main _main fV
+                        .even
+ 04BA           _main::
+ 04BA                   .dbline -1
+ 04BA                   .dbline 646
+ 04BA           ; }
+ 04BA           ; 
+ 04BA           ; void main(void)
+ 04BA           ; {
+ 04BA                   .dbline 647
+ 04BA           ;    CLI();                                                                                       //disable all interrupts
+ 04BA F894              cli
+ 04BC                   .dbline 649
+ 04BC           ; 
+ 04BC           ;    initWatchDog();                                                                      //initialize peripherals
+ 04BC C1DD              xcall _initWatchDog
+ 04BE                   .dbline 650
+ 04BE           ;    initPorts();                                                                                 
+ 04BE A0DD              xcall _initPorts
+ 04C0                   .dbline 651
+ 04C0           ;    initLeds();
+ 04C0 C3DD              xcall _initLeds
+ 04C2                   .dbline 652
+ 04C2           ;    initUartControlPin();
+ 04C2 EADD              xcall _initUartControlPin
+ 04C4                   .dbline 653
+ 04C4           ;    initTimer0(); //XTM4-Add
+ 04C4 C7DE              xcall _initTimer0
+ 04C6                   .dbline 654
+ 04C6           ;    initUart0();
+ 04C6 EBDD              xcall _initUart0
+ 04C8                   .dbline 655
+ 04C8           ;    initXilinxPins();                                                            
+ 04C8 0E940000          xcall _initXilinxPins
+ 04CC                   .dbline 657
+ 04CC           ; 
+ 04CC           ;    SEI();                                                                                       //re-enable interrupts
+ 04CC 7894              sei
+ 04CE 01C0              xjmp L103
+ 04D0           L102:
+ 04D0                   .dbline 669
+ 04D0           ; 
+ 04D0           ; //#define DEBUG_MODE
+ 04D0           ;    
+ 04D0           ; #ifdef DEBUG_MODE
+ 04D0           ;    CLI();
+ 04D0           ;    enableFpga();
+ 04D0           ;    disableFpga();
+ 04D0           ;    enableFpga();
+ 04D0           ; #endif
+ 04D0           ; 
+ 04D0           ;    while (!isFpgaReady())                                                       //Wait for FPGA to configure
+ 04D0           ;       WDR();
+ 04D0 A895              wdr
+ 04D2           L103:
+ 04D2                   .dbline 668
+ 04D2 0E940000          xcall _isFpgaReady
+ 04D6 0023              tst R16
+ 04D8 D9F3              breq L102
+ 04DA           X37:
+ 04DA                   .dbline 671
+ 04DA           ; 
+ 04DA           ;    if (isFpgaReady())                                                           //when FPGA is configured
+ 04DA 0E940000          xcall _isFpgaReady
+ 04DE 0023              tst R16
+ 04E0 09F4              brne X51
+ 04E2 E1C0              xjmp L108
+ 04E4           X51:
+ 04E4           X38:
+ 04E4                   .dbline 672
+ 04E4           ;    {
+ 04E4                   .dbline 673
+ 04E4           ;       initXSpi();                                                                       //init spi interface
+ 04E4 0E940000          xcall _initXSpi
+ 04E8                   .dbline 674
+ 04E8           ;         initSSpiSclk();                                                                 //init spi clock for Si5324
+ 04E8 0E940000          xcall _initSSpiSclk
+ 04EC                   .dbline 675
+ 04EC           ;         initSi5335();                                                                   //init Si5335
+ 04EC 0E940000          xcall _initSi5335
+ 04F0                   .dbline 676
+ 04F0           ;         initSi5324(1);                                                                  //init Si5324
+ 04F0 01E0              ldi R16,1
+ 04F2 0E940000          xcall _initSi5324
+ 04F6                   .dbline 677
+ 04F6           ;         initExAes();                                                                    //init external aes
+ 04F6 0E940000          xcall _initExAes
+ 04FA                   .dbline 679
+ 04FA           ;         
+ 04FA           ;    }
+ 04FA D5C0              xjmp L108
+ 04FC           L107:
+ 04FC                   .dbline 828
+ 04FC           ; 
+ 04FC           ; #ifdef DEBUG_MODE
+ 04FC           ;    while(1)
+ 04FC           ;    {
+ 04FC           ;       NOP();                                                                            
+ 04FC           ;         WDR();
+ 04FC           ;    
+ 04FC           ;         //setCdEqEn(ON);
+ 04FC           ; 
+ 04FC           ;         // make sure it is not reset
+ 04FC           ;         assertRstEqCdSr(RX1);
+ 04FC           ;         NOP();                                                                                  
+ 04FC           ;         clearRstEqCdSr(RX1);
+ 04FC           ;         NOP();                                                                                  
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;         // bring it to reset
+ 04FC           ;         assertSetEqCdSr();                                              //set sr latch so tx parts go in reset even if new input is locked
+ 04FC           ;         NOP();
+ 04FC           ;         clearSetEqCdSr();                                               
+ 04FC           ;         NOP();
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;         // take it out of reset
+ 04FC           ;         assertRstEqCdSr(RX1);
+ 04FC           ;         NOP();                                                                                  
+ 04FC           ;         clearRstEqCdSr(RX1);
+ 04FC           ;         NOP();                                                                                  
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;         for (test1 = 0; test1 < 0x2E; test1++)
+ 04FC           ;         {
+ 04FC           ;          WDR();
+ 04FC           ;                test2 = xRead(test1);
+ 04FC           ;                NOP();
+ 04FC           ;       }
+ 04FC           ; 
+ 04FC           ;       cableCd = getEqCD(input);                             //get cable lock status 
+ 04FC           ;         NOP();
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;       vidStandard = getVidStandard(input);              //get sdi deserializer lock status   
+ 04FC           ;         NOP();
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;       processLockStatus(vidStandard);                           //if locked after a nolock, calibrate clocks
+ 04FC           ;         NOP();
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;       txClock = si5324GetLockStatus();                          //get calibation lock status
+ 04FC           ;         NOP();
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;       for (test1 = 0; test1 < 143; test1++)
+ 04FC           ;       {
+ 04FC           ;          WDR();
+ 04FC           ;         
+ 04FC           ;            if (test1 == 12)
+ 04FC           ;               test1 = 19;
+ 04FC           ;         
+ 04FC           ;                if (test1 == 26)
+ 04FC           ;               test1 = 31;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 37)
+ 04FC           ;               test1 = 40;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 49)
+ 04FC           ;               test1 = 55;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 56)
+ 04FC           ;               test1 = 128;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 133)
+ 04FC           ;               test1 = 134;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 140)
+ 04FC           ;               test1 = 142;
+ 04FC           ; 
+ 04FC           ;          test2 = sspiRead(SI5324_1, test1);
+ 04FC           ;            NOP();
+ 04FC           ;       }
+ 04FC           ; 
+ 04FC           ;         setTxDcmReset();                                                //clear dcm reset sr latch
+ 04FC           ;         NOP();                         
+ 04FC           ;         clearTxDcmReset();
+ 04FC           ;         NOP();                         
+ 04FC           ;         WDR();
+ 04FC           ;                       
+ 04FC           ;         setTxGtpReset();                                                //clear gtp reset sr latch
+ 04FC           ;         NOP();                         
+ 04FC           ;         clearTxGtpReset();
+ 04FC           ;         NOP();                         
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;         setVidFifoReset();                                              //clear vidfifo reset sr latch
+ 04FC           ;         NOP();                         
+ 04FC           ;         clearVidFifoReset();
+ 04FC           ;         NOP();                         
+ 04FC           ;         WDR();
+ 04FC           ;                       
+ 04FC           ;         setTxReset();                                                           //clear tx reset sr latch
+ 04FC           ;         NOP();                         
+ 04FC           ;         clearTxReset();
+ 04FC           ;         NOP();                         
+ 04FC           ;         WDR();
+ 04FC           ; 
+ 04FC           ;         for (test1 = 0; test1 < 0x2E; test1++)
+ 04FC           ;       {
+ 04FC           ;          WDR();
+ 04FC           ;          test2 = xRead(test1);
+ 04FC           ;                NOP();
+ 04FC           ;       }
+ 04FC           ; 
+ 04FC           ;       NOP();
+ 04FC           ; 
+ 04FC           ;       for (test1 = 0; test1 < 143; test1++)
+ 04FC           ;       {
+ 04FC           ;          WDR();
+ 04FC           ;         
+ 04FC           ;            if (test1 == 12)
+ 04FC           ;               test1 = 19;
+ 04FC           ;         
+ 04FC           ;                if (test1 == 26)
+ 04FC           ;               test1 = 31;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 37)
+ 04FC           ;               test1 = 40;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 49)
+ 04FC           ;               test1 = 55;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 56)
+ 04FC           ;               test1 = 128;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 133)
+ 04FC           ;               test1 = 134;
+ 04FC           ; 
+ 04FC           ;            if (test1 == 140)
+ 04FC           ;               test1 = 142;
+ 04FC           ; 
+ 04FC           ;          test2 = sspiRead(SI5324_1, test1);
+ 04FC           ;            NOP();
+ 04FC           ;       }
+ 04FC           ;    }    
+ 04FC           ; #endif
+ 04FC           ; 
+ 04FC           ; #ifndef DEBUG_MODE
+ 04FC           ;    while(1)                                                                                     //main loop
+ 04FC           ;    {
+ 04FC                   .dbline 829
+ 04FC           ;         WDR();
+ 04FC A895              wdr
+ 04FE                   .dbline 831
+ 04FE           ;         
+ 04FE           ;         cableCd = getEqCD(input);                           //get cable lock status 
+ 04FE 00910300          lds R16,_input
+ 0502 0E940000          xcall _getEqCD
+ 0506 A02E              mov R10,R16
+ 0508 A0920900          sts _cableCd,R10
+ 050C                   .dbline 833
+ 050C           ;         
+ 050C           ;         if (input != pInput)                                            //check if input has changed    
+ 050C 20900400          lds R2,_pInput
+ 0510 30900300          lds R3,_input
+ 0514 3214              cp R3,R2
+ 0516 79F0              breq L110
+ 0518           X39:
+ 0518                   .dbline 834
+ 0518           ;         {
+ 0518                   .dbline 835
+ 0518           ;                cableCd = UNLOCKED;                                      //assume cable unlocked even if its locked
+ 0518 2224              clr R2
+ 051A 20920900          sts _cableCd,R2
+ 051E                   .dbline 836
+ 051E           ;                selectInput(input);                                      //select input in FPGA
+ 051E 032D              mov R16,R3
+ 0520 0E940000          xcall _selectInput
+ 0524                   .dbline 837
+ 0524           ;                assertSetEqCdSr();                                               //set sr latch so tx parts go in reset even if new input is locked
+ 0524 0E940000          xcall _assertSetEqCdSr
+ 0528                   .dbline 838
+ 0528           ;                NOP();                                                                           
+ 0528 0000              nop
+ 052A                   .dbline 839
+ 052A           ;                clearSetEqCdSr();                                                
+ 052A 0E940000          xcall _clearSetEqCdSr
+ 052E                   .dbline 840
+ 052E           ;                setupSi5335(input);
+ 052E 00910300          lds R16,_input
+ 0532 0E940000          xcall _setupSi5335
+ 0536                   .dbline 841
+ 0536           ;         }
+ 0536           L110:
+ 0536                   .dbline 842
+ 0536           ;         pInput = input;                                                         //save current input for next round             
+ 0536 20900300          lds R2,_input
+ 053A 20920400          sts _pInput,R2
+ 053E                   .dbline 844
+ 053E           ; 
+ 053E           ;         cableCd = debounceCableCd(cableCd);             //debounce cable lock status
+ 053E 00910900          lds R16,_cableCd
+ 0542 20DF              xcall _debounceCableCd
+ 0544 A02E              mov R10,R16
+ 0546 A0920900          sts _cableCd,R10
+ 054A                   .dbline 846
+ 054A           ;         
+ 054A           ;         if (cableCd == UNLOCKED)                                                //if a no lock has been read, clear sr latch
+ 054A 0023              tst R16
+ 054C 31F4              brne L112
+ 054E           X40:
+ 054E                   .dbline 847
+ 054E           ;         {
+ 054E                   .dbline 848
+ 054E           ;            assertRstEqCdSr(RX1);
+ 054E 0027              clr R16
+ 0550 0E940000          xcall _assertRstEqCdSr
+ 0554                   .dbline 849
+ 0554           ;            clearRstEqCdSr(RX1);
+ 0554 0027              clr R16
+ 0556 0E940000          xcall _clearRstEqCdSr
+ 055A                   .dbline 850
+ 055A           ;         }
+ 055A           L112:
+ 055A                   .dbline 852
+ 055A           ; 
+ 055A           ;       vidStandard = getVidStandard(input);              //get sdi deserializer lock status   
+ 055A 00910300          lds R16,_input
+ 055E 0E940000          xcall _getVidStandard
+ 0562 A02E              mov R10,R16
+ 0564 A0920E00          sts _vidStandard,R10
+ 0568                   .dbline 854
+ 0568           ; 
+ 0568           ;         if (cableCd == UNLOCKED)                                        //if cable is unlocked  
+ 0568 20900900          lds R2,_cableCd
+ 056C 2220              tst R2
+ 056E 19F4              brne L114
+ 0570           X41:
+ 0570                   .dbline 855
+ 0570           ;            vidStandard = UNLOCKED;                              //don't trust sdi status, assume unlocked
+ 0570 2224              clr R2
+ 0572 20920E00          sts _vidStandard,R2
+ 0576           L114:
+ 0576                   .dbline 857
+ 0576           ; 
+ 0576           ;         if (vidStandard == LOCK_3GB)                                    //disable 3G level B for now
+ 0576 80910E00          lds R24,_vidStandard
+ 057A 8430              cpi R24,4
+ 057C 19F4              brne L116
+ 057E           X42:
+ 057E                   .dbline 858
+ 057E           ;            vidStandard = UNLOCKED;
+ 057E 2224              clr R2
+ 0580 20920E00          sts _vidStandard,R2
+ 0584           L116:
+ 0584                   .dbline 860
+ 0584           ;                
+ 0584           ;         vidStandard = debounceVidStandard(vidStandard); //debounce sdi lock status
+ 0584 00910E00          lds R16,_vidStandard
+ 0588 3BDF              xcall _debounceVidStandard
+ 058A A02E              mov R10,R16
+ 058C A0920E00          sts _vidStandard,R10
+ 0590                   .dbline 862
+ 0590           ; 
+ 0590           ;         if (vidStandard == UNLOCKED)                                    // if sdi is unlocked
+ 0590 0023              tst R16
+ 0592 79F4              brne L118
+ 0594           X43:
+ 0594                   .dbline 863
+ 0594           ;         {
+ 0594                   .dbline 864
+ 0594           ;                setDemuxReset(1);                                                //reset demux core
+ 0594 01E0              ldi R16,1
+ 0596 0E940000          xcall _setDemuxReset
+ 059A                   .dbline 865
+ 059A           ;                setAesGenReset(1);                                                       //reset aes core
+ 059A 01E0              ldi R16,1
+ 059C 0E940000          xcall _setAesGenReset
+ 05A0                   .dbline 866
+ 05A0           ;                setAesGenReset(2);                                                       //reset aes core
+ 05A0 02E0              ldi R16,2
+ 05A2 0E940000          xcall _setAesGenReset
+ 05A6                   .dbline 867
+ 05A6           ;                iCal = NO;                                                                       //disable ical
+ 05A6 2224              clr R2
+ 05A8 20920200          sts _iCal,R2
+ 05AC                   .dbline 868
+ 05AC           ;                setSdiLed(OFF);                                                          //turn off sdi led
+ 05AC 0027              clr R16
+ 05AE 53DD              xcall _setSdiLed
+ 05B0                   .dbline 872
+ 05B0           ; 
+ 05B0           ; //             setGr1Led(OFF); //Test-Add
+ 05B0           ; //         setGr2Led(OFF); //Test-Add
+ 05B0           ;         }       
+ 05B0 09C0              xjmp L119
+ 05B2           L118:
+ 05B2                   .dbline 874
+ 05B2           ;         else                                                                                    //if sdi is locked
+ 05B2           ;         {
+ 05B2                   .dbline 875
+ 05B2           ;                if (vidStandard != LOCK_SD)                              //if format is not SD
+ 05B2 80910E00          lds R24,_vidStandard
+ 05B6 8130              cpi R24,1
+ 05B8 19F0              breq L120
+ 05BA           X44:
+ 05BA                   .dbline 876
+ 05BA           ;                   clearDemuxReset(1);                                           //demux core out of reset
+ 05BA 01E0              ldi R16,1
+ 05BC 0E940000          xcall _clearDemuxReset
+ 05C0           L120:
+ 05C0                   .dbline 878
+ 05C0           ; 
+ 05C0           ;            setSdiLed(ON);                                                               //turn on sdi led
+ 05C0 01E0              ldi R16,1
+ 05C2 49DD              xcall _setSdiLed
+ 05C4                   .dbline 879
+ 05C4           ;       }
+ 05C4           L119:
+ 05C4                   .dbline 881
+ 05C4           ; 
+ 05C4           ;         processLockStatus(vidStandard);                                 //if locked after a nolock, calibrate clocks
+ 05C4 00910E00          lds R16,_vidStandard
+ 05C8 BFDE              xcall _processLockStatus
+ 05CA                   .dbline 883
+ 05CA           ;       
+ 05CA           ;         if (iCal == YES)                                                                //if a calibration has started after acquiring lock
+ 05CA 80910200          lds R24,_iCal
+ 05CE 8130              cpi R24,1
+ 05D0 91F5              brne L122
+ 05D2           X45:
+ 05D2                   .dbline 884
+ 05D2           ;         {
+ 05D2                   .dbline 885
+ 05D2           ;            txClock = si5324GetLockStatus();                     //get calibation lock status
+ 05D2 0E940000          xcall _si5324GetLockStatus
+ 05D6 A02E              mov R10,R16
+ 05D8 A0921000          sts _txClock,R10
+ 05DC                   .dbline 886
+ 05DC           ;                txClock = debounceTxClock(txClock);              //debounce calibration lock status
+ 05DC F2DE              xcall _debounceTxClock
+ 05DE A02E              mov R10,R16
+ 05E0 A0921000          sts _txClock,R10
+ 05E4                   .dbline 888
+ 05E4           ;                
+ 05E4           ;                if (txClock == LOCKED)                                           //if calibration was successful
+ 05E4 0130              cpi R16,1
+ 05E6 39F5              brne L124
+ 05E8           X46:
+ 05E8                   .dbline 889
+ 05E8           ;                {
+ 05E8                   .dbline 890
+ 05E8           ;                   iCal = NO;                                                            //disable calibration
+ 05E8 2224              clr R2
+ 05EA 20920200          sts _iCal,R2
+ 05EE                   .dbline 892
+ 05EE           ;                       
+ 05EE           ;                   setTxDcmReset();                                              //clear dcm reset sr latch
+ 05EE 0E940000          xcall _setTxDcmReset
+ 05F2                   .dbline 893
+ 05F2           ;                       NOP();                   
+ 05F2 0000              nop
+ 05F4                   .dbline 894
+ 05F4           ;                       clearTxDcmReset();
+ 05F4 0E940000          xcall _clearTxDcmReset
+ 05F8                   .dbline 895
+ 05F8           ;                       wait(100);
+ 05F8 04E6              ldi R16,100
+ 05FA 10E0              ldi R17,0
+ 05FC 19DD              xcall _wait
+ 05FE                   .dbline 897
+ 05FE           ;                       
+ 05FE           ;               setTxGtpReset();                                                  //clear gtp reset sr latch
+ 05FE 0E940000          xcall _setTxGtpReset
+ 0602                   .dbline 898
+ 0602           ;                       NOP();                   
+ 0602 0000              nop
+ 0604                   .dbline 899
+ 0604           ;                       clearTxGtpReset();
+ 0604 0E940000          xcall _clearTxGtpReset
+ 0608                   .dbline 900
+ 0608           ;                       wait(100);
+ 0608 04E6              ldi R16,100
+ 060A 10E0              ldi R17,0
+ 060C 11DD              xcall _wait
+ 060E                   .dbline 902
+ 060E           ; 
+ 060E           ;                   setVidFifoReset();                                            //clear vidfifo reset sr latch
+ 060E 0E940000          xcall _setVidFifoReset
+ 0612                   .dbline 903
+ 0612           ;                       NOP();                    
+ 0612 0000              nop
+ 0614                   .dbline 904
+ 0614           ;                       clearVidFifoReset();
+ 0614 0E940000          xcall _clearVidFifoReset
+ 0618                   .dbline 905
+ 0618           ;                       wait(10);
+ 0618 0AE0              ldi R16,10
+ 061A 10E0              ldi R17,0
+ 061C 09DD              xcall _wait
+ 061E                   .dbline 907
+ 061E           ;                       
+ 061E           ;                   setTxReset();                                                         //clear tx reset sr latch
+ 061E 0E940000          xcall _setTxReset
+ 0622                   .dbline 908
+ 0622           ;                       NOP();                                                                                          
+ 0622 0000              nop
+ 0624                   .dbline 909
+ 0624           ;                       clearTxReset();
+ 0624 0E940000          xcall _clearTxReset
+ 0628                   .dbline 911
+ 0628           ; 
+ 0628           ;                   if (vidStandard == LOCK_SD)                           //if format is SD
+ 0628 80910E00          lds R24,_vidStandard
+ 062C 8130              cpi R24,1
+ 062E 19F4              brne L126
+ 0630           X47:
+ 0630                   .dbline 912
+ 0630           ;                      clearDemuxReset(1);                                        //demux core out of reset
+ 0630 01E0              ldi R16,1
+ 0632 0E940000          xcall _clearDemuxReset
+ 0636           L126:
+ 0636                   .dbline 916
+ 0636           ; 
+ 0636           ; //            setGr1Led(ON); //Test-Add
+ 0636           ; //            setGr2Led(ON); //Test-Add
+ 0636           ;            }
+ 0636           L124:
+ 0636                   .dbline 917
+ 0636           ;         }       
+ 0636           L122:
+ 0636                   .dbline 919
+ 0636           ;         
+ 0636           ;         gr1Audio = getAudioDetect(1);                                   //get first group audio detect
+ 0636 01E0              ldi R16,1
+ 0638 0E940000          xcall _getAudioDetect
+ 063C A02E              mov R10,R16
+ 063E A0920100          sts _gr1Audio,R10
+ 0642                   .dbline 920
+ 0642           ;         gr2Audio = getAudioDetect(2);                                   //get second group audio detect
+ 0642 02E0              ldi R16,2
+ 0644 0E940000          xcall _getAudioDetect
+ 0648 A02E              mov R10,R16
+ 064A A0920000          sts _gr2Audio,R10
+ 064E                   .dbline 921
+ 064E           ;         gr1Audio = debounceAudio1Detect(gr1Audio);      //debounce first group audio detect
+ 064E 00910100          lds R16,_gr1Audio
+ 0652 F5DE              xcall _debounceAudio1Detect
+ 0654 A02E              mov R10,R16
+ 0656 A0920100          sts _gr1Audio,R10
+ 065A                   .dbline 922
+ 065A           ;         gr2Audio = debounceAudio2Detect(gr2Audio);      //debounce second group audio detect
+ 065A 00910000          lds R16,_gr2Audio
+ 065E 0EDF              xcall _debounceAudio2Detect
+ 0660 A02E              mov R10,R16
+ 0662 A0920000          sts _gr2Audio,R10
+ 0666                   .dbline 924
+ 0666           ; 
+ 0666           ;         if (gr1Audio == LOCKED)                                                 //if first group audio detected
+ 0666 80910100          lds R24,_gr1Audio
+ 066A 8130              cpi R24,1
+ 066C 31F4              brne L128
+ 066E           X48:
+ 066E                   .dbline 925
+ 066E           ;         {
+ 066E                   .dbline 926
+ 066E           ;            clearAesGenReset(1);                                                 //take aes generators out of reset
+ 066E 01E0              ldi R16,1
+ 0670 0E940000          xcall _clearAesGenReset
+ 0674                   .dbline 927
+ 0674           ;                setGr1Led(ON);   
+ 0674 01E0              ldi R16,1
+ 0676 F5DC              xcall _setGr1Led
+ 0678                   .dbline 928
+ 0678           ;         }
+ 0678 05C0              xjmp L129
+ 067A           L128:
+ 067A                   .dbline 930
+ 067A           ;         else                                                                                    //otherwise
+ 067A           ;         {
+ 067A                   .dbline 931
+ 067A           ;            setAesGenReset(1);                                                   //keep aes generators in reset                         
+ 067A 01E0              ldi R16,1
+ 067C 0E940000          xcall _setAesGenReset
+ 0680                   .dbline 932
+ 0680           ;                setGr1Led(OFF);          
+ 0680 0027              clr R16
+ 0682 EFDC              xcall _setGr1Led
+ 0684                   .dbline 933
+ 0684           ;         }
+ 0684           L129:
+ 0684                   .dbline 935
+ 0684           ; 
+ 0684           ;         if (gr2Audio == LOCKED)                                                 //if second group audio is detected
+ 0684 80910000          lds R24,_gr2Audio
+ 0688 8130              cpi R24,1
+ 068A 31F4              brne L130
+ 068C           X49:
+ 068C                   .dbline 936
+ 068C           ;         {
+ 068C                   .dbline 937
+ 068C           ;            clearAesGenReset(2);                                                 //take aes generators out of reset
+ 068C 02E0              ldi R16,2
+ 068E 0E940000          xcall _clearAesGenReset
+ 0692                   .dbline 938
+ 0692           ;                setGr2Led(ON);
+ 0692 01E0              ldi R16,1
+ 0694 ECDC              xcall _setGr2Led
+ 0696                   .dbline 939
+ 0696           ;         }       
+ 0696 05C0              xjmp L131
+ 0698           L130:
+ 0698                   .dbline 941
+ 0698           ;         else                                                                                    //otherwise
+ 0698           ;         {
+ 0698                   .dbline 942
+ 0698           ;            setAesGenReset(2);                                                   //keep aes generators in reset
+ 0698 02E0              ldi R16,2
+ 069A 0E940000          xcall _setAesGenReset
+ 069E                   .dbline 943
+ 069E           ;                setGr2Led(OFF);
+ 069E 0027              clr R16
+ 06A0 E6DC              xcall _setGr2Led
+ 06A2                   .dbline 944
+ 06A2           ;         }
+ 06A2           L131:
+ 06A2                   .dbline 945
+ 06A2           ;         getAudioGroups();                                                               //get audio groups selected from uart
+ 06A2 15DE              xcall _getAudioGroups
+ 06A4                   .dbline 946
+ 06A4           ;         getSelectedInput();                                                     //get input selected from uart
+ 06A4 43DE              xcall _getSelectedInput
+ 06A6                   .dbline 947
+ 06A6           ;    }
+ 06A6           L108:
+ 06A6                   .dbline 827
+ 06A6 2ACF              xjmp L107
+ 06A8           X50:
+ 06A8                   .dbline -2
+ 06A8           L101:
+ 06A8                   .dbline 0 ; func end
+ 06A8 0895              ret
+ 06AA                   .dbend
+                        .area bss(ram, con, rel)
+ 0000                   .dbfile C:\DOCUME~1\IRINAZ~1\Desktop\V020100-AMS4\demux4.c
+ 0000           _gr2Audio::
+ 0000                   .blkb 1
+ 0001                   .dbsym e gr2Audio _gr2Audio c
+ 0001           _gr1Audio::
+ 0001                   .blkb 1
+ 0002                   .dbsym e gr1Audio _gr1Audio c
+ 0002           _swapAud::
+ 0002                   .blkb 1
+ 0003                   .dbsym e swapAud _swapAud c
+ 0003           _audio_swap1::
+ 0003                   .blkb 1
+ 0004                   .dbsym e audio_swap1 _audio_swap1 c
+ 0004           _uart0_tx_data::
+ 0004                   .blkb 1
+ 0005                   .dbsym e uart0_tx_data _uart0_tx_data c
+ 0005           _uart_rx_data1::
+ 0005                   .blkb 1
+ 0006                   .dbsym e uart_rx_data1 _uart_rx_data1 c
+ 0006           _uart_rx_data0::
+ 0006                   .blkb 1
+ 0007                   .dbsym e uart_rx_data0 _uart_rx_data0 c
+ 0007           _vidInfo::
+ 0007                   .blkb 5
+ 000C                   .dbstruct 0 5 _VidInfo
+ 000C                   .dbfield 0 standard c
+ 000C                   .dbfield 1 format c
+ 000C                   .dbfield 2 mValue c
+ 000C                   .dbfield 3 scan c
+ 000C                   .dbfield 4 rate c
+ 000C                   .dbend
+ 000C                   .dbsym e vidInfo _vidInfo S[_VidInfo]
+ 000C           _input_selectSA::
+ 000C                   .blkb 1
+ 000D                   .dbsym e input_selectSA _input_selectSA c
+ 000D           _audio_selectSA1::
+ 000D                   .blkb 1
+ 000E                   .dbsym e audio_selectSA1 _audio_selectSA1 c
+ 000E           _audio_selectSA2::
+ 000E                   .blkb 1
+ 000F                   .dbsym e audio_selectSA2 _audio_selectSA2 c
+ 000F           _input_select1::
+ 000F                   .blkb 1
+ 0010                   .dbsym e input_select1 _input_select1 c
+ 0010           _audio_select1::
+ 0010                   .blkb 1
+ 0011                   .dbsym e audio_select1 _audio_select1 c
+ 0011           _rxDataBuffer::
+ 0011                   .blkb 10
+ 001B                   .dbsym e rxDataBuffer _rxDataBuffer A[10:10]c
+ 001B           ; #endif
+ 001B           ; }

@@ -1,0 +1,221 @@
+                        .module AMS82.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\AMS82\Front\V040000\AMS82.c
+ 0000                   .dbfunc e port_init _port_init fV
+                        .even
+ 0000           _port_init::
+ 0000                   .dbline -1
+ 0000                   .dbline 14
+ 0000           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0000           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0000           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0000           ; #include "AMS82.h"
+ 0000           ; 
+ 0000           ; void port_init(void);
+ 0000           ; void uart0_init(void);
+ 0000           ; void UART0_disable(void);
+ 0000           ; void UART0_enable(void);
+ 0000           ; void uart1_init(void);
+ 0000           ; 
+ 0000           ; /****************************************************************/
+ 0000           ; void port_init(void)
+ 0000           ; {
+ 0000                   .dbline 15
+ 0000           ;  PORTA = 0x00;
+ 0000 2224              clr R2
+ 0002 2BBA              out 0x1b,R2
+ 0004                   .dbline 16
+ 0004           ;  DDRA  = 0xFF;
+ 0004 8FEF              ldi R24,255
+ 0006 8ABB              out 0x1a,R24
+ 0008                   .dbline 18
+ 0008           ;  
+ 0008           ;  PORTB = 0xFF;
+ 0008 88BB              out 0x18,R24
+ 000A                   .dbline 19
+ 000A           ;  DDRB  = 0x00;
+ 000A 27BA              out 0x17,R2
+ 000C                   .dbline 21
+ 000C           ;  
+ 000C           ;  PORTC = 0x00; //m103 output only
+ 000C 25BA              out 0x15,R2
+ 000E                   .dbline 22
+ 000E           ;  DDRC  = 0xFF;
+ 000E 84BB              out 0x14,R24
+ 0010                   .dbline 24
+ 0010           ;  
+ 0010           ;  PORTD = 0x2F;
+ 0010 8FE2              ldi R24,47
+ 0012 82BB              out 0x12,R24
+ 0014                   .dbline 25
+ 0014           ;  DDRD  = 0xF0;
+ 0014 80EF              ldi R24,240
+ 0016 81BB              out 0x11,R24
+ 0018                   .dbline 27
+ 0018           ;  
+ 0018           ;  PORTE = 0x1F;
+ 0018 8FE1              ldi R24,31
+ 001A 83B9              out 0x3,R24
+ 001C                   .dbline 28
+ 001C           ;  DDRE  = 0xF0;
+ 001C 80EF              ldi R24,240
+ 001E 82B9              out 0x2,R24
+ 0020                   .dbline 30
+ 0020           ;  
+ 0020           ;  PORTF = 0xF3;
+ 0020 83EF              ldi R24,243
+ 0022 80936200          sts 98,R24
+ 0026                   .dbline 31
+ 0026           ;  DDRF  = 0x0C;
+ 0026 8CE0              ldi R24,12
+ 0028 80936100          sts 97,R24
+ 002C                   .dbline 33
+ 002C           ;  
+ 002C           ;  PORTG = 0x00;
+ 002C 20926500          sts 101,R2
+ 0030                   .dbline 34
+ 0030           ;  DDRG  = 0x1F;
+ 0030 8FE1              ldi R24,31
+ 0032 80936400          sts 100,R24
+ 0036                   .dbline -2
+ 0036           L1:
+ 0036                   .dbline 0 ; func end
+ 0036 0895              ret
+ 0038                   .dbend
+ 0038                   .dbfunc e uart0_init _uart0_init fV
+                        .even
+ 0038           _uart0_init::
+ 0038                   .dbline -1
+ 0038                   .dbline 44
+ 0038           ; }
+ 0038           ; /***************************************************************/
+ 0038           ; //UART0 initialisation
+ 0038           ; // desired baud rate: 9600
+ 0038           ; // actual: baud rate:9600 (0.0%)
+ 0038           ; // char size: 8 bit
+ 0038           ; // parity: Disabled
+ 0038           ; 
+ 0038           ; void uart0_init(void)
+ 0038           ; {
+ 0038                   .dbline 45
+ 0038           ;  UCSR0B = 0x00; //disable while setting baud rate
+ 0038 2224              clr R2
+ 003A 2AB8              out 0xa,R2
+ 003C                   .dbline 46
+ 003C           ;  UCSR0A = 0x00;
+ 003C 2BB8              out 0xb,R2
+ 003E                   .dbline 47
+ 003E           ;  UCSR0C = 0x06;
+ 003E 86E0              ldi R24,6
+ 0040 80939500          sts 149,R24
+ 0044                   .dbline 48
+ 0044           ;  UBRR0L = 0x1F; //set baud rate lo
+ 0044 8FE1              ldi R24,31
+ 0046 89B9              out 0x9,R24
+ 0048                   .dbline 49
+ 0048           ;  UBRR0H = 0x00; //set baud rate hi
+ 0048 20929000          sts 144,R2
+ 004C                   .dbline 51
+ 004C           ;  //UCSR0B = 0x18;
+ 004C           ;  UCSR0B = 0x98;
+ 004C 88E9              ldi R24,152
+ 004E 8AB9              out 0xa,R24
+ 0050                   .dbline 53
+ 0050           ; 
+ 0050           ;  PORTF |= 0x08; //set U15 to be TX
+ 0050 80916200          lds R24,98
+ 0054 8860              ori R24,8
+ 0056 80936200          sts 98,R24
+ 005A                   .dbline 54
+ 005A           ;  PORTF &= ~0x04; //set U16 to be RX
+ 005A 80916200          lds R24,98
+ 005E 8B7F              andi R24,251
+ 0060 80936200          sts 98,R24
+ 0064                   .dbline -2
+ 0064           L2:
+ 0064                   .dbline 0 ; func end
+ 0064 0895              ret
+ 0066                   .dbend
+ 0066                   .dbfunc e UART0_disable _UART0_disable fV
+                        .even
+ 0066           _UART0_disable::
+ 0066                   .dbline -1
+ 0066                   .dbline 59
+ 0066           ;  
+ 0066           ; }
+ 0066           ; 
+ 0066           ; void UART0_disable(void)
+ 0066           ; {
+ 0066                   .dbline 60
+ 0066           ;  UCSR0B &= ~0x80;
+ 0066 5798              cbi 0xa,7
+ 0068                   .dbline -2
+ 0068           L3:
+ 0068                   .dbline 0 ; func end
+ 0068 0895              ret
+ 006A                   .dbend
+ 006A                   .dbfunc e UART0_enable _UART0_enable fV
+                        .even
+ 006A           _UART0_enable::
+ 006A                   .dbline -1
+ 006A                   .dbline 64
+ 006A           ; }
+ 006A           ; 
+ 006A           ; void UART0_enable(void)
+ 006A           ; {
+ 006A                   .dbline 65
+ 006A           ;  UCSR0B |= 0x80;
+ 006A 579A              sbi 0xa,7
+ 006C                   .dbline -2
+ 006C           L4:
+ 006C                   .dbline 0 ; func end
+ 006C 0895              ret
+ 006E                   .dbend
+ 006E                   .dbfunc e uart1_init _uart1_init fV
+                        .even
+ 006E           _uart1_init::
+ 006E                   .dbline -1
+ 006E                   .dbline 75
+ 006E           ; }
+ 006E           ; /**************************************************************/
+ 006E           ; //UART1 initialisation
+ 006E           ; // desired baud rate:9600
+ 006E           ; // actual baud rate:9600 (0.0%)
+ 006E           ; // char size: 8 bit
+ 006E           ; // parity: Disabled
+ 006E           ; 
+ 006E           ; void uart1_init(void)
+ 006E           ; {
+ 006E                   .dbline 76
+ 006E           ;  UCSR1B = 0x00; //disable while setting baud rate
+ 006E 2224              clr R2
+ 0070 20929A00          sts 154,R2
+ 0074                   .dbline 77
+ 0074           ;  UCSR1A = 0x00;
+ 0074 20929B00          sts 155,R2
+ 0078                   .dbline 78
+ 0078           ;  UCSR1C = 0x06;
+ 0078 86E0              ldi R24,6
+ 007A 80939D00          sts 157,R24
+ 007E                   .dbline 79
+ 007E           ;  UBRR1L = 0x1F; //set baud rate lo
+ 007E 8FE1              ldi R24,31
+ 0080 80939900          sts 153,R24
+ 0084                   .dbline 80
+ 0084           ;  UBRR1H = 0x00; //set baud rate hi
+ 0084 20929800          sts 152,R2
+ 0088                   .dbline 81
+ 0088           ;  UCSR1B = 0x18;
+ 0088 88E1              ldi R24,24
+ 008A 80939A00          sts 154,R24
+ 008E                   .dbline -2
+ 008E           L5:
+ 008E                   .dbline 0 ; func end
+ 008E 0895              ret
+ 0090                   .dbend
+ 0090           ;  
+ 0090           ;  //PORTF |= 0x20; //set U22 to be TX
+ 0090           ;  //PORTF &= ~0x10; //set U23 to be RX
+ 0090           ;  
+ 0090           ; }
+ 0090           ; /**** THIS IS THE END OF THE INITIALIZATION SUBROUTINES *********/

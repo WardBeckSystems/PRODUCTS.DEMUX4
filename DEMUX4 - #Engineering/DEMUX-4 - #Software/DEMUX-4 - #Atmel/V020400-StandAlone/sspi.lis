@@ -1,0 +1,338 @@
+                        .module sspi.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\Demux4\atmel\V020400-StandAlone\sspi.c
+ 0000                   .dbfunc s sspiSelect _sspiSelect fV
+ 0000           ;         device -> R10
+                        .even
+ 0000           _sspiSelect:
+ 0000 AA92              st -y,R10
+ 0002 A02E              mov R10,R16
+ 0004                   .dbline -1
+ 0004                   .dbline 7
+ 0004           ; #include "sspi.h"
+ 0004           ; 
+ 0004           ; /**
+ 0004           ;  *  chip select is done by setting a register in the Altera FPGA
+ 0004           ;  */
+ 0004           ; static void sspiSelect(uint8 device)
+ 0004           ; {
+ 0004                   .dbline 8
+ 0004           ;    xWrite(X_REG_SI5324_CTRL1, device);
+ 0004 2A2D              mov R18,R10
+ 0006 05E0              ldi R16,5
+ 0008 0E940000          xcall _xWrite
+ 000C                   .dbline -2
+ 000C           L1:
+ 000C                   .dbline 0 ; func end
+ 000C A990              ld R10,y+
+ 000E 0895              ret
+ 0010                   .dbsym r device 10 c
+ 0010                   .dbend
+ 0010                   .dbfunc s sspiWriteByte _sspiWriteByte fV
+ 0010           ;             ix -> R20
+ 0010           ;           data -> R16
+                        .even
+ 0010           _sspiWriteByte:
+ 0010 4A93              st -y,R20
+ 0012                   .dbline -1
+ 0012                   .dbline 15
+ 0012           ; }
+ 0012           ; 
+ 0012           ; /**
+ 0012           ;  *  write a byte to the selected sspi device.
+ 0012           ;  */
+ 0012           ; static void sspiWriteByte(uint8 data)
+ 0012           ; {
+ 0012                   .dbline 19
+ 0012           ;    uint8 ix;
+ 0012           ; 
+ 0012           ;    // clock in data on falling edge, MSB first
+ 0012           ;    for (ix = 0; ix < 8; ix++)
+ 0012 4427              clr R20
+ 0014 09C0              xjmp L6
+ 0016           L3:
+ 0016                   .dbline 20
+ 0016           ;    {
+ 0016                   .dbline 21
+ 0016           ;       if ((data & BIT7) != 0)
+ 0016 07FF              sbrs R16,7
+ 0018 02C0              rjmp L7
+ 001A           X0:
+ 001A                   .dbline 22
+ 001A           ;          SSPI_MOSI_HIGH;
+ 001A AA9A              sbi 0x15,2
+ 001C 01C0              xjmp L8
+ 001E           L7:
+ 001E                   .dbline 24
+ 001E           ;       else
+ 001E           ;          SSPI_MOSI_LOW;
+ 001E AA98              cbi 0x15,2
+ 0020           L8:
+ 0020                   .dbline 26
+ 0020           ; 
+ 0020           ;       data <<= 1;
+ 0020 000F              lsl R16
+ 0022                   .dbline 28
+ 0022           ; 
+ 0022           ;       SSPI_SCLK_LOW;
+ 0022 AC9A              sbi 0x15,4
+ 0024                   .dbline 29
+ 0024           ;       SSPI_SCLK_HIGH;
+ 0024 AC98              cbi 0x15,4
+ 0026                   .dbline 30
+ 0026           ;    }
+ 0026           L4:
+ 0026                   .dbline 19
+ 0026 4395              inc R20
+ 0028           L6:
+ 0028                   .dbline 19
+ 0028 4830              cpi R20,8
+ 002A A8F3              brlo L3
+ 002C           X1:
+ 002C                   .dbline -2
+ 002C           L2:
+ 002C                   .dbline 0 ; func end
+ 002C 4991              ld R20,y+
+ 002E 0895              ret
+ 0030                   .dbsym r ix 20 c
+ 0030                   .dbsym r data 16 c
+ 0030                   .dbend
+ 0030                   .dbfunc s sspiReadByte _sspiReadByte fc
+ 0030           ;             ix -> R18
+ 0030           ;           data -> R16
+                        .even
+ 0030           _sspiReadByte:
+ 0030                   .dbline -1
+ 0030                   .dbline 37
+ 0030           ; }
+ 0030           ; 
+ 0030           ; /**
+ 0030           ;  *  read a byte from the selected sspi device.
+ 0030           ;  */
+ 0030           ; static uint8 sspiReadByte(void)
+ 0030           ; {
+ 0030                   .dbline 39
+ 0030           ;    uint8 ix;
+ 0030           ;    uint8 data = 0;
+ 0030 0027              clr R16
+ 0032                   .dbline 41
+ 0032           ; 
+ 0032           ;    for (ix = 0; ix < 8; ix++)
+ 0032 2227              clr R18
+ 0034 08C0              xjmp L13
+ 0036           L10:
+ 0036                   .dbline 42
+ 0036           ;    {
+ 0036                   .dbline 43
+ 0036           ;       SSPI_SCLK_LOW;
+ 0036 AC9A              sbi 0x15,4
+ 0038                   .dbline 44
+ 0038           ;       SSPI_SCLK_HIGH;
+ 0038 AC98              cbi 0x15,4
+ 003A                   .dbline 46
+ 003A           ; 
+ 003A           ;       data <<= 1;
+ 003A 000F              lsl R16
+ 003C                   .dbline 48
+ 003C           ; 
+ 003C           ;       if (SSPI_MISO_READ != 0)
+ 003C 9B9B              sbis 0x13,3
+ 003E 02C0              rjmp L14
+ 0040           X2:
+ 0040                   .dbline 49
+ 0040           ;          data |= 0x01;
+ 0040 0160              ori R16,1
+ 0042 00C0              xjmp L15
+ 0044           L14:
+ 0044                   .dbline 51
+ 0044           ;       else
+ 0044           ;          data |= 0x00;
+ 0044           L15:
+ 0044                   .dbline 53
+ 0044           ; 
+ 0044           ;    }
+ 0044           L11:
+ 0044                   .dbline 41
+ 0044 2395              inc R18
+ 0046           L13:
+ 0046                   .dbline 41
+ 0046 2830              cpi R18,8
+ 0048 B0F3              brlo L10
+ 004A           X3:
+ 004A                   .dbline 54
+ 004A           ;    return data;
+ 004A                   .dbline -2
+ 004A           L9:
+ 004A                   .dbline 0 ; func end
+ 004A 0895              ret
+ 004C                   .dbsym r ix 18 c
+ 004C                   .dbsym r data 16 c
+ 004C                   .dbend
+ 004C                   .dbfunc e sspiWrite _sspiWrite fV
+ 004C           ;           data -> y+2
+ 004C           ;           addr -> R10
+ 004C           ;         device -> R12
+                        .even
+ 004C           _sspiWrite::
+ 004C AA92              st -y,R10
+ 004E CA92              st -y,R12
+ 0050 A22E              mov R10,R18
+ 0052 C02E              mov R12,R16
+ 0054                   .dbline -1
+ 0054                   .dbline 66
+ 0054           ; }
+ 0054           ; 
+ 0054           ; /**
+ 0054           ;  *  write a 8-bit word to the selected sspi device.
+ 0054           ;  *
+ 0054           ;  *  Params:
+ 0054           ;  *     device - device to be selected
+ 0054           ;  *     addr   - address on device
+ 0054           ;  *     data   - value to be written
+ 0054           ;  */
+ 0054           ; void sspiWrite(uint8 device, uint8 addr, uint8 data)
+ 0054           ; {
+ 0054                   .dbline 67
+ 0054           ;    sspiSelect(device);
+ 0054 0C2D              mov R16,R12
+ 0056 D4DF              xcall _sspiSelect
+ 0058                   .dbline 70
+ 0058           ; 
+ 0058           ;    // clock idles high
+ 0058           ;    SSPI_SCLK_HIGH;
+ 0058 AC98              cbi 0x15,4
+ 005A                   .dbline 72
+ 005A           ; 
+ 005A           ;    sspiWriteByte(SSPI_SET_ADDRESS);
+ 005A 0027              clr R16
+ 005C D9DF              xcall _sspiWriteByte
+ 005E                   .dbline 73
+ 005E           ;    sspiWriteByte(addr);
+ 005E 0A2D              mov R16,R10
+ 0060 D7DF              xcall _sspiWriteByte
+ 0062                   .dbline 75
+ 0062           ; 
+ 0062           ;    sspiWriteByte(SSPI_WRITE);
+ 0062 00E4              ldi R16,64
+ 0064 D5DF              xcall _sspiWriteByte
+ 0066                   .dbline 76
+ 0066           ;    sspiWriteByte(data);
+ 0066 0A81              ldd R16,y+2
+ 0068 D3DF              xcall _sspiWriteByte
+ 006A                   .dbline 79
+ 006A           ; 
+ 006A           ;    // deselect the device
+ 006A           ;    sspiSelect(SI5324_NON);
+ 006A 0027              clr R16
+ 006C C9DF              xcall _sspiSelect
+ 006E                   .dbline -2
+ 006E           L16:
+ 006E                   .dbline 0 ; func end
+ 006E C990              ld R12,y+
+ 0070 A990              ld R10,y+
+ 0072 0895              ret
+ 0074                   .dbsym l data 2 c
+ 0074                   .dbsym r addr 10 c
+ 0074                   .dbsym r device 12 c
+ 0074                   .dbend
+ 0074                   .dbfunc e sspiRead _sspiRead fc
+ 0074           ;           data -> R10
+ 0074           ;           addr -> R10
+ 0074           ;         device -> R12
+                        .even
+ 0074           _sspiRead::
+ 0074 AA92              st -y,R10
+ 0076 CA92              st -y,R12
+ 0078 A22E              mov R10,R18
+ 007A C02E              mov R12,R16
+ 007C                   .dbline -1
+ 007C                   .dbline 93
+ 007C           ; }
+ 007C           ; 
+ 007C           ; /**
+ 007C           ;  *  read a 8-bit word from the selected sspi device.
+ 007C           ;  *
+ 007C           ;  *  Params:
+ 007C           ;  *     device - device to be selected
+ 007C           ;  *     addr   - address on device
+ 007C           ;  *  Return:
+ 007C           ;  *     value read from the specified device and address
+ 007C           ;  *
+ 007C           ;  */
+ 007C           ; uint8 sspiRead(uint8 device, uint8 addr)
+ 007C           ; {
+ 007C                   .dbline 96
+ 007C           ;    uint8 data;
+ 007C           ;    
+ 007C           ;    sspiSelect(device);
+ 007C 0C2D              mov R16,R12
+ 007E C0DF              xcall _sspiSelect
+ 0080                   .dbline 99
+ 0080           ; 
+ 0080           ;    // clock idles high
+ 0080           ;    SSPI_SCLK_HIGH;
+ 0080 AC98              cbi 0x15,4
+ 0082                   .dbline 101
+ 0082           ; 
+ 0082           ;    sspiWriteByte(SSPI_SET_ADDRESS);
+ 0082 0027              clr R16
+ 0084 C5DF              xcall _sspiWriteByte
+ 0086                   .dbline 102
+ 0086           ;    sspiWriteByte(addr);
+ 0086 0A2D              mov R16,R10
+ 0088 C3DF              xcall _sspiWriteByte
+ 008A                   .dbline 104
+ 008A           ; 
+ 008A           ;    sspiWriteByte(SSPI_READ);
+ 008A 00E8              ldi R16,128
+ 008C C1DF              xcall _sspiWriteByte
+ 008E                   .dbline 105
+ 008E           ;    data = sspiReadByte();
+ 008E D0DF              xcall _sspiReadByte
+ 0090 A02E              mov R10,R16
+ 0092                   .dbline 108
+ 0092           ; 
+ 0092           ;    // deselect the device
+ 0092           ;    sspiSelect(SI5324_NON);
+ 0092 0027              clr R16
+ 0094 B5DF              xcall _sspiSelect
+ 0096                   .dbline 110
+ 0096           ;    
+ 0096           ;    return data;
+ 0096 0A2D              mov R16,R10
+ 0098                   .dbline -2
+ 0098           L17:
+ 0098                   .dbline 0 ; func end
+ 0098 C990              ld R12,y+
+ 009A A990              ld R10,y+
+ 009C 0895              ret
+ 009E                   .dbsym r data 10 c
+ 009E                   .dbsym r addr 10 c
+ 009E                   .dbsym r device 12 c
+ 009E                   .dbend
+ 009E                   .dbfunc e initSSpiSclk _initSSpiSclk fV
+                        .even
+ 009E           _initSSpiSclk::
+ 009E                   .dbline -1
+ 009E                   .dbline 117
+ 009E           ; }
+ 009E           ; 
+ 009E           ; /**
+ 009E           ;  *  initialize the io pin for Si5324 spi sclk
+ 009E           ;  */
+ 009E           ; void  initSSpiSclk(void)
+ 009E           ; {
+ 009E                   .dbline 118
+ 009E           ;    SSPI_SCLK_LOW;
+ 009E AC9A              sbi 0x15,4
+ 00A0                   .dbline 119
+ 00A0           ;    S_SCLK_DDR |= S_SCLK_BIT;
+ 00A0 A49A              sbi 0x14,4
+ 00A2                   .dbline -2
+ 00A2           L18:
+ 00A2                   .dbline 0 ; func end
+ 00A2 0895              ret
+ 00A4                   .dbend
+ 00A4           ; }
+ 00A4           ; 
+ 00A4           ; 
