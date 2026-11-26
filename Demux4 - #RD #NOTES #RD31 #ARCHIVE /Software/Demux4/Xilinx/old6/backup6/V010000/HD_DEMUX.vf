@@ -1,0 +1,144 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.1
+//  \   \         Application : sch2hdl
+//  /   /         Filename : HD_DEMUX.vf
+// /___/   /\     Timestamp : 03/28/2013 14:09:54
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/SourceFiles/SerDes -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/SourceFiles/Demuxer/ipcore_dir -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/SourceFiles/Control/ipcore_dir -intstyle ise -family spartan6 -verilog C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HD_DEMUX.vf -w C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/SourceFiles/Demuxer/HD_DEMUX.sch
+//Design Name: HD_DEMUX
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module HD_DEMUX(DATA_C, 
+                DATA_Y, 
+                ENABLE, 
+                GROUP1_SEL, 
+                GROUP2_SEL, 
+                LRCLK, 
+                PCLK, 
+                RESET1, 
+                RESET2, 
+                CH1_AUDIO, 
+                CH2_AUDIO, 
+                CH3_AUDIO, 
+                CH4_AUDIO, 
+                CH5_AUDIO, 
+                CH6_AUDIO, 
+                CH7_AUDIO, 
+                CH8_AUDIO);
+
+    input [9:0] DATA_C;
+    input [9:0] DATA_Y;
+    input ENABLE;
+    input [1:0] GROUP1_SEL;
+    input [1:0] GROUP2_SEL;
+    input LRCLK;
+    input PCLK;
+    input RESET1;
+    input RESET2;
+   output [23:0] CH1_AUDIO;
+   output [23:0] CH2_AUDIO;
+   output [23:0] CH3_AUDIO;
+   output [23:0] CH4_AUDIO;
+   output [23:0] CH5_AUDIO;
+   output [23:0] CH6_AUDIO;
+   output [23:0] CH7_AUDIO;
+   output [23:0] CH8_AUDIO;
+   
+   wire XLXN_13;
+   wire XLXN_22;
+   
+   hd_demux_xlx  GR1_DMX (.clk_phase_en(XLXN_13), 
+                         .ext_audio_pulse(LRCLK), 
+                         .group_sel(GROUP1_SEL[1:0]), 
+                         .rst(RESET1), 
+                         .vid_ce(ENABLE), 
+                         .vid_clk(PCLK), 
+                         .vid_c_in(DATA_C[9:0]), 
+                         .vid_samp_ce(ENABLE), 
+                         .vid_y_in(DATA_Y[9:0]), 
+                         .active_chan(), 
+                         .asx(), 
+                         .audio_frame(), 
+                         .audio_rate(), 
+                         .audio_valid(), 
+                         .chksum_err_c(), 
+                         .chksum_err_y(), 
+                         .ch1_audio(CH1_AUDIO[23:0]), 
+                         .ch1_c(), 
+                         .ch1_u(), 
+                         .ch1_v(), 
+                         .ch1_z(), 
+                         .ch2_audio(CH2_AUDIO[23:0]), 
+                         .ch2_c(), 
+                         .ch2_u(), 
+                         .ch2_v(), 
+                         .ch3_audio(CH3_AUDIO[23:0]), 
+                         .ch3_c(), 
+                         .ch3_u(), 
+                         .ch3_v(), 
+                         .ch3_z(), 
+                         .ch4_audio(CH4_AUDIO[23:0]), 
+                         .ch4_c(), 
+                         .ch4_u(), 
+                         .ch4_v(), 
+                         .delay_1_2(), 
+                         .delay_1_2_val(), 
+                         .delay_3_4(), 
+                         .delay_3_4_val(), 
+                         .parity_err_c(), 
+                         .parity_err_y());
+   hd_demux_xlx  GR2_DMX (.clk_phase_en(XLXN_22), 
+                         .ext_audio_pulse(LRCLK), 
+                         .group_sel(GROUP2_SEL[1:0]), 
+                         .rst(RESET2), 
+                         .vid_ce(ENABLE), 
+                         .vid_clk(PCLK), 
+                         .vid_c_in(DATA_C[9:0]), 
+                         .vid_samp_ce(ENABLE), 
+                         .vid_y_in(DATA_Y[9:0]), 
+                         .active_chan(), 
+                         .asx(), 
+                         .audio_frame(), 
+                         .audio_rate(), 
+                         .audio_valid(), 
+                         .chksum_err_c(), 
+                         .chksum_err_y(), 
+                         .ch1_audio(CH5_AUDIO[23:0]), 
+                         .ch1_c(), 
+                         .ch1_u(), 
+                         .ch1_v(), 
+                         .ch1_z(), 
+                         .ch2_audio(CH6_AUDIO[23:0]), 
+                         .ch2_c(), 
+                         .ch2_u(), 
+                         .ch2_v(), 
+                         .ch3_audio(CH7_AUDIO[23:0]), 
+                         .ch3_c(), 
+                         .ch3_u(), 
+                         .ch3_v(), 
+                         .ch3_z(), 
+                         .ch4_audio(CH8_AUDIO[23:0]), 
+                         .ch4_c(), 
+                         .ch4_u(), 
+                         .ch4_v(), 
+                         .delay_1_2(), 
+                         .delay_1_2_val(), 
+                         .delay_3_4(), 
+                         .delay_3_4_val(), 
+                         .parity_err_c(), 
+                         .parity_err_y());
+   GND  XLXI_5 (.G(XLXN_22));
+   GND  XLXI_6 (.G(XLXN_13));
+endmodule

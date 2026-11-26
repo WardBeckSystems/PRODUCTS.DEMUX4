@@ -1,0 +1,48 @@
+//------------------------------------------------------------------------------ 
+// Copyright (c) 2007 Xilinx, Inc. 
+// All Rights Reserved 
+//------------------------------------------------------------------------------ 
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /   Vendor: Xilinx 
+// \   \   \/    Author: Reed Tidwell, Advanced Product Division, Xilinx, Inc.
+//  \   \        Filename: $RCSfile:$
+//  /   /        Date Last Modified:  $ $
+// /___/   /\    Date Created: August 1, 2007 
+// \   \  /  \ 
+//  \___\/\___\ 
+// 
+//
+//
+//------------------------------------------------------------------------------ 
+//
+//     XILINX IS PROVIDING THIS DESIGN, CODE, OR INFORMATION "AS IS"
+//     SOLELY FOR USE IN DEVELOPING PROGRAMS AND SOLUTIONS FOR
+//     XILINX DEVICES.  BY PROVIDING THIS DESIGN, CODE, OR INFORMATION
+//     AS ONE POSSIBLE IMPLEMENTATION OF THIS FEATURE, APPLICATION
+//     OR STANDARD, XILINX IS MAKING NO REPRESENTATION THAT THIS
+//     IMPLEMENTATION IS FREE FROM ANY CLAIMS OF INFRINGEMENT,
+//     AND YOU ARE RESPONSIBLE FOR OBTAINING ANY RIGHTS YOU MAY REQUIRE
+//     FOR YOUR IMPLEMENTATION.  XILINX EXPRESSLY DISCLAIMS ANY
+//     WARRANTY WHATSOEVER WITH RESPECT TO THE ADEQUACY OF THE
+//     IMPLEMENTATION, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OR
+//     REPRESENTATIONS THAT THIS IMPLEMENTATION IS FREE FROM CLAIMS OF
+//     INFRINGEMENT, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+//     FOR A PARTICULAR PURPOSE.
+//
+//------------------------------------------------------------------------------ 
+//
+// UCF file for the Audio demuxing, Stand alone compile at 3G rates.
+//
+//------------------------------------------------------------------------------
+
+#
+# Timing Constraints
+#
+#Ali-Rem NET "vid_clk" TNM_NET = "vid_clk";
+#Ali-Rem TIMESPEC "TS_vid_clk" = PERIOD "vid_clk" 297 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+#Ali-Rem NET "vid_ce" TNM = "vid_ce";
+#Ali-Rem TIMESPEC "TS_vid_ce" = FROM "vid_ce" TO "vid_ce" "TS_vid_clk" / 2;
+
+
