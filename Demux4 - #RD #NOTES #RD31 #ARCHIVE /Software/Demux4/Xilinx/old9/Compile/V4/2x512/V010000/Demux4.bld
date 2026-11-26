@@ -1,0 +1,124 @@
+Release 14.1 ngdbuild P.15xf (nt)
+Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+
+Command Line: C:\Xilinx\14.1\ISE_DS\ISE\bin\nt\unwrapped\ngdbuild.exe -intstyle
+ise -dd _ngo -sd SourceFiles/TripleSDI -sd ipcore_dir -nt timestamp -uc
+Demux4.ucf -p xc6slx45t-fgg484-3 Demux4.ngc Demux4.ngd
+
+Reading NGO file
+"C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/Demux4.ngc" ...
+Loading design module "ipcore_dir/vid_fifo.ngc"...
+Loading design module "ipcore_dir/aud_fifo.ngc"...
+Loading design module "SourceFiles/TripleSDI/dru.ngc"...
+Gathering constraint information from source properties...
+Done.
+
+Annotating constraints to design from ucf file "Demux4.ucf" ...
+Resolving constraint associations...
+Checking Constraint Associations...
+INFO:ConstraintSystem:178 - TNM 'tx1_outclk_tnm', used in period specification
+   'TS_tx1_outclk', was traced into DCM_SP instance
+   TX1_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/DCM_SP_i
+   nst. The following new TNM groups and period specifications were generated at
+   the DCM_SP output(s): 
+   CLK2X: <TIMESPEC
+   TS_TX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_dcm_tx_usrclk_dcm_i_clkou
+   t2_i = PERIOD
+   "TX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_dcm_tx_usrclk_dcm_i_clkout2
+   _i" TS_tx1_outclk HI...>
+
+INFO:ConstraintSystem:178 - TNM 'tx1_outclk_tnm', used in period specification
+   'TS_tx1_outclk', was traced into DCM_SP instance
+   TX1_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/DCM_SP_i
+   nst. The following new TNM groups and period specifications were generated at
+   the DCM_SP output(s): 
+   CLK0: <TIMESPEC TS_TX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_txusrclk2_out =
+   PERIOD "TX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_txusrclk2_out" TS_tx1_outclk /
+   2 HIGH 50% INPUT_JITTER 100 ps>
+
+INFO:ConstraintSystem:178 - TNM 'rx1_recclk_tnm', used in period specification
+   'TS_rx1_recclk', was traced into PLL_ADV instance PLL_ADV. The following new
+   TNM groups and period specifications were generated at the PLL_ADV output(s):
+    
+   CLKOUT0: <TIMESPEC
+   TS_RX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout0
+   _i = PERIOD
+   "RX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout0_i
+   " TS_rx1_recclk HIGH 5...>
+
+INFO:ConstraintSystem:178 - TNM 'rx1_recclk_tnm', used in period specification
+   'TS_rx1_recclk', was traced into PLL_ADV instance PLL_ADV. The following new
+   TNM groups and period specifications were generated at the PLL_ADV output(s):
+    
+   CLKOUT2: <TIMESPEC
+   TS_RX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout2
+   _i = PERIOD
+   "RX1_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout2_i
+   " TS_rx1_recclk * 0.5 ...>
+
+INFO:ConstraintSystem:178 - TNM 'rx2_recclk_tnm', used in period specification
+   'TS_rx2_recclk', was traced into PLL_ADV instance PLL_ADV. The following new
+   TNM groups and period specifications were generated at the PLL_ADV output(s):
+    
+   CLKOUT0: <TIMESPEC
+   TS_RX2_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout0
+   _i = PERIOD
+   "RX2_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout0_i
+   " TS_rx2_recclk HIGH 5...>
+
+INFO:ConstraintSystem:178 - TNM 'rx2_recclk_tnm', used in period specification
+   'TS_rx2_recclk', was traced into PLL_ADV instance PLL_ADV. The following new
+   TNM groups and period specifications were generated at the PLL_ADV output(s):
+    
+   CLKOUT2: <TIMESPEC
+   TS_RX2_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout2
+   _i = PERIOD
+   "RX2_CORE_s6_triple_sdi_rxtx_top_i_gtp_usrclk_gen_pll_rx_usrclk_pll_clkout2_i
+   " TS_rx2_recclk * 0.5 ...>
+
+Done...
+
+WARNING:NgdBuild:1212 - User specified non-default attribute value (3.367003)
+   was detected for the CLKIN_PERIOD attribute on DCM
+   "TX1_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/DCM_SP_
+   inst".  This does not match the PERIOD constraint value (297 MHz.).  The
+   uncertainty calculation will use the non-default attribute value.  This could
+   result in incorrect uncertainty calculated for DCM output clocks.
+WARNING:NgdBuild:1440 - User specified non-default attribute value (6.734006)
+   was detected for the CLKIN1_PERIOD attribute on PLL "PLL_ADV".  This does not
+   match the PERIOD constraint value (297 MHz.).  The uncertainty calculation
+   will use the PERIOD constraint value.  This could result in incorrect
+   uncertainty calculated for PLL output clocks.
+INFO:NgdBuild:1221 - Setting REF_JITTER attribute associated with PLL instance
+   PLL_ADV to 0.0297 based on the jitter value with the period specification
+   (<TIMESPEC TS_rx1_recclk = PERIOD rx1_recclk_tnm 297 MHz HIGH 50 %
+   INPUT_JITTER 100 ps;> [Demux4.ucf(143)]).
+WARNING:NgdBuild:1440 - User specified non-default attribute value (6.734006)
+   was detected for the CLKIN1_PERIOD attribute on PLL "PLL_ADV".  This does not
+   match the PERIOD constraint value (297 MHz.).  The uncertainty calculation
+   will use the PERIOD constraint value.  This could result in incorrect
+   uncertainty calculated for PLL output clocks.
+INFO:NgdBuild:1221 - Setting REF_JITTER attribute associated with PLL instance
+   PLL_ADV to 0.0297 based on the jitter value with the period specification
+   (<TIMESPEC TS_rx2_recclk = PERIOD rx2_recclk_tnm 297 MHz HIGH 50 %
+   INPUT_JITTER 100 ps;> [Demux4.ucf(146)]).
+Checking expanded design ...
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+NGDBUILD Design Results Summary:
+  Number of errors:     0
+  Number of warnings:   3
+
+Total memory usage is 130560 kilobytes
+
+Writing NGD file "Demux4.ngd" ...
+Total REAL time to NGDBUILD completion:  19 sec
+Total CPU time to NGDBUILD completion:   17 sec
+
+Writing NGDBUILD log file "Demux4.bld"...
