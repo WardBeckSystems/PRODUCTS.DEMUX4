@@ -1,0 +1,77 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.1
+//  \   \         Application : sch2hdl
+//  /   /         Filename : data_register_drc.vf
+// /___/   /\     Timestamp : 03/01/2013 11:25:50
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\14.1\ISE_DS\ISE\bin\nt\unwrapped\sch2hdl.exe -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir/SDI_Core/dru -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir -intstyle ise -family spartan6 -verilog data_register_drc.vf -w C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/wbs/data_register.sch
+//Design Name: data_register
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module data_register(clk, 
+                     din, 
+                     rst, 
+                     dout);
+
+    input clk;
+    input [9:0] din;
+    input rst;
+   output [9:0] dout;
+   
+   wire XLXN_1;
+   
+   FDC  XLXI_1 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[9]), 
+               .Q(dout[9]));
+   FDC  XLXI_2 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[8]), 
+               .Q(dout[8]));
+   FDC  XLXI_3 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[7]), 
+               .Q(dout[7]));
+   FDC  XLXI_4 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[6]), 
+               .Q(dout[6]));
+   FDC  XLXI_5 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[5]), 
+               .Q(dout[5]));
+   FDC  XLXI_6 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[4]), 
+               .Q(dout[4]));
+   FDC  XLXI_7 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[3]), 
+               .Q(dout[3]));
+   FDC  XLXI_8 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[2]), 
+               .Q(dout[2]));
+   FDC  XLXI_9 (.C(clk), 
+               .CLR(XLXN_1), 
+               .D(din[1]), 
+               .Q(dout[1]));
+   FDC  XLXI_10 (.C(clk), 
+                .CLR(XLXN_1), 
+                .D(din[0]), 
+                .Q(dout[0]));
+   INV  XLXI_11 (.I(rst), 
+                .O(XLXN_1));
+endmodule

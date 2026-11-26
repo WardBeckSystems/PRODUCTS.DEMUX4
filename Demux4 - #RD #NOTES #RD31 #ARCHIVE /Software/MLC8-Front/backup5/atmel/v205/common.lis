@@ -1,0 +1,250 @@
+                        .module common.c
+                        .area text(rom, con, rel)
+ 0000                   .dbfile C:\Ali\Projects\MLC8\Software\atmel\v205\common.c
+ 0000                   .dbfunc e wait_ms _wait_ms fV
+ 0000           ;              i -> R20,R21
+ 0000           ;           time -> R16,R17
+                        .even
+ 0000           _wait_ms::
+ 0000 4A93              st -y,R20
+ 0002 5A93              st -y,R21
+ 0004                   .dbline -1
+ 0004                   .dbline 37
+ 0004           ; #include <iom128v.h>  //The ATMEGA128 header file supplied by ICC AVR
+ 0004           ; #include <macros.h>           //The Asm-to-C header file for common functions such as NOP, WDR etc.
+ 0004           ; #include <eeprom.h>           //The EEPROM read and write functions
+ 0004           ; 
+ 0004           ; #define UP                                        1
+ 0004           ; #define DOWN                              2
+ 0004           ; 
+ 0004           ; #define AES75                                         1
+ 0004           ; #define AES110                                                2
+ 0004           ; #define ANALOG                                                3
+ 0004           ; #define SDI12                                         4
+ 0004           ; #define SDI34                                         5
+ 0004           ; //Ali-Add Start
+ 0004           ; #define SDI56                                         6
+ 0004           ; #define SDI78                                         7
+ 0004           ; //Ali-Add End
+ 0004           ; #define ASSIGNS                                               0
+ 0004           ; #define INTERNAL                                      0
+ 0004           ; #define NO                                                    0
+ 0004           ; #define YES                                                   1
+ 0004           ; #define SOURCE_SCREEN                         1
+ 0004           ; 
+ 0004           ; extern unsigned char source;
+ 0004           ; extern unsigned char aes75_enabled, aes110_enabled, analog_enabled, sdi12_enabled, sdi34_enabled;
+ 0004           ; extern unsigned char inputs_enabled;
+ 0004           ; extern unsigned char screen_display;
+ 0004           ; extern unsigned char audio_source;
+ 0004           ; extern unsigned char refresh;
+ 0004           ; extern unsigned char screen;
+ 0004           ; extern unsigned char audio_source_max, audio_source_min;
+ 0004           ; extern unsigned char analog_available;
+ 0004           ; 
+ 0004           ; /****************************************************************/
+ 0004           ; /*    This section for initialization and useful subroutines          */
+ 0004           ; /****************************************************************/
+ 0004           ; void wait_ms(int time)
+ 0004           ; {
+ 0004 0BC0              xjmp L3
+ 0006           L2:
+ 0006                   .dbline 40
+ 0006           ;       int i;
+ 0006           ;       
+ 0006           ;       while(time){
+ 0006                   .dbline 41
+ 0006           ;                         for(i=0;i<100;i++)
+ 0006 4427              clr R20
+ 0008 5527              clr R21
+ 000A           L5:
+ 000A                   .dbline 42
+ 000A           ;                                 WDR();                  // this loop equals one ms
+ 000A A895              wdr
+ 000C           L6:
+ 000C                   .dbline 41
+ 000C 4F5F              subi R20,255  ; offset = 1
+ 000E 5F4F              sbci R21,255
+ 0010                   .dbline 41
+ 0010 4436              cpi R20,100
+ 0012 E0E0              ldi R30,0
+ 0014 5E07              cpc R21,R30
+ 0016 CCF3              brlt L5
+ 0018           X0:
+ 0018                   .dbline 44
+ 0018           ;                         
+ 0018           ;                         --time;
+ 0018 0150              subi R16,1
+ 001A 1040              sbci R17,0
+ 001C                   .dbline 45
+ 001C           ;                         }
+ 001C           L3:
+ 001C                   .dbline 40
+ 001C 0030              cpi R16,0
+ 001E 0107              cpc R16,R17
+ 0020 91F7              brne L2
+ 0022           X1:
+ 0022                   .dbline -2
+ 0022           L1:
+ 0022                   .dbline 0 ; func end
+ 0022 5991              ld R21,y+
+ 0024 4991              ld R20,y+
+ 0026 0895              ret
+ 0028                   .dbsym r i 20 I
+ 0028                   .dbsym r time 16 I
+ 0028                   .dbend
+ 0028                   .dbfunc e wait_us _wait_us fV
+ 0028           ;              i -> R20,R21
+ 0028           ;           time -> R16,R17
+                        .even
+ 0028           _wait_us::
+ 0028 4A93              st -y,R20
+ 002A 5A93              st -y,R21
+ 002C                   .dbline -1
+ 002C                   .dbline 50
+ 002C           ;                         
+ 002C           ; }      
+ 002C           ; /*************************************************************/
+ 002C           ; void wait_us(int time)
+ 002C           ; {
+ 002C 0CC0              xjmp L11
+ 002E           L10:
+ 002E                   .dbline 53
+ 002E           ;       int i;
+ 002E           ;       
+ 002E           ;       while(time){
+ 002E                   .dbline 54
+ 002E           ;                         for(i=0;i<=1;i++)
+ 002E 4427              clr R20
+ 0030 5527              clr R21
+ 0032           L13:
+ 0032                   .dbline 55
+ 0032           ;                                 WDR();                  // this loop equals one us
+ 0032 A895              wdr
+ 0034           L14:
+ 0034                   .dbline 54
+ 0034 4F5F              subi R20,255  ; offset = 1
+ 0036 5F4F              sbci R21,255
+ 0038                   .dbline 54
+ 0038 81E0              ldi R24,1
+ 003A 90E0              ldi R25,0
+ 003C 8417              cp R24,R20
+ 003E 9507              cpc R25,R21
+ 0040 C4F7              brge L13
+ 0042           X2:
+ 0042                   .dbline 57
+ 0042           ;                         
+ 0042           ;                         --time;
+ 0042 0150              subi R16,1
+ 0044 1040              sbci R17,0
+ 0046                   .dbline 58
+ 0046           ;                         }
+ 0046           L11:
+ 0046                   .dbline 53
+ 0046 0030              cpi R16,0
+ 0048 0107              cpc R16,R17
+ 004A 89F7              brne L10
+ 004C           X3:
+ 004C                   .dbline -2
+ 004C           L9:
+ 004C                   .dbline 0 ; func end
+ 004C 5991              ld R21,y+
+ 004E 4991              ld R20,y+
+ 0050 0895              ret
+ 0052                   .dbsym r i 20 I
+ 0052                   .dbsym r time 16 I
+ 0052                   .dbend
+ 0052                   .dbfunc e watchdog_init _watchdog_init fV
+                        .even
+ 0052           _watchdog_init::
+ 0052                   .dbline -1
+ 0052                   .dbline 66
+ 0052           ;                         
+ 0052           ; }                     
+ 0052           ; /****************************************************************/
+ 0052           ; //Watchdog initialisation
+ 0052           ; // prescale: 16K cycles
+ 0052           ; 
+ 0052           ; void watchdog_init(void)
+ 0052           ; {
+ 0052                   .dbline 67
+ 0052           ;        WDR();                                 //this prevents a timeout on enabling
+ 0052 A895              wdr
+ 0054                   .dbline 68
+ 0054           ;        WDTCR = 0x08;                  //WATCHDOG ENABLED - dont forget to issue WDRs
+ 0054 88E0              ldi R24,8
+ 0056 81BD              out 0x21,R24
+ 0058                   .dbline -2
+ 0058           L17:
+ 0058                   .dbline 0 ; func end
+ 0058 0895              ret
+ 005A                   .dbend
+ 005A                   .dbfunc e EEPROM_initialization _EEPROM_initialization fV
+                        .even
+ 005A           _EEPROM_initialization::
+ 005A                   .dbline -1
+ 005A                   .dbline 74
+ 005A           ; }
+ 005A           ; /***************************************************************/
+ 005A           ; /*    This is the section for the EEPROM subroutines                     */
+ 005A           ; /***************************************************************/
+ 005A           ; void EEPROM_initialization(void)
+ 005A           ; {
+ 005A                   .dbline 76
+ 005A           ;  // Reset the EEPROM control and data registers
+ 005A           ;  EEDR = 0;
+ 005A 2224              clr R2
+ 005C 2DBA              out 0x1d,R2
+ 005E                   .dbline 77
+ 005E           ;  EECR = 0;
+ 005E 2CBA              out 0x1c,R2
+ 0060                   .dbline -2
+ 0060           L18:
+ 0060                   .dbline 0 ; func end
+ 0060 0895              ret
+ 0062                   .dbend
+ 0062                   .dbfunc e SAVE_DATA _SAVE_DATA fV
+ 0062           ;          data1 -> R10
+ 0062           ;       address1 -> R12
+                        .even
+ 0062           _SAVE_DATA::
+ 0062 AA92              st -y,R10
+ 0064 CA92              st -y,R12
+ 0066 A22E              mov R10,R18
+ 0068 C02E              mov R12,R16
+ 006A                   .dbline -1
+ 006A                   .dbline 81
+ 006A           ; }
+ 006A           ; /*************************************************************/
+ 006A           ; void SAVE_DATA(unsigned char address1, unsigned char data1)
+ 006A           ; {
+ 006A 01C0              xjmp L21
+ 006C           L20:
+ 006C                   .dbline 83
+ 006C           ;  while (EEPROMwrite(address1, data1))
+ 006C           ;       WDR();
+ 006C A895              wdr
+ 006E           L21:
+ 006E                   .dbline 82
+ 006E 2A2D              mov R18,R10
+ 0070 0C2D              mov R16,R12
+ 0072 1127              clr R17
+ 0074 0E940000          xcall _EEPROMwrite
+ 0078 0030              cpi R16,0
+ 007A 0107              cpc R16,R17
+ 007C B9F7              brne L20
+ 007E           X4:
+ 007E                   .dbline 84
+ 007E           ;  WDR();
+ 007E A895              wdr
+ 0080                   .dbline -2
+ 0080           L19:
+ 0080                   .dbline 0 ; func end
+ 0080 C990              ld R12,y+
+ 0082 A990              ld R10,y+
+ 0084 0895              ret
+ 0086                   .dbsym r data1 10 c
+ 0086                   .dbsym r address1 12 c
+ 0086                   .dbend
+ 0086           ;  
+ 0086           ; }

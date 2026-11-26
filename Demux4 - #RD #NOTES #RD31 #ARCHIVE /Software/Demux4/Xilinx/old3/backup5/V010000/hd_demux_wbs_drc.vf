@@ -1,0 +1,117 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.1
+//  \   \         Application : sch2hdl
+//  /   /         Filename : hd_demux_wbs_drc.vf
+// /___/   /\     Timestamp : 02/27/2013 14:07:25
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\14.1\ISE_DS\ISE\bin\nt\unwrapped\sch2hdl.exe -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir/SDI_Core/dru -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir -intstyle ise -family spartan6 -verilog hd_demux_wbs_drc.vf -w C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/wbs/hd_demux_wbs.sch
+//Design Name: hd_demux_wbs
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module hd_demux_wbs(eav, 
+                    hanc_data_c, 
+                    lrclk, 
+                    pclk, 
+                    reset_n, 
+                    ch1_audio, 
+                    ch2_audio, 
+                    ch3_audio, 
+                    ch4_audio, 
+                    group_det_hd);
+
+    input eav;
+    input [9:0] hanc_data_c;
+    input lrclk;
+    input pclk;
+    input reset_n;
+   output [23:0] ch1_audio;
+   output [23:0] ch2_audio;
+   output [23:0] ch3_audio;
+   output [23:0] ch4_audio;
+   output [3:0] group_det_hd;
+   
+   wire [63:0] audio1;
+   wire [63:0] audio2;
+   wire group1;
+   wire group1_pres;
+   wire group2_pres;
+   wire group3_pres;
+   wire group4_pres;
+   wire [63:0] hd_fifo_1;
+   wire [63:0] hd_fifo_2;
+   wire XLXN_81;
+   wire XLXN_84;
+   wire XLXN_85;
+   wire XLXN_86;
+   
+   audio_group_detector_HD  XLXI_1 (.clock(pclk), 
+                                   .data(hanc_data_c[9:0]), 
+                                   .eav(eav), 
+                                   .audio1(audio1[63:0]), 
+                                   .audio2(audio2[63:0]), 
+                                   .clock_phase1(), 
+                                   .clock_phase2(), 
+                                   .clock_phase3(), 
+                                   .clock_phase4(), 
+                                   .group1(group1), 
+                                   .group1_pres(group1_pres), 
+                                   .group2(), 
+                                   .group2_pres(group2_pres), 
+                                   .group3(), 
+                                   .group3_pres(group3_pres), 
+                                   .group4(), 
+                                   .group4_pres(group4_pres));
+   hd_fifo_ctl  XLXI_7 (.full_1(XLXN_84), 
+                       .full_2(XLXN_85), 
+                       .group_clock(group1), 
+                       .group_pres(group1_pres), 
+                       .reset(reset_n), 
+                       .aclr(XLXN_81), 
+                       .read_en(XLXN_86));
+   simple_buf  XLXI_10 (.in_bus(hd_fifo_1[62:39]), 
+                       .out_bus(ch1_audio[23:0]));
+   simple_buf  XLXI_12 (.in_bus(hd_fifo_1[30:7]), 
+                       .out_bus(ch2_audio[23:0]));
+   simple_buf  XLXI_13 (.in_bus(hd_fifo_2[62:39]), 
+                       .out_bus(ch3_audio[23:0]));
+   simple_buf  XLXI_14 (.in_bus(hd_fifo_2[30:7]), 
+                       .out_bus(ch4_audio[23:0]));
+   BUF  XLXI_19 (.I(group1_pres), 
+                .O(group_det_hd[0]));
+   BUF  XLXI_20 (.I(group2_pres), 
+                .O(group_det_hd[1]));
+   BUF  XLXI_21 (.I(group3_pres), 
+                .O(group_det_hd[2]));
+   BUF  XLXI_22 (.I(group4_pres), 
+                .O(group_det_hd[3]));
+   audio_fifo  XLXI_23 (.din(audio1[63:0]), 
+                       .rd_clk(lrclk), 
+                       .rd_en(XLXN_86), 
+                       .rst(XLXN_81), 
+                       .wr_clk(group1), 
+                       .wr_en(group1_pres), 
+                       .dout(hd_fifo_1[63:0]), 
+                       .empty(), 
+                       .full(XLXN_84));
+   audio_fifo  XLXI_24 (.din(audio2[63:0]), 
+                       .rd_clk(lrclk), 
+                       .rd_en(XLXN_86), 
+                       .rst(XLXN_81), 
+                       .wr_clk(group1), 
+                       .wr_en(group1_pres), 
+                       .dout(hd_fifo_2[63:0]), 
+                       .empty(), 
+                       .full(XLXN_85));
+endmodule

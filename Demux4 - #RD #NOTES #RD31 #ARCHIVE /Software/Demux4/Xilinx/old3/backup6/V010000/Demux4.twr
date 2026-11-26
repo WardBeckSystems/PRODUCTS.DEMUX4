@@ -1,0 +1,974 @@
+--------------------------------------------------------------------------------
+Release 14.1 Trace  (nt)
+Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+
+C:\Xilinx\14.1\ISE_DS\ISE\bin\nt\unwrapped\trce.exe -intstyle ise -v 3 -s 3 -n
+3 -fastpaths -xml Demux4.twx Demux4.ncd -o Demux4.twr Demux4.pcf -ucf
+Demux4.ucf
+
+Design file:              Demux4.ncd
+Physical constraint file: Demux4.pcf
+Device,package,speed:     xc6slx45t,fgg484,C,-3 (PRODUCTION 1.21 2012-04-23)
+Report level:             verbose report
+
+Environment Variable      Effect 
+--------------------      ------ 
+NONE                      No environment variables were set
+--------------------------------------------------------------------------------
+
+INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612).
+INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths 
+   option. All paths that are not constrained will be reported in the 
+   unconstrained paths section(s) of the report.
+INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on 
+   a 50 Ohm transmission line loading model.  For the details of this model, 
+   and for more information on accounting for different loading conditions, 
+   please see the device datasheet.
+
+================================================================================
+Timing constraint: TS_TX1_USRCLK2 = PERIOD TIMEGRP "txclk" 148.5 MHz HIGH 50% 
+INPUT_JITTER 0.1         ns;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 20618 paths analyzed, 4222 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is   6.652ns.
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8 (SLICE_X0Y90.A6), 335 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     0.082ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg_9 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      6.503ns (Levels of Logic = 9)
+  Clock Path Skew:      -0.060ns (0.474 - 0.534)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg_9 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X1Y79.BQ       Tcko                  0.391   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ap_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg_9
+    SLICE_X2Y79.D6       net (fanout=2)        1.140   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg<9>
+    SLICE_X2Y79.COUT     Topcyd                0.261   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_lut<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+    SLICE_X2Y80.CIN      net (fanout=1)        0.003   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+    SLICE_X2Y80.BMUX     Tcinb                 0.268   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_valid
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<5>
+    SLICE_X2Y81.C4       net (fanout=1)        0.456   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o
+    SLICE_X2Y81.C        Tilo                  0.204   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid510_SW0
+    SLICE_X2Y81.B4       net (fanout=1)        0.269   N336
+    SLICE_X2Y81.B        Tilo                  0.203   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid510
+    SLICE_X3Y86.A6       net (fanout=1)        0.512   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid59
+    SLICE_X3Y86.A        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/vid_out<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid512
+    SLICE_X3Y87.C6       net (fanout=2)        0.287   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/tx_vid_out<2>
+    SLICE_X3Y87.C        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/FLY/rx_f
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mxor_parity_xo<0>_SW0
+    SLICE_X3Y87.B6       net (fanout=1)        0.285   N292
+    SLICE_X3Y87.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/FLY/rx_f
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mxor_parity_xo<0>
+    SLICE_X2Y89.A6       net (fanout=2)        0.334   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/parity
+    SLICE_X2Y89.A        Tilo                  0.203   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/vid_out<9>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid223
+    SLICE_X0Y90.A6       net (fanout=1)        0.464   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/tx_vid_out<8>
+    SLICE_X0Y90.CLK      Tas                   0.446   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Maccum_checksum_lut<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Maccum_checksum_xor<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8
+    -------------------------------------------------  ---------------------------
+    Total                                      6.503ns (2.753ns logic, 3.750ns route)
+                                                       (42.3% logic, 57.7% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.149ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg_7 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      6.436ns (Levels of Logic = 9)
+  Clock Path Skew:      -0.060ns (0.474 - 0.534)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg_7 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X1Y78.BQ       Tcko                  0.391   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg_7
+    SLICE_X2Y79.C4       net (fanout=2)        1.057   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_reg<7>
+    SLICE_X2Y79.COUT     Topcyc                0.277   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_lut<2>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+    SLICE_X2Y80.CIN      net (fanout=1)        0.003   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+    SLICE_X2Y80.BMUX     Tcinb                 0.268   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_valid
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<5>
+    SLICE_X2Y81.C4       net (fanout=1)        0.456   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o
+    SLICE_X2Y81.C        Tilo                  0.204   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid510_SW0
+    SLICE_X2Y81.B4       net (fanout=1)        0.269   N336
+    SLICE_X2Y81.B        Tilo                  0.203   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid510
+    SLICE_X3Y86.A6       net (fanout=1)        0.512   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid59
+    SLICE_X3Y86.A        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/vid_out<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid512
+    SLICE_X3Y87.C6       net (fanout=2)        0.287   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/tx_vid_out<2>
+    SLICE_X3Y87.C        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/FLY/rx_f
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mxor_parity_xo<0>_SW0
+    SLICE_X3Y87.B6       net (fanout=1)        0.285   N292
+    SLICE_X3Y87.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/FLY/rx_f
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mxor_parity_xo<0>
+    SLICE_X2Y89.A6       net (fanout=2)        0.334   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/parity
+    SLICE_X2Y89.A        Tilo                  0.203   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/vid_out<9>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid223
+    SLICE_X0Y90.A6       net (fanout=1)        0.464   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/tx_vid_out<8>
+    SLICE_X0Y90.CLK      Tas                   0.446   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Maccum_checksum_lut<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Maccum_checksum_xor<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8
+    -------------------------------------------------  ---------------------------
+    Total                                      6.436ns (2.769ns logic, 3.667ns route)
+                                                       (43.0% logic, 57.0% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     0.149ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg_0 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      6.472ns (Levels of Logic = 9)
+  Clock Path Skew:      -0.024ns (0.237 - 0.261)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg_0 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X3Y80.CMUX     Tshcko                0.461   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<12>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg_0
+    SLICE_X2Y79.A1       net (fanout=8)        0.921   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<0>
+    SLICE_X2Y79.COUT     Topcya                0.379   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_lut<0>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+    SLICE_X2Y80.CIN      net (fanout=1)        0.003   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<3>
+    SLICE_X2Y80.BMUX     Tcinb                 0.268   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_RX/ff_crc_valid
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/Mcompar_calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o_cy<5>
+    SLICE_X2Y81.C4       net (fanout=1)        0.456   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_FLAGS/calc_ff_crc[15]_rx_ff_crc[15]_not_equal_1_o
+    SLICE_X2Y81.C        Tilo                  0.204   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid510_SW0
+    SLICE_X2Y81.B4       net (fanout=1)        0.269   N336
+    SLICE_X2Y81.B        Tilo                  0.203   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_CRC/ff_crc_reg<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid510
+    SLICE_X3Y86.A6       net (fanout=1)        0.512   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid59
+    SLICE_X3Y86.A        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/vid_out<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid512
+    SLICE_X3Y87.C6       net (fanout=2)        0.287   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/tx_vid_out<2>
+    SLICE_X3Y87.C        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/FLY/rx_f
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mxor_parity_xo<0>_SW0
+    SLICE_X3Y87.B6       net (fanout=1)        0.285   N292
+    SLICE_X3Y87.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/FLY/rx_f
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mxor_parity_xo<0>
+    SLICE_X2Y89.A6       net (fanout=2)        0.334   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/parity
+    SLICE_X2Y89.A        Tilo                  0.203   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/vid_out<9>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Mmux_vid223
+    SLICE_X0Y90.A6       net (fanout=1)        0.464   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/tx_vid_out<8>
+    SLICE_X0Y90.CLK      Tas                   0.446   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Maccum_checksum_lut<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/Maccum_checksum_xor<8>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/EDH_TX/checksum_8
+    -------------------------------------------------  ---------------------------
+    Total                                      6.472ns (2.941ns logic, 3.531ns route)
+                                                       (45.4% logic, 54.6% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9 (SLICE_X18Y69.SR), 2 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     0.214ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_137/ce (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      6.410ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.021ns (0.500 - 0.521)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_137/ce to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X6Y112.DQ      Tcko                  0.447   XLXI_137/ce
+                                                       XLXI_137/ce
+    SLICE_X7Y91.B3       net (fanout=317)      2.789   XLXI_137/ce
+    SLICE_X7Y91.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n02681
+    SLICE_X18Y69.SR      net (fanout=132)      2.467   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+    SLICE_X18Y69.CLK     Tsrck                 0.448   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd10
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9
+    -------------------------------------------------  ---------------------------
+    Total                                      6.410ns (1.154ns logic, 5.256ns route)
+                                                       (18.0% logic, 82.0% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.032ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out_0 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      4.605ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.008ns (0.500 - 0.508)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out_0 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X2Y94.AQ       Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out<0>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out_0
+    SLICE_X7Y91.B1       net (fanout=60)       0.984   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out<0>
+    SLICE_X7Y91.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n02681
+    SLICE_X18Y69.SR      net (fanout=132)      2.467   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+    SLICE_X18Y69.CLK     Tsrck                 0.448   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd10
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/current_state_FSM_FFd9
+    -------------------------------------------------  ---------------------------
+    Total                                      4.605ns (1.154ns logic, 3.451ns route)
+                                                       (25.1% logic, 74.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2 (SLICE_X20Y76.SR), 2 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     0.219ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               XLXI_137/ce (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      6.410ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.016ns (0.505 - 0.521)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: XLXI_137/ce to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X6Y112.DQ      Tcko                  0.447   XLXI_137/ce
+                                                       XLXI_137/ce
+    SLICE_X7Y91.B3       net (fanout=317)      2.789   XLXI_137/ce
+    SLICE_X7Y91.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n02681
+    SLICE_X20Y76.SR      net (fanout=132)      2.460   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+    SLICE_X20Y76.CLK     Tsrck                 0.455   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe<2>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2
+    -------------------------------------------------  ---------------------------
+    Total                                      6.410ns (1.161ns logic, 5.249ns route)
+                                                       (18.1% logic, 81.9% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     2.037ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out_0 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      4.605ns (Levels of Logic = 1)
+  Clock Path Skew:      -0.003ns (0.505 - 0.508)
+  Source Clock:         TX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out_0 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X2Y94.AQ       Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out<0>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out_0
+    SLICE_X7Y91.B1       net (fanout=60)       0.984   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/rst_out<0>
+    SLICE_X7Y91.B        Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n02681
+    SLICE_X20Y76.SR      net (fanout=132)      2.460   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS2/_n0268
+    SLICE_X20Y76.CLK     Tsrck                 0.455   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe<2>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/VPIDINS/VPIDINS1/all_zeros_pipe_2
+    -------------------------------------------------  ---------------------------
+    Total                                      4.605ns (1.161ns logic, 3.444ns route)
+                                                       (25.2% logic, 74.8% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_TX1_USRCLK2 = PERIOD TIMEGRP "txclk" 148.5 MHz HIGH 50% INPUT_JITTER 0.1
+        ns;
+--------------------------------------------------------------------------------
+
+Paths for end point GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i (GTPA1_DUAL_X0Y0.TXDATA012), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.356ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/txdata_reg_14 (FF)
+  Destination:          GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i (HSIO)
+  Requirement:          0.000ns
+  Data Path Delay:      0.448ns (Levels of Logic = 0)
+  Clock Path Skew:      0.092ns (0.274 - 0.182)
+  Source Clock:         TX1_USRCLK2 rising at 6.734ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/txdata_reg_14 to GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i
+    Location                   Delay type         Delay(ns)  Physical Resource
+                                                             Logical Resource(s)
+    -------------------------------------------------------  -------------------
+    SLICE_X9Y104.DMUX          Tshcko                0.244   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/txdata_reg<13>
+                                                             RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/txdata_reg_14
+    GTPA1_DUAL_X0Y0.TXDATA012  net (fanout=1)        0.704   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/txdata_reg<14>
+    GTPA1_DUAL_X0Y0.TXUSRCLK20 Tgtpckc_TXDATA(-Th)     0.500   GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i
+                                                             GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i
+    -------------------------------------------------------  ---------------------------
+    Total                                            0.448ns (-0.256ns logic, 0.704ns route)
+                                                             (-57.1% logic, 157.1% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_3 (SLICE_X1Y95.DX), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.393ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_2 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_3 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.393ns (Levels of Logic = 0)
+  Clock Path Skew:      0.000ns
+  Source Clock:         TX1_USRCLK2 rising at 6.734ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_2 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_3
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X1Y95.CQ       Tcko                  0.198   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_2
+    SLICE_X1Y95.DX       net (fanout=1)        0.136   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg<2>
+    SLICE_X1Y95.CLK      Tckdi       (-Th)    -0.059   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/RSTMOD1/sreg_3
+    -------------------------------------------------  ---------------------------
+    Total                                      0.393ns (0.257ns logic, 0.136ns route)
+                                                       (65.4% logic, 34.6% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_2 (SLICE_X8Y102.B5), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.397ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_1 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_2 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.397ns (Levels of Logic = 1)
+  Clock Path Skew:      0.000ns
+  Source Clock:         TX1_USRCLK2 rising at 6.734ns
+  Destination Clock:    TX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_1 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_2
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X8Y102.BQ      Tcko                  0.200   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt<1>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_1
+    SLICE_X8Y102.B5      net (fanout=2)        0.076   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt<1>
+    SLICE_X8Y102.CLK     Tah         (-Th)    -0.121   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt<1>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/Mcount_errcnt_xor<2>11
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/EDH/DEC/AD/errcnt_2
+    -------------------------------------------------  ---------------------------
+    Total                                      0.397ns (0.321ns logic, 0.076ns route)
+                                                       (80.9% logic, 19.1% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_TX1_USRCLK2 = PERIOD TIMEGRP "txclk" 148.5 MHz HIGH 50% INPUT_JITTER 0.1
+        ns;
+--------------------------------------------------------------------------------
+Slack: 0.484ns (period - min period limit)
+  Period: 6.734ns
+  Min period limit: 6.250ns (160.000MHz) (Tgtpcper_RXUSRCLK)
+  Physical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/RXUSRCLK20
+  Logical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/RXUSRCLK20
+  Location pin: GTPA1_DUAL_X0Y0.RXUSRCLK20
+  Clock network: TX1_USRCLK2
+--------------------------------------------------------------------------------
+Slack: 0.484ns (period - min period limit)
+  Period: 6.734ns
+  Min period limit: 6.250ns (160.000MHz) (Tgtpcper_TXUSRCLK)
+  Physical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/TXUSRCLK20
+  Logical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/TXUSRCLK20
+  Location pin: GTPA1_DUAL_X0Y0.TXUSRCLK20
+  Clock network: TX1_USRCLK2
+--------------------------------------------------------------------------------
+Slack: 5.734ns (period - min period limit)
+  Period: 6.734ns
+  Min period limit: 1.000ns (1000.000MHz) (Tcp)
+  Physical resource: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/ds1a_reg<4>/CLK
+  Logical resource: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/TXOUT/Mshreg_ds1a_reg_1/CLK
+  Location pin: SLICE_X10Y73.CLK
+  Clock network: TX1_USRCLK2
+--------------------------------------------------------------------------------
+
+================================================================================
+Timing constraint: TS_RX1_USRCLK2 = PERIOD TIMEGRP "rxclk" 148.5 MHz HIGH 50% 
+INPUT_JITTER 0.1         ns;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 115536 paths analyzed, 5440 endpoints analyzed, 25 failing endpoints
+ 25 timing errors detected. (25 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is  10.233ns.
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12 (SLICE_X50Y84.A4), 2364 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.499ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      10.136ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X53Y82.A6      net (fanout=37)       0.709   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X53Y82.A       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<2>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg141
+    DSP48_X1Y20.A2       net (fanout=1)        0.445   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<2>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P5       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.A4      net (fanout=1)        0.863   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<22>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int131
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12
+    -------------------------------------------------  ---------------------------
+    Total                                     10.136ns (7.080ns logic, 3.056ns route)
+                                                       (69.9% logic, 30.1% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.470ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      10.107ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X51Y86.B6      net (fanout=37)       0.599   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X51Y86.B       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<18>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg11
+    DSP48_X1Y20.A0       net (fanout=1)        0.526   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<0>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P5       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.A4      net (fanout=1)        0.863   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<22>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int131
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12
+    -------------------------------------------------  ---------------------------
+    Total                                     10.107ns (7.080ns logic, 3.027ns route)
+                                                       (70.1% logic, 29.9% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.458ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      10.095ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X53Y84.D6      net (fanout=37)       0.385   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X53Y84.D       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<11>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg31
+    DSP48_X1Y20.A11      net (fanout=1)        0.728   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<11>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P5       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.A4      net (fanout=1)        0.863   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<22>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int131
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_12
+    -------------------------------------------------  ---------------------------
+    Total                                     10.095ns (7.080ns logic, 3.015ns route)
+                                                       (70.1% logic, 29.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15 (SLICE_X50Y84.D6), 2364 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.302ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      9.939ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X53Y82.A6      net (fanout=37)       0.709   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X53Y82.A       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<2>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg141
+    DSP48_X1Y20.A2       net (fanout=1)        0.445   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<2>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P8       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.D6      net (fanout=1)        0.666   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<25>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int161
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15
+    -------------------------------------------------  ---------------------------
+    Total                                      9.939ns (7.080ns logic, 2.859ns route)
+                                                       (71.2% logic, 28.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.273ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      9.910ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X51Y86.B6      net (fanout=37)       0.599   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X51Y86.B       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<18>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg11
+    DSP48_X1Y20.A0       net (fanout=1)        0.526   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<0>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P8       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.D6      net (fanout=1)        0.666   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<25>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int161
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15
+    -------------------------------------------------  ---------------------------
+    Total                                      9.910ns (7.080ns logic, 2.830ns route)
+                                                       (71.4% logic, 28.6% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.261ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      9.898ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X53Y84.D6      net (fanout=37)       0.385   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X53Y84.D       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<11>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg31
+    DSP48_X1Y20.A11      net (fanout=1)        0.728   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<11>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P8       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.D6      net (fanout=1)        0.666   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<25>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int161
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_15
+    -------------------------------------------------  ---------------------------
+    Total                                      9.898ns (7.080ns logic, 2.818ns route)
+                                                       (71.5% logic, 28.5% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10 (SLICE_X50Y84.B4), 2364 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.295ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      9.932ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X53Y82.A6      net (fanout=37)       0.709   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X53Y82.A       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<2>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg141
+    DSP48_X1Y20.A2       net (fanout=1)        0.445   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<2>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P3       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.B4      net (fanout=1)        0.659   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<20>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int111
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10
+    -------------------------------------------------  ---------------------------
+    Total                                      9.932ns (7.080ns logic, 2.852ns route)
+                                                       (71.3% logic, 28.7% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.266ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      9.903ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X51Y86.B6      net (fanout=37)       0.599   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X51Y86.B       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<18>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg11
+    DSP48_X1Y20.A0       net (fanout=1)        0.526   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<0>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P3       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.B4      net (fanout=1)        0.659   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<20>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int111
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10
+    -------------------------------------------------  ---------------------------
+    Total                                      9.903ns (7.080ns logic, 2.823ns route)
+                                                       (71.5% logic, 28.5% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     -3.254ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10 (FF)
+  Requirement:          6.734ns
+  Data Path Delay:      9.891ns (Levels of Logic = 4)(Component delays alone exceeds constraint)
+  Clock Path Skew:      -0.008ns (0.239 - 0.247)
+  Source Clock:         RX1_USRCLK2 rising at 0.000ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.089ns
+
+  Clock Uncertainty:          0.089ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter (TSJ):  0.070ns
+    Discrete Jitter (DJ):       0.162ns
+    Phase Error (PE):           0.000ns
+
+  Maximum Data Path at Slow Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y86.DQ      Tcko                  0.447   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_20
+    SLICE_X53Y84.D6      net (fanout=37)       0.385   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int<20>
+    SLICE_X53Y84.D       Tilo                  0.259   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<11>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_sum_int_neg31
+    DSP48_X1Y20.A11      net (fanout=1)        0.728   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/sum_int_neg<11>
+    DSP48_X1Y20.P31      Tdspdo_A_P            3.346   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult
+    DSP48_X1Y21.C14      net (fanout=1)        1.039   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult_P31_to_Mmult_ave_int_mult1
+    DSP48_X1Y21.P3       Tdspdo_C_P            2.687   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmult_ave_int_mult1
+    SLICE_X50Y84.B4      net (fanout=1)        0.659   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/ave_int_mult<20>
+    SLICE_X50Y84.CLK     Tas                   0.341   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/ave<15>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/Mmux_ave_int111
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/AVE_10
+    -------------------------------------------------  ---------------------------
+    Total                                      9.891ns (7.080ns logic, 2.811ns route)
+                                                       (71.6% logic, 28.4% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_RX1_USRCLK2 = PERIOD TIMEGRP "rxclk" 148.5 MHz HIGH 50% INPUT_JITTER 0.1
+        ns;
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/y_int_7 (SLICE_X30Y88.CE), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.285ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int_1 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/y_int_7 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.289ns (Levels of Logic = 0)
+  Clock Path Skew:      0.004ns (0.067 - 0.063)
+  Source Clock:         RX1_USRCLK2 rising at 6.734ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int_1 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/y_int_7
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X35Y88.BQ      Tcko                  0.198   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int_1
+    SLICE_X30Y88.CE      net (fanout=52)       0.195   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int<1>
+    SLICE_X30Y88.CLK     Tckce       (-Th)     0.104   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/y_int<7>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/y_int_7
+    -------------------------------------------------  ---------------------------
+    Total                                      0.289ns (0.094ns logic, 0.195ns route)
+                                                       (32.5% logic, 67.5% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_7 (SLICE_X30Y88.CE), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.287ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int_1 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_7 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.291ns (Levels of Logic = 0)
+  Clock Path Skew:      0.004ns (0.067 - 0.063)
+  Source Clock:         RX1_USRCLK2 rising at 6.734ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int_1 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_7
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X35Y88.BQ      Tcko                  0.198   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int<3>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int_1
+    SLICE_X30Y88.CE      net (fanout=52)       0.195   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_int<1>
+    SLICE_X30Y88.CLK     Tckce       (-Th)     0.102   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/y_int<7>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_7
+    -------------------------------------------------  ---------------------------
+    Total                                      0.291ns (0.096ns logic, 0.195ns route)
+                                                       (33.0% logic, 67.0% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/Mshreg_fa_dly_7 (SLICE_X52Y75.BI), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      0.322ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/fa_dly_0 (FF)
+  Destination:          RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/Mshreg_fa_dly_7 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      0.322ns (Levels of Logic = 0)
+  Clock Path Skew:      0.000ns
+  Source Clock:         RX1_USRCLK2 rising at 6.734ns
+  Destination Clock:    RX1_USRCLK2 rising at 6.734ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path at Fast Process Corner: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/fa_dly_0 to RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/Mshreg_fa_dly_7
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X52Y75.AQ      Tcko                  0.234   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/fa_dly<9>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/fa_dly_0
+    SLICE_X52Y75.BI      net (fanout=1)        0.059   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/fa_dly<0>
+    SLICE_X52Y75.CLK     Tdh         (-Th)    -0.029   RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/fa_dly<9>
+                                                       RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/TD/Mshreg_fa_dly_7
+    -------------------------------------------------  ---------------------------
+    Total                                      0.322ns (0.263ns logic, 0.059ns route)
+                                                       (81.7% logic, 18.3% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_RX1_USRCLK2 = PERIOD TIMEGRP "rxclk" 148.5 MHz HIGH 50% INPUT_JITTER 0.1
+        ns;
+--------------------------------------------------------------------------------
+Slack: 0.484ns (period - min period limit)
+  Period: 6.734ns
+  Min period limit: 6.250ns (160.000MHz) (Tgtpcper_RXUSRCLK)
+  Physical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/RXUSRCLK21
+  Logical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/RXUSRCLK21
+  Location pin: GTPA1_DUAL_X0Y0.RXUSRCLK21
+  Clock network: RX1_USRCLK2
+--------------------------------------------------------------------------------
+Slack: 0.484ns (period - min period limit)
+  Period: 6.734ns
+  Min period limit: 6.250ns (160.000MHz) (Tgtpcper_TXUSRCLK)
+  Physical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/TXUSRCLK21
+  Logical resource: GTP00/GTP_X0Y0_i/tile0_GTP_X0Y0_i/gtpa1_dual_i/TXUSRCLK21
+  Location pin: GTPA1_DUAL_X0Y0.TXUSRCLK21
+  Clock network: RX1_USRCLK2
+--------------------------------------------------------------------------------
+Slack: 5.734ns (period - min period limit)
+  Period: 6.734ns
+  Min period limit: 1.000ns (1000.000MHz) (Tcp)
+  Physical resource: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/ones<4>/CLK
+  Logical resource: RX1TX1_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/Mshreg_ones_3/CLK
+  Location pin: SLICE_X34Y87.CLK
+  Clock network: RX1_USRCLK2
+--------------------------------------------------------------------------------
+
+
+1 constraint not met.
+
+
+Data Sheet report:
+-----------------
+No constraints were found to generate data for the Data Sheet Report section.
+Use the Advanced Analysis (-a) option or generate global constraints for each
+clock, its pad to setup and clock to pad paths, and a pad to pad constraint.
+
+Timing summary:
+---------------
+
+Timing errors: 25  Score: 37576  (Setup/Max: 37576, Hold: 0)
+
+Constraints cover 136154 paths, 0 nets, and 13232 connections
+
+Design statistics:
+   Minimum period:  10.233ns{1}   (Maximum frequency:  97.723MHz)
+
+
+------------------------------------Footnotes-----------------------------------
+1)  The minimum period statistic assumes all single cycle delays.
+
+Analysis completed Thu Feb 28 13:51:52 2013 
+--------------------------------------------------------------------------------
+
+Trace Settings:
+-------------------------
+Trace Settings 
+
+Peak Memory Usage: 215 MB
+
+
+

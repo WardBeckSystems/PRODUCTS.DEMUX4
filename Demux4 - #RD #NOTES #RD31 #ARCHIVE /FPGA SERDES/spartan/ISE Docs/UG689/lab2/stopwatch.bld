@@ -1,0 +1,52 @@
+Release 11.1 ngdbuild L.33 (nt)
+Copyright (c) 1995-2009 Xilinx, Inc.  All rights reserved.
+
+Command Line: c:\cao\xilinx\l.33\rtf\bin\nt\unwrapped\ngdbuild.exe -ise
+watchvhd.ise -intstyle ise -dd _ngo -sd ipcore_dir -nt timestamp -i -p
+xc3s100e-vq100-4 stopwatch.ngc stopwatch.ngd
+
+Reading NGO file "C:/sx_labs/lab2/stopwatch.ngc" ...
+Loading design module "ipcore_dir/tenths.ngc"...
+Applying constraints in "ipcore_dir/tenths.ncf" to module
+"ipcore_dir/tenths.ngc"...
+Reading in constraint information from 'stopwatch.ucf'...
+Gathering constraint information from source properties...
+Done.
+
+Resolving constraint associations...
+Checking Constraint Associations...
+INFO:ConstraintSystem:178 - TNM 'CLK', used in period specification 'TS_CLK',
+   was traced into DCM_SP instance Inst_dcm1/DCM_SP_INST. The following new TNM
+   groups and period specifications were generated at the DCM_SP output(s): 
+   CLK0: <TIMESPEC TS_Inst_dcm1_CLK0_BUF = PERIOD "Inst_dcm1_CLK0_BUF" TS_CLK
+   HIGH 50%>
+
+Done...
+Checking Partitions ...
+
+WARNING:NgdBuild:1212 - User specified non-default attribute value
+   (20.0000000000000000) was detected for the CLKIN_PERIOD attribute on DCM
+   "Inst_dcm1/DCM_SP_INST".  This does not match the PERIOD constraint value
+   (4.2 ns.).  The uncertainty calculation will use the non-default attribute
+   value.  This could result in incorrect uncertainty calculated for DCM output
+   clocks.
+Checking expanded design ...
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+NGDBUILD Design Results Summary:
+  Number of errors:     0
+  Number of warnings:   1
+
+Total memory usage is 78540 kilobytes
+
+Writing NGD file "stopwatch.ngd" ...
+Total REAL time to NGDBUILD completion:  2 sec
+Total CPU time to NGDBUILD completion:   2 sec
+
+Writing NGDBUILD log file "stopwatch.bld"...

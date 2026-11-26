@@ -1,0 +1,4755 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--F1_counter[0] is blanking_pulse:inst12|counter[0]
+F1_counter[0] = DFFEAS(F1L3, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[1] is blanking_pulse:inst12|counter[1]
+F1_counter[1] = DFFEAS(F1L6, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[2] is blanking_pulse:inst12|counter[2]
+F1_counter[2] = DFFEAS(F1L9, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[3] is blanking_pulse:inst12|counter[3]
+F1_counter[3] = DFFEAS(F1L12, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--A1L36 is rtl~946
+A1L36 = !F1_counter[0] & !F1_counter[1] & !F1_counter[2] & !F1_counter[3];
+
+
+--F1_counter[7] is blanking_pulse:inst12|counter[7]
+F1_counter[7] = DFFEAS(F1L24, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[4] is blanking_pulse:inst12|counter[4]
+F1_counter[4] = DFFEAS(F1L15, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[5] is blanking_pulse:inst12|counter[5]
+F1_counter[5] = DFFEAS(F1L18, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[6] is blanking_pulse:inst12|counter[6]
+F1_counter[6] = DFFEAS(F1L21, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--A1L37 is rtl~947
+A1L37 = F1_counter[7] & !F1_counter[4] & !F1_counter[5] & !F1_counter[6];
+
+
+--F1_counter[8] is blanking_pulse:inst12|counter[8]
+F1_counter[8] = DFFEAS(F1L27, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[9] is blanking_pulse:inst12|counter[9]
+F1_counter[9] = DFFEAS(F1L30, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[10] is blanking_pulse:inst12|counter[10]
+F1_counter[10] = DFFEAS(F1L33, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--F1_counter[11] is blanking_pulse:inst12|counter[11]
+F1_counter[11] = DFFEAS(F1L36, osc_in, !strb,  , A1L39,  ,  ,  ,  );
+
+
+--A1L38 is rtl~948
+A1L38 = !F1_counter[8] & !F1_counter[9] & !F1_counter[10] & !F1_counter[11];
+
+
+--A1L39 is rtl~949
+A1L39 = !A1L38 # !A1L37 # !A1L36;
+
+
+--G1_sel is pwn_top:inst9|pwm_mod:inst|sel
+G1_sel = DFFEAS(H1L590, J1L9,  ,  ,  ,  ,  ,  ,  );
+
+
+--J1_counter[1] is pwn_top:inst9|pwm_control:inst2|counter[1]
+J1_counter[1] = DFFEAS(J1L5, D1_counter[6],  ,  ,  ,  ,  ,  ,  );
+
+
+--J1_counter[0] is pwn_top:inst9|pwm_control:inst2|counter[0]
+J1_counter[0] = DFFEAS(J1L3, D1_counter[6],  ,  ,  ,  ,  ,  ,  );
+
+
+--J1_pulse_counter[6] is pwn_top:inst9|pwm_control:inst2|pulse_counter[6]
+J1_pulse_counter[6] = DFFEAS(J1L33, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1_pulse_counter[0] is pwn_top:inst9|pwm_control:inst2|pulse_counter[0]
+J1_pulse_counter[0] = DFFEAS(J1L15, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1_pulse_counter[1] is pwn_top:inst9|pwm_control:inst2|pulse_counter[1]
+J1_pulse_counter[1] = DFFEAS(J1L18, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1_pulse_counter[2] is pwn_top:inst9|pwm_control:inst2|pulse_counter[2]
+J1_pulse_counter[2] = DFFEAS(J1L21, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1_pulse_counter[3] is pwn_top:inst9|pwm_control:inst2|pulse_counter[3]
+J1_pulse_counter[3] = DFFEAS(J1L24, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1L7 is pwn_top:inst9|pwm_control:inst2|output_clock0~297
+J1L7 = J1_pulse_counter[3] & (J1_pulse_counter[0] # J1_pulse_counter[1] # J1_pulse_counter[2]);
+
+
+--J1_pulse_counter[4] is pwn_top:inst9|pwm_control:inst2|pulse_counter[4]
+J1_pulse_counter[4] = DFFEAS(J1L27, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1_pulse_counter[5] is pwn_top:inst9|pwm_control:inst2|pulse_counter[5]
+J1_pulse_counter[5] = DFFEAS(J1L30, J1L35,  ,  ,  ,  ,  , J1L6,  );
+
+
+--J1L8 is pwn_top:inst9|pwm_control:inst2|output_clock0~298
+J1L8 = J1_pulse_counter[6] & !J1L7 & !J1_pulse_counter[4] & !J1_pulse_counter[5];
+
+
+--G1L1 is pwn_top:inst9|pwm_mod:inst|output_data~152
+G1L1 = !J1L8 & (G1_sel & (!J1_counter[0] # !J1_counter[1]) # !G1_sel & !J1_counter[1] & !J1_counter[0]);
+
+
+--E1_latch_counter[9] is pwm_demod:inst11|latch_counter[9]
+E1_latch_counter[9] = DFFEAS(E1L30, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[11] is pwm_demod:inst11|latch_counter[11]
+E1_latch_counter[11] = DFFEAS(E1L36, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[12] is pwm_demod:inst11|latch_counter[12]
+E1_latch_counter[12] = DFFEAS(E1L39, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[10] is pwm_demod:inst11|latch_counter[10]
+E1_latch_counter[10] = DFFEAS(E1L33, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1L41 is pwm_demod:inst11|output_strobe~22
+E1L41 = E1_latch_counter[9] # E1_latch_counter[11] # E1_latch_counter[12] # !E1_latch_counter[10];
+
+
+--J1L10 is pwn_top:inst9|pwm_control:inst2|output_strobe~377
+J1L10 = J1_pulse_counter[6] & !J1_pulse_counter[0] & !J1_pulse_counter[4] & !J1_pulse_counter[5];
+
+
+--J1L11 is pwn_top:inst9|pwm_control:inst2|output_strobe~378
+J1L11 = J1_pulse_counter[1] & J1L10 & !J1_pulse_counter[2] & !J1_pulse_counter[3];
+
+
+--E1_sample_clk_enable is pwm_demod:inst11|sample_clk_enable
+E1_sample_clk_enable = DFFEAS(VCC, E1_sample_clk_edge, !A1L43,  ,  ,  ,  ,  ,  );
+
+
+--J1_sel_counter[0] is pwn_top:inst9|pwm_control:inst2|sel_counter[0]
+J1_sel_counter[0] = DFFEAS(J1L38, J1L35,  ,  ,  ,  ,  ,  ,  );
+
+
+--J1_sel_counter[1] is pwn_top:inst9|pwm_control:inst2|sel_counter[1]
+J1_sel_counter[1] = DFFEAS(J1L40, J1L35,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L585 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16839
+H1L585 = J1L11 & !J1_sel_counter[1] & (H1_data2[63] # !J1_sel_counter[0]);
+
+
+--H1L586Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16840
+H1L586Q = DFFEAS(H1L591, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L587 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16841
+H1L587 = !J1L11 & (H1L586Q $ H1L584);
+
+
+--J1L12 is pwn_top:inst9|pwm_control:inst2|output_strobe~379
+J1L12 = !J1_pulse_counter[2] & !J1_pulse_counter[3];
+
+
+--H1L592 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16842
+H1L592 = J1_pulse_counter[1] & J1L10 & J1L12 & J1_sel_counter[0];
+
+
+--H1L588 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16843
+H1L588 = H1L592 & H1_data4[63] # !H1L592 & (H1_data3[63]);
+
+
+--H1L589 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16844
+H1L589 = J1L11 & J1_sel_counter[1];
+
+
+--H1L590 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16845
+H1L590 = H1L585 # H1L587 # H1L588 & H1L589;
+
+
+--B1_fpga_miso is spi:inst6|fpga_miso
+B1_fpga_miso = DFFEAS(B1L29, SPI_SCLK,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_miso is spi:inst6|miso
+B1_miso = B1_fpga_miso & SPI_CS;
+
+
+--F1L3 is blanking_pulse:inst12|counter[0]~132
+F1L3 = F1_counter[0] $ VCC;
+
+--F1L4 is blanking_pulse:inst12|counter[0]~133
+F1L4 = CARRY(F1_counter[0]);
+
+
+--F1L6 is blanking_pulse:inst12|counter[1]~134
+F1L6 = F1_counter[1] & F1L4 & VCC # !F1_counter[1] & !F1L4;
+
+--F1L7 is blanking_pulse:inst12|counter[1]~135
+F1L7 = CARRY(!F1_counter[1] & !F1L4);
+
+
+--F1L9 is blanking_pulse:inst12|counter[2]~136
+F1L9 = F1_counter[2] & (GND # !F1L7) # !F1_counter[2] & (F1L7 $ GND);
+
+--F1L10 is blanking_pulse:inst12|counter[2]~137
+F1L10 = CARRY(F1_counter[2] # !F1L7);
+
+
+--F1L12 is blanking_pulse:inst12|counter[3]~138
+F1L12 = F1_counter[3] & F1L10 & VCC # !F1_counter[3] & !F1L10;
+
+--F1L13 is blanking_pulse:inst12|counter[3]~139
+F1L13 = CARRY(!F1_counter[3] & !F1L10);
+
+
+--F1L15 is blanking_pulse:inst12|counter[4]~140
+F1L15 = F1_counter[4] & (GND # !F1L13) # !F1_counter[4] & (F1L13 $ GND);
+
+--F1L16 is blanking_pulse:inst12|counter[4]~141
+F1L16 = CARRY(F1_counter[4] # !F1L13);
+
+
+--F1L18 is blanking_pulse:inst12|counter[5]~142
+F1L18 = F1_counter[5] & F1L16 & VCC # !F1_counter[5] & !F1L16;
+
+--F1L19 is blanking_pulse:inst12|counter[5]~143
+F1L19 = CARRY(!F1_counter[5] & !F1L16);
+
+
+--F1L21 is blanking_pulse:inst12|counter[6]~144
+F1L21 = F1_counter[6] & (GND # !F1L19) # !F1_counter[6] & (F1L19 $ GND);
+
+--F1L22 is blanking_pulse:inst12|counter[6]~145
+F1L22 = CARRY(F1_counter[6] # !F1L19);
+
+
+--F1L24 is blanking_pulse:inst12|counter[7]~146
+F1L24 = F1_counter[7] & (F1L22 $ GND) # !F1_counter[7] & !F1L22 & VCC;
+
+--F1L25 is blanking_pulse:inst12|counter[7]~147
+F1L25 = CARRY(F1_counter[7] & !F1L22);
+
+
+--F1L27 is blanking_pulse:inst12|counter[8]~148
+F1L27 = F1_counter[8] & (GND # !F1L25) # !F1_counter[8] & (F1L25 $ GND);
+
+--F1L28 is blanking_pulse:inst12|counter[8]~149
+F1L28 = CARRY(F1_counter[8] # !F1L25);
+
+
+--F1L30 is blanking_pulse:inst12|counter[9]~150
+F1L30 = F1_counter[9] & F1L28 & VCC # !F1_counter[9] & !F1L28;
+
+--F1L31 is blanking_pulse:inst12|counter[9]~151
+F1L31 = CARRY(!F1_counter[9] & !F1L28);
+
+
+--F1L33 is blanking_pulse:inst12|counter[10]~152
+F1L33 = F1_counter[10] & (GND # !F1L31) # !F1_counter[10] & (F1L31 $ GND);
+
+--F1L34 is blanking_pulse:inst12|counter[10]~153
+F1L34 = CARRY(F1_counter[10] # !F1L31);
+
+
+--F1L36 is blanking_pulse:inst12|counter[11]~154
+F1L36 = F1_counter[11] $ !F1L34;
+
+
+--J1L9 is pwn_top:inst9|pwm_control:inst2|output_clock0~299
+J1L9 = !J1L8 & !J1_counter[1] & !J1_counter[0];
+
+
+--J1L5 is pwn_top:inst9|pwm_control:inst2|counter[1]~37
+J1L5 = J1_counter[1] $ J1_counter[0];
+
+
+--D1_counter[6] is mclk_divider:inst10|counter[6]
+D1_counter[6] = DFFEAS(D1L21, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--J1L35 is pwn_top:inst9|pwm_control:inst2|pwm_template1~11
+J1L35 = J1_counter[1] & J1_counter[0];
+
+
+--J1L15 is pwn_top:inst9|pwm_control:inst2|pulse_counter[0]~123
+J1L15 = J1_pulse_counter[0] $ VCC;
+
+--J1L16 is pwn_top:inst9|pwm_control:inst2|pulse_counter[0]~124
+J1L16 = CARRY(J1_pulse_counter[0]);
+
+
+--J1L18 is pwn_top:inst9|pwm_control:inst2|pulse_counter[1]~125
+J1L18 = J1_pulse_counter[1] & !J1L16 # !J1_pulse_counter[1] & (J1L16 # GND);
+
+--J1L19 is pwn_top:inst9|pwm_control:inst2|pulse_counter[1]~126
+J1L19 = CARRY(!J1L16 # !J1_pulse_counter[1]);
+
+
+--J1L21 is pwn_top:inst9|pwm_control:inst2|pulse_counter[2]~127
+J1L21 = J1_pulse_counter[2] & (J1L19 $ GND) # !J1_pulse_counter[2] & !J1L19 & VCC;
+
+--J1L22 is pwn_top:inst9|pwm_control:inst2|pulse_counter[2]~128
+J1L22 = CARRY(J1_pulse_counter[2] & !J1L19);
+
+
+--J1L24 is pwn_top:inst9|pwm_control:inst2|pulse_counter[3]~129
+J1L24 = J1_pulse_counter[3] & !J1L22 # !J1_pulse_counter[3] & (J1L22 # GND);
+
+--J1L25 is pwn_top:inst9|pwm_control:inst2|pulse_counter[3]~130
+J1L25 = CARRY(!J1L22 # !J1_pulse_counter[3]);
+
+
+--J1L27 is pwn_top:inst9|pwm_control:inst2|pulse_counter[4]~131
+J1L27 = J1_pulse_counter[4] & (J1L25 $ GND) # !J1_pulse_counter[4] & !J1L25 & VCC;
+
+--J1L28 is pwn_top:inst9|pwm_control:inst2|pulse_counter[4]~132
+J1L28 = CARRY(J1_pulse_counter[4] & !J1L25);
+
+
+--J1L30 is pwn_top:inst9|pwm_control:inst2|pulse_counter[5]~133
+J1L30 = J1_pulse_counter[5] & !J1L28 # !J1_pulse_counter[5] & (J1L28 # GND);
+
+--J1L31 is pwn_top:inst9|pwm_control:inst2|pulse_counter[5]~134
+J1L31 = CARRY(!J1L28 # !J1_pulse_counter[5]);
+
+
+--J1L33 is pwn_top:inst9|pwm_control:inst2|pulse_counter[6]~135
+J1L33 = J1_pulse_counter[6] $ !J1L31;
+
+
+--J1L6 is pwn_top:inst9|pwm_control:inst2|LessThan~62
+J1L6 = J1_pulse_counter[6] & (J1_pulse_counter[3] # J1_pulse_counter[4] # J1_pulse_counter[5]);
+
+
+--E1_latch_counter[8] is pwm_demod:inst11|latch_counter[8]
+E1_latch_counter[8] = DFFEAS(E1L27, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[7] is pwm_demod:inst11|latch_counter[7]
+E1_latch_counter[7] = DFFEAS(E1L24, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[6] is pwm_demod:inst11|latch_counter[6]
+E1_latch_counter[6] = DFFEAS(E1L21, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[5] is pwm_demod:inst11|latch_counter[5]
+E1_latch_counter[5] = DFFEAS(E1L18, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[4] is pwm_demod:inst11|latch_counter[4]
+E1_latch_counter[4] = DFFEAS(E1L15, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[3] is pwm_demod:inst11|latch_counter[3]
+E1_latch_counter[3] = DFFEAS(E1L12, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[2] is pwm_demod:inst11|latch_counter[2]
+E1_latch_counter[2] = DFFEAS(E1L9, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[1] is pwm_demod:inst11|latch_counter[1]
+E1_latch_counter[1] = DFFEAS(E1L6, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1_latch_counter[0] is pwm_demod:inst11|latch_counter[0]
+E1_latch_counter[0] = DFFEAS(E1L3, osc_in, !G1L1,  ,  ,  ,  ,  ,  );
+
+
+--E1L3 is pwm_demod:inst11|latch_counter[0]~132
+E1L3 = E1_latch_counter[0] $ VCC;
+
+--E1L4 is pwm_demod:inst11|latch_counter[0]~133
+E1L4 = CARRY(E1_latch_counter[0]);
+
+
+--E1L6 is pwm_demod:inst11|latch_counter[1]~134
+E1L6 = E1_latch_counter[1] & !E1L4 # !E1_latch_counter[1] & (E1L4 # GND);
+
+--E1L7 is pwm_demod:inst11|latch_counter[1]~135
+E1L7 = CARRY(!E1L4 # !E1_latch_counter[1]);
+
+
+--E1L9 is pwm_demod:inst11|latch_counter[2]~136
+E1L9 = E1_latch_counter[2] & (E1L7 $ GND) # !E1_latch_counter[2] & !E1L7 & VCC;
+
+--E1L10 is pwm_demod:inst11|latch_counter[2]~137
+E1L10 = CARRY(E1_latch_counter[2] & !E1L7);
+
+
+--E1L12 is pwm_demod:inst11|latch_counter[3]~138
+E1L12 = E1_latch_counter[3] & !E1L10 # !E1_latch_counter[3] & (E1L10 # GND);
+
+--E1L13 is pwm_demod:inst11|latch_counter[3]~139
+E1L13 = CARRY(!E1L10 # !E1_latch_counter[3]);
+
+
+--E1L15 is pwm_demod:inst11|latch_counter[4]~140
+E1L15 = E1_latch_counter[4] & (E1L13 $ GND) # !E1_latch_counter[4] & !E1L13 & VCC;
+
+--E1L16 is pwm_demod:inst11|latch_counter[4]~141
+E1L16 = CARRY(E1_latch_counter[4] & !E1L13);
+
+
+--E1L18 is pwm_demod:inst11|latch_counter[5]~142
+E1L18 = E1_latch_counter[5] & !E1L16 # !E1_latch_counter[5] & (E1L16 # GND);
+
+--E1L19 is pwm_demod:inst11|latch_counter[5]~143
+E1L19 = CARRY(!E1L16 # !E1_latch_counter[5]);
+
+
+--E1L21 is pwm_demod:inst11|latch_counter[6]~144
+E1L21 = E1_latch_counter[6] & (E1L19 $ GND) # !E1_latch_counter[6] & !E1L19 & VCC;
+
+--E1L22 is pwm_demod:inst11|latch_counter[6]~145
+E1L22 = CARRY(E1_latch_counter[6] & !E1L19);
+
+
+--E1L24 is pwm_demod:inst11|latch_counter[7]~146
+E1L24 = E1_latch_counter[7] & !E1L22 # !E1_latch_counter[7] & (E1L22 # GND);
+
+--E1L25 is pwm_demod:inst11|latch_counter[7]~147
+E1L25 = CARRY(!E1L22 # !E1_latch_counter[7]);
+
+
+--E1L27 is pwm_demod:inst11|latch_counter[8]~148
+E1L27 = E1_latch_counter[8] & (E1L25 $ GND) # !E1_latch_counter[8] & !E1L25 & VCC;
+
+--E1L28 is pwm_demod:inst11|latch_counter[8]~149
+E1L28 = CARRY(E1_latch_counter[8] & !E1L25);
+
+
+--E1L30 is pwm_demod:inst11|latch_counter[9]~150
+E1L30 = E1_latch_counter[9] & !E1L28 # !E1_latch_counter[9] & (E1L28 # GND);
+
+--E1L31 is pwm_demod:inst11|latch_counter[9]~151
+E1L31 = CARRY(!E1L28 # !E1_latch_counter[9]);
+
+
+--E1L33 is pwm_demod:inst11|latch_counter[10]~152
+E1L33 = E1_latch_counter[10] & (E1L31 $ GND) # !E1_latch_counter[10] & !E1L31 & VCC;
+
+--E1L34 is pwm_demod:inst11|latch_counter[10]~153
+E1L34 = CARRY(E1_latch_counter[10] & !E1L31);
+
+
+--E1L36 is pwm_demod:inst11|latch_counter[11]~154
+E1L36 = E1_latch_counter[11] & !E1L34 # !E1_latch_counter[11] & (E1L34 # GND);
+
+--E1L37 is pwm_demod:inst11|latch_counter[11]~155
+E1L37 = CARRY(!E1L34 # !E1_latch_counter[11]);
+
+
+--E1L39 is pwm_demod:inst11|latch_counter[12]~156
+E1L39 = E1_latch_counter[12] $ !E1L37;
+
+
+--E1_sample_clk_edge is pwm_demod:inst11|sample_clk_edge
+E1_sample_clk_edge = DFFEAS(G1L1, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--E1_sample_clk_counter[0] is pwm_demod:inst11|sample_clk_counter[0]
+E1_sample_clk_counter[0] = DFFEAS(E1L44, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[1] is pwm_demod:inst11|sample_clk_counter[1]
+E1_sample_clk_counter[1] = DFFEAS(E1L47, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[2] is pwm_demod:inst11|sample_clk_counter[2]
+E1_sample_clk_counter[2] = DFFEAS(E1L50, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[3] is pwm_demod:inst11|sample_clk_counter[3]
+E1_sample_clk_counter[3] = DFFEAS(E1L53, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--A1L40 is rtl~950
+A1L40 = E1_sample_clk_counter[0] & E1_sample_clk_counter[1] & E1_sample_clk_counter[2] & !E1_sample_clk_counter[3];
+
+
+--E1_sample_clk_counter[4] is pwm_demod:inst11|sample_clk_counter[4]
+E1_sample_clk_counter[4] = DFFEAS(E1L56, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[5] is pwm_demod:inst11|sample_clk_counter[5]
+E1_sample_clk_counter[5] = DFFEAS(E1L59, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[6] is pwm_demod:inst11|sample_clk_counter[6]
+E1_sample_clk_counter[6] = DFFEAS(E1L62, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[7] is pwm_demod:inst11|sample_clk_counter[7]
+E1_sample_clk_counter[7] = DFFEAS(E1L65, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--A1L41 is rtl~951
+A1L41 = !E1_sample_clk_counter[4] & !E1_sample_clk_counter[5] & !E1_sample_clk_counter[6] & !E1_sample_clk_counter[7];
+
+
+--E1_sample_clk_counter[8] is pwm_demod:inst11|sample_clk_counter[8]
+E1_sample_clk_counter[8] = DFFEAS(E1L68, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[9] is pwm_demod:inst11|sample_clk_counter[9]
+E1_sample_clk_counter[9] = DFFEAS(E1L71, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[10] is pwm_demod:inst11|sample_clk_counter[10]
+E1_sample_clk_counter[10] = DFFEAS(E1L74, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--E1_sample_clk_counter[11] is pwm_demod:inst11|sample_clk_counter[11]
+E1_sample_clk_counter[11] = DFFEAS(E1L77, osc_in,  ,  ,  ,  ,  , !E1_sample_clk_enable,  );
+
+
+--A1L42 is rtl~952
+A1L42 = E1_sample_clk_counter[8] & !E1_sample_clk_counter[9] & !E1_sample_clk_counter[10] & !E1_sample_clk_counter[11];
+
+
+--A1L43 is rtl~953
+A1L43 = A1L40 & A1L41 & A1L42;
+
+
+--H1_shift_in[63] is pwn_top:inst9|shift_in_out64:inst1|shift_in[63]
+H1_shift_in[63] = DFFEAS(H1_shift_in[62], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1_shift_in[62] is pwn_top:inst9|shift_in_out64:inst1|shift_in[62]
+H1_shift_in[62] = DFFEAS(H1_shift_in[61], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L258 is pwn_top:inst9|shift_in_out64:inst1|process0~1
+H1L258 = data_in5 & H1_shift_in[62];
+
+
+--J1L38 is pwn_top:inst9|pwm_control:inst2|sel_counter[0]~191
+J1L38 = J1_sel_counter[0] $ J1L6;
+
+
+--J1L40 is pwn_top:inst9|pwm_control:inst2|sel_counter[1]~192
+J1L40 = J1_sel_counter[1] $ (J1L6 & J1_sel_counter[0]);
+
+
+--H1L575 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16846
+H1L575 = H1L589 & (H1L592 & H1_data4[62] # !H1L592 & (H1_data3[62]));
+
+
+--H1L576 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16847
+H1L576 = H1L592 & !J1_sel_counter[1];
+
+
+--H1L577 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16848
+H1L577 = J1L11 & H1_data1[62] & !J1_sel_counter[0] & !J1_sel_counter[1];
+
+
+--H1L578Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16849
+H1L578Q = DFFEAS(H1L583, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L579 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16850
+H1L579 = H1L577 # !J1L11 & (H1L578Q $ H1L574);
+
+
+--H1L591 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~16851
+H1L591 = H1L584 $ (H1L575 # H1L576 # H1L579);
+
+
+--H1L593 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16852
+H1L593 = J1_sel_counter[0] & (H1_data2[63] & !J1_sel_counter[1]) # !J1_sel_counter[0] & (H1_data3[63] # !J1_sel_counter[1]);
+
+
+--H1L594 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16853
+H1L594 = H1L593 # J1_sel_counter[0] & J1_sel_counter[1] & H1_data4[63];
+
+
+--H1_shift_in[60] is pwn_top:inst9|shift_in_out64:inst1|shift_in[60]
+H1_shift_in[60] = DFFEAS(H1_shift_in[59], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L260 is pwn_top:inst9|shift_in_out64:inst1|process0~3
+H1L260 = data_in5 & H1_shift_in[60];
+
+
+--H1_shift_in[61] is pwn_top:inst9|shift_in_out64:inst1|shift_in[61]
+H1_shift_in[61] = DFFEAS(H1_shift_in[60], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L259 is pwn_top:inst9|shift_in_out64:inst1|process0~2
+H1L259 = data_in5 & H1_shift_in[61];
+
+
+--B1_shift_out[7] is spi:inst6|shift_out[7]
+B1_shift_out[7] = DFFEAS(B1L99, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_cnt[3] is spi:inst6|cnt[3]
+B1_cnt[3] = DFFEAS(B1L23, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1_cnt[2] is spi:inst6|cnt[2]
+B1_cnt[2] = DFFEAS(B1L24, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1_cnt[1] is spi:inst6|cnt[1]
+B1_cnt[1] = DFFEAS(B1L25, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1_cnt[0] is spi:inst6|cnt[0]
+B1_cnt[0] = DFFEAS(B1L26, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--A1L44 is rtl~954
+A1L44 = !B1_cnt[3] & !B1_cnt[2] & !B1_cnt[1] & !B1_cnt[0];
+
+
+--B1L75 is spi:inst6|shift_in[0]~149
+B1L75 = SPI_CS & SPI_RESET_N & !A1L44;
+
+
+--B1_rw is spi:inst6|rw
+B1_rw = DFFEAS(B1L45, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--A1L45 is rtl~955
+A1L45 = B1_cnt[2] & B1_cnt[1] & B1_cnt[0];
+
+
+--B1L28 is spi:inst6|fpga_miso~317
+B1L28 = B1L75 & (B1_rw & B1_cnt[3] # !A1L45);
+
+
+--B1L29 is spi:inst6|fpga_miso~318
+B1L29 = B1L28 & B1_shift_out[7] # !B1L28 & (B1_fpga_miso);
+
+
+--D1_counter[5] is mclk_divider:inst10|counter[5]
+D1_counter[5] = DFFEAS(D1L18, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[4] is mclk_divider:inst10|counter[4]
+D1_counter[4] = DFFEAS(D1L15, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[3] is mclk_divider:inst10|counter[3]
+D1_counter[3] = DFFEAS(D1L12, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[2] is mclk_divider:inst10|counter[2]
+D1_counter[2] = DFFEAS(D1L9, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[1] is mclk_divider:inst10|counter[1]
+D1_counter[1] = DFFEAS(D1L6, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1_counter[0] is mclk_divider:inst10|counter[0]
+D1_counter[0] = DFFEAS(D1L3, osc_in,  ,  ,  ,  ,  ,  ,  );
+
+
+--D1L3 is mclk_divider:inst10|counter[0]~56
+D1L3 = D1_counter[0] $ VCC;
+
+--D1L4 is mclk_divider:inst10|counter[0]~57
+D1L4 = CARRY(D1_counter[0]);
+
+
+--D1L6 is mclk_divider:inst10|counter[1]~58
+D1L6 = D1_counter[1] & !D1L4 # !D1_counter[1] & (D1L4 # GND);
+
+--D1L7 is mclk_divider:inst10|counter[1]~59
+D1L7 = CARRY(!D1L4 # !D1_counter[1]);
+
+
+--D1L9 is mclk_divider:inst10|counter[2]~60
+D1L9 = D1_counter[2] & (D1L7 $ GND) # !D1_counter[2] & !D1L7 & VCC;
+
+--D1L10 is mclk_divider:inst10|counter[2]~61
+D1L10 = CARRY(D1_counter[2] & !D1L7);
+
+
+--D1L12 is mclk_divider:inst10|counter[3]~62
+D1L12 = D1_counter[3] & !D1L10 # !D1_counter[3] & (D1L10 # GND);
+
+--D1L13 is mclk_divider:inst10|counter[3]~63
+D1L13 = CARRY(!D1L10 # !D1_counter[3]);
+
+
+--D1L15 is mclk_divider:inst10|counter[4]~64
+D1L15 = D1_counter[4] & (D1L13 $ GND) # !D1_counter[4] & !D1L13 & VCC;
+
+--D1L16 is mclk_divider:inst10|counter[4]~65
+D1L16 = CARRY(D1_counter[4] & !D1L13);
+
+
+--D1L18 is mclk_divider:inst10|counter[5]~66
+D1L18 = D1_counter[5] & !D1L16 # !D1_counter[5] & (D1L16 # GND);
+
+--D1L19 is mclk_divider:inst10|counter[5]~67
+D1L19 = CARRY(!D1L16 # !D1_counter[5]);
+
+
+--D1L21 is mclk_divider:inst10|counter[6]~68
+D1L21 = D1_counter[6] $ !D1L19;
+
+
+--E1L44 is pwm_demod:inst11|sample_clk_counter[0]~146
+E1L44 = E1_sample_clk_counter[0] $ VCC;
+
+--E1L45 is pwm_demod:inst11|sample_clk_counter[0]~147
+E1L45 = CARRY(E1_sample_clk_counter[0]);
+
+
+--E1L47 is pwm_demod:inst11|sample_clk_counter[1]~148
+E1L47 = E1_sample_clk_counter[1] & !E1L45 # !E1_sample_clk_counter[1] & (E1L45 # GND);
+
+--E1L48 is pwm_demod:inst11|sample_clk_counter[1]~149
+E1L48 = CARRY(!E1L45 # !E1_sample_clk_counter[1]);
+
+
+--E1L50 is pwm_demod:inst11|sample_clk_counter[2]~150
+E1L50 = E1_sample_clk_counter[2] & (E1L48 $ GND) # !E1_sample_clk_counter[2] & !E1L48 & VCC;
+
+--E1L51 is pwm_demod:inst11|sample_clk_counter[2]~151
+E1L51 = CARRY(E1_sample_clk_counter[2] & !E1L48);
+
+
+--E1L53 is pwm_demod:inst11|sample_clk_counter[3]~152
+E1L53 = E1_sample_clk_counter[3] & !E1L51 # !E1_sample_clk_counter[3] & (E1L51 # GND);
+
+--E1L54 is pwm_demod:inst11|sample_clk_counter[3]~153
+E1L54 = CARRY(!E1L51 # !E1_sample_clk_counter[3]);
+
+
+--E1L56 is pwm_demod:inst11|sample_clk_counter[4]~154
+E1L56 = E1_sample_clk_counter[4] & (E1L54 $ GND) # !E1_sample_clk_counter[4] & !E1L54 & VCC;
+
+--E1L57 is pwm_demod:inst11|sample_clk_counter[4]~155
+E1L57 = CARRY(E1_sample_clk_counter[4] & !E1L54);
+
+
+--E1L59 is pwm_demod:inst11|sample_clk_counter[5]~156
+E1L59 = E1_sample_clk_counter[5] & !E1L57 # !E1_sample_clk_counter[5] & (E1L57 # GND);
+
+--E1L60 is pwm_demod:inst11|sample_clk_counter[5]~157
+E1L60 = CARRY(!E1L57 # !E1_sample_clk_counter[5]);
+
+
+--E1L62 is pwm_demod:inst11|sample_clk_counter[6]~158
+E1L62 = E1_sample_clk_counter[6] & (E1L60 $ GND) # !E1_sample_clk_counter[6] & !E1L60 & VCC;
+
+--E1L63 is pwm_demod:inst11|sample_clk_counter[6]~159
+E1L63 = CARRY(E1_sample_clk_counter[6] & !E1L60);
+
+
+--E1L65 is pwm_demod:inst11|sample_clk_counter[7]~160
+E1L65 = E1_sample_clk_counter[7] & !E1L63 # !E1_sample_clk_counter[7] & (E1L63 # GND);
+
+--E1L66 is pwm_demod:inst11|sample_clk_counter[7]~161
+E1L66 = CARRY(!E1L63 # !E1_sample_clk_counter[7]);
+
+
+--E1L68 is pwm_demod:inst11|sample_clk_counter[8]~162
+E1L68 = E1_sample_clk_counter[8] & (E1L66 $ GND) # !E1_sample_clk_counter[8] & !E1L66 & VCC;
+
+--E1L69 is pwm_demod:inst11|sample_clk_counter[8]~163
+E1L69 = CARRY(E1_sample_clk_counter[8] & !E1L66);
+
+
+--E1L71 is pwm_demod:inst11|sample_clk_counter[9]~164
+E1L71 = E1_sample_clk_counter[9] & !E1L69 # !E1_sample_clk_counter[9] & (E1L69 # GND);
+
+--E1L72 is pwm_demod:inst11|sample_clk_counter[9]~165
+E1L72 = CARRY(!E1L69 # !E1_sample_clk_counter[9]);
+
+
+--E1L74 is pwm_demod:inst11|sample_clk_counter[10]~166
+E1L74 = E1_sample_clk_counter[10] & (E1L72 $ GND) # !E1_sample_clk_counter[10] & !E1L72 & VCC;
+
+--E1L75 is pwm_demod:inst11|sample_clk_counter[10]~167
+E1L75 = CARRY(E1_sample_clk_counter[10] & !E1L72);
+
+
+--E1L77 is pwm_demod:inst11|sample_clk_counter[11]~168
+E1L77 = E1_sample_clk_counter[11] $ E1L75;
+
+
+--H1L257 is pwn_top:inst9|shift_in_out64:inst1|process0~0
+H1L257 = data_in5 & H1_shift_in[63];
+
+
+--H1L580 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16854
+H1L580 = J1_sel_counter[0] & H1_data2[61] # !J1_sel_counter[0] & (H1_data1[61]);
+
+
+--H1L581 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16855
+H1L581 = J1_sel_counter[1] & (H1_data4[61] # !J1_sel_counter[0]) # !J1_sel_counter[1] & (H1L580);
+
+
+--H1L569Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16856
+H1L569Q = DFFEAS(H1L573, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L582 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16857
+H1L582 = H1L569Q $ H1L568;
+
+
+--H1L583 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~16858
+H1L583 = H1L574 $ (J1L11 & H1L581 # !J1L11 & (H1L582));
+
+
+--H1L595 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16859
+H1L595 = J1_sel_counter[0] & (H1_data4[62] # !J1_sel_counter[1]) # !J1_sel_counter[0] & (H1_data1[62] & !J1_sel_counter[1]);
+
+
+--H1L596 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16860
+H1L596 = H1L595 # J1_sel_counter[1] & H1_data3[62] & !J1_sel_counter[0];
+
+
+--H1_shift_in[59] is pwn_top:inst9|shift_in_out64:inst1|shift_in[59]
+H1_shift_in[59] = DFFEAS(H1_shift_in[58], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_scratch2[7] is spi:inst6|scratch2[7]
+B1_scratch2[7] = DFFEAS(B1_shift_in[6], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_in[1] is spi:inst6|shift_in[1]
+B1_shift_in[1] = DFFEAS(B1_shift_in[0], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1L89 is spi:inst6|shift_out[5]~705
+B1L89 = A1L45 & !B1_cnt[3] & (B1_shift_in[1] # SPI_MOSI);
+
+
+--B1_shift_out[6] is spi:inst6|shift_out[6]
+B1_shift_out[6] = DFFEAS(B1L102, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1L90 is spi:inst6|shift_out[5]~706
+B1L90 = B1_cnt[3] # B1_shift_in[1] # !A1L45;
+
+
+--B1_scratch1[7] is spi:inst6|scratch1[7]
+B1_scratch1[7] = DFFEAS(B1L58, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L97 is spi:inst6|shift_out~707
+B1L97 = B1L89 & (B1L90) # !B1L89 & (B1L90 & B1_shift_out[6] # !B1L90 & (!B1_scratch1[7]));
+
+
+--B1_pushbutton[7] is spi:inst6|pushbutton[7]
+B1_pushbutton[7] = DFFEAS(B1L43, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L98 is spi:inst6|shift_out~708
+B1L98 = B1L89 & (B1L97 & (B1_pushbutton[7]) # !B1L97 & B1_scratch2[7]) # !B1L89 & (B1L97);
+
+
+--B1_shift_in[0] is spi:inst6|shift_in[0]
+B1_shift_in[0] = DFFEAS(SPI_MOSI, SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1L99 is spi:inst6|shift_out~709
+B1L99 = B1L98 & (B1_shift_in[0] # B1L90);
+
+
+--B1_shift_in[2] is spi:inst6|shift_in[2]
+B1_shift_in[2] = DFFEAS(B1_shift_in[1], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_shift_in[3] is spi:inst6|shift_in[3]
+B1_shift_in[3] = DFFEAS(B1_shift_in[2], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_shift_in[5] is spi:inst6|shift_in[5]
+B1_shift_in[5] = DFFEAS(B1_shift_in[4], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_shift_in[4] is spi:inst6|shift_in[4]
+B1_shift_in[4] = DFFEAS(B1_shift_in[3], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1L91 is spi:inst6|shift_out[5]~710
+B1L91 = B1_shift_in[2] # B1_shift_in[3] # B1_shift_in[5] # B1_shift_in[4];
+
+
+--B1L92 is spi:inst6|shift_out[5]~711
+B1L92 = !B1L91 & (!B1_shift_in[0] & !SPI_MOSI # !B1_shift_in[1]);
+
+
+--B1L93 is spi:inst6|shift_out[5]~712
+B1L93 = !B1L92 # !B1_rw;
+
+
+--B1L96 is spi:inst6|shift_out[7]~713
+B1L96 = B1L75 & (!B1_cnt[3] & !B1L93 # !A1L45);
+
+
+--B1L23 is spi:inst6|cnt~253
+B1L23 = SPI_CS & (B1_cnt[3] $ A1L45);
+
+
+--A1L34 is rtl~2
+A1L34 = !B1_cnt[0] # !B1_cnt[1] # !B1_cnt[2] # !B1_cnt[3];
+
+
+--B1L17 is spi:inst6|add~112
+B1L17 = B1_cnt[1] & B1_cnt[0];
+
+
+--B1L24 is spi:inst6|cnt~254
+B1L24 = SPI_CS & A1L34 & (B1_cnt[2] $ B1L17);
+
+
+--B1L25 is spi:inst6|cnt~255
+B1L25 = SPI_CS & A1L34 & (B1_cnt[1] $ B1_cnt[0]);
+
+
+--B1L26 is spi:inst6|cnt~256
+B1L26 = SPI_CS & !B1_cnt[0];
+
+
+--B1L45 is spi:inst6|rw~126
+B1L45 = SPI_CS & (A1L44 & SPI_MOSI # !A1L44 & (B1_rw)) # !SPI_CS & (B1_rw);
+
+
+--H1L566Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[60]~16861
+H1L566Q = DFFEAS(H1L567, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L570 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16862
+H1L570 = H1L566Q $ H1L565;
+
+
+--H1L571 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16863
+H1L571 = J1_sel_counter[1] & (H1_data3[60]) # !J1_sel_counter[1] & H1_data2[60];
+
+
+--H1L572 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16864
+H1L572 = J1_sel_counter[0] & (J1_sel_counter[1] # H1L571) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1L571) # !J1_sel_counter[1] & H1_data1[60]);
+
+
+--H1L573 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~16865
+H1L573 = H1L568 $ (J1L11 & (H1L572) # !J1L11 & H1L570);
+
+
+--H1L597 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16866
+H1L597 = J1_sel_counter[1] & (H1_data4[61] # !J1_sel_counter[0]) # !J1_sel_counter[1] & (H1_data1[61] & !J1_sel_counter[0]);
+
+
+--H1L598 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16867
+H1L598 = H1L597 # J1_sel_counter[0] & H1_data2[61] & !J1_sel_counter[1];
+
+
+--H1_shift_in[58] is pwn_top:inst9|shift_in_out64:inst1|shift_in[58]
+H1_shift_in[58] = DFFEAS(H1_shift_in[57], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_shift_in[6] is spi:inst6|shift_in[6]
+B1_shift_in[6] = DFFEAS(B1_shift_in[5], SPI_SCLK,  ,  , B1L74,  ,  ,  ,  );
+
+
+--B1_address[0] is spi:inst6|address[0]
+B1_address[0] = DFFEAS(SPI_MOSI, SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[6] is spi:inst6|address[6]
+B1_address[6] = DFFEAS(B1_shift_in[5], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[5] is spi:inst6|address[5]
+B1_address[5] = DFFEAS(B1_shift_in[4], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[4] is spi:inst6|address[4]
+B1_address[4] = DFFEAS(B1_shift_in[3], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1L1 is spi:inst6|Decoder~904
+B1L1 = SPI_CS & !B1_address[6] & !B1_address[5] & !B1_address[4];
+
+
+--B1_address[1] is spi:inst6|address[1]
+B1_address[1] = DFFEAS(B1_shift_in[0], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[3] is spi:inst6|address[3]
+B1_address[3] = DFFEAS(B1_shift_in[2], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1_address[2] is spi:inst6|address[2]
+B1_address[2] = DFFEAS(B1_shift_in[1], SPI_SCLK, SPI_RESET_N,  , B1L16,  ,  ,  ,  );
+
+
+--B1L2 is spi:inst6|Decoder~905
+B1L2 = B1L1 & B1_address[1] & !B1_address[3] & !B1_address[2];
+
+
+--B1L3 is spi:inst6|Decoder~906
+B1L3 = B1_address[0] & B1L2 & !B1_rw & !A1L34;
+
+
+--B1_scratch2[6] is spi:inst6|scratch2[6]
+B1_scratch2[6] = DFFEAS(B1L70, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_out[5] is spi:inst6|shift_out[5]
+B1_shift_out[5] = DFFEAS(B1L105, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_scratch1[6] is spi:inst6|scratch1[6]
+B1_scratch1[6] = DFFEAS(B1_shift_in[5], SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L100 is spi:inst6|shift_out~714
+B1L100 = B1L89 & (B1L90) # !B1L89 & (B1L90 & B1_shift_out[5] # !B1L90 & (B1_scratch1[6]));
+
+
+--B1_pushbutton[6] is spi:inst6|pushbutton[6]
+B1_pushbutton[6] = DFFEAS(B1L41, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L101 is spi:inst6|shift_out~715
+B1L101 = B1L89 & (B1L100 & (B1_pushbutton[6]) # !B1L100 & !B1_scratch2[6]) # !B1L89 & (B1L100);
+
+
+--B1L102 is spi:inst6|shift_out~716
+B1L102 = B1L101 & (B1_shift_in[0] # B1L90);
+
+
+--B1L4 is spi:inst6|Decoder~907
+B1L4 = B1L2 & !B1_rw & !A1L34 & !B1_address[0];
+
+
+--H1L562Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~16868
+H1L562Q = DFFEAS(H1L564, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L563 is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~16869
+H1L563 = H1L562Q $ H1L561;
+
+
+--H1L599 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16870
+H1L599 = !J1_sel_counter[1] # !J1L12 # !J1L10 # !J1_pulse_counter[1];
+
+
+--H1L600 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16871
+H1L600 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[59] # !H1L592 & (H1_data3[59]));
+
+
+--H1L601 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16872
+H1L601 = H1L599 & (H1L600 & (H1_data2[59]) # !H1L600 & H1_data1[59]) # !H1L599 & (H1L600);
+
+
+--H1L567 is pwn_top:inst9|shift_in_out64:inst1|shift_out[60]~16873
+H1L567 = H1L565 $ (J1L11 & (H1L601) # !J1L11 & H1L563);
+
+
+--H1L602 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16874
+H1L602 = J1_sel_counter[0] & (H1_data2[60] # J1_sel_counter[1]) # !J1_sel_counter[0] & (H1_data1[60] & !J1_sel_counter[1]);
+
+
+--H1L603 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16875
+H1L603 = H1L602 # J1_sel_counter[1] & H1_data3[60];
+
+
+--H1_shift_in[57] is pwn_top:inst9|shift_in_out64:inst1|shift_in[57]
+H1_shift_in[57] = DFFEAS(H1_shift_in[56], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1L16 is spi:inst6|address[6]~0
+B1L16 = SPI_CS & A1L45 & !B1_cnt[3];
+
+
+--B1_shift_out[4] is spi:inst6|shift_out[4]
+B1_shift_out[4] = DFFEAS(B1L108, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_scratch2[5] is spi:inst6|scratch2[5]
+B1_scratch2[5] = DFFEAS(B1_shift_in[4], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_scratch1[5] is spi:inst6|scratch1[5]
+B1_scratch1[5] = DFFEAS(B1L55, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L103 is spi:inst6|shift_out~717
+B1L103 = B1L90 & (B1L89) # !B1L90 & (B1L89 & B1_scratch2[5] # !B1L89 & (!B1_scratch1[5]));
+
+
+--B1_pushbutton[5] is spi:inst6|pushbutton[5]
+B1_pushbutton[5] = DFFEAS(B1L39, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L104 is spi:inst6|shift_out~718
+B1L104 = B1L90 & (B1L103 & (B1_pushbutton[5]) # !B1L103 & B1_shift_out[4]) # !B1L90 & (B1L103);
+
+
+--B1L105 is spi:inst6|shift_out~719
+B1L105 = B1L104 & (B1_shift_in[0] # B1L90);
+
+
+--H1L558Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~16876
+H1L558Q = DFFEAS(H1L560, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L559 is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~16877
+H1L559 = H1L558Q $ H1L557;
+
+
+--H1L604 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16878
+H1L604 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[58] # !H1L599 & (H1_data3[58]));
+
+
+--H1L605 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16879
+H1L605 = H1L592 & (H1L604 & (H1_data2[58]) # !H1L604 & H1_data4[58]) # !H1L592 & (H1L604);
+
+
+--H1L564 is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~16880
+H1L564 = H1L561 $ (J1L11 & (H1L605) # !J1L11 & H1L559);
+
+
+--H1L606 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16881
+H1L606 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[59] # !J1_sel_counter[0] & (H1_data3[59])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L607 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16882
+H1L607 = J1_sel_counter[1] & (H1L606) # !J1_sel_counter[1] & (H1L606 & (H1_data2[59]) # !H1L606 & H1_data1[59]);
+
+
+--H1_shift_in[56] is pwn_top:inst9|shift_in_out64:inst1|shift_in[56]
+H1_shift_in[56] = DFFEAS(H1_shift_in[55], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_scratch2[4] is spi:inst6|scratch2[4]
+B1_scratch2[4] = DFFEAS(B1L67, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_out[3] is spi:inst6|shift_out[3]
+B1_shift_out[3] = DFFEAS(A1L48, SPI_SCLK,  ,  , A1L49,  ,  ,  ,  );
+
+
+--B1_scratch1[4] is spi:inst6|scratch1[4]
+B1_scratch1[4] = DFFEAS(B1_shift_in[3], SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L106 is spi:inst6|shift_out~720
+B1L106 = B1L89 & (B1L90) # !B1L89 & (B1L90 & B1_shift_out[3] # !B1L90 & (B1_scratch1[4]));
+
+
+--B1_pushbutton[4] is spi:inst6|pushbutton[4]
+B1_pushbutton[4] = DFFEAS(B1L37, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L107 is spi:inst6|shift_out~721
+B1L107 = B1L89 & (B1L106 & (B1_pushbutton[4]) # !B1L106 & !B1_scratch2[4]) # !B1L89 & (B1L106);
+
+
+--B1L108 is spi:inst6|shift_out~722
+B1L108 = B1L107 & (B1_shift_in[0] # B1L90);
+
+
+--H1L554Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~16883
+H1L554Q = DFFEAS(H1L556, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L555 is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~16884
+H1L555 = H1L554Q $ H1L553;
+
+
+--H1L608 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16885
+H1L608 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[57] # !H1L592 & (H1_data3[57]));
+
+
+--H1L609 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16886
+H1L609 = H1L599 & (H1L608 & (H1_data2[57]) # !H1L608 & H1_data1[57]) # !H1L599 & (H1L608);
+
+
+--H1L560 is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~16887
+H1L560 = H1L557 $ (J1L11 & (H1L609) # !J1L11 & H1L555);
+
+
+--H1L610 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16888
+H1L610 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[58]) # !J1_sel_counter[1] & H1_data1[58]);
+
+
+--H1L611 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16889
+H1L611 = J1_sel_counter[0] & (H1L610 & (H1_data2[58]) # !H1L610 & H1_data4[58]) # !J1_sel_counter[0] & (H1L610);
+
+
+--H1_shift_in[55] is pwn_top:inst9|shift_in_out64:inst1|shift_in[55]
+H1_shift_in[55] = DFFEAS(H1_shift_in[54], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1L5 is spi:inst6|Select~830
+B1L5 = !B1_shift_in[1] & !B1L91;
+
+
+--B1_scratch2[3] is spi:inst6|scratch2[3]
+B1_scratch2[3] = DFFEAS(B1_shift_in[2], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_scratch1[3] is spi:inst6|scratch1[3]
+B1_scratch1[3] = DFFEAS(B1L52, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--A1L46 is rtl~956
+A1L46 = B1_shift_in[0] & (SPI_MOSI & B1_scratch2[3] # !SPI_MOSI & (!B1_scratch1[3]));
+
+
+--A1L47 is rtl~957
+A1L47 = B1L5 & (A1L46 # B1_shift_out[3] & !B1L92) # !B1L5 & (B1_shift_out[3] & !B1L92);
+
+
+--B1_shift_out[2] is spi:inst6|shift_out[2]
+B1_shift_out[2] = DFFEAS(B1L111, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--A1L48 is rtl~958
+A1L48 = B1_rw & (A1L45 & A1L47 # !A1L45 & (B1_shift_out[2])) # !B1_rw & (B1_shift_out[2]);
+
+
+--A1L49 is rtl~959
+A1L49 = B1L75 & (B1_rw & !B1_cnt[3] # !A1L45);
+
+
+--H1L550Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~16890
+H1L550Q = DFFEAS(H1L552, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L551 is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~16891
+H1L551 = H1L550Q $ H1L549;
+
+
+--H1L612 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16892
+H1L612 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[56] # !H1L599 & (H1_data3[56]));
+
+
+--H1L613 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16893
+H1L613 = H1L592 & (H1L612 & (H1_data2[56]) # !H1L612 & H1_data4[56]) # !H1L592 & (H1L612);
+
+
+--H1L556 is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~16894
+H1L556 = H1L553 $ (J1L11 & (H1L613) # !J1L11 & H1L551);
+
+
+--H1L614 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16895
+H1L614 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[57] # !J1_sel_counter[0] & (H1_data3[57])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L615 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16896
+H1L615 = J1_sel_counter[1] & (H1L614) # !J1_sel_counter[1] & (H1L614 & (H1_data2[57]) # !H1L614 & H1_data1[57]);
+
+
+--H1_shift_in[54] is pwn_top:inst9|shift_in_out64:inst1|shift_in[54]
+H1_shift_in[54] = DFFEAS(H1_shift_in[53], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_shift_out[1] is spi:inst6|shift_out[1]
+B1_shift_out[1] = DFFEAS(B1L114, SPI_SCLK,  ,  , B1L96,  ,  ,  ,  );
+
+
+--B1_scratch2[2] is spi:inst6|scratch2[2]
+B1_scratch2[2] = DFFEAS(B1L64, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_scratch1[2] is spi:inst6|scratch1[2]
+B1_scratch1[2] = DFFEAS(B1_shift_in[1], SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L109 is spi:inst6|shift_out~723
+B1L109 = B1L90 & (B1L89) # !B1L90 & (B1L89 & !B1_scratch2[2] # !B1L89 & (B1_scratch1[2]));
+
+
+--B1_pushbutton[2] is spi:inst6|pushbutton[2]
+B1_pushbutton[2] = DFFEAS(B1L35, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L110 is spi:inst6|shift_out~724
+B1L110 = B1L90 & (B1L109 & (B1_pushbutton[2]) # !B1L109 & B1_shift_out[1]) # !B1L90 & (B1L109);
+
+
+--B1L111 is spi:inst6|shift_out~725
+B1L111 = B1L110 & (B1_shift_in[0] # B1L90);
+
+
+--H1L546Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~16897
+H1L546Q = DFFEAS(H1L548, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L547 is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~16898
+H1L547 = H1L546Q $ H1L545;
+
+
+--H1L616 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16899
+H1L616 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[55] # !H1L592 & (H1_data3[55]));
+
+
+--H1L617 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16900
+H1L617 = H1L599 & (H1L616 & (H1_data2[55]) # !H1L616 & H1_data1[55]) # !H1L599 & (H1L616);
+
+
+--H1L552 is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~16901
+H1L552 = H1L549 $ (J1L11 & (H1L617) # !J1L11 & H1L547);
+
+
+--H1L618 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16902
+H1L618 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[56]) # !J1_sel_counter[1] & H1_data1[56]);
+
+
+--H1L619 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16903
+H1L619 = J1_sel_counter[0] & (H1L618 & (H1_data2[56]) # !H1L618 & H1_data4[56]) # !J1_sel_counter[0] & (H1L618);
+
+
+--H1_shift_in[53] is pwn_top:inst9|shift_in_out64:inst1|shift_in[53]
+H1_shift_in[53] = DFFEAS(H1_shift_in[52], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_scratch2[1] is spi:inst6|scratch2[1]
+B1_scratch2[1] = DFFEAS(B1_shift_in[0], SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1_shift_out[0] is spi:inst6|shift_out[0]
+B1_shift_out[0] = DFFEAS(A1L35, SPI_SCLK,  ,  , A1L49,  ,  ,  ,  );
+
+
+--B1_scratch1[1] is spi:inst6|scratch1[1]
+B1_scratch1[1] = DFFEAS(B1L49, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1L112 is spi:inst6|shift_out~726
+B1L112 = B1L89 & (B1L90) # !B1L89 & (B1L90 & B1_shift_out[0] # !B1L90 & (!B1_scratch1[1]));
+
+
+--B1_pushbutton[1] is spi:inst6|pushbutton[1]
+B1_pushbutton[1] = DFFEAS(B1L33, SPI_SCLK, SPI_RESET_N,  ,  ,  ,  ,  ,  );
+
+
+--B1L113 is spi:inst6|shift_out~727
+B1L113 = B1L89 & (B1L112 & (B1_pushbutton[1]) # !B1L112 & B1_scratch2[1]) # !B1L89 & (B1L112);
+
+
+--B1L114 is spi:inst6|shift_out~728
+B1L114 = B1L113 & (B1_shift_in[0] # B1L90);
+
+
+--H1L542Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~16904
+H1L542Q = DFFEAS(H1L544, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L543 is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~16905
+H1L543 = H1L542Q $ H1L541;
+
+
+--H1L620 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16906
+H1L620 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[54] # !H1L599 & (H1_data3[54]));
+
+
+--H1L621 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16907
+H1L621 = H1L592 & (H1L620 & (H1_data2[54]) # !H1L620 & H1_data4[54]) # !H1L592 & (H1L620);
+
+
+--H1L548 is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~16908
+H1L548 = H1L545 $ (J1L11 & (H1L621) # !J1L11 & H1L543);
+
+
+--H1L622 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16909
+H1L622 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[55] # !J1_sel_counter[0] & (H1_data3[55])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L623 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16910
+H1L623 = J1_sel_counter[1] & (H1L622) # !J1_sel_counter[1] & (H1L622 & (H1_data2[55]) # !H1L622 & H1_data1[55]);
+
+
+--H1_shift_in[52] is pwn_top:inst9|shift_in_out64:inst1|shift_in[52]
+H1_shift_in[52] = DFFEAS(H1_shift_in[51], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--B1_scratch1[0] is spi:inst6|scratch1[0]
+B1_scratch1[0] = DFFEAS(SPI_MOSI, SPI_SCLK, SPI_RESET_N,  , B1L4,  ,  ,  ,  );
+
+
+--B1_scratch2[0] is spi:inst6|scratch2[0]
+B1_scratch2[0] = DFFEAS(B1L61, SPI_SCLK, SPI_RESET_N,  , B1L3,  ,  ,  ,  );
+
+
+--B1L6 is spi:inst6|Select~831
+B1L6 = B1_shift_in[0] & (SPI_MOSI & (!B1_scratch2[0]) # !SPI_MOSI & B1_scratch1[0]) # !B1_shift_in[0] & (!SPI_MOSI);
+
+
+--B1L7 is spi:inst6|Select~832
+B1L7 = B1L5 & (B1L6 # B1_shift_out[0] & !B1L92) # !B1L5 & (B1_shift_out[0] & !B1L92);
+
+
+--A1L35 is rtl~11
+A1L35 = B1_rw & A1L45 & B1L7 & !B1_cnt[3];
+
+
+--H1L538Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~16911
+H1L538Q = DFFEAS(H1L540, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L539 is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~16912
+H1L539 = H1L538Q $ H1L537;
+
+
+--H1L624 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16913
+H1L624 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[53] # !H1L592 & (H1_data3[53]));
+
+
+--H1L625 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16914
+H1L625 = H1L599 & (H1L624 & (H1_data2[53]) # !H1L624 & H1_data1[53]) # !H1L599 & (H1L624);
+
+
+--H1L544 is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~16915
+H1L544 = H1L541 $ (J1L11 & (H1L625) # !J1L11 & H1L539);
+
+
+--H1L626 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16916
+H1L626 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[54]) # !J1_sel_counter[1] & H1_data1[54]);
+
+
+--H1L627 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16917
+H1L627 = J1_sel_counter[0] & (H1L626 & (H1_data2[54]) # !H1L626 & H1_data4[54]) # !J1_sel_counter[0] & (H1L626);
+
+
+--H1_shift_in[51] is pwn_top:inst9|shift_in_out64:inst1|shift_in[51]
+H1_shift_in[51] = DFFEAS(H1_shift_in[50], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L534Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~16918
+H1L534Q = DFFEAS(H1L536, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L535 is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~16919
+H1L535 = H1L534Q $ H1L533;
+
+
+--H1L628 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16920
+H1L628 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[52] # !H1L599 & (H1_data3[52]));
+
+
+--H1L629 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16921
+H1L629 = H1L592 & (H1L628 & (H1_data2[52]) # !H1L628 & H1_data4[52]) # !H1L592 & (H1L628);
+
+
+--H1L540 is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~16922
+H1L540 = H1L537 $ (J1L11 & (H1L629) # !J1L11 & H1L535);
+
+
+--H1L630 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16923
+H1L630 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[53] # !J1_sel_counter[0] & (H1_data3[53])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L631 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16924
+H1L631 = J1_sel_counter[1] & (H1L630) # !J1_sel_counter[1] & (H1L630 & (H1_data2[53]) # !H1L630 & H1_data1[53]);
+
+
+--H1_shift_in[50] is pwn_top:inst9|shift_in_out64:inst1|shift_in[50]
+H1_shift_in[50] = DFFEAS(H1_shift_in[49], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L530Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~16925
+H1L530Q = DFFEAS(H1L532, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L531 is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~16926
+H1L531 = H1L530Q $ H1L529;
+
+
+--H1L632 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16927
+H1L632 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[51] # !H1L592 & (H1_data3[51]));
+
+
+--H1L633 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16928
+H1L633 = H1L599 & (H1L632 & (H1_data2[51]) # !H1L632 & H1_data1[51]) # !H1L599 & (H1L632);
+
+
+--H1L536 is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~16929
+H1L536 = H1L533 $ (J1L11 & (H1L633) # !J1L11 & H1L531);
+
+
+--H1L634 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16930
+H1L634 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[52]) # !J1_sel_counter[1] & H1_data1[52]);
+
+
+--H1L635 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16931
+H1L635 = J1_sel_counter[0] & (H1L634 & (H1_data2[52]) # !H1L634 & H1_data4[52]) # !J1_sel_counter[0] & (H1L634);
+
+
+--H1_shift_in[49] is pwn_top:inst9|shift_in_out64:inst1|shift_in[49]
+H1_shift_in[49] = DFFEAS(H1_shift_in[48], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L526Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~16932
+H1L526Q = DFFEAS(H1L528, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L527 is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~16933
+H1L527 = H1L526Q $ H1L525;
+
+
+--H1L636 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16934
+H1L636 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[50] # !H1L599 & (H1_data3[50]));
+
+
+--H1L637 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16935
+H1L637 = H1L592 & (H1L636 & (H1_data2[50]) # !H1L636 & H1_data4[50]) # !H1L592 & (H1L636);
+
+
+--H1L532 is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~16936
+H1L532 = H1L529 $ (J1L11 & (H1L637) # !J1L11 & H1L527);
+
+
+--H1L638 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16937
+H1L638 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[51] # !J1_sel_counter[0] & (H1_data3[51])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L639 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16938
+H1L639 = J1_sel_counter[1] & (H1L638) # !J1_sel_counter[1] & (H1L638 & (H1_data2[51]) # !H1L638 & H1_data1[51]);
+
+
+--H1_shift_in[48] is pwn_top:inst9|shift_in_out64:inst1|shift_in[48]
+H1_shift_in[48] = DFFEAS(H1_shift_in[47], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L522Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~16939
+H1L522Q = DFFEAS(H1L524, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L523 is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~16940
+H1L523 = H1L522Q $ H1L521;
+
+
+--H1L640 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16941
+H1L640 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[49] # !H1L592 & (H1_data3[49]));
+
+
+--H1L641 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16942
+H1L641 = H1L599 & (H1L640 & (H1_data2[49]) # !H1L640 & H1_data1[49]) # !H1L599 & (H1L640);
+
+
+--H1L528 is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~16943
+H1L528 = H1L525 $ (J1L11 & (H1L641) # !J1L11 & H1L523);
+
+
+--H1L642 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16944
+H1L642 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[50]) # !J1_sel_counter[1] & H1_data1[50]);
+
+
+--H1L643 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16945
+H1L643 = J1_sel_counter[0] & (H1L642 & (H1_data2[50]) # !H1L642 & H1_data4[50]) # !J1_sel_counter[0] & (H1L642);
+
+
+--H1_shift_in[47] is pwn_top:inst9|shift_in_out64:inst1|shift_in[47]
+H1_shift_in[47] = DFFEAS(H1_shift_in[46], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L518Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~16946
+H1L518Q = DFFEAS(H1L520, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L519 is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~16947
+H1L519 = H1L518Q $ H1L517;
+
+
+--H1L644 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16948
+H1L644 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[48] # !H1L599 & (H1_data3[48]));
+
+
+--H1L645 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16949
+H1L645 = H1L592 & (H1L644 & (H1_data2[48]) # !H1L644 & H1_data4[48]) # !H1L592 & (H1L644);
+
+
+--H1L524 is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~16950
+H1L524 = H1L521 $ (J1L11 & (H1L645) # !J1L11 & H1L519);
+
+
+--H1L646 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16951
+H1L646 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[49] # !J1_sel_counter[0] & (H1_data3[49])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L647 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16952
+H1L647 = J1_sel_counter[1] & (H1L646) # !J1_sel_counter[1] & (H1L646 & (H1_data2[49]) # !H1L646 & H1_data1[49]);
+
+
+--H1_shift_in[46] is pwn_top:inst9|shift_in_out64:inst1|shift_in[46]
+H1_shift_in[46] = DFFEAS(H1_shift_in[45], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L514Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~16953
+H1L514Q = DFFEAS(H1L516, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L515 is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~16954
+H1L515 = H1L514Q $ H1L513;
+
+
+--H1L648 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16955
+H1L648 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[47] # !H1L592 & (H1_data3[47]));
+
+
+--H1L649 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16956
+H1L649 = H1L599 & (H1L648 & (H1_data2[47]) # !H1L648 & H1_data1[47]) # !H1L599 & (H1L648);
+
+
+--H1L520 is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~16957
+H1L520 = H1L517 $ (J1L11 & (H1L649) # !J1L11 & H1L515);
+
+
+--H1L650 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16958
+H1L650 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[48]) # !J1_sel_counter[1] & H1_data1[48]);
+
+
+--H1L651 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16959
+H1L651 = J1_sel_counter[0] & (H1L650 & (H1_data2[48]) # !H1L650 & H1_data4[48]) # !J1_sel_counter[0] & (H1L650);
+
+
+--H1_shift_in[45] is pwn_top:inst9|shift_in_out64:inst1|shift_in[45]
+H1_shift_in[45] = DFFEAS(H1_shift_in[44], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L510Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~16960
+H1L510Q = DFFEAS(H1L512, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L511 is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~16961
+H1L511 = H1L510Q $ H1L509;
+
+
+--H1L652 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16962
+H1L652 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[46] # !H1L599 & (H1_data3[46]));
+
+
+--H1L653 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16963
+H1L653 = H1L592 & (H1L652 & (H1_data2[46]) # !H1L652 & H1_data4[46]) # !H1L592 & (H1L652);
+
+
+--H1L516 is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~16964
+H1L516 = H1L513 $ (J1L11 & (H1L653) # !J1L11 & H1L511);
+
+
+--H1L654 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16965
+H1L654 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[47] # !J1_sel_counter[0] & (H1_data3[47])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L655 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16966
+H1L655 = J1_sel_counter[1] & (H1L654) # !J1_sel_counter[1] & (H1L654 & (H1_data2[47]) # !H1L654 & H1_data1[47]);
+
+
+--H1_shift_in[44] is pwn_top:inst9|shift_in_out64:inst1|shift_in[44]
+H1_shift_in[44] = DFFEAS(H1_shift_in[43], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L506Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~16967
+H1L506Q = DFFEAS(H1L508, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L507 is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~16968
+H1L507 = H1L506Q $ H1L505;
+
+
+--H1L656 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16969
+H1L656 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[45] # !H1L592 & (H1_data3[45]));
+
+
+--H1L657 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16970
+H1L657 = H1L599 & (H1L656 & (H1_data2[45]) # !H1L656 & H1_data1[45]) # !H1L599 & (H1L656);
+
+
+--H1L512 is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~16971
+H1L512 = H1L509 $ (J1L11 & (H1L657) # !J1L11 & H1L507);
+
+
+--H1L658 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16972
+H1L658 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[46]) # !J1_sel_counter[1] & H1_data1[46]);
+
+
+--H1L659 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16973
+H1L659 = J1_sel_counter[0] & (H1L658 & (H1_data2[46]) # !H1L658 & H1_data4[46]) # !J1_sel_counter[0] & (H1L658);
+
+
+--H1_shift_in[43] is pwn_top:inst9|shift_in_out64:inst1|shift_in[43]
+H1_shift_in[43] = DFFEAS(H1_shift_in[42], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L502Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~16974
+H1L502Q = DFFEAS(H1L504, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L503 is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~16975
+H1L503 = H1L502Q $ H1L501;
+
+
+--H1L660 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16976
+H1L660 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[44] # !H1L599 & (H1_data3[44]));
+
+
+--H1L661 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16977
+H1L661 = H1L592 & (H1L660 & (H1_data2[44]) # !H1L660 & H1_data4[44]) # !H1L592 & (H1L660);
+
+
+--H1L508 is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~16978
+H1L508 = H1L505 $ (J1L11 & (H1L661) # !J1L11 & H1L503);
+
+
+--H1L662 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16979
+H1L662 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[45] # !J1_sel_counter[0] & (H1_data3[45])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L663 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16980
+H1L663 = J1_sel_counter[1] & (H1L662) # !J1_sel_counter[1] & (H1L662 & (H1_data2[45]) # !H1L662 & H1_data1[45]);
+
+
+--H1_shift_in[42] is pwn_top:inst9|shift_in_out64:inst1|shift_in[42]
+H1_shift_in[42] = DFFEAS(H1_shift_in[41], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L498Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~16981
+H1L498Q = DFFEAS(H1L500, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L499 is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~16982
+H1L499 = H1L498Q $ H1L497;
+
+
+--H1L664 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16983
+H1L664 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[43] # !H1L592 & (H1_data3[43]));
+
+
+--H1L665 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16984
+H1L665 = H1L599 & (H1L664 & (H1_data2[43]) # !H1L664 & H1_data1[43]) # !H1L599 & (H1L664);
+
+
+--H1L504 is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~16985
+H1L504 = H1L501 $ (J1L11 & (H1L665) # !J1L11 & H1L499);
+
+
+--H1L666 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16986
+H1L666 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[44]) # !J1_sel_counter[1] & H1_data1[44]);
+
+
+--H1L667 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16987
+H1L667 = J1_sel_counter[0] & (H1L666 & (H1_data2[44]) # !H1L666 & H1_data4[44]) # !J1_sel_counter[0] & (H1L666);
+
+
+--H1_shift_in[41] is pwn_top:inst9|shift_in_out64:inst1|shift_in[41]
+H1_shift_in[41] = DFFEAS(H1_shift_in[40], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L494Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~16988
+H1L494Q = DFFEAS(H1L496, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L495 is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~16989
+H1L495 = H1L494Q $ H1L493;
+
+
+--H1L668 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16990
+H1L668 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[42] # !H1L599 & (H1_data3[42]));
+
+
+--H1L669 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16991
+H1L669 = H1L592 & (H1L668 & (H1_data2[42]) # !H1L668 & H1_data4[42]) # !H1L592 & (H1L668);
+
+
+--H1L500 is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~16992
+H1L500 = H1L497 $ (J1L11 & (H1L669) # !J1L11 & H1L495);
+
+
+--H1L670 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16993
+H1L670 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[43] # !J1_sel_counter[0] & (H1_data3[43])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L671 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16994
+H1L671 = J1_sel_counter[1] & (H1L670) # !J1_sel_counter[1] & (H1L670 & (H1_data2[43]) # !H1L670 & H1_data1[43]);
+
+
+--H1_shift_in[40] is pwn_top:inst9|shift_in_out64:inst1|shift_in[40]
+H1_shift_in[40] = DFFEAS(H1_shift_in[39], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L490Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~16995
+H1L490Q = DFFEAS(H1L492, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L491 is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~16996
+H1L491 = H1L490Q $ H1L489;
+
+
+--H1L672 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16997
+H1L672 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[41] # !H1L592 & (H1_data3[41]));
+
+
+--H1L673 is pwn_top:inst9|shift_in_out64:inst1|shift_out~16998
+H1L673 = H1L599 & (H1L672 & (H1_data2[41]) # !H1L672 & H1_data1[41]) # !H1L599 & (H1L672);
+
+
+--H1L496 is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~16999
+H1L496 = H1L493 $ (J1L11 & (H1L673) # !J1L11 & H1L491);
+
+
+--H1L674 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17000
+H1L674 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[42]) # !J1_sel_counter[1] & H1_data1[42]);
+
+
+--H1L675 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17001
+H1L675 = J1_sel_counter[0] & (H1L674 & (H1_data2[42]) # !H1L674 & H1_data4[42]) # !J1_sel_counter[0] & (H1L674);
+
+
+--H1_shift_in[39] is pwn_top:inst9|shift_in_out64:inst1|shift_in[39]
+H1_shift_in[39] = DFFEAS(H1_shift_in[38], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L486Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17002
+H1L486Q = DFFEAS(H1L488, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L487 is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17003
+H1L487 = H1L486Q $ H1L485;
+
+
+--H1L676 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17004
+H1L676 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[40] # !H1L599 & (H1_data3[40]));
+
+
+--H1L677 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17005
+H1L677 = H1L592 & (H1L676 & (H1_data2[40]) # !H1L676 & H1_data4[40]) # !H1L592 & (H1L676);
+
+
+--H1L492 is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~17006
+H1L492 = H1L489 $ (J1L11 & (H1L677) # !J1L11 & H1L487);
+
+
+--H1L678 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17007
+H1L678 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[41] # !J1_sel_counter[0] & (H1_data3[41])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L679 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17008
+H1L679 = J1_sel_counter[1] & (H1L678) # !J1_sel_counter[1] & (H1L678 & (H1_data2[41]) # !H1L678 & H1_data1[41]);
+
+
+--H1_shift_in[38] is pwn_top:inst9|shift_in_out64:inst1|shift_in[38]
+H1_shift_in[38] = DFFEAS(H1_shift_in[37], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L482Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17009
+H1L482Q = DFFEAS(H1L484, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L483 is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17010
+H1L483 = H1L482Q $ H1L481;
+
+
+--H1L680 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17011
+H1L680 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[39] # !H1L592 & (H1_data3[39]));
+
+
+--H1L681 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17012
+H1L681 = H1L599 & (H1L680 & (H1_data2[39]) # !H1L680 & H1_data1[39]) # !H1L599 & (H1L680);
+
+
+--H1L488 is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~17013
+H1L488 = H1L485 $ (J1L11 & (H1L681) # !J1L11 & H1L483);
+
+
+--H1L682 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17014
+H1L682 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[40]) # !J1_sel_counter[1] & H1_data1[40]);
+
+
+--H1L683 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17015
+H1L683 = J1_sel_counter[0] & (H1L682 & (H1_data2[40]) # !H1L682 & H1_data4[40]) # !J1_sel_counter[0] & (H1L682);
+
+
+--H1_shift_in[37] is pwn_top:inst9|shift_in_out64:inst1|shift_in[37]
+H1_shift_in[37] = DFFEAS(H1_shift_in[36], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L478Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~17016
+H1L478Q = DFFEAS(H1L480, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L479 is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~17017
+H1L479 = H1L478Q $ H1L477;
+
+
+--H1L684 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17018
+H1L684 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[38] # !H1L599 & (H1_data3[38]));
+
+
+--H1L685 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17019
+H1L685 = H1L592 & (H1L684 & (H1_data2[38]) # !H1L684 & H1_data4[38]) # !H1L592 & (H1L684);
+
+
+--H1L484 is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~17020
+H1L484 = H1L481 $ (J1L11 & (H1L685) # !J1L11 & H1L479);
+
+
+--H1L686 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17021
+H1L686 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[39] # !J1_sel_counter[0] & (H1_data3[39])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L687 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17022
+H1L687 = J1_sel_counter[1] & (H1L686) # !J1_sel_counter[1] & (H1L686 & (H1_data2[39]) # !H1L686 & H1_data1[39]);
+
+
+--H1_shift_in[36] is pwn_top:inst9|shift_in_out64:inst1|shift_in[36]
+H1_shift_in[36] = DFFEAS(H1_shift_in[35], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L474Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~17023
+H1L474Q = DFFEAS(H1L476, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L475 is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~17024
+H1L475 = H1L474Q $ H1L473;
+
+
+--H1L688 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17025
+H1L688 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[37] # !H1L592 & (H1_data3[37]));
+
+
+--H1L689 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17026
+H1L689 = H1L599 & (H1L688 & (H1_data2[37]) # !H1L688 & H1_data1[37]) # !H1L599 & (H1L688);
+
+
+--H1L480 is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~17027
+H1L480 = H1L477 $ (J1L11 & (H1L689) # !J1L11 & H1L475);
+
+
+--H1L690 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17028
+H1L690 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[38]) # !J1_sel_counter[1] & H1_data1[38]);
+
+
+--H1L691 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17029
+H1L691 = J1_sel_counter[0] & (H1L690 & (H1_data2[38]) # !H1L690 & H1_data4[38]) # !J1_sel_counter[0] & (H1L690);
+
+
+--H1_shift_in[35] is pwn_top:inst9|shift_in_out64:inst1|shift_in[35]
+H1_shift_in[35] = DFFEAS(H1_shift_in[34], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L470Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~17030
+H1L470Q = DFFEAS(H1L472, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L471 is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~17031
+H1L471 = H1L470Q $ H1L469;
+
+
+--H1L692 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17032
+H1L692 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[36] # !H1L599 & (H1_data3[36]));
+
+
+--H1L693 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17033
+H1L693 = H1L592 & (H1L692 & (H1_data2[36]) # !H1L692 & H1_data4[36]) # !H1L592 & (H1L692);
+
+
+--H1L476 is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~17034
+H1L476 = H1L473 $ (J1L11 & (H1L693) # !J1L11 & H1L471);
+
+
+--H1L694 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17035
+H1L694 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[37] # !J1_sel_counter[0] & (H1_data3[37])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L695 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17036
+H1L695 = J1_sel_counter[1] & (H1L694) # !J1_sel_counter[1] & (H1L694 & (H1_data2[37]) # !H1L694 & H1_data1[37]);
+
+
+--H1_shift_in[34] is pwn_top:inst9|shift_in_out64:inst1|shift_in[34]
+H1_shift_in[34] = DFFEAS(H1_shift_in[33], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L466Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~17037
+H1L466Q = DFFEAS(H1L468, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L467 is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~17038
+H1L467 = H1L466Q $ H1L465;
+
+
+--H1L696 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17039
+H1L696 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[35] # !H1L592 & (H1_data3[35]));
+
+
+--H1L697 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17040
+H1L697 = H1L599 & (H1L696 & (H1_data2[35]) # !H1L696 & H1_data1[35]) # !H1L599 & (H1L696);
+
+
+--H1L472 is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~17041
+H1L472 = H1L469 $ (J1L11 & (H1L697) # !J1L11 & H1L467);
+
+
+--H1L698 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17042
+H1L698 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[36]) # !J1_sel_counter[1] & H1_data1[36]);
+
+
+--H1L699 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17043
+H1L699 = J1_sel_counter[0] & (H1L698 & (H1_data2[36]) # !H1L698 & H1_data4[36]) # !J1_sel_counter[0] & (H1L698);
+
+
+--H1_shift_in[33] is pwn_top:inst9|shift_in_out64:inst1|shift_in[33]
+H1_shift_in[33] = DFFEAS(H1_shift_in[32], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L462Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~17044
+H1L462Q = DFFEAS(H1L464, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L463 is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~17045
+H1L463 = H1L462Q $ H1L461;
+
+
+--H1L700 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17046
+H1L700 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[34] # !H1L599 & (H1_data3[34]));
+
+
+--H1L701 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17047
+H1L701 = H1L592 & (H1L700 & (H1_data2[34]) # !H1L700 & H1_data4[34]) # !H1L592 & (H1L700);
+
+
+--H1L468 is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~17048
+H1L468 = H1L465 $ (J1L11 & (H1L701) # !J1L11 & H1L463);
+
+
+--H1L702 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17049
+H1L702 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[35] # !J1_sel_counter[0] & (H1_data3[35])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L703 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17050
+H1L703 = J1_sel_counter[1] & (H1L702) # !J1_sel_counter[1] & (H1L702 & (H1_data2[35]) # !H1L702 & H1_data1[35]);
+
+
+--H1_shift_in[32] is pwn_top:inst9|shift_in_out64:inst1|shift_in[32]
+H1_shift_in[32] = DFFEAS(H1_shift_in[31], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L458Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~17051
+H1L458Q = DFFEAS(H1L460, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L459 is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~17052
+H1L459 = H1L458Q $ H1L457;
+
+
+--H1L704 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17053
+H1L704 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[33] # !H1L592 & (H1_data3[33]));
+
+
+--H1L705 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17054
+H1L705 = H1L599 & (H1L704 & (H1_data2[33]) # !H1L704 & H1_data1[33]) # !H1L599 & (H1L704);
+
+
+--H1L464 is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~17055
+H1L464 = H1L461 $ (J1L11 & (H1L705) # !J1L11 & H1L459);
+
+
+--H1L706 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17056
+H1L706 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[34]) # !J1_sel_counter[1] & H1_data1[34]);
+
+
+--H1L707 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17057
+H1L707 = J1_sel_counter[0] & (H1L706 & (H1_data2[34]) # !H1L706 & H1_data4[34]) # !J1_sel_counter[0] & (H1L706);
+
+
+--H1_shift_in[31] is pwn_top:inst9|shift_in_out64:inst1|shift_in[31]
+H1_shift_in[31] = DFFEAS(H1_shift_in[30], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L454Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~17058
+H1L454Q = DFFEAS(H1L456, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L455 is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~17059
+H1L455 = H1L454Q $ H1L453;
+
+
+--H1L708 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17060
+H1L708 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[32] # !H1L599 & (H1_data3[32]));
+
+
+--H1L709 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17061
+H1L709 = H1L592 & (H1L708 & (H1_data2[32]) # !H1L708 & H1_data4[32]) # !H1L592 & (H1L708);
+
+
+--H1L460 is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~17062
+H1L460 = H1L457 $ (J1L11 & (H1L709) # !J1L11 & H1L455);
+
+
+--H1L710 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17063
+H1L710 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[33] # !J1_sel_counter[0] & (H1_data3[33])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L711 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17064
+H1L711 = J1_sel_counter[1] & (H1L710) # !J1_sel_counter[1] & (H1L710 & (H1_data2[33]) # !H1L710 & H1_data1[33]);
+
+
+--H1_shift_in[30] is pwn_top:inst9|shift_in_out64:inst1|shift_in[30]
+H1_shift_in[30] = DFFEAS(H1_shift_in[29], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L450Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~17065
+H1L450Q = DFFEAS(H1L452, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L451 is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~17066
+H1L451 = H1L450Q $ H1L449;
+
+
+--H1L712 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17067
+H1L712 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[31] # !H1L592 & (H1_data3[31]));
+
+
+--H1L713 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17068
+H1L713 = H1L599 & (H1L712 & (H1_data2[31]) # !H1L712 & H1_data1[31]) # !H1L599 & (H1L712);
+
+
+--H1L456 is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~17069
+H1L456 = H1L453 $ (J1L11 & (H1L713) # !J1L11 & H1L451);
+
+
+--H1L714 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17070
+H1L714 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[32]) # !J1_sel_counter[1] & H1_data1[32]);
+
+
+--H1L715 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17071
+H1L715 = J1_sel_counter[0] & (H1L714 & (H1_data2[32]) # !H1L714 & H1_data4[32]) # !J1_sel_counter[0] & (H1L714);
+
+
+--H1_shift_in[29] is pwn_top:inst9|shift_in_out64:inst1|shift_in[29]
+H1_shift_in[29] = DFFEAS(H1_shift_in[28], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L446Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~17072
+H1L446Q = DFFEAS(H1L448, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L447 is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~17073
+H1L447 = H1L446Q $ H1L445;
+
+
+--H1L716 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17074
+H1L716 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[30] # !H1L599 & (H1_data3[30]));
+
+
+--H1L717 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17075
+H1L717 = H1L592 & (H1L716 & (H1_data2[30]) # !H1L716 & H1_data4[30]) # !H1L592 & (H1L716);
+
+
+--H1L452 is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~17076
+H1L452 = H1L449 $ (J1L11 & (H1L717) # !J1L11 & H1L447);
+
+
+--H1L718 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17077
+H1L718 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[31] # !J1_sel_counter[0] & (H1_data3[31])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L719 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17078
+H1L719 = J1_sel_counter[1] & (H1L718) # !J1_sel_counter[1] & (H1L718 & (H1_data2[31]) # !H1L718 & H1_data1[31]);
+
+
+--H1_shift_in[28] is pwn_top:inst9|shift_in_out64:inst1|shift_in[28]
+H1_shift_in[28] = DFFEAS(H1_shift_in[27], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L442Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~17079
+H1L442Q = DFFEAS(H1L444, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L443 is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~17080
+H1L443 = H1L442Q $ H1L441;
+
+
+--H1L720 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17081
+H1L720 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[29] # !H1L592 & (H1_data3[29]));
+
+
+--H1L721 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17082
+H1L721 = H1L599 & (H1L720 & (H1_data2[29]) # !H1L720 & H1_data1[29]) # !H1L599 & (H1L720);
+
+
+--H1L448 is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~17083
+H1L448 = H1L445 $ (J1L11 & (H1L721) # !J1L11 & H1L443);
+
+
+--H1L722 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17084
+H1L722 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[30]) # !J1_sel_counter[1] & H1_data1[30]);
+
+
+--H1L723 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17085
+H1L723 = J1_sel_counter[0] & (H1L722 & (H1_data2[30]) # !H1L722 & H1_data4[30]) # !J1_sel_counter[0] & (H1L722);
+
+
+--H1_shift_in[27] is pwn_top:inst9|shift_in_out64:inst1|shift_in[27]
+H1_shift_in[27] = DFFEAS(H1_shift_in[26], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L438Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~17086
+H1L438Q = DFFEAS(H1L440, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L439 is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~17087
+H1L439 = H1L438Q $ H1L437;
+
+
+--H1L724 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17088
+H1L724 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[28] # !H1L599 & (H1_data3[28]));
+
+
+--H1L725 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17089
+H1L725 = H1L592 & (H1L724 & (H1_data2[28]) # !H1L724 & H1_data4[28]) # !H1L592 & (H1L724);
+
+
+--H1L444 is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~17090
+H1L444 = H1L441 $ (J1L11 & (H1L725) # !J1L11 & H1L439);
+
+
+--H1L726 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17091
+H1L726 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[29] # !J1_sel_counter[0] & (H1_data3[29])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L727 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17092
+H1L727 = J1_sel_counter[1] & (H1L726) # !J1_sel_counter[1] & (H1L726 & (H1_data2[29]) # !H1L726 & H1_data1[29]);
+
+
+--H1_shift_in[26] is pwn_top:inst9|shift_in_out64:inst1|shift_in[26]
+H1_shift_in[26] = DFFEAS(H1_shift_in[25], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L434Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~17093
+H1L434Q = DFFEAS(H1L436, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L435 is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~17094
+H1L435 = H1L434Q $ H1L433;
+
+
+--H1L728 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17095
+H1L728 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[27] # !H1L592 & (H1_data3[27]));
+
+
+--H1L729 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17096
+H1L729 = H1L599 & (H1L728 & (H1_data2[27]) # !H1L728 & H1_data1[27]) # !H1L599 & (H1L728);
+
+
+--H1L440 is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~17097
+H1L440 = H1L437 $ (J1L11 & (H1L729) # !J1L11 & H1L435);
+
+
+--H1L730 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17098
+H1L730 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[28]) # !J1_sel_counter[1] & H1_data1[28]);
+
+
+--H1L731 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17099
+H1L731 = J1_sel_counter[0] & (H1L730 & (H1_data2[28]) # !H1L730 & H1_data4[28]) # !J1_sel_counter[0] & (H1L730);
+
+
+--H1_shift_in[25] is pwn_top:inst9|shift_in_out64:inst1|shift_in[25]
+H1_shift_in[25] = DFFEAS(H1_shift_in[24], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L430Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~17100
+H1L430Q = DFFEAS(H1L432, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L431 is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~17101
+H1L431 = H1L430Q $ H1L429;
+
+
+--H1L732 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17102
+H1L732 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[26] # !H1L599 & (H1_data3[26]));
+
+
+--H1L733 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17103
+H1L733 = H1L592 & (H1L732 & (H1_data2[26]) # !H1L732 & H1_data4[26]) # !H1L592 & (H1L732);
+
+
+--H1L436 is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~17104
+H1L436 = H1L433 $ (J1L11 & (H1L733) # !J1L11 & H1L431);
+
+
+--H1L734 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17105
+H1L734 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[27] # !J1_sel_counter[0] & (H1_data3[27])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L735 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17106
+H1L735 = J1_sel_counter[1] & (H1L734) # !J1_sel_counter[1] & (H1L734 & (H1_data2[27]) # !H1L734 & H1_data1[27]);
+
+
+--H1_shift_in[24] is pwn_top:inst9|shift_in_out64:inst1|shift_in[24]
+H1_shift_in[24] = DFFEAS(H1_shift_in[23], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L426Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~17107
+H1L426Q = DFFEAS(H1L428, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L427 is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~17108
+H1L427 = H1L426Q $ H1L425;
+
+
+--H1L736 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17109
+H1L736 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[25] # !H1L592 & (H1_data3[25]));
+
+
+--H1L737 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17110
+H1L737 = H1L599 & (H1L736 & (H1_data2[25]) # !H1L736 & H1_data1[25]) # !H1L599 & (H1L736);
+
+
+--H1L432 is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~17111
+H1L432 = H1L429 $ (J1L11 & (H1L737) # !J1L11 & H1L427);
+
+
+--H1L738 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17112
+H1L738 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[26]) # !J1_sel_counter[1] & H1_data1[26]);
+
+
+--H1L739 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17113
+H1L739 = J1_sel_counter[0] & (H1L738 & (H1_data2[26]) # !H1L738 & H1_data4[26]) # !J1_sel_counter[0] & (H1L738);
+
+
+--H1_shift_in[23] is pwn_top:inst9|shift_in_out64:inst1|shift_in[23]
+H1_shift_in[23] = DFFEAS(H1_shift_in[22], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L422Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~17114
+H1L422Q = DFFEAS(H1L424, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L423 is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~17115
+H1L423 = H1L422Q $ H1L421;
+
+
+--H1L740 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17116
+H1L740 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[24] # !H1L599 & (H1_data3[24]));
+
+
+--H1L741 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17117
+H1L741 = H1L592 & (H1L740 & (H1_data2[24]) # !H1L740 & H1_data4[24]) # !H1L592 & (H1L740);
+
+
+--H1L428 is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~17118
+H1L428 = H1L425 $ (J1L11 & (H1L741) # !J1L11 & H1L423);
+
+
+--H1L742 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17119
+H1L742 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[25] # !J1_sel_counter[0] & (H1_data3[25])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L743 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17120
+H1L743 = J1_sel_counter[1] & (H1L742) # !J1_sel_counter[1] & (H1L742 & (H1_data2[25]) # !H1L742 & H1_data1[25]);
+
+
+--H1_shift_in[22] is pwn_top:inst9|shift_in_out64:inst1|shift_in[22]
+H1_shift_in[22] = DFFEAS(H1_shift_in[21], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L418Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~17121
+H1L418Q = DFFEAS(H1L420, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L419 is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~17122
+H1L419 = H1L418Q $ H1L417;
+
+
+--H1L744 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17123
+H1L744 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[23] # !H1L592 & (H1_data3[23]));
+
+
+--H1L745 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17124
+H1L745 = H1L599 & (H1L744 & (H1_data2[23]) # !H1L744 & H1_data1[23]) # !H1L599 & (H1L744);
+
+
+--H1L424 is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~17125
+H1L424 = H1L421 $ (J1L11 & (H1L745) # !J1L11 & H1L419);
+
+
+--H1L746 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17126
+H1L746 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[24]) # !J1_sel_counter[1] & H1_data1[24]);
+
+
+--H1L747 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17127
+H1L747 = J1_sel_counter[0] & (H1L746 & (H1_data2[24]) # !H1L746 & H1_data4[24]) # !J1_sel_counter[0] & (H1L746);
+
+
+--H1_shift_in[21] is pwn_top:inst9|shift_in_out64:inst1|shift_in[21]
+H1_shift_in[21] = DFFEAS(H1_shift_in[20], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L414Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~17128
+H1L414Q = DFFEAS(H1L416, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L415 is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~17129
+H1L415 = H1L414Q $ H1L413;
+
+
+--H1L748 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17130
+H1L748 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[22] # !H1L599 & (H1_data3[22]));
+
+
+--H1L749 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17131
+H1L749 = H1L592 & (H1L748 & (H1_data2[22]) # !H1L748 & H1_data4[22]) # !H1L592 & (H1L748);
+
+
+--H1L420 is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~17132
+H1L420 = H1L417 $ (J1L11 & (H1L749) # !J1L11 & H1L415);
+
+
+--H1L750 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17133
+H1L750 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[23] # !J1_sel_counter[0] & (H1_data3[23])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L751 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17134
+H1L751 = J1_sel_counter[1] & (H1L750) # !J1_sel_counter[1] & (H1L750 & (H1_data2[23]) # !H1L750 & H1_data1[23]);
+
+
+--H1_shift_in[20] is pwn_top:inst9|shift_in_out64:inst1|shift_in[20]
+H1_shift_in[20] = DFFEAS(H1_shift_in[19], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L410Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~17135
+H1L410Q = DFFEAS(H1L412, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L411 is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~17136
+H1L411 = H1L410Q $ H1L409;
+
+
+--H1L752 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17137
+H1L752 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[21] # !H1L592 & (H1_data3[21]));
+
+
+--H1L753 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17138
+H1L753 = H1L599 & (H1L752 & (H1_data2[21]) # !H1L752 & H1_data1[21]) # !H1L599 & (H1L752);
+
+
+--H1L416 is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~17139
+H1L416 = H1L413 $ (J1L11 & (H1L753) # !J1L11 & H1L411);
+
+
+--H1L754 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17140
+H1L754 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[22]) # !J1_sel_counter[1] & H1_data1[22]);
+
+
+--H1L755 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17141
+H1L755 = J1_sel_counter[0] & (H1L754 & (H1_data2[22]) # !H1L754 & H1_data4[22]) # !J1_sel_counter[0] & (H1L754);
+
+
+--H1_shift_in[19] is pwn_top:inst9|shift_in_out64:inst1|shift_in[19]
+H1_shift_in[19] = DFFEAS(H1_shift_in[18], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L406Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~17142
+H1L406Q = DFFEAS(H1L408, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L407 is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~17143
+H1L407 = H1L406Q $ H1L405;
+
+
+--H1L756 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17144
+H1L756 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[20] # !H1L599 & (H1_data3[20]));
+
+
+--H1L757 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17145
+H1L757 = H1L592 & (H1L756 & (H1_data2[20]) # !H1L756 & H1_data4[20]) # !H1L592 & (H1L756);
+
+
+--H1L412 is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~17146
+H1L412 = H1L409 $ (J1L11 & (H1L757) # !J1L11 & H1L407);
+
+
+--H1L758 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17147
+H1L758 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[21] # !J1_sel_counter[0] & (H1_data3[21])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L759 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17148
+H1L759 = J1_sel_counter[1] & (H1L758) # !J1_sel_counter[1] & (H1L758 & (H1_data2[21]) # !H1L758 & H1_data1[21]);
+
+
+--H1_shift_in[18] is pwn_top:inst9|shift_in_out64:inst1|shift_in[18]
+H1_shift_in[18] = DFFEAS(H1_shift_in[17], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L402Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~17149
+H1L402Q = DFFEAS(H1L404, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L403 is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~17150
+H1L403 = H1L402Q $ H1L401;
+
+
+--H1L760 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17151
+H1L760 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[19] # !H1L592 & (H1_data3[19]));
+
+
+--H1L761 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17152
+H1L761 = H1L599 & (H1L760 & (H1_data2[19]) # !H1L760 & H1_data1[19]) # !H1L599 & (H1L760);
+
+
+--H1L408 is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~17153
+H1L408 = H1L405 $ (J1L11 & (H1L761) # !J1L11 & H1L403);
+
+
+--H1L762 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17154
+H1L762 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[20]) # !J1_sel_counter[1] & H1_data1[20]);
+
+
+--H1L763 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17155
+H1L763 = J1_sel_counter[0] & (H1L762 & (H1_data2[20]) # !H1L762 & H1_data4[20]) # !J1_sel_counter[0] & (H1L762);
+
+
+--H1_shift_in[17] is pwn_top:inst9|shift_in_out64:inst1|shift_in[17]
+H1_shift_in[17] = DFFEAS(H1_shift_in[16], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L398Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~17156
+H1L398Q = DFFEAS(H1L400, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L399 is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~17157
+H1L399 = H1L398Q $ H1L397;
+
+
+--H1L764 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17158
+H1L764 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[18] # !H1L599 & (H1_data3[18]));
+
+
+--H1L765 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17159
+H1L765 = H1L592 & (H1L764 & (H1_data2[18]) # !H1L764 & H1_data4[18]) # !H1L592 & (H1L764);
+
+
+--H1L404 is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~17160
+H1L404 = H1L401 $ (J1L11 & (H1L765) # !J1L11 & H1L399);
+
+
+--H1L766 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17161
+H1L766 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[19] # !J1_sel_counter[0] & (H1_data3[19])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L767 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17162
+H1L767 = J1_sel_counter[1] & (H1L766) # !J1_sel_counter[1] & (H1L766 & (H1_data2[19]) # !H1L766 & H1_data1[19]);
+
+
+--H1_shift_in[16] is pwn_top:inst9|shift_in_out64:inst1|shift_in[16]
+H1_shift_in[16] = DFFEAS(H1_shift_in[15], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L394Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~17163
+H1L394Q = DFFEAS(H1L396, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L395 is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~17164
+H1L395 = H1L394Q $ H1L393;
+
+
+--H1L768 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17165
+H1L768 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[17] # !H1L592 & (H1_data3[17]));
+
+
+--H1L769 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17166
+H1L769 = H1L599 & (H1L768 & (H1_data2[17]) # !H1L768 & H1_data1[17]) # !H1L599 & (H1L768);
+
+
+--H1L400 is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~17167
+H1L400 = H1L397 $ (J1L11 & (H1L769) # !J1L11 & H1L395);
+
+
+--H1L770 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17168
+H1L770 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[18]) # !J1_sel_counter[1] & H1_data1[18]);
+
+
+--H1L771 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17169
+H1L771 = J1_sel_counter[0] & (H1L770 & (H1_data2[18]) # !H1L770 & H1_data4[18]) # !J1_sel_counter[0] & (H1L770);
+
+
+--H1_shift_in[15] is pwn_top:inst9|shift_in_out64:inst1|shift_in[15]
+H1_shift_in[15] = DFFEAS(H1_shift_in[14], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L390Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~17170
+H1L390Q = DFFEAS(H1L392, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L391 is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~17171
+H1L391 = H1L390Q $ H1L389;
+
+
+--H1L772 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17172
+H1L772 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[16] # !H1L599 & (H1_data3[16]));
+
+
+--H1L773 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17173
+H1L773 = H1L592 & (H1L772 & (H1_data2[16]) # !H1L772 & H1_data4[16]) # !H1L592 & (H1L772);
+
+
+--H1L396 is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~17174
+H1L396 = H1L393 $ (J1L11 & (H1L773) # !J1L11 & H1L391);
+
+
+--H1L774 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17175
+H1L774 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[17] # !J1_sel_counter[0] & (H1_data3[17])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L775 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17176
+H1L775 = J1_sel_counter[1] & (H1L774) # !J1_sel_counter[1] & (H1L774 & (H1_data2[17]) # !H1L774 & H1_data1[17]);
+
+
+--H1_shift_in[14] is pwn_top:inst9|shift_in_out64:inst1|shift_in[14]
+H1_shift_in[14] = DFFEAS(H1_shift_in[13], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L386Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~17177
+H1L386Q = DFFEAS(H1L388, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L387 is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~17178
+H1L387 = H1L386Q $ H1L385;
+
+
+--H1L776 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17179
+H1L776 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[15] # !H1L592 & (H1_data3[15]));
+
+
+--H1L777 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17180
+H1L777 = H1L599 & (H1L776 & (H1_data2[15]) # !H1L776 & H1_data1[15]) # !H1L599 & (H1L776);
+
+
+--H1L392 is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~17181
+H1L392 = H1L389 $ (J1L11 & (H1L777) # !J1L11 & H1L387);
+
+
+--H1L778 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17182
+H1L778 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[16]) # !J1_sel_counter[1] & H1_data1[16]);
+
+
+--H1L779 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17183
+H1L779 = J1_sel_counter[0] & (H1L778 & (H1_data2[16]) # !H1L778 & H1_data4[16]) # !J1_sel_counter[0] & (H1L778);
+
+
+--H1_shift_in[13] is pwn_top:inst9|shift_in_out64:inst1|shift_in[13]
+H1_shift_in[13] = DFFEAS(H1_shift_in[12], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L382Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~17184
+H1L382Q = DFFEAS(H1L384, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L383 is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~17185
+H1L383 = H1L382Q $ H1L381;
+
+
+--H1L780 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17186
+H1L780 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[14] # !H1L599 & (H1_data3[14]));
+
+
+--H1L781 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17187
+H1L781 = H1L592 & (H1L780 & (H1_data2[14]) # !H1L780 & H1_data4[14]) # !H1L592 & (H1L780);
+
+
+--H1L388 is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~17188
+H1L388 = H1L385 $ (J1L11 & (H1L781) # !J1L11 & H1L383);
+
+
+--H1L782 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17189
+H1L782 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[15] # !J1_sel_counter[0] & (H1_data3[15])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L783 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17190
+H1L783 = J1_sel_counter[1] & (H1L782) # !J1_sel_counter[1] & (H1L782 & (H1_data2[15]) # !H1L782 & H1_data1[15]);
+
+
+--H1_shift_in[12] is pwn_top:inst9|shift_in_out64:inst1|shift_in[12]
+H1_shift_in[12] = DFFEAS(H1_shift_in[11], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L378Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~17191
+H1L378Q = DFFEAS(H1L380, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L379 is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~17192
+H1L379 = H1L378Q $ H1L377;
+
+
+--H1L784 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17193
+H1L784 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[13] # !H1L592 & (H1_data3[13]));
+
+
+--H1L785 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17194
+H1L785 = H1L599 & (H1L784 & (H1_data2[13]) # !H1L784 & H1_data1[13]) # !H1L599 & (H1L784);
+
+
+--H1L384 is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~17195
+H1L384 = H1L381 $ (J1L11 & (H1L785) # !J1L11 & H1L379);
+
+
+--H1L786 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17196
+H1L786 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[14]) # !J1_sel_counter[1] & H1_data1[14]);
+
+
+--H1L787 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17197
+H1L787 = J1_sel_counter[0] & (H1L786 & (H1_data2[14]) # !H1L786 & H1_data4[14]) # !J1_sel_counter[0] & (H1L786);
+
+
+--H1_shift_in[11] is pwn_top:inst9|shift_in_out64:inst1|shift_in[11]
+H1_shift_in[11] = DFFEAS(H1_shift_in[10], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L374Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~17198
+H1L374Q = DFFEAS(H1L376, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L375 is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~17199
+H1L375 = H1L374Q $ H1L373;
+
+
+--H1L788 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17200
+H1L788 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[12] # !H1L599 & (H1_data3[12]));
+
+
+--H1L789 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17201
+H1L789 = H1L592 & (H1L788 & (H1_data2[12]) # !H1L788 & H1_data4[12]) # !H1L592 & (H1L788);
+
+
+--H1L380 is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~17202
+H1L380 = H1L377 $ (J1L11 & (H1L789) # !J1L11 & H1L375);
+
+
+--H1L790 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17203
+H1L790 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[13] # !J1_sel_counter[0] & (H1_data3[13])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L791 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17204
+H1L791 = J1_sel_counter[1] & (H1L790) # !J1_sel_counter[1] & (H1L790 & (H1_data2[13]) # !H1L790 & H1_data1[13]);
+
+
+--H1_shift_in[10] is pwn_top:inst9|shift_in_out64:inst1|shift_in[10]
+H1_shift_in[10] = DFFEAS(H1_shift_in[9], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L370Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~17205
+H1L370Q = DFFEAS(H1L372, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L371 is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~17206
+H1L371 = H1L370Q $ H1L369;
+
+
+--H1L792 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17207
+H1L792 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[11] # !H1L592 & (H1_data3[11]));
+
+
+--H1L793 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17208
+H1L793 = H1L599 & (H1L792 & (H1_data2[11]) # !H1L792 & H1_data1[11]) # !H1L599 & (H1L792);
+
+
+--H1L376 is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~17209
+H1L376 = H1L373 $ (J1L11 & (H1L793) # !J1L11 & H1L371);
+
+
+--H1L794 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17210
+H1L794 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[12]) # !J1_sel_counter[1] & H1_data1[12]);
+
+
+--H1L795 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17211
+H1L795 = J1_sel_counter[0] & (H1L794 & (H1_data2[12]) # !H1L794 & H1_data4[12]) # !J1_sel_counter[0] & (H1L794);
+
+
+--H1_shift_in[9] is pwn_top:inst9|shift_in_out64:inst1|shift_in[9]
+H1_shift_in[9] = DFFEAS(H1_shift_in[8], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L366Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~17212
+H1L366Q = DFFEAS(H1L368, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L367 is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~17213
+H1L367 = H1L366Q $ H1L365;
+
+
+--H1L796 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17214
+H1L796 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[10] # !H1L599 & (H1_data3[10]));
+
+
+--H1L797 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17215
+H1L797 = H1L592 & (H1L796 & (H1_data2[10]) # !H1L796 & H1_data4[10]) # !H1L592 & (H1L796);
+
+
+--H1L372 is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~17216
+H1L372 = H1L369 $ (J1L11 & (H1L797) # !J1L11 & H1L367);
+
+
+--H1L798 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17217
+H1L798 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[11] # !J1_sel_counter[0] & (H1_data3[11])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L799 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17218
+H1L799 = J1_sel_counter[1] & (H1L798) # !J1_sel_counter[1] & (H1L798 & (H1_data2[11]) # !H1L798 & H1_data1[11]);
+
+
+--H1_shift_in[8] is pwn_top:inst9|shift_in_out64:inst1|shift_in[8]
+H1_shift_in[8] = DFFEAS(H1_shift_in[7], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L362Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~17219
+H1L362Q = DFFEAS(H1L364, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L363 is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~17220
+H1L363 = H1L362Q $ H1L361;
+
+
+--H1L800 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17221
+H1L800 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[9] # !H1L592 & (H1_data3[9]));
+
+
+--H1L801 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17222
+H1L801 = H1L599 & (H1L800 & (H1_data2[9]) # !H1L800 & H1_data1[9]) # !H1L599 & (H1L800);
+
+
+--H1L368 is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~17223
+H1L368 = H1L365 $ (J1L11 & (H1L801) # !J1L11 & H1L363);
+
+
+--H1L802 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17224
+H1L802 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[10]) # !J1_sel_counter[1] & H1_data1[10]);
+
+
+--H1L803 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17225
+H1L803 = J1_sel_counter[0] & (H1L802 & (H1_data2[10]) # !H1L802 & H1_data4[10]) # !J1_sel_counter[0] & (H1L802);
+
+
+--H1_shift_in[7] is pwn_top:inst9|shift_in_out64:inst1|shift_in[7]
+H1_shift_in[7] = DFFEAS(H1_shift_in[6], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L358Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~17226
+H1L358Q = DFFEAS(H1L360, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L359 is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~17227
+H1L359 = H1L358Q $ H1L357;
+
+
+--H1L804 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17228
+H1L804 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[8] # !H1L599 & (H1_data3[8]));
+
+
+--H1L805 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17229
+H1L805 = H1L592 & (H1L804 & (H1_data2[8]) # !H1L804 & H1_data4[8]) # !H1L592 & (H1L804);
+
+
+--H1L364 is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~17230
+H1L364 = H1L361 $ (J1L11 & (H1L805) # !J1L11 & H1L359);
+
+
+--H1L806 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17231
+H1L806 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[9] # !J1_sel_counter[0] & (H1_data3[9])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L807 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17232
+H1L807 = J1_sel_counter[1] & (H1L806) # !J1_sel_counter[1] & (H1L806 & (H1_data2[9]) # !H1L806 & H1_data1[9]);
+
+
+--H1_shift_in[6] is pwn_top:inst9|shift_in_out64:inst1|shift_in[6]
+H1_shift_in[6] = DFFEAS(H1_shift_in[5], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L354Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~17233
+H1L354Q = DFFEAS(H1L356, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L355 is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~17234
+H1L355 = H1L354Q $ H1L353;
+
+
+--H1L808 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17235
+H1L808 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[7] # !H1L592 & (H1_data3[7]));
+
+
+--H1L809 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17236
+H1L809 = H1L599 & (H1L808 & (H1_data2[7]) # !H1L808 & H1_data1[7]) # !H1L599 & (H1L808);
+
+
+--H1L360 is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~17237
+H1L360 = H1L357 $ (J1L11 & (H1L809) # !J1L11 & H1L355);
+
+
+--H1L810 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17238
+H1L810 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[8]) # !J1_sel_counter[1] & H1_data1[8]);
+
+
+--H1L811 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17239
+H1L811 = J1_sel_counter[0] & (H1L810 & (H1_data2[8]) # !H1L810 & H1_data4[8]) # !J1_sel_counter[0] & (H1L810);
+
+
+--H1_shift_in[5] is pwn_top:inst9|shift_in_out64:inst1|shift_in[5]
+H1_shift_in[5] = DFFEAS(H1_shift_in[4], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L350Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~17240
+H1L350Q = DFFEAS(H1L352, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L351 is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~17241
+H1L351 = H1L350Q $ H1L349;
+
+
+--H1L812 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17242
+H1L812 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[6] # !H1L599 & (H1_data3[6]));
+
+
+--H1L813 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17243
+H1L813 = H1L592 & (H1L812 & (H1_data2[6]) # !H1L812 & H1_data4[6]) # !H1L592 & (H1L812);
+
+
+--H1L356 is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~17244
+H1L356 = H1L353 $ (J1L11 & (H1L813) # !J1L11 & H1L351);
+
+
+--H1L814 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17245
+H1L814 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[7] # !J1_sel_counter[0] & (H1_data3[7])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L815 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17246
+H1L815 = J1_sel_counter[1] & (H1L814) # !J1_sel_counter[1] & (H1L814 & (H1_data2[7]) # !H1L814 & H1_data1[7]);
+
+
+--H1_shift_in[4] is pwn_top:inst9|shift_in_out64:inst1|shift_in[4]
+H1_shift_in[4] = DFFEAS(H1_shift_in[3], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L346Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~17247
+H1L346Q = DFFEAS(H1L348, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L347 is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~17248
+H1L347 = H1L346Q $ H1L345;
+
+
+--H1L816 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17249
+H1L816 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[5] # !H1L592 & (H1_data3[5]));
+
+
+--H1L817 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17250
+H1L817 = H1L599 & (H1L816 & (H1_data2[5]) # !H1L816 & H1_data1[5]) # !H1L599 & (H1L816);
+
+
+--H1L352 is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~17251
+H1L352 = H1L349 $ (J1L11 & (H1L817) # !J1L11 & H1L347);
+
+
+--H1L818 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17252
+H1L818 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[6]) # !J1_sel_counter[1] & H1_data1[6]);
+
+
+--H1L819 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17253
+H1L819 = J1_sel_counter[0] & (H1L818 & (H1_data2[6]) # !H1L818 & H1_data4[6]) # !J1_sel_counter[0] & (H1L818);
+
+
+--H1_shift_in[3] is pwn_top:inst9|shift_in_out64:inst1|shift_in[3]
+H1_shift_in[3] = DFFEAS(H1_shift_in[2], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L342Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~17254
+H1L342Q = DFFEAS(H1L344, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L343 is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~17255
+H1L343 = H1L342Q $ H1L341;
+
+
+--H1L820 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17256
+H1L820 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[4] # !H1L599 & (H1_data3[4]));
+
+
+--H1L821 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17257
+H1L821 = H1L592 & (H1L820 & (H1_data2[4]) # !H1L820 & H1_data4[4]) # !H1L592 & (H1L820);
+
+
+--H1L348 is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~17258
+H1L348 = H1L345 $ (J1L11 & (H1L821) # !J1L11 & H1L343);
+
+
+--H1L822 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17259
+H1L822 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[5] # !J1_sel_counter[0] & (H1_data3[5])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L823 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17260
+H1L823 = J1_sel_counter[1] & (H1L822) # !J1_sel_counter[1] & (H1L822 & (H1_data2[5]) # !H1L822 & H1_data1[5]);
+
+
+--H1_shift_in[2] is pwn_top:inst9|shift_in_out64:inst1|shift_in[2]
+H1_shift_in[2] = DFFEAS(H1_shift_in[1], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L338Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~17261
+H1L338Q = DFFEAS(H1L340, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L339 is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~17262
+H1L339 = H1L338Q $ H1L337;
+
+
+--H1L824 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17263
+H1L824 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[3] # !H1L592 & (H1_data3[3]));
+
+
+--H1L825 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17264
+H1L825 = H1L599 & (H1L824 & (H1_data2[3]) # !H1L824 & H1_data1[3]) # !H1L599 & (H1L824);
+
+
+--H1L344 is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~17265
+H1L344 = H1L341 $ (J1L11 & (H1L825) # !J1L11 & H1L339);
+
+
+--H1L826 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17266
+H1L826 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[4]) # !J1_sel_counter[1] & H1_data1[4]);
+
+
+--H1L827 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17267
+H1L827 = J1_sel_counter[0] & (H1L826 & (H1_data2[4]) # !H1L826 & H1_data4[4]) # !J1_sel_counter[0] & (H1L826);
+
+
+--H1_shift_in[1] is pwn_top:inst9|shift_in_out64:inst1|shift_in[1]
+H1_shift_in[1] = DFFEAS(H1_shift_in[0], data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L334Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~17268
+H1L334Q = DFFEAS(H1L336, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L335 is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~17269
+H1L335 = H1L334Q $ H1L333;
+
+
+--H1L828 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17270
+H1L828 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[2] # !H1L599 & (H1_data3[2]));
+
+
+--H1L829 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17271
+H1L829 = H1L592 & (H1L828 & (H1_data2[2]) # !H1L828 & H1_data4[2]) # !H1L592 & (H1L828);
+
+
+--H1L340 is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~17272
+H1L340 = H1L337 $ (J1L11 & (H1L829) # !J1L11 & H1L335);
+
+
+--H1L830 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17273
+H1L830 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[3] # !J1_sel_counter[0] & (H1_data3[3])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L831 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17274
+H1L831 = J1_sel_counter[1] & (H1L830) # !J1_sel_counter[1] & (H1L830 & (H1_data2[3]) # !H1L830 & H1_data1[3]);
+
+
+--H1_shift_in[0] is pwn_top:inst9|shift_in_out64:inst1|shift_in[0]
+H1_shift_in[0] = DFFEAS(data_in7, data_in6,  ,  ,  ,  ,  ,  ,  );
+
+
+--H1L330Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~17275
+H1L330Q = DFFEAS(H1L332, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L331 is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~17276
+H1L331 = H1L330Q $ H1L329;
+
+
+--H1L832 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17277
+H1L832 = H1L599 & (H1L592) # !H1L599 & (H1L592 & H1_data4[1] # !H1L592 & (H1_data3[1]));
+
+
+--H1L833 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17278
+H1L833 = H1L599 & (H1L832 & (H1_data2[1]) # !H1L832 & H1_data1[1]) # !H1L599 & (H1L832);
+
+
+--H1L336 is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~17279
+H1L336 = H1L333 $ (J1L11 & (H1L833) # !J1L11 & H1L331);
+
+
+--H1L834 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17280
+H1L834 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[2]) # !J1_sel_counter[1] & H1_data1[2]);
+
+
+--H1L835 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17281
+H1L835 = J1_sel_counter[0] & (H1L834 & (H1_data2[2]) # !H1L834 & H1_data4[2]) # !J1_sel_counter[0] & (H1L834);
+
+
+--H1L327Q is pwn_top:inst9|shift_in_out64:inst1|shift_out[0]~17282
+H1L327Q = DFFEAS(H1L326, J1L9, !J1L11,  ,  ,  ,  ,  ,  );
+
+
+--H1L328 is pwn_top:inst9|shift_in_out64:inst1|shift_out[0]~17283
+H1L328 = H1L327Q $ H1L326;
+
+
+--H1L836 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17284
+H1L836 = H1L592 & (H1L599) # !H1L592 & (H1L599 & H1_data1[0] # !H1L599 & (H1_data3[0]));
+
+
+--H1L837 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17285
+H1L837 = H1L592 & (H1L836 & (H1_data2[0]) # !H1L836 & H1_data4[0]) # !H1L592 & (H1L836);
+
+
+--H1L332 is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~17286
+H1L332 = H1L329 $ (J1L11 & (H1L837) # !J1L11 & H1L328);
+
+
+--H1L838 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17287
+H1L838 = J1_sel_counter[1] & (J1_sel_counter[0] & H1_data4[1] # !J1_sel_counter[0] & (H1_data3[1])) # !J1_sel_counter[1] & (J1_sel_counter[0]);
+
+
+--H1L839 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17288
+H1L839 = J1_sel_counter[1] & (H1L838) # !J1_sel_counter[1] & (H1L838 & (H1_data2[1]) # !H1L838 & H1_data1[1]);
+
+
+--H1L840 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17289
+H1L840 = J1_sel_counter[0] & (!J1_sel_counter[1]) # !J1_sel_counter[0] & (J1_sel_counter[1] & (H1_data3[0]) # !J1_sel_counter[1] & H1_data1[0]);
+
+
+--H1L841 is pwn_top:inst9|shift_in_out64:inst1|shift_out~17290
+H1L841 = J1_sel_counter[0] & (H1L840 & (H1_data2[0]) # !H1L840 & H1_data4[0]) # !J1_sel_counter[0] & (H1L840);
+
+
+--B1L74 is spi:inst6|shift_in[0]~6
+B1L74 = SPI_CS & SPI_RESET_N & !A1L44 & !A1L45;
+
+
+--J1L3 is pwn_top:inst9|pwm_control:inst2|counter[0]~38
+J1L3 = !J1_counter[0];
+
+
+--B1L58 is spi:inst6|scratch1[7]~35
+B1L58 = !B1_shift_in[6];
+
+
+--B1L43 is spi:inst6|pushbutton[7]~12
+B1L43 = !PB4_1;
+
+
+--B1L70 is spi:inst6|scratch2[6]~32
+B1L70 = !B1_shift_in[5];
+
+
+--B1L41 is spi:inst6|pushbutton[6]~13
+B1L41 = !PB3_1;
+
+
+--B1L55 is spi:inst6|scratch1[5]~36
+B1L55 = !B1_shift_in[4];
+
+
+--B1L39 is spi:inst6|pushbutton[5]~14
+B1L39 = !PB2_1;
+
+
+--B1L67 is spi:inst6|scratch2[4]~33
+B1L67 = !B1_shift_in[3];
+
+
+--B1L37 is spi:inst6|pushbutton[4]~15
+B1L37 = !PB1_1;
+
+
+--B1L52 is spi:inst6|scratch1[3]~37
+B1L52 = !B1_shift_in[2];
+
+
+--B1L64 is spi:inst6|scratch2[2]~34
+B1L64 = !B1_shift_in[1];
+
+
+--B1L35 is spi:inst6|pushbutton[2]~16
+B1L35 = !PB6_1;
+
+
+--B1L49 is spi:inst6|scratch1[1]~38
+B1L49 = !B1_shift_in[0];
+
+
+--B1L33 is spi:inst6|pushbutton[1]~17
+B1L33 = !PB5_1;
+
+
+--B1L61 is spi:inst6|scratch2[0]~35
+B1L61 = !SPI_MOSI;
+
+
+--H1_data2[63] is pwn_top:inst9|shift_in_out64:inst1|data2[63]
+H1_data2[63] = H1L258 & H1_shift_in[63] # !H1L258 & (H1_data2[63]);
+
+
+--H1L584 is pwn_top:inst9|shift_in_out64:inst1|shift_out[63]~912
+H1L584 = J1L11 & H1L594 # !J1L11 & (H1L584);
+
+
+--H1_data4[63] is pwn_top:inst9|shift_in_out64:inst1|data4[63]
+H1_data4[63] = H1L260 & H1_shift_in[63] # !H1L260 & (H1_data4[63]);
+
+
+--H1_data3[63] is pwn_top:inst9|shift_in_out64:inst1|data3[63]
+H1_data3[63] = H1L259 & H1_shift_in[63] # !H1L259 & (H1_data3[63]);
+
+
+--H1_data4[62] is pwn_top:inst9|shift_in_out64:inst1|data4[62]
+H1_data4[62] = H1L260 & H1_shift_in[62] # !H1L260 & (H1_data4[62]);
+
+
+--H1_data3[62] is pwn_top:inst9|shift_in_out64:inst1|data3[62]
+H1_data3[62] = H1L259 & H1_shift_in[62] # !H1L259 & (H1_data3[62]);
+
+
+--H1_data1[62] is pwn_top:inst9|shift_in_out64:inst1|data1[62]
+H1_data1[62] = H1L257 & H1_shift_in[62] # !H1L257 & (H1_data1[62]);
+
+
+--H1L574 is pwn_top:inst9|shift_in_out64:inst1|shift_out[62]~924
+H1L574 = J1L11 & H1L596 # !J1L11 & (H1L574);
+
+
+--H1_data4[61] is pwn_top:inst9|shift_in_out64:inst1|data4[61]
+H1_data4[61] = H1L260 & H1_shift_in[61] # !H1L260 & (H1_data4[61]);
+
+
+--H1_data2[61] is pwn_top:inst9|shift_in_out64:inst1|data2[61]
+H1_data2[61] = H1L258 & H1_shift_in[61] # !H1L258 & (H1_data2[61]);
+
+
+--H1_data1[61] is pwn_top:inst9|shift_in_out64:inst1|data1[61]
+H1_data1[61] = H1L257 & H1_shift_in[61] # !H1L257 & (H1_data1[61]);
+
+
+--H1L568 is pwn_top:inst9|shift_in_out64:inst1|shift_out[61]~936
+H1L568 = J1L11 & H1L598 # !J1L11 & (H1L568);
+
+
+--H1L565 is pwn_top:inst9|shift_in_out64:inst1|shift_out[60]~948
+H1L565 = J1L11 & H1L603 # !J1L11 & (H1L565);
+
+
+--H1_data1[60] is pwn_top:inst9|shift_in_out64:inst1|data1[60]
+H1_data1[60] = H1L257 & H1_shift_in[60] # !H1L257 & (H1_data1[60]);
+
+
+--H1_data2[60] is pwn_top:inst9|shift_in_out64:inst1|data2[60]
+H1_data2[60] = H1L258 & H1_shift_in[60] # !H1L258 & (H1_data2[60]);
+
+
+--H1_data3[60] is pwn_top:inst9|shift_in_out64:inst1|data3[60]
+H1_data3[60] = H1L259 & H1_shift_in[60] # !H1L259 & (H1_data3[60]);
+
+
+--H1L561 is pwn_top:inst9|shift_in_out64:inst1|shift_out[59]~960
+H1L561 = J1L11 & H1L607 # !J1L11 & (H1L561);
+
+
+--H1_data1[59] is pwn_top:inst9|shift_in_out64:inst1|data1[59]
+H1_data1[59] = H1L257 & H1_shift_in[59] # !H1L257 & (H1_data1[59]);
+
+
+--H1_data4[59] is pwn_top:inst9|shift_in_out64:inst1|data4[59]
+H1_data4[59] = H1L260 & H1_shift_in[59] # !H1L260 & (H1_data4[59]);
+
+
+--H1_data3[59] is pwn_top:inst9|shift_in_out64:inst1|data3[59]
+H1_data3[59] = H1L259 & H1_shift_in[59] # !H1L259 & (H1_data3[59]);
+
+
+--H1_data2[59] is pwn_top:inst9|shift_in_out64:inst1|data2[59]
+H1_data2[59] = H1L258 & H1_shift_in[59] # !H1L258 & (H1_data2[59]);
+
+
+--H1L557 is pwn_top:inst9|shift_in_out64:inst1|shift_out[58]~972
+H1L557 = J1L11 & H1L611 # !J1L11 & (H1L557);
+
+
+--H1_data4[58] is pwn_top:inst9|shift_in_out64:inst1|data4[58]
+H1_data4[58] = H1L260 & H1_shift_in[58] # !H1L260 & (H1_data4[58]);
+
+
+--H1_data1[58] is pwn_top:inst9|shift_in_out64:inst1|data1[58]
+H1_data1[58] = H1L257 & H1_shift_in[58] # !H1L257 & (H1_data1[58]);
+
+
+--H1_data3[58] is pwn_top:inst9|shift_in_out64:inst1|data3[58]
+H1_data3[58] = H1L259 & H1_shift_in[58] # !H1L259 & (H1_data3[58]);
+
+
+--H1_data2[58] is pwn_top:inst9|shift_in_out64:inst1|data2[58]
+H1_data2[58] = H1L258 & H1_shift_in[58] # !H1L258 & (H1_data2[58]);
+
+
+--H1L553 is pwn_top:inst9|shift_in_out64:inst1|shift_out[57]~984
+H1L553 = J1L11 & H1L615 # !J1L11 & (H1L553);
+
+
+--H1_data1[57] is pwn_top:inst9|shift_in_out64:inst1|data1[57]
+H1_data1[57] = H1L257 & H1_shift_in[57] # !H1L257 & (H1_data1[57]);
+
+
+--H1_data4[57] is pwn_top:inst9|shift_in_out64:inst1|data4[57]
+H1_data4[57] = H1L260 & H1_shift_in[57] # !H1L260 & (H1_data4[57]);
+
+
+--H1_data3[57] is pwn_top:inst9|shift_in_out64:inst1|data3[57]
+H1_data3[57] = H1L259 & H1_shift_in[57] # !H1L259 & (H1_data3[57]);
+
+
+--H1_data2[57] is pwn_top:inst9|shift_in_out64:inst1|data2[57]
+H1_data2[57] = H1L258 & H1_shift_in[57] # !H1L258 & (H1_data2[57]);
+
+
+--H1L549 is pwn_top:inst9|shift_in_out64:inst1|shift_out[56]~996
+H1L549 = J1L11 & H1L619 # !J1L11 & (H1L549);
+
+
+--H1_data4[56] is pwn_top:inst9|shift_in_out64:inst1|data4[56]
+H1_data4[56] = H1L260 & H1_shift_in[56] # !H1L260 & (H1_data4[56]);
+
+
+--H1_data1[56] is pwn_top:inst9|shift_in_out64:inst1|data1[56]
+H1_data1[56] = H1L257 & H1_shift_in[56] # !H1L257 & (H1_data1[56]);
+
+
+--H1_data3[56] is pwn_top:inst9|shift_in_out64:inst1|data3[56]
+H1_data3[56] = H1L259 & H1_shift_in[56] # !H1L259 & (H1_data3[56]);
+
+
+--H1_data2[56] is pwn_top:inst9|shift_in_out64:inst1|data2[56]
+H1_data2[56] = H1L258 & H1_shift_in[56] # !H1L258 & (H1_data2[56]);
+
+
+--H1L545 is pwn_top:inst9|shift_in_out64:inst1|shift_out[55]~1008
+H1L545 = J1L11 & H1L623 # !J1L11 & (H1L545);
+
+
+--H1_data1[55] is pwn_top:inst9|shift_in_out64:inst1|data1[55]
+H1_data1[55] = H1L257 & H1_shift_in[55] # !H1L257 & (H1_data1[55]);
+
+
+--H1_data4[55] is pwn_top:inst9|shift_in_out64:inst1|data4[55]
+H1_data4[55] = H1L260 & H1_shift_in[55] # !H1L260 & (H1_data4[55]);
+
+
+--H1_data3[55] is pwn_top:inst9|shift_in_out64:inst1|data3[55]
+H1_data3[55] = H1L259 & H1_shift_in[55] # !H1L259 & (H1_data3[55]);
+
+
+--H1_data2[55] is pwn_top:inst9|shift_in_out64:inst1|data2[55]
+H1_data2[55] = H1L258 & H1_shift_in[55] # !H1L258 & (H1_data2[55]);
+
+
+--H1L541 is pwn_top:inst9|shift_in_out64:inst1|shift_out[54]~1020
+H1L541 = J1L11 & H1L627 # !J1L11 & (H1L541);
+
+
+--H1_data4[54] is pwn_top:inst9|shift_in_out64:inst1|data4[54]
+H1_data4[54] = H1L260 & H1_shift_in[54] # !H1L260 & (H1_data4[54]);
+
+
+--H1_data1[54] is pwn_top:inst9|shift_in_out64:inst1|data1[54]
+H1_data1[54] = H1L257 & H1_shift_in[54] # !H1L257 & (H1_data1[54]);
+
+
+--H1_data3[54] is pwn_top:inst9|shift_in_out64:inst1|data3[54]
+H1_data3[54] = H1L259 & H1_shift_in[54] # !H1L259 & (H1_data3[54]);
+
+
+--H1_data2[54] is pwn_top:inst9|shift_in_out64:inst1|data2[54]
+H1_data2[54] = H1L258 & H1_shift_in[54] # !H1L258 & (H1_data2[54]);
+
+
+--H1L537 is pwn_top:inst9|shift_in_out64:inst1|shift_out[53]~1032
+H1L537 = J1L11 & H1L631 # !J1L11 & (H1L537);
+
+
+--H1_data1[53] is pwn_top:inst9|shift_in_out64:inst1|data1[53]
+H1_data1[53] = H1L257 & H1_shift_in[53] # !H1L257 & (H1_data1[53]);
+
+
+--H1_data4[53] is pwn_top:inst9|shift_in_out64:inst1|data4[53]
+H1_data4[53] = H1L260 & H1_shift_in[53] # !H1L260 & (H1_data4[53]);
+
+
+--H1_data3[53] is pwn_top:inst9|shift_in_out64:inst1|data3[53]
+H1_data3[53] = H1L259 & H1_shift_in[53] # !H1L259 & (H1_data3[53]);
+
+
+--H1_data2[53] is pwn_top:inst9|shift_in_out64:inst1|data2[53]
+H1_data2[53] = H1L258 & H1_shift_in[53] # !H1L258 & (H1_data2[53]);
+
+
+--H1L533 is pwn_top:inst9|shift_in_out64:inst1|shift_out[52]~1044
+H1L533 = J1L11 & H1L635 # !J1L11 & (H1L533);
+
+
+--H1_data4[52] is pwn_top:inst9|shift_in_out64:inst1|data4[52]
+H1_data4[52] = H1L260 & H1_shift_in[52] # !H1L260 & (H1_data4[52]);
+
+
+--H1_data1[52] is pwn_top:inst9|shift_in_out64:inst1|data1[52]
+H1_data1[52] = H1L257 & H1_shift_in[52] # !H1L257 & (H1_data1[52]);
+
+
+--H1_data3[52] is pwn_top:inst9|shift_in_out64:inst1|data3[52]
+H1_data3[52] = H1L259 & H1_shift_in[52] # !H1L259 & (H1_data3[52]);
+
+
+--H1_data2[52] is pwn_top:inst9|shift_in_out64:inst1|data2[52]
+H1_data2[52] = H1L258 & H1_shift_in[52] # !H1L258 & (H1_data2[52]);
+
+
+--H1L529 is pwn_top:inst9|shift_in_out64:inst1|shift_out[51]~1056
+H1L529 = J1L11 & H1L639 # !J1L11 & (H1L529);
+
+
+--H1_data1[51] is pwn_top:inst9|shift_in_out64:inst1|data1[51]
+H1_data1[51] = H1L257 & H1_shift_in[51] # !H1L257 & (H1_data1[51]);
+
+
+--H1_data4[51] is pwn_top:inst9|shift_in_out64:inst1|data4[51]
+H1_data4[51] = H1L260 & H1_shift_in[51] # !H1L260 & (H1_data4[51]);
+
+
+--H1_data3[51] is pwn_top:inst9|shift_in_out64:inst1|data3[51]
+H1_data3[51] = H1L259 & H1_shift_in[51] # !H1L259 & (H1_data3[51]);
+
+
+--H1_data2[51] is pwn_top:inst9|shift_in_out64:inst1|data2[51]
+H1_data2[51] = H1L258 & H1_shift_in[51] # !H1L258 & (H1_data2[51]);
+
+
+--H1L525 is pwn_top:inst9|shift_in_out64:inst1|shift_out[50]~1068
+H1L525 = J1L11 & H1L643 # !J1L11 & (H1L525);
+
+
+--H1_data4[50] is pwn_top:inst9|shift_in_out64:inst1|data4[50]
+H1_data4[50] = H1L260 & H1_shift_in[50] # !H1L260 & (H1_data4[50]);
+
+
+--H1_data1[50] is pwn_top:inst9|shift_in_out64:inst1|data1[50]
+H1_data1[50] = H1L257 & H1_shift_in[50] # !H1L257 & (H1_data1[50]);
+
+
+--H1_data3[50] is pwn_top:inst9|shift_in_out64:inst1|data3[50]
+H1_data3[50] = H1L259 & H1_shift_in[50] # !H1L259 & (H1_data3[50]);
+
+
+--H1_data2[50] is pwn_top:inst9|shift_in_out64:inst1|data2[50]
+H1_data2[50] = H1L258 & H1_shift_in[50] # !H1L258 & (H1_data2[50]);
+
+
+--H1L521 is pwn_top:inst9|shift_in_out64:inst1|shift_out[49]~1080
+H1L521 = J1L11 & H1L647 # !J1L11 & (H1L521);
+
+
+--H1_data1[49] is pwn_top:inst9|shift_in_out64:inst1|data1[49]
+H1_data1[49] = H1L257 & H1_shift_in[49] # !H1L257 & (H1_data1[49]);
+
+
+--H1_data4[49] is pwn_top:inst9|shift_in_out64:inst1|data4[49]
+H1_data4[49] = H1L260 & H1_shift_in[49] # !H1L260 & (H1_data4[49]);
+
+
+--H1_data3[49] is pwn_top:inst9|shift_in_out64:inst1|data3[49]
+H1_data3[49] = H1L259 & H1_shift_in[49] # !H1L259 & (H1_data3[49]);
+
+
+--H1_data2[49] is pwn_top:inst9|shift_in_out64:inst1|data2[49]
+H1_data2[49] = H1L258 & H1_shift_in[49] # !H1L258 & (H1_data2[49]);
+
+
+--H1L517 is pwn_top:inst9|shift_in_out64:inst1|shift_out[48]~1092
+H1L517 = J1L11 & H1L651 # !J1L11 & (H1L517);
+
+
+--H1_data4[48] is pwn_top:inst9|shift_in_out64:inst1|data4[48]
+H1_data4[48] = H1L260 & H1_shift_in[48] # !H1L260 & (H1_data4[48]);
+
+
+--H1_data1[48] is pwn_top:inst9|shift_in_out64:inst1|data1[48]
+H1_data1[48] = H1L257 & H1_shift_in[48] # !H1L257 & (H1_data1[48]);
+
+
+--H1_data3[48] is pwn_top:inst9|shift_in_out64:inst1|data3[48]
+H1_data3[48] = H1L259 & H1_shift_in[48] # !H1L259 & (H1_data3[48]);
+
+
+--H1_data2[48] is pwn_top:inst9|shift_in_out64:inst1|data2[48]
+H1_data2[48] = H1L258 & H1_shift_in[48] # !H1L258 & (H1_data2[48]);
+
+
+--H1L513 is pwn_top:inst9|shift_in_out64:inst1|shift_out[47]~1104
+H1L513 = J1L11 & H1L655 # !J1L11 & (H1L513);
+
+
+--H1_data1[47] is pwn_top:inst9|shift_in_out64:inst1|data1[47]
+H1_data1[47] = H1L257 & H1_shift_in[47] # !H1L257 & (H1_data1[47]);
+
+
+--H1_data4[47] is pwn_top:inst9|shift_in_out64:inst1|data4[47]
+H1_data4[47] = H1L260 & H1_shift_in[47] # !H1L260 & (H1_data4[47]);
+
+
+--H1_data3[47] is pwn_top:inst9|shift_in_out64:inst1|data3[47]
+H1_data3[47] = H1L259 & H1_shift_in[47] # !H1L259 & (H1_data3[47]);
+
+
+--H1_data2[47] is pwn_top:inst9|shift_in_out64:inst1|data2[47]
+H1_data2[47] = H1L258 & H1_shift_in[47] # !H1L258 & (H1_data2[47]);
+
+
+--H1L509 is pwn_top:inst9|shift_in_out64:inst1|shift_out[46]~1116
+H1L509 = J1L11 & H1L659 # !J1L11 & (H1L509);
+
+
+--H1_data4[46] is pwn_top:inst9|shift_in_out64:inst1|data4[46]
+H1_data4[46] = H1L260 & H1_shift_in[46] # !H1L260 & (H1_data4[46]);
+
+
+--H1_data1[46] is pwn_top:inst9|shift_in_out64:inst1|data1[46]
+H1_data1[46] = H1L257 & H1_shift_in[46] # !H1L257 & (H1_data1[46]);
+
+
+--H1_data3[46] is pwn_top:inst9|shift_in_out64:inst1|data3[46]
+H1_data3[46] = H1L259 & H1_shift_in[46] # !H1L259 & (H1_data3[46]);
+
+
+--H1_data2[46] is pwn_top:inst9|shift_in_out64:inst1|data2[46]
+H1_data2[46] = H1L258 & H1_shift_in[46] # !H1L258 & (H1_data2[46]);
+
+
+--H1L505 is pwn_top:inst9|shift_in_out64:inst1|shift_out[45]~1128
+H1L505 = J1L11 & H1L663 # !J1L11 & (H1L505);
+
+
+--H1_data1[45] is pwn_top:inst9|shift_in_out64:inst1|data1[45]
+H1_data1[45] = H1L257 & H1_shift_in[45] # !H1L257 & (H1_data1[45]);
+
+
+--H1_data4[45] is pwn_top:inst9|shift_in_out64:inst1|data4[45]
+H1_data4[45] = H1L260 & H1_shift_in[45] # !H1L260 & (H1_data4[45]);
+
+
+--H1_data3[45] is pwn_top:inst9|shift_in_out64:inst1|data3[45]
+H1_data3[45] = H1L259 & H1_shift_in[45] # !H1L259 & (H1_data3[45]);
+
+
+--H1_data2[45] is pwn_top:inst9|shift_in_out64:inst1|data2[45]
+H1_data2[45] = H1L258 & H1_shift_in[45] # !H1L258 & (H1_data2[45]);
+
+
+--H1L501 is pwn_top:inst9|shift_in_out64:inst1|shift_out[44]~1140
+H1L501 = J1L11 & H1L667 # !J1L11 & (H1L501);
+
+
+--H1_data4[44] is pwn_top:inst9|shift_in_out64:inst1|data4[44]
+H1_data4[44] = H1L260 & H1_shift_in[44] # !H1L260 & (H1_data4[44]);
+
+
+--H1_data1[44] is pwn_top:inst9|shift_in_out64:inst1|data1[44]
+H1_data1[44] = H1L257 & H1_shift_in[44] # !H1L257 & (H1_data1[44]);
+
+
+--H1_data3[44] is pwn_top:inst9|shift_in_out64:inst1|data3[44]
+H1_data3[44] = H1L259 & H1_shift_in[44] # !H1L259 & (H1_data3[44]);
+
+
+--H1_data2[44] is pwn_top:inst9|shift_in_out64:inst1|data2[44]
+H1_data2[44] = H1L258 & H1_shift_in[44] # !H1L258 & (H1_data2[44]);
+
+
+--H1L497 is pwn_top:inst9|shift_in_out64:inst1|shift_out[43]~1152
+H1L497 = J1L11 & H1L671 # !J1L11 & (H1L497);
+
+
+--H1_data1[43] is pwn_top:inst9|shift_in_out64:inst1|data1[43]
+H1_data1[43] = H1L257 & H1_shift_in[43] # !H1L257 & (H1_data1[43]);
+
+
+--H1_data4[43] is pwn_top:inst9|shift_in_out64:inst1|data4[43]
+H1_data4[43] = H1L260 & H1_shift_in[43] # !H1L260 & (H1_data4[43]);
+
+
+--H1_data3[43] is pwn_top:inst9|shift_in_out64:inst1|data3[43]
+H1_data3[43] = H1L259 & H1_shift_in[43] # !H1L259 & (H1_data3[43]);
+
+
+--H1_data2[43] is pwn_top:inst9|shift_in_out64:inst1|data2[43]
+H1_data2[43] = H1L258 & H1_shift_in[43] # !H1L258 & (H1_data2[43]);
+
+
+--H1L493 is pwn_top:inst9|shift_in_out64:inst1|shift_out[42]~1164
+H1L493 = J1L11 & H1L675 # !J1L11 & (H1L493);
+
+
+--H1_data4[42] is pwn_top:inst9|shift_in_out64:inst1|data4[42]
+H1_data4[42] = H1L260 & H1_shift_in[42] # !H1L260 & (H1_data4[42]);
+
+
+--H1_data1[42] is pwn_top:inst9|shift_in_out64:inst1|data1[42]
+H1_data1[42] = H1L257 & H1_shift_in[42] # !H1L257 & (H1_data1[42]);
+
+
+--H1_data3[42] is pwn_top:inst9|shift_in_out64:inst1|data3[42]
+H1_data3[42] = H1L259 & H1_shift_in[42] # !H1L259 & (H1_data3[42]);
+
+
+--H1_data2[42] is pwn_top:inst9|shift_in_out64:inst1|data2[42]
+H1_data2[42] = H1L258 & H1_shift_in[42] # !H1L258 & (H1_data2[42]);
+
+
+--H1L489 is pwn_top:inst9|shift_in_out64:inst1|shift_out[41]~1176
+H1L489 = J1L11 & H1L679 # !J1L11 & (H1L489);
+
+
+--H1_data1[41] is pwn_top:inst9|shift_in_out64:inst1|data1[41]
+H1_data1[41] = H1L257 & H1_shift_in[41] # !H1L257 & (H1_data1[41]);
+
+
+--H1_data4[41] is pwn_top:inst9|shift_in_out64:inst1|data4[41]
+H1_data4[41] = H1L260 & H1_shift_in[41] # !H1L260 & (H1_data4[41]);
+
+
+--H1_data3[41] is pwn_top:inst9|shift_in_out64:inst1|data3[41]
+H1_data3[41] = H1L259 & H1_shift_in[41] # !H1L259 & (H1_data3[41]);
+
+
+--H1_data2[41] is pwn_top:inst9|shift_in_out64:inst1|data2[41]
+H1_data2[41] = H1L258 & H1_shift_in[41] # !H1L258 & (H1_data2[41]);
+
+
+--H1L485 is pwn_top:inst9|shift_in_out64:inst1|shift_out[40]~1188
+H1L485 = J1L11 & H1L683 # !J1L11 & (H1L485);
+
+
+--H1_data4[40] is pwn_top:inst9|shift_in_out64:inst1|data4[40]
+H1_data4[40] = H1L260 & H1_shift_in[40] # !H1L260 & (H1_data4[40]);
+
+
+--H1_data1[40] is pwn_top:inst9|shift_in_out64:inst1|data1[40]
+H1_data1[40] = H1L257 & H1_shift_in[40] # !H1L257 & (H1_data1[40]);
+
+
+--H1_data3[40] is pwn_top:inst9|shift_in_out64:inst1|data3[40]
+H1_data3[40] = H1L259 & H1_shift_in[40] # !H1L259 & (H1_data3[40]);
+
+
+--H1_data2[40] is pwn_top:inst9|shift_in_out64:inst1|data2[40]
+H1_data2[40] = H1L258 & H1_shift_in[40] # !H1L258 & (H1_data2[40]);
+
+
+--H1L481 is pwn_top:inst9|shift_in_out64:inst1|shift_out[39]~1200
+H1L481 = J1L11 & H1L687 # !J1L11 & (H1L481);
+
+
+--H1_data1[39] is pwn_top:inst9|shift_in_out64:inst1|data1[39]
+H1_data1[39] = H1L257 & H1_shift_in[39] # !H1L257 & (H1_data1[39]);
+
+
+--H1_data4[39] is pwn_top:inst9|shift_in_out64:inst1|data4[39]
+H1_data4[39] = H1L260 & H1_shift_in[39] # !H1L260 & (H1_data4[39]);
+
+
+--H1_data3[39] is pwn_top:inst9|shift_in_out64:inst1|data3[39]
+H1_data3[39] = H1L259 & H1_shift_in[39] # !H1L259 & (H1_data3[39]);
+
+
+--H1_data2[39] is pwn_top:inst9|shift_in_out64:inst1|data2[39]
+H1_data2[39] = H1L258 & H1_shift_in[39] # !H1L258 & (H1_data2[39]);
+
+
+--H1L477 is pwn_top:inst9|shift_in_out64:inst1|shift_out[38]~1212
+H1L477 = J1L11 & H1L691 # !J1L11 & (H1L477);
+
+
+--H1_data4[38] is pwn_top:inst9|shift_in_out64:inst1|data4[38]
+H1_data4[38] = H1L260 & H1_shift_in[38] # !H1L260 & (H1_data4[38]);
+
+
+--H1_data1[38] is pwn_top:inst9|shift_in_out64:inst1|data1[38]
+H1_data1[38] = H1L257 & H1_shift_in[38] # !H1L257 & (H1_data1[38]);
+
+
+--H1_data3[38] is pwn_top:inst9|shift_in_out64:inst1|data3[38]
+H1_data3[38] = H1L259 & H1_shift_in[38] # !H1L259 & (H1_data3[38]);
+
+
+--H1_data2[38] is pwn_top:inst9|shift_in_out64:inst1|data2[38]
+H1_data2[38] = H1L258 & H1_shift_in[38] # !H1L258 & (H1_data2[38]);
+
+
+--H1L473 is pwn_top:inst9|shift_in_out64:inst1|shift_out[37]~1224
+H1L473 = J1L11 & H1L695 # !J1L11 & (H1L473);
+
+
+--H1_data1[37] is pwn_top:inst9|shift_in_out64:inst1|data1[37]
+H1_data1[37] = H1L257 & H1_shift_in[37] # !H1L257 & (H1_data1[37]);
+
+
+--H1_data4[37] is pwn_top:inst9|shift_in_out64:inst1|data4[37]
+H1_data4[37] = H1L260 & H1_shift_in[37] # !H1L260 & (H1_data4[37]);
+
+
+--H1_data3[37] is pwn_top:inst9|shift_in_out64:inst1|data3[37]
+H1_data3[37] = H1L259 & H1_shift_in[37] # !H1L259 & (H1_data3[37]);
+
+
+--H1_data2[37] is pwn_top:inst9|shift_in_out64:inst1|data2[37]
+H1_data2[37] = H1L258 & H1_shift_in[37] # !H1L258 & (H1_data2[37]);
+
+
+--H1L469 is pwn_top:inst9|shift_in_out64:inst1|shift_out[36]~1236
+H1L469 = J1L11 & H1L699 # !J1L11 & (H1L469);
+
+
+--H1_data4[36] is pwn_top:inst9|shift_in_out64:inst1|data4[36]
+H1_data4[36] = H1L260 & H1_shift_in[36] # !H1L260 & (H1_data4[36]);
+
+
+--H1_data1[36] is pwn_top:inst9|shift_in_out64:inst1|data1[36]
+H1_data1[36] = H1L257 & H1_shift_in[36] # !H1L257 & (H1_data1[36]);
+
+
+--H1_data3[36] is pwn_top:inst9|shift_in_out64:inst1|data3[36]
+H1_data3[36] = H1L259 & H1_shift_in[36] # !H1L259 & (H1_data3[36]);
+
+
+--H1_data2[36] is pwn_top:inst9|shift_in_out64:inst1|data2[36]
+H1_data2[36] = H1L258 & H1_shift_in[36] # !H1L258 & (H1_data2[36]);
+
+
+--H1L465 is pwn_top:inst9|shift_in_out64:inst1|shift_out[35]~1248
+H1L465 = J1L11 & H1L703 # !J1L11 & (H1L465);
+
+
+--H1_data1[35] is pwn_top:inst9|shift_in_out64:inst1|data1[35]
+H1_data1[35] = H1L257 & H1_shift_in[35] # !H1L257 & (H1_data1[35]);
+
+
+--H1_data4[35] is pwn_top:inst9|shift_in_out64:inst1|data4[35]
+H1_data4[35] = H1L260 & H1_shift_in[35] # !H1L260 & (H1_data4[35]);
+
+
+--H1_data3[35] is pwn_top:inst9|shift_in_out64:inst1|data3[35]
+H1_data3[35] = H1L259 & H1_shift_in[35] # !H1L259 & (H1_data3[35]);
+
+
+--H1_data2[35] is pwn_top:inst9|shift_in_out64:inst1|data2[35]
+H1_data2[35] = H1L258 & H1_shift_in[35] # !H1L258 & (H1_data2[35]);
+
+
+--H1L461 is pwn_top:inst9|shift_in_out64:inst1|shift_out[34]~1260
+H1L461 = J1L11 & H1L707 # !J1L11 & (H1L461);
+
+
+--H1_data4[34] is pwn_top:inst9|shift_in_out64:inst1|data4[34]
+H1_data4[34] = H1L260 & H1_shift_in[34] # !H1L260 & (H1_data4[34]);
+
+
+--H1_data1[34] is pwn_top:inst9|shift_in_out64:inst1|data1[34]
+H1_data1[34] = H1L257 & H1_shift_in[34] # !H1L257 & (H1_data1[34]);
+
+
+--H1_data3[34] is pwn_top:inst9|shift_in_out64:inst1|data3[34]
+H1_data3[34] = H1L259 & H1_shift_in[34] # !H1L259 & (H1_data3[34]);
+
+
+--H1_data2[34] is pwn_top:inst9|shift_in_out64:inst1|data2[34]
+H1_data2[34] = H1L258 & H1_shift_in[34] # !H1L258 & (H1_data2[34]);
+
+
+--H1L457 is pwn_top:inst9|shift_in_out64:inst1|shift_out[33]~1272
+H1L457 = J1L11 & H1L711 # !J1L11 & (H1L457);
+
+
+--H1_data1[33] is pwn_top:inst9|shift_in_out64:inst1|data1[33]
+H1_data1[33] = H1L257 & H1_shift_in[33] # !H1L257 & (H1_data1[33]);
+
+
+--H1_data4[33] is pwn_top:inst9|shift_in_out64:inst1|data4[33]
+H1_data4[33] = H1L260 & H1_shift_in[33] # !H1L260 & (H1_data4[33]);
+
+
+--H1_data3[33] is pwn_top:inst9|shift_in_out64:inst1|data3[33]
+H1_data3[33] = H1L259 & H1_shift_in[33] # !H1L259 & (H1_data3[33]);
+
+
+--H1_data2[33] is pwn_top:inst9|shift_in_out64:inst1|data2[33]
+H1_data2[33] = H1L258 & H1_shift_in[33] # !H1L258 & (H1_data2[33]);
+
+
+--H1L453 is pwn_top:inst9|shift_in_out64:inst1|shift_out[32]~1284
+H1L453 = J1L11 & H1L715 # !J1L11 & (H1L453);
+
+
+--H1_data4[32] is pwn_top:inst9|shift_in_out64:inst1|data4[32]
+H1_data4[32] = H1L260 & H1_shift_in[32] # !H1L260 & (H1_data4[32]);
+
+
+--H1_data1[32] is pwn_top:inst9|shift_in_out64:inst1|data1[32]
+H1_data1[32] = H1L257 & H1_shift_in[32] # !H1L257 & (H1_data1[32]);
+
+
+--H1_data3[32] is pwn_top:inst9|shift_in_out64:inst1|data3[32]
+H1_data3[32] = H1L259 & H1_shift_in[32] # !H1L259 & (H1_data3[32]);
+
+
+--H1_data2[32] is pwn_top:inst9|shift_in_out64:inst1|data2[32]
+H1_data2[32] = H1L258 & H1_shift_in[32] # !H1L258 & (H1_data2[32]);
+
+
+--H1L449 is pwn_top:inst9|shift_in_out64:inst1|shift_out[31]~1296
+H1L449 = J1L11 & H1L719 # !J1L11 & (H1L449);
+
+
+--H1_data1[31] is pwn_top:inst9|shift_in_out64:inst1|data1[31]
+H1_data1[31] = H1L257 & H1_shift_in[31] # !H1L257 & (H1_data1[31]);
+
+
+--H1_data4[31] is pwn_top:inst9|shift_in_out64:inst1|data4[31]
+H1_data4[31] = H1L260 & H1_shift_in[31] # !H1L260 & (H1_data4[31]);
+
+
+--H1_data3[31] is pwn_top:inst9|shift_in_out64:inst1|data3[31]
+H1_data3[31] = H1L259 & H1_shift_in[31] # !H1L259 & (H1_data3[31]);
+
+
+--H1_data2[31] is pwn_top:inst9|shift_in_out64:inst1|data2[31]
+H1_data2[31] = H1L258 & H1_shift_in[31] # !H1L258 & (H1_data2[31]);
+
+
+--H1L445 is pwn_top:inst9|shift_in_out64:inst1|shift_out[30]~1308
+H1L445 = J1L11 & H1L723 # !J1L11 & (H1L445);
+
+
+--H1_data4[30] is pwn_top:inst9|shift_in_out64:inst1|data4[30]
+H1_data4[30] = H1L260 & H1_shift_in[30] # !H1L260 & (H1_data4[30]);
+
+
+--H1_data1[30] is pwn_top:inst9|shift_in_out64:inst1|data1[30]
+H1_data1[30] = H1L257 & H1_shift_in[30] # !H1L257 & (H1_data1[30]);
+
+
+--H1_data3[30] is pwn_top:inst9|shift_in_out64:inst1|data3[30]
+H1_data3[30] = H1L259 & H1_shift_in[30] # !H1L259 & (H1_data3[30]);
+
+
+--H1_data2[30] is pwn_top:inst9|shift_in_out64:inst1|data2[30]
+H1_data2[30] = H1L258 & H1_shift_in[30] # !H1L258 & (H1_data2[30]);
+
+
+--H1L441 is pwn_top:inst9|shift_in_out64:inst1|shift_out[29]~1320
+H1L441 = J1L11 & H1L727 # !J1L11 & (H1L441);
+
+
+--H1_data1[29] is pwn_top:inst9|shift_in_out64:inst1|data1[29]
+H1_data1[29] = H1L257 & H1_shift_in[29] # !H1L257 & (H1_data1[29]);
+
+
+--H1_data4[29] is pwn_top:inst9|shift_in_out64:inst1|data4[29]
+H1_data4[29] = H1L260 & H1_shift_in[29] # !H1L260 & (H1_data4[29]);
+
+
+--H1_data3[29] is pwn_top:inst9|shift_in_out64:inst1|data3[29]
+H1_data3[29] = H1L259 & H1_shift_in[29] # !H1L259 & (H1_data3[29]);
+
+
+--H1_data2[29] is pwn_top:inst9|shift_in_out64:inst1|data2[29]
+H1_data2[29] = H1L258 & H1_shift_in[29] # !H1L258 & (H1_data2[29]);
+
+
+--H1L437 is pwn_top:inst9|shift_in_out64:inst1|shift_out[28]~1332
+H1L437 = J1L11 & H1L731 # !J1L11 & (H1L437);
+
+
+--H1_data4[28] is pwn_top:inst9|shift_in_out64:inst1|data4[28]
+H1_data4[28] = H1L260 & H1_shift_in[28] # !H1L260 & (H1_data4[28]);
+
+
+--H1_data1[28] is pwn_top:inst9|shift_in_out64:inst1|data1[28]
+H1_data1[28] = H1L257 & H1_shift_in[28] # !H1L257 & (H1_data1[28]);
+
+
+--H1_data3[28] is pwn_top:inst9|shift_in_out64:inst1|data3[28]
+H1_data3[28] = H1L259 & H1_shift_in[28] # !H1L259 & (H1_data3[28]);
+
+
+--H1_data2[28] is pwn_top:inst9|shift_in_out64:inst1|data2[28]
+H1_data2[28] = H1L258 & H1_shift_in[28] # !H1L258 & (H1_data2[28]);
+
+
+--H1L433 is pwn_top:inst9|shift_in_out64:inst1|shift_out[27]~1344
+H1L433 = J1L11 & H1L735 # !J1L11 & (H1L433);
+
+
+--H1_data1[27] is pwn_top:inst9|shift_in_out64:inst1|data1[27]
+H1_data1[27] = H1L257 & H1_shift_in[27] # !H1L257 & (H1_data1[27]);
+
+
+--H1_data4[27] is pwn_top:inst9|shift_in_out64:inst1|data4[27]
+H1_data4[27] = H1L260 & H1_shift_in[27] # !H1L260 & (H1_data4[27]);
+
+
+--H1_data3[27] is pwn_top:inst9|shift_in_out64:inst1|data3[27]
+H1_data3[27] = H1L259 & H1_shift_in[27] # !H1L259 & (H1_data3[27]);
+
+
+--H1_data2[27] is pwn_top:inst9|shift_in_out64:inst1|data2[27]
+H1_data2[27] = H1L258 & H1_shift_in[27] # !H1L258 & (H1_data2[27]);
+
+
+--H1L429 is pwn_top:inst9|shift_in_out64:inst1|shift_out[26]~1356
+H1L429 = J1L11 & H1L739 # !J1L11 & (H1L429);
+
+
+--H1_data4[26] is pwn_top:inst9|shift_in_out64:inst1|data4[26]
+H1_data4[26] = H1L260 & H1_shift_in[26] # !H1L260 & (H1_data4[26]);
+
+
+--H1_data1[26] is pwn_top:inst9|shift_in_out64:inst1|data1[26]
+H1_data1[26] = H1L257 & H1_shift_in[26] # !H1L257 & (H1_data1[26]);
+
+
+--H1_data3[26] is pwn_top:inst9|shift_in_out64:inst1|data3[26]
+H1_data3[26] = H1L259 & H1_shift_in[26] # !H1L259 & (H1_data3[26]);
+
+
+--H1_data2[26] is pwn_top:inst9|shift_in_out64:inst1|data2[26]
+H1_data2[26] = H1L258 & H1_shift_in[26] # !H1L258 & (H1_data2[26]);
+
+
+--H1L425 is pwn_top:inst9|shift_in_out64:inst1|shift_out[25]~1368
+H1L425 = J1L11 & H1L743 # !J1L11 & (H1L425);
+
+
+--H1_data1[25] is pwn_top:inst9|shift_in_out64:inst1|data1[25]
+H1_data1[25] = H1L257 & H1_shift_in[25] # !H1L257 & (H1_data1[25]);
+
+
+--H1_data4[25] is pwn_top:inst9|shift_in_out64:inst1|data4[25]
+H1_data4[25] = H1L260 & H1_shift_in[25] # !H1L260 & (H1_data4[25]);
+
+
+--H1_data3[25] is pwn_top:inst9|shift_in_out64:inst1|data3[25]
+H1_data3[25] = H1L259 & H1_shift_in[25] # !H1L259 & (H1_data3[25]);
+
+
+--H1_data2[25] is pwn_top:inst9|shift_in_out64:inst1|data2[25]
+H1_data2[25] = H1L258 & H1_shift_in[25] # !H1L258 & (H1_data2[25]);
+
+
+--H1L421 is pwn_top:inst9|shift_in_out64:inst1|shift_out[24]~1380
+H1L421 = J1L11 & H1L747 # !J1L11 & (H1L421);
+
+
+--H1_data4[24] is pwn_top:inst9|shift_in_out64:inst1|data4[24]
+H1_data4[24] = H1L260 & H1_shift_in[24] # !H1L260 & (H1_data4[24]);
+
+
+--H1_data1[24] is pwn_top:inst9|shift_in_out64:inst1|data1[24]
+H1_data1[24] = H1L257 & H1_shift_in[24] # !H1L257 & (H1_data1[24]);
+
+
+--H1_data3[24] is pwn_top:inst9|shift_in_out64:inst1|data3[24]
+H1_data3[24] = H1L259 & H1_shift_in[24] # !H1L259 & (H1_data3[24]);
+
+
+--H1_data2[24] is pwn_top:inst9|shift_in_out64:inst1|data2[24]
+H1_data2[24] = H1L258 & H1_shift_in[24] # !H1L258 & (H1_data2[24]);
+
+
+--H1L417 is pwn_top:inst9|shift_in_out64:inst1|shift_out[23]~1392
+H1L417 = J1L11 & H1L751 # !J1L11 & (H1L417);
+
+
+--H1_data1[23] is pwn_top:inst9|shift_in_out64:inst1|data1[23]
+H1_data1[23] = H1L257 & H1_shift_in[23] # !H1L257 & (H1_data1[23]);
+
+
+--H1_data4[23] is pwn_top:inst9|shift_in_out64:inst1|data4[23]
+H1_data4[23] = H1L260 & H1_shift_in[23] # !H1L260 & (H1_data4[23]);
+
+
+--H1_data3[23] is pwn_top:inst9|shift_in_out64:inst1|data3[23]
+H1_data3[23] = H1L259 & H1_shift_in[23] # !H1L259 & (H1_data3[23]);
+
+
+--H1_data2[23] is pwn_top:inst9|shift_in_out64:inst1|data2[23]
+H1_data2[23] = H1L258 & H1_shift_in[23] # !H1L258 & (H1_data2[23]);
+
+
+--H1L413 is pwn_top:inst9|shift_in_out64:inst1|shift_out[22]~1404
+H1L413 = J1L11 & H1L755 # !J1L11 & (H1L413);
+
+
+--H1_data4[22] is pwn_top:inst9|shift_in_out64:inst1|data4[22]
+H1_data4[22] = H1L260 & H1_shift_in[22] # !H1L260 & (H1_data4[22]);
+
+
+--H1_data1[22] is pwn_top:inst9|shift_in_out64:inst1|data1[22]
+H1_data1[22] = H1L257 & H1_shift_in[22] # !H1L257 & (H1_data1[22]);
+
+
+--H1_data3[22] is pwn_top:inst9|shift_in_out64:inst1|data3[22]
+H1_data3[22] = H1L259 & H1_shift_in[22] # !H1L259 & (H1_data3[22]);
+
+
+--H1_data2[22] is pwn_top:inst9|shift_in_out64:inst1|data2[22]
+H1_data2[22] = H1L258 & H1_shift_in[22] # !H1L258 & (H1_data2[22]);
+
+
+--H1L409 is pwn_top:inst9|shift_in_out64:inst1|shift_out[21]~1416
+H1L409 = J1L11 & H1L759 # !J1L11 & (H1L409);
+
+
+--H1_data1[21] is pwn_top:inst9|shift_in_out64:inst1|data1[21]
+H1_data1[21] = H1L257 & H1_shift_in[21] # !H1L257 & (H1_data1[21]);
+
+
+--H1_data4[21] is pwn_top:inst9|shift_in_out64:inst1|data4[21]
+H1_data4[21] = H1L260 & H1_shift_in[21] # !H1L260 & (H1_data4[21]);
+
+
+--H1_data3[21] is pwn_top:inst9|shift_in_out64:inst1|data3[21]
+H1_data3[21] = H1L259 & H1_shift_in[21] # !H1L259 & (H1_data3[21]);
+
+
+--H1_data2[21] is pwn_top:inst9|shift_in_out64:inst1|data2[21]
+H1_data2[21] = H1L258 & H1_shift_in[21] # !H1L258 & (H1_data2[21]);
+
+
+--H1L405 is pwn_top:inst9|shift_in_out64:inst1|shift_out[20]~1428
+H1L405 = J1L11 & H1L763 # !J1L11 & (H1L405);
+
+
+--H1_data4[20] is pwn_top:inst9|shift_in_out64:inst1|data4[20]
+H1_data4[20] = H1L260 & H1_shift_in[20] # !H1L260 & (H1_data4[20]);
+
+
+--H1_data1[20] is pwn_top:inst9|shift_in_out64:inst1|data1[20]
+H1_data1[20] = H1L257 & H1_shift_in[20] # !H1L257 & (H1_data1[20]);
+
+
+--H1_data3[20] is pwn_top:inst9|shift_in_out64:inst1|data3[20]
+H1_data3[20] = H1L259 & H1_shift_in[20] # !H1L259 & (H1_data3[20]);
+
+
+--H1_data2[20] is pwn_top:inst9|shift_in_out64:inst1|data2[20]
+H1_data2[20] = H1L258 & H1_shift_in[20] # !H1L258 & (H1_data2[20]);
+
+
+--H1L401 is pwn_top:inst9|shift_in_out64:inst1|shift_out[19]~1440
+H1L401 = J1L11 & H1L767 # !J1L11 & (H1L401);
+
+
+--H1_data1[19] is pwn_top:inst9|shift_in_out64:inst1|data1[19]
+H1_data1[19] = H1L257 & H1_shift_in[19] # !H1L257 & (H1_data1[19]);
+
+
+--H1_data4[19] is pwn_top:inst9|shift_in_out64:inst1|data4[19]
+H1_data4[19] = H1L260 & H1_shift_in[19] # !H1L260 & (H1_data4[19]);
+
+
+--H1_data3[19] is pwn_top:inst9|shift_in_out64:inst1|data3[19]
+H1_data3[19] = H1L259 & H1_shift_in[19] # !H1L259 & (H1_data3[19]);
+
+
+--H1_data2[19] is pwn_top:inst9|shift_in_out64:inst1|data2[19]
+H1_data2[19] = H1L258 & H1_shift_in[19] # !H1L258 & (H1_data2[19]);
+
+
+--H1L397 is pwn_top:inst9|shift_in_out64:inst1|shift_out[18]~1452
+H1L397 = J1L11 & H1L771 # !J1L11 & (H1L397);
+
+
+--H1_data4[18] is pwn_top:inst9|shift_in_out64:inst1|data4[18]
+H1_data4[18] = H1L260 & H1_shift_in[18] # !H1L260 & (H1_data4[18]);
+
+
+--H1_data1[18] is pwn_top:inst9|shift_in_out64:inst1|data1[18]
+H1_data1[18] = H1L257 & H1_shift_in[18] # !H1L257 & (H1_data1[18]);
+
+
+--H1_data3[18] is pwn_top:inst9|shift_in_out64:inst1|data3[18]
+H1_data3[18] = H1L259 & H1_shift_in[18] # !H1L259 & (H1_data3[18]);
+
+
+--H1_data2[18] is pwn_top:inst9|shift_in_out64:inst1|data2[18]
+H1_data2[18] = H1L258 & H1_shift_in[18] # !H1L258 & (H1_data2[18]);
+
+
+--H1L393 is pwn_top:inst9|shift_in_out64:inst1|shift_out[17]~1464
+H1L393 = J1L11 & H1L775 # !J1L11 & (H1L393);
+
+
+--H1_data1[17] is pwn_top:inst9|shift_in_out64:inst1|data1[17]
+H1_data1[17] = H1L257 & H1_shift_in[17] # !H1L257 & (H1_data1[17]);
+
+
+--H1_data4[17] is pwn_top:inst9|shift_in_out64:inst1|data4[17]
+H1_data4[17] = H1L260 & H1_shift_in[17] # !H1L260 & (H1_data4[17]);
+
+
+--H1_data3[17] is pwn_top:inst9|shift_in_out64:inst1|data3[17]
+H1_data3[17] = H1L259 & H1_shift_in[17] # !H1L259 & (H1_data3[17]);
+
+
+--H1_data2[17] is pwn_top:inst9|shift_in_out64:inst1|data2[17]
+H1_data2[17] = H1L258 & H1_shift_in[17] # !H1L258 & (H1_data2[17]);
+
+
+--H1L389 is pwn_top:inst9|shift_in_out64:inst1|shift_out[16]~1476
+H1L389 = J1L11 & H1L779 # !J1L11 & (H1L389);
+
+
+--H1_data4[16] is pwn_top:inst9|shift_in_out64:inst1|data4[16]
+H1_data4[16] = H1L260 & H1_shift_in[16] # !H1L260 & (H1_data4[16]);
+
+
+--H1_data1[16] is pwn_top:inst9|shift_in_out64:inst1|data1[16]
+H1_data1[16] = H1L257 & H1_shift_in[16] # !H1L257 & (H1_data1[16]);
+
+
+--H1_data3[16] is pwn_top:inst9|shift_in_out64:inst1|data3[16]
+H1_data3[16] = H1L259 & H1_shift_in[16] # !H1L259 & (H1_data3[16]);
+
+
+--H1_data2[16] is pwn_top:inst9|shift_in_out64:inst1|data2[16]
+H1_data2[16] = H1L258 & H1_shift_in[16] # !H1L258 & (H1_data2[16]);
+
+
+--H1L385 is pwn_top:inst9|shift_in_out64:inst1|shift_out[15]~1488
+H1L385 = J1L11 & H1L783 # !J1L11 & (H1L385);
+
+
+--H1_data1[15] is pwn_top:inst9|shift_in_out64:inst1|data1[15]
+H1_data1[15] = H1L257 & H1_shift_in[15] # !H1L257 & (H1_data1[15]);
+
+
+--H1_data4[15] is pwn_top:inst9|shift_in_out64:inst1|data4[15]
+H1_data4[15] = H1L260 & H1_shift_in[15] # !H1L260 & (H1_data4[15]);
+
+
+--H1_data3[15] is pwn_top:inst9|shift_in_out64:inst1|data3[15]
+H1_data3[15] = H1L259 & H1_shift_in[15] # !H1L259 & (H1_data3[15]);
+
+
+--H1_data2[15] is pwn_top:inst9|shift_in_out64:inst1|data2[15]
+H1_data2[15] = H1L258 & H1_shift_in[15] # !H1L258 & (H1_data2[15]);
+
+
+--H1L381 is pwn_top:inst9|shift_in_out64:inst1|shift_out[14]~1500
+H1L381 = J1L11 & H1L787 # !J1L11 & (H1L381);
+
+
+--H1_data4[14] is pwn_top:inst9|shift_in_out64:inst1|data4[14]
+H1_data4[14] = H1L260 & H1_shift_in[14] # !H1L260 & (H1_data4[14]);
+
+
+--H1_data1[14] is pwn_top:inst9|shift_in_out64:inst1|data1[14]
+H1_data1[14] = H1L257 & H1_shift_in[14] # !H1L257 & (H1_data1[14]);
+
+
+--H1_data3[14] is pwn_top:inst9|shift_in_out64:inst1|data3[14]
+H1_data3[14] = H1L259 & H1_shift_in[14] # !H1L259 & (H1_data3[14]);
+
+
+--H1_data2[14] is pwn_top:inst9|shift_in_out64:inst1|data2[14]
+H1_data2[14] = H1L258 & H1_shift_in[14] # !H1L258 & (H1_data2[14]);
+
+
+--H1L377 is pwn_top:inst9|shift_in_out64:inst1|shift_out[13]~1512
+H1L377 = J1L11 & H1L791 # !J1L11 & (H1L377);
+
+
+--H1_data1[13] is pwn_top:inst9|shift_in_out64:inst1|data1[13]
+H1_data1[13] = H1L257 & H1_shift_in[13] # !H1L257 & (H1_data1[13]);
+
+
+--H1_data4[13] is pwn_top:inst9|shift_in_out64:inst1|data4[13]
+H1_data4[13] = H1L260 & H1_shift_in[13] # !H1L260 & (H1_data4[13]);
+
+
+--H1_data3[13] is pwn_top:inst9|shift_in_out64:inst1|data3[13]
+H1_data3[13] = H1L259 & H1_shift_in[13] # !H1L259 & (H1_data3[13]);
+
+
+--H1_data2[13] is pwn_top:inst9|shift_in_out64:inst1|data2[13]
+H1_data2[13] = H1L258 & H1_shift_in[13] # !H1L258 & (H1_data2[13]);
+
+
+--H1L373 is pwn_top:inst9|shift_in_out64:inst1|shift_out[12]~1524
+H1L373 = J1L11 & H1L795 # !J1L11 & (H1L373);
+
+
+--H1_data4[12] is pwn_top:inst9|shift_in_out64:inst1|data4[12]
+H1_data4[12] = H1L260 & H1_shift_in[12] # !H1L260 & (H1_data4[12]);
+
+
+--H1_data1[12] is pwn_top:inst9|shift_in_out64:inst1|data1[12]
+H1_data1[12] = H1L257 & H1_shift_in[12] # !H1L257 & (H1_data1[12]);
+
+
+--H1_data3[12] is pwn_top:inst9|shift_in_out64:inst1|data3[12]
+H1_data3[12] = H1L259 & H1_shift_in[12] # !H1L259 & (H1_data3[12]);
+
+
+--H1_data2[12] is pwn_top:inst9|shift_in_out64:inst1|data2[12]
+H1_data2[12] = H1L258 & H1_shift_in[12] # !H1L258 & (H1_data2[12]);
+
+
+--H1L369 is pwn_top:inst9|shift_in_out64:inst1|shift_out[11]~1536
+H1L369 = J1L11 & H1L799 # !J1L11 & (H1L369);
+
+
+--H1_data1[11] is pwn_top:inst9|shift_in_out64:inst1|data1[11]
+H1_data1[11] = H1L257 & H1_shift_in[11] # !H1L257 & (H1_data1[11]);
+
+
+--H1_data4[11] is pwn_top:inst9|shift_in_out64:inst1|data4[11]
+H1_data4[11] = H1L260 & H1_shift_in[11] # !H1L260 & (H1_data4[11]);
+
+
+--H1_data3[11] is pwn_top:inst9|shift_in_out64:inst1|data3[11]
+H1_data3[11] = H1L259 & H1_shift_in[11] # !H1L259 & (H1_data3[11]);
+
+
+--H1_data2[11] is pwn_top:inst9|shift_in_out64:inst1|data2[11]
+H1_data2[11] = H1L258 & H1_shift_in[11] # !H1L258 & (H1_data2[11]);
+
+
+--H1L365 is pwn_top:inst9|shift_in_out64:inst1|shift_out[10]~1548
+H1L365 = J1L11 & H1L803 # !J1L11 & (H1L365);
+
+
+--H1_data4[10] is pwn_top:inst9|shift_in_out64:inst1|data4[10]
+H1_data4[10] = H1L260 & H1_shift_in[10] # !H1L260 & (H1_data4[10]);
+
+
+--H1_data1[10] is pwn_top:inst9|shift_in_out64:inst1|data1[10]
+H1_data1[10] = H1L257 & H1_shift_in[10] # !H1L257 & (H1_data1[10]);
+
+
+--H1_data3[10] is pwn_top:inst9|shift_in_out64:inst1|data3[10]
+H1_data3[10] = H1L259 & H1_shift_in[10] # !H1L259 & (H1_data3[10]);
+
+
+--H1_data2[10] is pwn_top:inst9|shift_in_out64:inst1|data2[10]
+H1_data2[10] = H1L258 & H1_shift_in[10] # !H1L258 & (H1_data2[10]);
+
+
+--H1L361 is pwn_top:inst9|shift_in_out64:inst1|shift_out[9]~1560
+H1L361 = J1L11 & H1L807 # !J1L11 & (H1L361);
+
+
+--H1_data1[9] is pwn_top:inst9|shift_in_out64:inst1|data1[9]
+H1_data1[9] = H1L257 & H1_shift_in[9] # !H1L257 & (H1_data1[9]);
+
+
+--H1_data4[9] is pwn_top:inst9|shift_in_out64:inst1|data4[9]
+H1_data4[9] = H1L260 & H1_shift_in[9] # !H1L260 & (H1_data4[9]);
+
+
+--H1_data3[9] is pwn_top:inst9|shift_in_out64:inst1|data3[9]
+H1_data3[9] = H1L259 & H1_shift_in[9] # !H1L259 & (H1_data3[9]);
+
+
+--H1_data2[9] is pwn_top:inst9|shift_in_out64:inst1|data2[9]
+H1_data2[9] = H1L258 & H1_shift_in[9] # !H1L258 & (H1_data2[9]);
+
+
+--H1L357 is pwn_top:inst9|shift_in_out64:inst1|shift_out[8]~1572
+H1L357 = J1L11 & H1L811 # !J1L11 & (H1L357);
+
+
+--H1_data4[8] is pwn_top:inst9|shift_in_out64:inst1|data4[8]
+H1_data4[8] = H1L260 & H1_shift_in[8] # !H1L260 & (H1_data4[8]);
+
+
+--H1_data1[8] is pwn_top:inst9|shift_in_out64:inst1|data1[8]
+H1_data1[8] = H1L257 & H1_shift_in[8] # !H1L257 & (H1_data1[8]);
+
+
+--H1_data3[8] is pwn_top:inst9|shift_in_out64:inst1|data3[8]
+H1_data3[8] = H1L259 & H1_shift_in[8] # !H1L259 & (H1_data3[8]);
+
+
+--H1_data2[8] is pwn_top:inst9|shift_in_out64:inst1|data2[8]
+H1_data2[8] = H1L258 & H1_shift_in[8] # !H1L258 & (H1_data2[8]);
+
+
+--H1L353 is pwn_top:inst9|shift_in_out64:inst1|shift_out[7]~1584
+H1L353 = J1L11 & H1L815 # !J1L11 & (H1L353);
+
+
+--H1_data1[7] is pwn_top:inst9|shift_in_out64:inst1|data1[7]
+H1_data1[7] = H1L257 & H1_shift_in[7] # !H1L257 & (H1_data1[7]);
+
+
+--H1_data4[7] is pwn_top:inst9|shift_in_out64:inst1|data4[7]
+H1_data4[7] = H1L260 & H1_shift_in[7] # !H1L260 & (H1_data4[7]);
+
+
+--H1_data3[7] is pwn_top:inst9|shift_in_out64:inst1|data3[7]
+H1_data3[7] = H1L259 & H1_shift_in[7] # !H1L259 & (H1_data3[7]);
+
+
+--H1_data2[7] is pwn_top:inst9|shift_in_out64:inst1|data2[7]
+H1_data2[7] = H1L258 & H1_shift_in[7] # !H1L258 & (H1_data2[7]);
+
+
+--H1L349 is pwn_top:inst9|shift_in_out64:inst1|shift_out[6]~1596
+H1L349 = J1L11 & H1L819 # !J1L11 & (H1L349);
+
+
+--H1_data4[6] is pwn_top:inst9|shift_in_out64:inst1|data4[6]
+H1_data4[6] = H1L260 & H1_shift_in[6] # !H1L260 & (H1_data4[6]);
+
+
+--H1_data1[6] is pwn_top:inst9|shift_in_out64:inst1|data1[6]
+H1_data1[6] = H1L257 & H1_shift_in[6] # !H1L257 & (H1_data1[6]);
+
+
+--H1_data3[6] is pwn_top:inst9|shift_in_out64:inst1|data3[6]
+H1_data3[6] = H1L259 & H1_shift_in[6] # !H1L259 & (H1_data3[6]);
+
+
+--H1_data2[6] is pwn_top:inst9|shift_in_out64:inst1|data2[6]
+H1_data2[6] = H1L258 & H1_shift_in[6] # !H1L258 & (H1_data2[6]);
+
+
+--H1L345 is pwn_top:inst9|shift_in_out64:inst1|shift_out[5]~1608
+H1L345 = J1L11 & H1L823 # !J1L11 & (H1L345);
+
+
+--H1_data1[5] is pwn_top:inst9|shift_in_out64:inst1|data1[5]
+H1_data1[5] = H1L257 & H1_shift_in[5] # !H1L257 & (H1_data1[5]);
+
+
+--H1_data4[5] is pwn_top:inst9|shift_in_out64:inst1|data4[5]
+H1_data4[5] = H1L260 & H1_shift_in[5] # !H1L260 & (H1_data4[5]);
+
+
+--H1_data3[5] is pwn_top:inst9|shift_in_out64:inst1|data3[5]
+H1_data3[5] = H1L259 & H1_shift_in[5] # !H1L259 & (H1_data3[5]);
+
+
+--H1_data2[5] is pwn_top:inst9|shift_in_out64:inst1|data2[5]
+H1_data2[5] = H1L258 & H1_shift_in[5] # !H1L258 & (H1_data2[5]);
+
+
+--H1L341 is pwn_top:inst9|shift_in_out64:inst1|shift_out[4]~1620
+H1L341 = J1L11 & H1L827 # !J1L11 & (H1L341);
+
+
+--H1_data4[4] is pwn_top:inst9|shift_in_out64:inst1|data4[4]
+H1_data4[4] = H1L260 & H1_shift_in[4] # !H1L260 & (H1_data4[4]);
+
+
+--H1_data1[4] is pwn_top:inst9|shift_in_out64:inst1|data1[4]
+H1_data1[4] = H1L257 & H1_shift_in[4] # !H1L257 & (H1_data1[4]);
+
+
+--H1_data3[4] is pwn_top:inst9|shift_in_out64:inst1|data3[4]
+H1_data3[4] = H1L259 & H1_shift_in[4] # !H1L259 & (H1_data3[4]);
+
+
+--H1_data2[4] is pwn_top:inst9|shift_in_out64:inst1|data2[4]
+H1_data2[4] = H1L258 & H1_shift_in[4] # !H1L258 & (H1_data2[4]);
+
+
+--H1L337 is pwn_top:inst9|shift_in_out64:inst1|shift_out[3]~1632
+H1L337 = J1L11 & H1L831 # !J1L11 & (H1L337);
+
+
+--H1_data1[3] is pwn_top:inst9|shift_in_out64:inst1|data1[3]
+H1_data1[3] = H1L257 & H1_shift_in[3] # !H1L257 & (H1_data1[3]);
+
+
+--H1_data4[3] is pwn_top:inst9|shift_in_out64:inst1|data4[3]
+H1_data4[3] = H1L260 & H1_shift_in[3] # !H1L260 & (H1_data4[3]);
+
+
+--H1_data3[3] is pwn_top:inst9|shift_in_out64:inst1|data3[3]
+H1_data3[3] = H1L259 & H1_shift_in[3] # !H1L259 & (H1_data3[3]);
+
+
+--H1_data2[3] is pwn_top:inst9|shift_in_out64:inst1|data2[3]
+H1_data2[3] = H1L258 & H1_shift_in[3] # !H1L258 & (H1_data2[3]);
+
+
+--H1L333 is pwn_top:inst9|shift_in_out64:inst1|shift_out[2]~1644
+H1L333 = J1L11 & H1L835 # !J1L11 & (H1L333);
+
+
+--H1_data4[2] is pwn_top:inst9|shift_in_out64:inst1|data4[2]
+H1_data4[2] = H1L260 & H1_shift_in[2] # !H1L260 & (H1_data4[2]);
+
+
+--H1_data1[2] is pwn_top:inst9|shift_in_out64:inst1|data1[2]
+H1_data1[2] = H1L257 & H1_shift_in[2] # !H1L257 & (H1_data1[2]);
+
+
+--H1_data3[2] is pwn_top:inst9|shift_in_out64:inst1|data3[2]
+H1_data3[2] = H1L259 & H1_shift_in[2] # !H1L259 & (H1_data3[2]);
+
+
+--H1_data2[2] is pwn_top:inst9|shift_in_out64:inst1|data2[2]
+H1_data2[2] = H1L258 & H1_shift_in[2] # !H1L258 & (H1_data2[2]);
+
+
+--H1L329 is pwn_top:inst9|shift_in_out64:inst1|shift_out[1]~1656
+H1L329 = J1L11 & H1L839 # !J1L11 & (H1L329);
+
+
+--H1_data1[1] is pwn_top:inst9|shift_in_out64:inst1|data1[1]
+H1_data1[1] = H1L257 & H1_shift_in[1] # !H1L257 & (H1_data1[1]);
+
+
+--H1_data4[1] is pwn_top:inst9|shift_in_out64:inst1|data4[1]
+H1_data4[1] = H1L260 & H1_shift_in[1] # !H1L260 & (H1_data4[1]);
+
+
+--H1_data3[1] is pwn_top:inst9|shift_in_out64:inst1|data3[1]
+H1_data3[1] = H1L259 & H1_shift_in[1] # !H1L259 & (H1_data3[1]);
+
+
+--H1_data2[1] is pwn_top:inst9|shift_in_out64:inst1|data2[1]
+H1_data2[1] = H1L258 & H1_shift_in[1] # !H1L258 & (H1_data2[1]);
+
+
+--H1L326 is pwn_top:inst9|shift_in_out64:inst1|shift_out[0]~1668
+H1L326 = J1L11 & H1L841 # !J1L11 & (H1L326);
+
+
+--H1_data4[0] is pwn_top:inst9|shift_in_out64:inst1|data4[0]
+H1_data4[0] = H1L260 & H1_shift_in[0] # !H1L260 & (H1_data4[0]);
+
+
+--H1_data1[0] is pwn_top:inst9|shift_in_out64:inst1|data1[0]
+H1_data1[0] = H1L257 & H1_shift_in[0] # !H1L257 & (H1_data1[0]);
+
+
+--H1_data3[0] is pwn_top:inst9|shift_in_out64:inst1|data3[0]
+H1_data3[0] = H1L259 & H1_shift_in[0] # !H1L259 & (H1_data3[0]);
+
+
+--H1_data2[0] is pwn_top:inst9|shift_in_out64:inst1|data2[0]
+H1_data2[0] = H1L258 & H1_shift_in[0] # !H1L258 & (H1_data2[0]);
+
+
+--data_in1 is data_in1
+--operation mode is input
+
+data_in1 = INPUT();
+
+
+--data_in2 is data_in2
+--operation mode is input
+
+data_in2 = INPUT();
+
+
+--data_in3 is data_in3
+--operation mode is input
+
+data_in3 = INPUT();
+
+
+--data_in4 is data_in4
+--operation mode is input
+
+data_in4 = INPUT();
+
+
+--clk is clk
+--operation mode is input
+
+clk = INPUT();
+
+
+--data is data
+--operation mode is input
+
+data = INPUT();
+
+
+--strb is strb
+--operation mode is input
+
+strb = INPUT();
+
+
+--data_in6 is data_in6
+--operation mode is input
+
+data_in6 = INPUT();
+
+
+--data_in8 is data_in8
+--operation mode is input
+
+data_in8 = INPUT();
+
+
+--data_in7 is data_in7
+--operation mode is input
+
+data_in7 = INPUT();
+
+
+--data_in5 is data_in5
+--operation mode is input
+
+data_in5 = INPUT();
+
+
+--SPI_CS is SPI_CS
+--operation mode is input
+
+SPI_CS = INPUT();
+
+
+--PB5LED_IN is PB5LED_IN
+--operation mode is input
+
+PB5LED_IN = INPUT();
+
+
+--PB6LED_IN is PB6LED_IN
+--operation mode is input
+
+PB6LED_IN = INPUT();
+
+
+--osc_in is osc_in
+--operation mode is input
+
+osc_in = INPUT();
+
+
+--SPI_RESET_N is SPI_RESET_N
+--operation mode is input
+
+SPI_RESET_N = INPUT();
+
+
+--SPI_SCLK is SPI_SCLK
+--operation mode is input
+
+SPI_SCLK = INPUT();
+
+
+--SPI_MOSI is SPI_MOSI
+--operation mode is input
+
+SPI_MOSI = INPUT();
+
+
+--PB4_1 is PB4_1
+--operation mode is input
+
+PB4_1 = INPUT();
+
+
+--PB3_1 is PB3_1
+--operation mode is input
+
+PB3_1 = INPUT();
+
+
+--PB2_1 is PB2_1
+--operation mode is input
+
+PB2_1 = INPUT();
+
+
+--PB1_1 is PB1_1
+--operation mode is input
+
+PB1_1 = INPUT();
+
+
+--PB6_1 is PB6_1
+--operation mode is input
+
+PB6_1 = INPUT();
+
+
+--PB5_1 is PB5_1
+--operation mode is input
+
+PB5_1 = INPUT();
+
+
+--dia_clk_1 is dia_clk_1
+--operation mode is output
+
+dia_clk_1 = OUTPUT(!clk);
+
+
+--dia_datain_1 is dia_datain_1
+--operation mode is output
+
+dia_datain_1 = OUTPUT(!data);
+
+
+--dia_oe_1 is dia_oe_1
+--operation mode is output
+
+dia_oe_1 = OUTPUT(!A1L39);
+
+
+--dia_le_1 is dia_le_1
+--operation mode is output
+
+dia_le_1 = OUTPUT(!strb);
+
+
+--data_out1 is data_out1
+--operation mode is output
+
+data_out1 = OUTPUT(G1L1);
+
+
+--data_out2 is data_out2
+--operation mode is output
+
+data_out2 = OUTPUT(G1L1);
+
+
+--data_out3 is data_out3
+--operation mode is output
+
+data_out3 = OUTPUT(GND);
+
+
+--data_out4 is data_out4
+--operation mode is output
+
+data_out4 = OUTPUT(GND);
+
+
+--tp1 is tp1
+--operation mode is output
+
+tp1 = OUTPUT(G1L1);
+
+
+--tp2 is tp2
+--operation mode is output
+
+tp2 = OUTPUT(!E1L41);
+
+
+--tp3 is tp3
+--operation mode is output
+
+tp3 = OUTPUT(J1L11);
+
+
+--tp4 is tp4
+--operation mode is output
+
+tp4 = OUTPUT(!E1_sample_clk_enable);
+
+
+--tp5 is tp5
+--operation mode is output
+
+tp5 = OUTPUT(data_in6);
+
+
+--tp6 is tp6
+--operation mode is output
+
+tp6 = OUTPUT(H1L590);
+
+
+--tp7 is tp7
+--operation mode is output
+
+tp7 = OUTPUT(G1L1);
+
+
+--mtr_oe_1 is mtr_oe_1
+--operation mode is output
+
+mtr_oe_1 = OUTPUT(!data_in8);
+
+
+--mtr_clk_1 is mtr_clk_1
+--operation mode is output
+
+mtr_clk_1 = OUTPUT(!data_in6);
+
+
+--mtr_datain_1 is mtr_datain_1
+--operation mode is output
+
+mtr_datain_1 = OUTPUT(!data_in7);
+
+
+--mtr_le_1 is mtr_le_1
+--operation mode is output
+
+mtr_le_1 = OUTPUT(!data_in5);
+
+
+--SPI_MISO is SPI_MISO
+--operation mode is output
+
+SPI_MISO = OUTPUT(B1_miso);
+
+
+--PB5LED_OUT is PB5LED_OUT
+--operation mode is output
+
+PB5LED_OUT = OUTPUT(PB5LED_IN);
+
+
+--PB6LED_OUT is PB6LED_OUT
+--operation mode is output
+
+PB6LED_OUT = OUTPUT(PB6LED_IN);
+
+

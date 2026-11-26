@@ -1,0 +1,154 @@
+Release Notes for Cook Technologies CTXIL671 Serial Digital Video Demo Board
+
+
+READ CAIRFULLY BEFORE YOU BUY!!!
+
+March-20-2010
+---------------------------
+Production 1C-97 boards are available for purchase.
+Xilinx also sells the board as CT-FMC-BRCST.
+All boards ship with a Silicon Labs Clock Module in Slot L.
+The EEPROM on the Clock Module is now programmed.
+The EEPROM on the CT-FMC-BRCST is still blank
+The Platform Flash on the CT-FMC-BRCST is programmed with rev 08a
+
+Before shipment all boards are tested with the Xilinx 4 TX - 4 RX SDI program. 
+No other tests are performed, and the warranty does not cover un-tested use cases.
+All other part, ports, and data paths have been design tested. 
+
+The Xilinx demo program expects Chip Scope to be running. The board will run 
+without Chip Scope running, but the TX LEDs may act strange, also the TX mode may 
+change, but is normally 720p.
+
+
+
+
+Feburary-3-2010
+---------------------------
+Notes on AES clocking:
+At this time the Xilinx demos do not make use of the AES connectors. If however
+you would like to create an AES project, all the AES connectors are connected 
+directly to the FMC connector and on to the main FPGA. Audio Clocks can be generate
+in a verity of ways. 
+
+For an AES TX clock without any SDI interfaces running, 
+just use the Si5324 on the main board to generate 24.576 MHz from the 27 MHz local XO.
+
+
+For an SDI deembedding demo, use the Si5324 on the FMC to generate the SDI RX reference 
+clock for the MGTs using the 27 MHz XO as its reference. You can then use two Si5324 devices 
+on a clock module to regenerate an audio clock for the de-embedded audio. In HD/3G mode, 
+the SDI recovered clock goes into one Si5324 and is converted to 27 MHz. In SD mode, the 
+HSYNC from the recovered video goes into this same Si5324 and is converted to 27 MHz. 
+The 27 MHz from this Si5324 feeds into the second Si5324 and is converted to 24.576 MHz. 
+ 
+
+For an SDI TX demo and also need an audio clock, use the main board’s Si5324 and one Si5324 
+on a clock module to generate the two SDI TX reference clock frequencies using the on board 
+27 MHz XO as the reference clock to both Si5324s. Also use the 27 MHz XO as a reference to a 
+third Si5324 on the clock module and program it to generate 24.576 MHz. 
+ 
+
+Other combinations, like genlock or pass-through, use the same concepts. For example, a genlocked 
+TX demo with AES output would work like this. Take the HSYNC from the LMH1981 and route it 
+one Si5324 to be converted to 27 MHz. Feed this 27 MHz signal to two other Si5324s, one 
+programmed to generate the SDI TX reference clock and the other programmed to generate 24.576 MHz 
+for audio TX.
+
+
+January-15-2010
+---------------------------
+REv 1C-97 has been released to production and will be available for purchase 
+in mid Feburary. There has been a change to the cable drivers that will imporve 
+rise time to 120ps. A 3.7nH inductor was placed in series with the 
+output pullups. The board HW ID resistors have been updated to 0x01 with this 
+change.
+
+
+December 15-2009
+----------------------------
+Xilinx has finished the triple rate demo program and will be releasing it soon.
+This demo required a CTSLCM1 Clock Module in slot L to run correctly. If you are going to 
+run the Xilinx demo program, you must purchase a clock module with the CTXIL671.
+
+At this time Cook Technologies can not release this code, you must contact Xilinx
+directly for access.
+
+
+
+December 1-2009
+----------------------------
+Xilinx has announced a broadcast video kit. This kit will include a ML605 and a 
+Cook Technologies CTXIL671, which they are calling the broadcast FMC card. 
+Wither you buy the complete kit from Xilinx or the CTXIL671 from us, it is the same.
+
+
+
+November-14-2009
+----------------------------
+
+Rev 1B-91 will be released mid December with a limited run, if you want product
+Please place an order now. Full production is scheduled for early spring 2010
+
+While we do everything we can to insure a quality product, the test programs are 
+Not in place yet to guarantee everything works. The board will be shipped with 
+A Xilinx demo program for a ML605, at this time we only guarantee that this 
+Demo program will run and that the 4 transmitters and 4 receivers are functioning
+Within the scope of the shipped demo program. 
+
+The Xilinx Demo program requires a CTSLCM1 clock module to operate. (Sold separately)
+
+
+
+---------------------------------------------------------------------------------
+
+Copyright © 2009 Xilinx, Inc. All rights reserved. All Xilinx
+trademarks, registered trademarks, patents, and further disclaimers are
+as listed at http://www.xilinx.com/legal.htm. All other trademarks and
+registered trademarks are the property of their respective owners. All
+specifications and source materials are subject to change without notice.
+
+NOTICE OF DISCLAIMER: Xilinx and Cook Technologies are providing this 
+design, code, or information "as is". By providing the design, code, 
+or information as one possible implementation of this feature, 
+application, or standard, Xilinx makes no representation that this 
+implementation is free from any claims of infringement. You are 
+responsible for obtaining any rights you may require for your 
+implementation. 
+
+
+XILINX AND COOK TECHNOLOGIES EXPRESSLY DISCLAIM ANY WARRANTY WHATSOEVER 
+WITH RESPECT TO THE ADEQUACY OF THE IMPLEMENTATION, INCLUDING BUT NOT 
+LIMITED TO ANY WARRANTIES OR REPRESENTATIONS THAT THIS IMPLEMENTATION 
+IS FREE FROM CLAIMS OF INFRINGEMENT AND ANY IMPLIED WARRANTIES OF 
+MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+The CTXIL671 ("Demo Board") is a serial digital video demonstration and 
+evaluation board for the Xilinx ML605 and SP605 boards. Because of the 
+nature of the demo board, and its short life cycle, we are only able to 
+offer very limited support.
+
+If a critical part fails within 90 days of purchase, we will fix or 
+replace the board free of charge.
+
+Abuse or mis-use of the board voids any support.
+
+We do not make any claims regarding the quality or functionality of the 
+design. Board is designed and configured to support the supplied 
+demo configurations (bit files) only. 
+
+All sales are final.
+
+COOK TECHNOLOGIES DISCLAIMS ANY WARRANTY WHATSOEVER WITH RESPECT TO THE 
+ADEQUACY OF THE DEMO BOARD, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES 
+OR REPRESENTATIONS THAT THIS BOARD IS FREE FROM CLAIMS OF INFRINGEMENT 
+AND ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A 
+PARTICULAR PURPOSE.
+
+The CTXIL671 SDV Demo board has not undergone any certification or 
+regulatory testing. This board is not for consumer use, only engineering 
+evaluation. Cook Technologies makes no claims regarding any regulatory
+compliance.
+
+
+-- 

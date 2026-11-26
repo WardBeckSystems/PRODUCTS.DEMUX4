@@ -1,0 +1,269 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.1
+//  \   \         Application : sch2hdl
+//  /   /         Filename : hd_demux_wbs.vf
+// /___/   /\     Timestamp : 03/01/2013 14:52:56
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir/SDI_Core/dru -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/wbs -intstyle ise -family spartan6 -verilog C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/hd_demux_wbs.vf -w C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/wbs/hd_demux_wbs.sch
+//Design Name: hd_demux_wbs
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module hd_demux_wbs(eav, 
+                    hanc_data_c, 
+                    lrclk, 
+                    pclk, 
+                    reset_n, 
+                    ch1_audio, 
+                    ch2_audio, 
+                    ch3_audio, 
+                    ch4_audio, 
+                    ch5_audio, 
+                    ch6_audio, 
+                    ch7_audio, 
+                    ch8_audio, 
+                    ch9_audio, 
+                    ch10_audio, 
+                    ch11_audio, 
+                    ch12_audio, 
+                    ch13_audio, 
+                    ch14_audio, 
+                    ch15_audio, 
+                    ch16_audio, 
+                    group_det_hd);
+
+    input eav;
+    input [9:0] hanc_data_c;
+    input lrclk;
+    input pclk;
+    input reset_n;
+   output [23:0] ch1_audio;
+   output [23:0] ch2_audio;
+   output [23:0] ch3_audio;
+   output [23:0] ch4_audio;
+   output [23:0] ch5_audio;
+   output [23:0] ch6_audio;
+   output [23:0] ch7_audio;
+   output [23:0] ch8_audio;
+   output [23:0] ch9_audio;
+   output [23:0] ch10_audio;
+   output [23:0] ch11_audio;
+   output [23:0] ch12_audio;
+   output [23:0] ch13_audio;
+   output [23:0] ch14_audio;
+   output [23:0] ch15_audio;
+   output [23:0] ch16_audio;
+   output [3:0] group_det_hd;
+   
+   wire [63:0] audio1;
+   wire [63:0] audio2;
+   wire group1;
+   wire group1_pres;
+   wire group2;
+   wire group2_pres;
+   wire group3;
+   wire group3_pres;
+   wire group4;
+   wire group4_pres;
+   wire [63:0] hd_fifo_1;
+   wire [63:0] hd_fifo_2;
+   wire [63:0] hd_fifo_3;
+   wire [63:0] hd_fifo_4;
+   wire [63:0] hd_fifo_5;
+   wire [63:0] hd_fifo_6;
+   wire [63:0] hd_fifo_7;
+   wire [63:0] hd_fifo_8;
+   wire XLXN_41;
+   wire XLXN_43;
+   wire XLXN_47;
+   wire XLXN_49;
+   wire XLXN_59;
+   wire XLXN_60;
+   wire XLXN_64;
+   wire XLXN_75;
+   wire XLXN_77;
+   wire XLXN_79;
+   wire XLXN_84;
+   wire XLXN_91;
+   wire XLXN_92;
+   wire XLXN_99;
+   wire XLXN_102;
+   wire XLXN_103;
+   
+   audio_group_detector_HD  XLXI_1 (.clock(pclk), 
+                                   .data(hanc_data_c[9:0]), 
+                                   .eav(eav), 
+                                   .audio1(audio1[63:0]), 
+                                   .audio2(audio2[63:0]), 
+                                   .clock_phase1(), 
+                                   .clock_phase2(), 
+                                   .clock_phase3(), 
+                                   .clock_phase4(), 
+                                   .group1(group1), 
+                                   .group1_pres(group1_pres), 
+                                   .group2(group2), 
+                                   .group2_pres(group2_pres), 
+                                   .group3(group3), 
+                                   .group3_pres(group3_pres), 
+                                   .group4(group4), 
+                                   .group4_pres(group4_pres));
+   hd_fifo_ctl  XLXI_2 (.full_1(XLXN_59), 
+                       .full_2(XLXN_60), 
+                       .group_clock(group1), 
+                       .group_pres(group1_pres), 
+                       .reset(reset_n), 
+                       .aclr(XLXN_64), 
+                       .read_en(XLXN_41));
+   hd_fifo_ctl  XLXI_3 (.full_1(XLXN_77), 
+                       .full_2(XLXN_79), 
+                       .group_clock(group2), 
+                       .group_pres(group2_pres), 
+                       .reset(reset_n), 
+                       .aclr(XLXN_75), 
+                       .read_en(XLXN_43));
+   hd_fifo_ctl  XLXI_4 (.full_1(XLXN_92), 
+                       .full_2(XLXN_91), 
+                       .group_clock(group3), 
+                       .group_pres(group3_pres), 
+                       .reset(reset_n), 
+                       .aclr(XLXN_84), 
+                       .read_en(XLXN_47));
+   hd_fifo_ctl  XLXI_5 (.full_1(XLXN_103), 
+                       .full_2(XLXN_102), 
+                       .group_clock(group4), 
+                       .group_pres(group4_pres), 
+                       .reset(reset_n), 
+                       .aclr(XLXN_99), 
+                       .read_en(XLXN_49));
+   wbs_fifo  XLXI_10 (.din(audio2[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_41), 
+                     .rd_rst(XLXN_64), 
+                     .wr_clk(group1), 
+                     .wr_en(group1_pres), 
+                     .wr_rst(XLXN_64), 
+                     .dout(hd_fifo_2[63:0]), 
+                     .empty(), 
+                     .full(XLXN_60));
+   wbs_fifo  XLXI_11 (.din(audio1[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_41), 
+                     .rd_rst(XLXN_64), 
+                     .wr_clk(group1), 
+                     .wr_en(group1_pres), 
+                     .wr_rst(XLXN_64), 
+                     .dout(hd_fifo_1[63:0]), 
+                     .empty(), 
+                     .full(XLXN_59));
+   wbs_fifo  XLXI_12 (.din(audio2[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_43), 
+                     .rd_rst(XLXN_75), 
+                     .wr_clk(group2), 
+                     .wr_en(group2_pres), 
+                     .wr_rst(XLXN_75), 
+                     .dout(hd_fifo_4[63:0]), 
+                     .empty(), 
+                     .full(XLXN_79));
+   wbs_fifo  XLXI_13 (.din(audio1[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_43), 
+                     .rd_rst(XLXN_75), 
+                     .wr_clk(group2), 
+                     .wr_en(group2_pres), 
+                     .wr_rst(XLXN_75), 
+                     .dout(hd_fifo_3[63:0]), 
+                     .empty(), 
+                     .full(XLXN_77));
+   wbs_fifo  XLXI_14 (.din(audio2[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_47), 
+                     .rd_rst(XLXN_84), 
+                     .wr_clk(group3), 
+                     .wr_en(group3_pres), 
+                     .wr_rst(XLXN_84), 
+                     .dout(hd_fifo_6[63:0]), 
+                     .empty(), 
+                     .full(XLXN_91));
+   wbs_fifo  XLXI_15 (.din(audio1[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_47), 
+                     .rd_rst(XLXN_84), 
+                     .wr_clk(group3), 
+                     .wr_en(group3_pres), 
+                     .wr_rst(XLXN_84), 
+                     .dout(hd_fifo_5[63:0]), 
+                     .empty(), 
+                     .full(XLXN_92));
+   wbs_fifo  XLXI_16 (.din(audio2[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_49), 
+                     .rd_rst(XLXN_99), 
+                     .wr_clk(group4), 
+                     .wr_en(group4_pres), 
+                     .wr_rst(XLXN_99), 
+                     .dout(hd_fifo_8[63:0]), 
+                     .empty(), 
+                     .full(XLXN_102));
+   wbs_fifo  XLXI_17 (.din(audio1[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_49), 
+                     .rd_rst(XLXN_99), 
+                     .wr_clk(group4), 
+                     .wr_en(group4_pres), 
+                     .wr_rst(XLXN_99), 
+                     .dout(hd_fifo_7[63:0]), 
+                     .empty(), 
+                     .full(XLXN_103));
+   buf24  XLXI_18 (.din(hd_fifo_1[62:39]), 
+                  .dout(ch1_audio[23:0]));
+   buf24  XLXI_19 (.din(hd_fifo_1[30:7]), 
+                  .dout(ch2_audio[23:0]));
+   buf24  XLXI_20 (.din(hd_fifo_2[62:39]), 
+                  .dout(ch3_audio[23:0]));
+   buf24  XLXI_21 (.din(hd_fifo_2[30:7]), 
+                  .dout(ch4_audio[23:0]));
+   buf24  XLXI_22 (.din(hd_fifo_3[62:39]), 
+                  .dout(ch5_audio[23:0]));
+   buf24  XLXI_23 (.din(hd_fifo_3[30:7]), 
+                  .dout(ch6_audio[23:0]));
+   buf24  XLXI_24 (.din(hd_fifo_4[62:39]), 
+                  .dout(ch7_audio[23:0]));
+   buf24  XLXI_25 (.din(hd_fifo_4[30:7]), 
+                  .dout(ch8_audio[23:0]));
+   buf24  XLXI_26 (.din(hd_fifo_5[62:39]), 
+                  .dout(ch9_audio[23:0]));
+   buf24  XLXI_27 (.din(hd_fifo_5[30:7]), 
+                  .dout(ch10_audio[23:0]));
+   buf24  XLXI_28 (.din(hd_fifo_6[62:39]), 
+                  .dout(ch11_audio[23:0]));
+   buf24  XLXI_29 (.din(hd_fifo_6[30:7]), 
+                  .dout(ch12_audio[23:0]));
+   buf24  XLXI_30 (.din(hd_fifo_7[62:39]), 
+                  .dout(ch13_audio[23:0]));
+   buf24  XLXI_31 (.din(hd_fifo_7[30:7]), 
+                  .dout(ch14_audio[23:0]));
+   buf24  XLXI_32 (.din(hd_fifo_8[62:39]), 
+                  .dout(ch15_audio[23:0]));
+   buf24  XLXI_33 (.din(hd_fifo_8[30:7]), 
+                  .dout(ch16_audio[23:0]));
+   BUF  XLXI_50 (.I(group4_pres), 
+                .O(group_det_hd[3]));
+   BUF  XLXI_51 (.I(group3_pres), 
+                .O(group_det_hd[2]));
+   BUF  XLXI_52 (.I(group2_pres), 
+                .O(group_det_hd[1]));
+   BUF  XLXI_53 (.I(group1_pres), 
+                .O(group_det_hd[0]));
+endmodule

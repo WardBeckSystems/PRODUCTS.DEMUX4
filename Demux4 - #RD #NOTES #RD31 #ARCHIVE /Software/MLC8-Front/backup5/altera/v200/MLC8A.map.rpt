@@ -1,0 +1,468 @@
+Analysis & Synthesis report for MLC8A
+Mon Nov 25 14:33:55 2013
+Version 5.1 Build 176 10/26/2005 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. User-Specified and Inferred Latches
+  8. General Register Statistics
+  9. Inverted Register Statistics
+ 10. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 11. Parameter Settings for User Entity Instance: spi:inst6
+ 12. Analysis & Synthesis Equations
+ 13. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                 ;
++------------------------------------+-----------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Nov 25 14:33:55 2013   ;
+; Quartus II Version                 ; 5.1 Build 176 10/26/2005 SJ Web Edition ;
+; Revision Name                      ; MLC8A                                   ;
+; Top-level Entity Name              ; MLC8A                                   ;
+; Family                             ; Cyclone II                              ;
+; Total combinational functions      ; 846                                     ;
+; Total registers                    ; 236                                     ;
+; Total pins                         ; 46                                      ;
+; Total virtual pins                 ; 0                                       ;
+; Total memory bits                  ; 0                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                       ;
+; Total PLLs                         ; 0                                       ;
++------------------------------------+-----------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                ;
++--------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                             ; Setting            ; Default Value      ;
++--------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                             ; EP2C5T144C7        ;                    ;
+; Top-level entity name                                              ; MLC8A              ; MLC8A              ;
+; Family name                                                        ; Cyclone II         ; Stratix            ;
+; Use smart compilation                                              ; Off                ; Off                ;
+; Restructure Multiplexers                                           ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                ; Off                ; Off                ;
+; Preserve fewer node names                                          ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                          ; Off                ; Off                ;
+; Verilog Version                                                    ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                       ; VHDL93             ; VHDL93             ;
+; State Machine Processing                                           ; Auto               ; Auto               ;
+; Extract Verilog State Machines                                     ; On                 ; On                 ;
+; Extract VHDL State Machines                                        ; On                 ; On                 ;
+; Add Pass-Through Logic to Inferred RAMs                            ; On                 ; On                 ;
+; DSP Block Balancing                                                ; Auto               ; Auto               ;
+; Maximum DSP Block Usage                                            ; -1                 ; -1                 ;
+; NOT Gate Push-Back                                                 ; On                 ; On                 ;
+; Power-Up Don't Care                                                ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                       ; Off                ; Off                ;
+; Remove Duplicate Registers                                         ; On                 ; On                 ;
+; Ignore CARRY Buffers                                               ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                             ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                              ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                          ; Off                ; Off                ;
+; Ignore LCELL Buffers                                               ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                     ; Off                ; Off                ;
+; Optimization Technique -- Cyclone II                               ; Balanced           ; Balanced           ;
+; Carry Chain Length -- Stratix/Stratix GX/Cyclone/MAX II/Cyclone II ; 70                 ; 70                 ;
+; Auto Carry Chains                                                  ; On                 ; On                 ;
+; Auto Open-Drain Pins                                               ; On                 ; On                 ;
+; Remove Duplicate Logic                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                              ; Off                ; Off                ;
+; Perform gate-level register retiming                               ; Off                ; Off                ;
+; Allow register retiming to trade off Tsu/Tco with Fmax             ; On                 ; On                 ;
+; Auto ROM Replacement                                               ; On                 ; On                 ;
+; Auto RAM Replacement                                               ; On                 ; On                 ;
+; Auto Shift Register Replacement                                    ; On                 ; On                 ;
+; Auto Clock Enable Replacement                                      ; On                 ; On                 ;
+; Allow Synchronous Control Signals                                  ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                             ; Off                ; Off                ;
+; Auto Resource Sharing                                              ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                 ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                 ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                      ; Off                ; Off                ;
+; Maximum Number of M4K Memory Blocks                                ; -1                 ; -1                 ;
+; Ignore translate_off and translate_on Synthesis Directives         ; Off                ; Off                ;
+; Show Parameter Settings Tables in Synthesis Report                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                 ; Off                ; Off                ;
+; Retiming Meta-Stability Register Sequence Length                   ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                       ; Normal compilation ; Normal compilation ;
+; HDL message level                                                  ; Level2             ; Level2             ;
++--------------------------------------------------------------------+--------------------+--------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                 ;
++----------------------------------+-----------------+------------------------------------+--------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                 ;
++----------------------------------+-----------------+------------------------------------+--------------------------------------------------------------+
+; MLC8A.bdf                        ; yes             ; User Block Diagram/Schematic File  ; C:/Ali/Projects/MLC8/Software/altera/v200/MLC8A.bdf          ;
+; mclk_divider.vhd                 ; yes             ; User VHDL File                     ; C:/Ali/Projects/MLC8/Software/altera/v200/mclk_divider.vhd   ;
+; pwm_demod.vhd                    ; yes             ; User VHDL File                     ; C:/Ali/Projects/MLC8/Software/altera/v200/pwm_demod.vhd      ;
+; blanking_pulse.vhd               ; yes             ; Other                              ; C:/Ali/Projects/MLC8/Software/altera/v200/blanking_pulse.vhd ;
+; pwn_top.bdf                      ; yes             ; Other                              ; C:/Ali/Projects/MLC8/Software/altera/v200/pwn_top.bdf        ;
+; pwm_control.vhd                  ; yes             ; Other                              ; C:/Ali/Projects/MLC8/Software/altera/v200/pwm_control.vhd    ;
+; pwm_mod.vhd                      ; yes             ; Other                              ; C:/Ali/Projects/MLC8/Software/altera/v200/pwm_mod.vhd        ;
+; shift_in_out64.vhd               ; yes             ; Other                              ; C:/Ali/Projects/MLC8/Software/altera/v200/shift_in_out64.vhd ;
+; spi.v                            ; yes             ; Other                              ; C:/Ali/Projects/MLC8/Software/altera/v200/spi.v              ;
++----------------------------------+-----------------+------------------------------------+--------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                                     ;
++---------------------------------------------+---------------------------------------------------+
+; Resource                                    ; Usage                                             ;
++---------------------------------------------+---------------------------------------------------+
+; Total combinational functions               ; 846                                               ;
+; Logic element usage by number of LUT inputs ;                                                   ;
+;     -- 4 input functions                    ; 366                                               ;
+;     -- 3 input functions                    ; 337                                               ;
+;     -- <=2 input functions                  ; 143                                               ;
+;         -- Combinational cells for routing  ; 0                                                 ;
+; Logic elements by mode                      ;                                                   ;
+;     -- normal mode                          ; 800                                               ;
+;     -- arithmetic mode                      ; 46                                                ;
+; Total registers                             ; 236                                               ;
+; I/O pins                                    ; 46                                                ;
+; Maximum fan-out node                        ; pwn_top:inst9|pwm_control:inst2|output_strobe~378 ;
+; Maximum fan-out                             ; 196                                               ;
+; Total fan-out                               ; 3425                                              ;
+; Average fan-out                             ; 3.04                                              ;
++---------------------------------------------+---------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                  ;
++------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------+
+; Compilation Hierarchy Node   ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                       ;
++------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------+
+; |MLC8A                       ; 846 (16)          ; 236 (0)      ; 0           ; 0            ; 0       ; 0         ; 46   ; 0            ; |MLC8A                                    ;
+;    |blanking_pulse:inst12|   ; 12 (12)           ; 12 (12)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|blanking_pulse:inst12              ;
+;    |mclk_divider:inst10|     ; 7 (7)             ; 7 (7)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|mclk_divider:inst10                ;
+;    |pwm_demod:inst11|        ; 26 (26)           ; 27 (27)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|pwm_demod:inst11                   ;
+;    |pwn_top:inst9|           ; 728 (0)           ; 140 (0)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|pwn_top:inst9                      ;
+;       |pwm_control:inst2|    ; 19 (19)           ; 11 (11)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|pwn_top:inst9|pwm_control:inst2    ;
+;       |pwm_mod:inst|         ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|pwn_top:inst9|pwm_mod:inst         ;
+;       |shift_in_out64:inst1| ; 708 (708)         ; 128 (128)    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|pwn_top:inst9|shift_in_out64:inst1 ;
+;    |spi:inst6|               ; 57 (57)           ; 50 (50)      ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |MLC8A|spi:inst6                          ;
++------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------+
+; User-Specified and Inferred Latches                 ;
++-----------------------------------------------+-----+
+; Latch Name                                    ;     ;
++-----------------------------------------------+-----+
+; pwn_top:inst9|shift_in_out64:inst1|data3[63]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[63]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[63]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[62]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[62]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[62]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[61]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[61]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[61]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[60]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[60]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[60]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[59]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[59]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[59]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[59]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[58]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[58]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[58]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[58]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[57]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[57]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[57]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[57]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[56]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[56]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[56]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[56]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[55]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[55]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[55]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[55]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[54]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[54]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[54]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[54]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[53]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[53]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[53]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[53]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[52]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[52]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[52]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[52]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[51]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[51]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[51]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[51]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[50]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[50]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[50]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[50]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[49]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[49]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[49]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[49]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[48]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[48]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[48]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[48]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[47]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[47]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[47]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[47]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[46]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[46]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[46]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[46]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[45]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[45]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[45]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[45]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[44]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[44]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[44]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[44]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[43]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[43]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[43]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[43]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[42]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[42]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[42]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[42]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[41]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[41]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[41]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[41]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[40]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[40]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[40]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[40]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[39]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[39]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[39]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[39]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data4[38]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data1[38]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data3[38]  ;     ;
+; pwn_top:inst9|shift_in_out64:inst1|data2[38]  ;     ;
+; Number of user-specified and inferred latches ; 252 ;
++-----------------------------------------------+-----+
+Table restricted to first 100 entries. Note: All latches listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 236   ;
+; Number of registers using Synchronous Clear  ; 19    ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 124   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 50    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; blanking_pulse:inst12|counter[7]       ; 2       ;
+; spi:inst6|scratch1[7]                  ; 1       ;
+; spi:inst6|scratch2[6]                  ; 1       ;
+; spi:inst6|scratch1[5]                  ; 1       ;
+; spi:inst6|scratch2[4]                  ; 1       ;
+; spi:inst6|scratch1[3]                  ; 1       ;
+; spi:inst6|scratch2[2]                  ; 1       ;
+; spi:inst6|scratch1[1]                  ; 1       ;
+; spi:inst6|scratch2[0]                  ; 1       ;
+; Total number of inverted registers = 9 ;         ;
++----------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+; 5:1                ; 4 bits    ; 12 LEs        ; 4 LEs                ; 8 LEs                  ; Yes        ; |MLC8A|spi:inst6|cnt[1]                                 ;
+; 131:1              ; 6 bits    ; 522 LEs       ; 18 LEs               ; 504 LEs                ; Yes        ; |MLC8A|spi:inst6|shift_out[5]                           ;
+; 4:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |MLC8A|pwn_top:inst9|shift_in_out64:inst1|shift_out~174 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------+
+
+
++--------------------------------------------------------+
+; Parameter Settings for User Entity Instance: spi:inst6 ;
++------------------+---------+---------------------------+
+; Parameter Name   ; Value   ; Type                      ;
++------------------+---------+---------------------------+
+; A_REG_DEVICE_ID  ; 0000000 ; Binary                    ;
+; A_REG_VERSION_ID ; 0000001 ; Binary                    ;
+; A_REG_SCRATCH1   ; 0000010 ; Binary                    ;
+; A_REG_SCRATCH2   ; 0000011 ; Binary                    ;
+; A_REG_PUSHBUTTON ; 0000100 ; Binary                    ;
++------------------+---------+---------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in C:/Ali/Projects/MLC8/Software/altera/v200/MLC8A.map.eqn.
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 5.1 Build 176 10/26/2005 SJ Web Edition
+    Info: Processing started: Mon Nov 25 14:33:48 2013
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off MLC8A -c MLC8A
+Info: Found 1 design units, including 1 entities, in source file MLC8A.bdf
+    Info: Found entity 1: MLC8A
+Info: Found 2 design units, including 1 entities, in source file mclk_divider.vhd
+    Info: Found design unit 1: mclk_divider-a
+    Info: Found entity 1: mclk_divider
+Info: Found 2 design units, including 1 entities, in source file pwm_demod.vhd
+    Info: Found design unit 1: pwm_demod-a
+    Info: Found entity 1: pwm_demod
+Info: Elaborating entity "MLC8A" for the top level hierarchy
+Warning: Block or symbol "NOT" of instance "inst4" overlaps another block or symbol
+Warning: Block or symbol "NOT" of instance "inst7" overlaps another block or symbol
+Warning: Pin "data_out3" is missing source
+Warning: Pin "data_out4" is missing source
+Warning: Pin "data_in1" not connected
+Warning: Pin "data_in2" not connected
+Warning: Pin "data_in3" not connected
+Warning: Pin "data_in4" not connected
+Warning: Using design file blanking_pulse.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: blanking_pulse-a
+    Info: Found entity 1: blanking_pulse
+Info: Elaborating entity "blanking_pulse" for hierarchy "blanking_pulse:inst12"
+Warning (10492): VHDL Process Statement warning at blanking_pulse.vhd(26): signal "counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at blanking_pulse.vhd(30): signal "counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning: Using design file pwn_top.bdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: pwn_top
+Info: Elaborating entity "pwn_top" for hierarchy "pwn_top:inst9"
+Warning: Using design file pwm_control.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: pwm_control-a
+    Info: Found entity 1: pwm_control
+Info: Elaborating entity "pwm_control" for hierarchy "pwn_top:inst9|pwm_control:inst2"
+Warning (10492): VHDL Process Statement warning at pwm_control.vhd(51): signal "pulse_counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at pwm_control.vhd(92): signal "pwm_template0" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at pwm_control.vhd(110): signal "counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Info (10425): VHDL Case Statement information at pwm_control.vhd(120): OTHERS choice is never selected
+Warning: Using design file pwm_mod.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: pwm_mod-a
+    Info: Found entity 1: pwm_mod
+Info: Elaborating entity "pwm_mod" for hierarchy "pwn_top:inst9|pwm_mod:inst"
+Warning: Using design file shift_in_out64.vhd, which is not specified as a design file for the current project, but contains definitions for 2 design units and 1 entities in project
+    Info: Found design unit 1: shift_in_out64-a
+    Info: Found entity 1: shift_in_out64
+Info: Elaborating entity "shift_in_out64" for hierarchy "pwn_top:inst9|shift_in_out64:inst1"
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(45): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(46): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(49): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(50): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(53): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(54): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(57): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(58): signal "shift_in" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10631): VHDL Process Statement warning at shift_in_out64.vhd(35): signal or variable "data1" may not be assigned a new value in every possible path through the Process Statement. Signal or variable "data1" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning (10631): VHDL Process Statement warning at shift_in_out64.vhd(35): signal or variable "data2" may not be assigned a new value in every possible path through the Process Statement. Signal or variable "data2" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning (10631): VHDL Process Statement warning at shift_in_out64.vhd(35): signal or variable "data3" may not be assigned a new value in every possible path through the Process Statement. Signal or variable "data3" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning (10631): VHDL Process Statement warning at shift_in_out64.vhd(35): signal or variable "data4" may not be assigned a new value in every possible path through the Process Statement. Signal or variable "data4" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(73): signal "sel0" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(73): signal "sel1" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(74): signal "data1" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(77): signal "sel0" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(77): signal "sel1" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(78): signal "data2" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(81): signal "sel0" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(81): signal "sel1" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(82): signal "data3" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(85): signal "sel0" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(85): signal "sel1" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at shift_in_out64.vhd(86): signal "data4" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Info: Elaborating entity "mclk_divider" for hierarchy "mclk_divider:inst10"
+Warning (10492): VHDL Process Statement warning at mclk_divider.vhd(31): signal "counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Info: Elaborating entity "pwm_demod" for hierarchy "pwm_demod:inst11"
+Info (10035): Verilog HDL or VHDL information at pwm_demod.vhd(24): object "sample_clk_reset" declared but not used
+Warning (10492): VHDL Process Statement warning at pwm_demod.vhd(43): signal "latch_counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at pwm_demod.vhd(49): signal "latch_counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at pwm_demod.vhd(75): signal "sample_clk_counter" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning (10492): VHDL Process Statement warning at pwm_demod.vhd(79): signal "sample_clk_enable" is read inside the Process Statement but isn't in the Process Statement's sensivitity list
+Warning: Using design file spi.v, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info: Found entity 1: spi
+Info: Elaborating entity "spi" for hierarchy "spi:inst6"
+Warning (10036): Verilog HDL or VHDL warning at spi.v(48): object "da" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at spi.v(49): object "ack" assigned a value but never read
+Warning (10230): Verilog HDL assignment warning at spi.v(87): truncated value with size 32 to match size of target (4)
+Warning (10230): Verilog HDL assignment warning at spi.v(92): truncated value with size 32 to match size of target (4)
+Warning (10270): Verilog HDL statement warning at spi.v(95): incomplete Case Statement has no default case item
+Warning (10270): Verilog HDL statement warning at spi.v(109): incomplete Case Statement has no default case item
+Warning (10230): Verilog HDL assignment warning at spi.v(126): truncated value with size 32 to match size of target (4)
+Warning (10240): Verilog HDL Always Construct warning at spi.v(54): variable "deviceID" may not be assigned a new value in every possible path through the Always Construct.  Variable "deviceID" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning (10240): Verilog HDL Always Construct warning at spi.v(54): variable "versionID" may not be assigned a new value in every possible path through the Always Construct.  Variable "versionID" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Warning (10240): Verilog HDL Always Construct warning at spi.v(54): variable "pushbutton" may not be assigned a new value in every possible path through the Always Construct.  Variable "pushbutton" holds its previous value in every path with no new value assignment, which may create a combinational loop in the current design.
+Info: Registers with preset signals will power-up high
+Info: DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info: Converted presettable and clearable register to equivalent circuits with latches. Registers will power-up to an undefined state, and DEVCLRn will place the registers in an undefined state.
+Warning: Output pins are stuck at VCC or GND
+    Warning: Pin "data_out3" stuck at GND
+    Warning: Pin "data_out4" stuck at GND
+Warning: Design contains 4 input pin(s) that do not drive logic
+    Warning: No output dependent on input pin "data_in1"
+    Warning: No output dependent on input pin "data_in2"
+    Warning: No output dependent on input pin "data_in3"
+    Warning: No output dependent on input pin "data_in4"
+Info: Implemented 982 device resources after synthesis - the final resource count might be different
+    Info: Implemented 24 input pins
+    Info: Implemented 22 output pins
+    Info: Implemented 936 logic cells
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 66 warnings
+    Info: Processing ended: Mon Nov 25 14:33:55 2013
+    Info: Elapsed time: 00:00:07
+
+

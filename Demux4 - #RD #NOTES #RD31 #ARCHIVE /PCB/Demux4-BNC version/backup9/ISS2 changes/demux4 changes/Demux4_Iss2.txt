@@ -1,0 +1,67 @@
+Modificatins on Demux4-Iss2:
+
+1) PCB Pattern of REG1 must be updated, the exposed
+   thermal pad pins must be unmasked and the position 
+   of pin_1, pin_7, pin_8 and pin_14 must change. a pdf
+   file with all dimensions for this footprint is attached
+
+2) pin_2 of P8 must be disconnected from GND and must
+   float. I have modified the schematic. just update the PCB.
+
+3) Connectors P3, P4, P5 and P8 must move 0.250 inches
+   from edge of the board towards inside of the board.
+   there is enough room for P4 and P5 but P3 and P8
+   look a bit hard to move. please let me know if its
+   possible.
+
+4) Remove the silk of C16 and C17 from the top of the
+   input track of U3 and put it somewhere else.
+
+5) I know I had asked you to remove the GND cutout under
+   the output tracks of U3 but please extend it back up to 
+   the IC pins. I have attached a jpg with more info.
+
+6) I added a few components on sheet 9. you should 
+   place these components on the back of the board
+   close to BNC4. On the BOM all of the these components
+   must be DNI. these are for future tests.
+   M31285 datasheet is attached for footprint. the symbol
+   is added to "SEMI_IC.SchLib".
+   Please try to route the new signals without changing
+   the following critical signal paths:
+      SDI_CD1_P/N
+      SDI_EQ1_P/N, 
+      SDI_EQ2_P/N, 
+      RX_REF_CLK1_P/N,
+      TX_REF_CLK1_P/N
+
+7) I also added two capacitors (C203, C204) on sheet 3. 
+   please note that C7 and C8 shouldn't move. Please put
+   C203 and C204 as close as possible to C7 and C8, maybe 
+   with an immediate via on the back of the board. These 
+   two also should read as DNI in the BOM.
+
+8) Track widths and stackup:
+   our pcb manufacturer made a few new suggestions about the 
+   stack-up. I have attached a jpg file with all the 
+   suggestions.
+   
+   also for the following signals that are added on
+   sheet 9 you should come up with the right widths to
+   maintain the impedence if they are routed on the back of
+   the board:
+      MADI_OUT_FPGA_P/N		diff     100 ohm
+      MADI_OUT_GTP_P/N		diff     100 ohm
+      M31_SDO_P			single   75  ohm
+      M31_SDO_N			single   75  ohm
+
+9) Connector H1 is changing from Male to Female. I added a
+   component H2x4-HLE_SAMT to the "OTHER ELECTRICAL.schLib"
+   Please add the right footprint. Foot print must be like
+   HLE2x5 but with 8 pins instead of 10.
+
+10) On sheet 9, update the title blocks to be the same as other sheets. 
+
+11) Update the silk to issue 2.   
+
+        

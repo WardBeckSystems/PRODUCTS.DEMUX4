@@ -1,0 +1,99 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.1
+//  \   \         Application : sch2hdl
+//  /   /         Filename : hd_demux_wbs2_drc.vf
+// /___/   /\     Timestamp : 03/01/2013 17:33:04
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: C:\Xilinx\14.1\ISE_DS\ISE\bin\nt\unwrapped\sch2hdl.exe -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir/SDI_Core/dru -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/wbs -intstyle ise -family spartan6 -verilog hd_demux_wbs2_drc.vf -w C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/wbs/hd_demux_wbs2.sch
+//Design Name: hd_demux_wbs2
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 1ns / 1ps
+
+module hd_demux_wbs2(eav, 
+                     group_sel, 
+                     hanc_data_c, 
+                     lrclk, 
+                     pclk, 
+                     reset_n, 
+                     ch1_audio, 
+                     ch2_audio, 
+                     ch3_audio, 
+                     ch4_audio);
+
+    input eav;
+    input [1:0] group_sel;
+    input [9:0] hanc_data_c;
+    input lrclk;
+    input pclk;
+    input reset_n;
+   output [23:0] ch1_audio;
+   output [23:0] ch2_audio;
+   output [23:0] ch3_audio;
+   output [23:0] ch4_audio;
+   
+   wire [63:0] audio1;
+   wire [63:0] audio2;
+   wire group1;
+   wire group1_pres;
+   wire [63:0] hd_fifo_1;
+   wire [63:0] hd_fifo_2;
+   wire XLXN_41;
+   wire XLXN_59;
+   wire XLXN_60;
+   wire XLXN_64;
+   
+   hd_fifo_ctl  XLXI_2 (.full_1(XLXN_59), 
+                       .full_2(XLXN_60), 
+                       .group_clock(group1), 
+                       .group_pres(group1_pres), 
+                       .reset(reset_n), 
+                       .aclr(XLXN_64), 
+                       .read_en(XLXN_41));
+   wbs_fifo  XLXI_10 (.din(audio2[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_41), 
+                     .rd_rst(XLXN_64), 
+                     .wr_clk(group1), 
+                     .wr_en(group1_pres), 
+                     .wr_rst(XLXN_64), 
+                     .dout(hd_fifo_2[63:0]), 
+                     .empty(), 
+                     .full(XLXN_60));
+   wbs_fifo  XLXI_11 (.din(audio1[63:0]), 
+                     .rd_clk(lrclk), 
+                     .rd_en(XLXN_41), 
+                     .rd_rst(XLXN_64), 
+                     .wr_clk(group1), 
+                     .wr_en(group1_pres), 
+                     .wr_rst(XLXN_64), 
+                     .dout(hd_fifo_1[63:0]), 
+                     .empty(), 
+                     .full(XLXN_59));
+   buf24  XLXI_18 (.din(hd_fifo_1[62:39]), 
+                  .dout(ch1_audio[23:0]));
+   buf24  XLXI_19 (.din(hd_fifo_1[30:7]), 
+                  .dout(ch2_audio[23:0]));
+   buf24  XLXI_20 (.din(hd_fifo_2[62:39]), 
+                  .dout(ch3_audio[23:0]));
+   buf24  XLXI_21 (.din(hd_fifo_2[30:7]), 
+                  .dout(ch4_audio[23:0]));
+   audio_group_detector_HD2  XLXI_54 (.clock(pclk), 
+                                     .data(hanc_data_c[9:0]), 
+                                     .eav(eav), 
+                                     .group_sel(group_sel[1:0]), 
+                                     .audio1(audio1[63:0]), 
+                                     .audio2(audio2[63:0]), 
+                                     .group1(group1), 
+                                     .group1_pres(group1_pres));
+endmodule

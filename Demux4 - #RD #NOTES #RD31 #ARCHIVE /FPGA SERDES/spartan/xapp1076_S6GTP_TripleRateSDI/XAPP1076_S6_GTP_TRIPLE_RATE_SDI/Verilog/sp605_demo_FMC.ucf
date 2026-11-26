@@ -1,0 +1,629 @@
+//------------------------------------------------------------------------------ 
+// Copyright (c) 2009 Xilinx, Inc. 
+// All Rights Reserved 
+//------------------------------------------------------------------------------ 
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /   Vendor: Xilinx 
+// \   \   \/    Author: Reed P. Tidwell
+//  \   \        Filename: $RCSfile: sp605_demo_FMC.ucf,v $
+//  /   /        Date Last Modified:  $Date: 2010-11-05 13:11:39-06 $
+// /___/   /\    Date Created: Aug 10, 2009
+// \   \  /  \ 
+//  \___\/\___\ 
+// 
+//
+// Revision History: 
+// $Log: sp605_demo_FMC.ucf,v $
+// Revision 1.0  2010-11-05 13:11:39-06  reedt
+// Initial revision
+//
+// Revision 1.9  2010-02-16 13:26:56-07  reedt
+// Fixed Framer constraints.
+//
+// Revision 1.8  2010-01-27 15:38:37-07  reedt
+// Pre-release 20-bit version.
+//
+// Revision 1.7  2009-12-08 14:09:25-07  reedt
+// December '09 Pre-release.
+//
+// Revision 1.5  2009-10-19 13:22:20-06  reedt
+// Working HD, SD, and 3G
+//
+// Revision 1.4  2009-09-30 16:30:01-06  reedt
+// Working SD-SDI TX (PAL) and  RX (PAL and NTSC) before reverting to HD-SDI alpha.
+//
+// Revision 1.3  2009-09-23 14:02:07-06  reedt
+// First working version for SD-SDI.
+//
+// Revision 1.2  2009-09-08 13:57:51-06  reedt
+// Demo configuration for IBC 2009
+//
+// Revision 1.1  2009-09-03 14:52:08-06  reedt
+// UCF before changes to FMC pin definitions for 27 MHz clock.
+//
+// Revision 1.0  2009-08-26 10:39:15-06  reedt
+// First Working Rx and Tx
+//
+//------------------------------------------------------------------------------ 
+// This file contains confidential and proprietary information of Xilinx, Inc. 
+// and is protected under U.S. and international copyright and other 
+// intellectual property laws.
+//
+// DISCLAIMER
+// This disclaimer is not a license and does not grant any rights to the 
+// materials distributed herewith. Except as otherwise provided in a valid 
+// license issued to you by Xilinx, and to the maximum extent permitted by 
+// applicable law: (1) THESE MATERIALS ARE MADE AVAILABLE "AS IS" AND WITH ALL 
+// FAULTS, AND XILINX HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS, EXPRESS, 
+// IMPLIED, OR STATUTORY, INCLUDING BUT NOT LIMITED TO WARRANTIES OF 
+// MERCHANTABILITY, NON-INFRINGEMENT, OR FITNESS FOR ANY PARTICULAR PURPOSE; 
+// and (2) Xilinx shall not be liable (whether in contract or tort, including 
+// negligence, or under any other theory of liability) for any loss or damage of 
+// any kind or nature related to, arising under or in connection with these 
+// materials, including for any direct, or any indirect, special, incidental, 
+// or consequential loss or damage (including loss of data, profits, goodwill, 
+// or any type of loss or damage suffered as a result of any action brought by 
+// a third party) even if such damage or loss was reasonably foreseeable or 
+// Xilinx had been advised of the possibility of the same.
+//
+// CRITICAL APPLICATIONS
+// Xilinx products are not designed or intended to be fail-safe, or for use in 
+// any application requiring fail-safe performance, such as life-support or 
+// safety devices or systems, Class III medical devices, nuclear facilities, 
+// applications related to the deployment of airbags, or any other applications 
+// that could lead to death, personal injury, or severe property or 
+// environmental damage (individually and collectively, "Critical Applications").
+// Customer assumes the sole risk and liability of any use of Xilinx products in
+// Critical Applications, subject only to applicable laws and regulations 
+// governing limitations on product liability. 
+//
+// THIS COPYRIGHT NOTICE AND DISCLAIMER MUST BE RETAINED AS PART OF THIS FILE AT
+// ALL TIMES.
+//
+//------------------------------------------------------------------------------ 
+//
+// Constraint file for the sp605_triple_tx demo running on the SP605 board
+// with a LX45Tdevice.
+//
+
+# NET "PAD_mgtclk_hdm_p"          LOC = "";
+###############################################################
+# SDI specific LPC  connections	 
+# ??? comment out genenric connections as this list is completed???
+###############################################################
+
+   NET "PAD_gtp123_1_txp"  LOC = "B16"; // C2		 
+   NET "PAD_gtp123_1_txn"  LOC = "A16"; // C3		 
+   NET "PAD_gtp123_1_rxp"  LOC = "D15"; // C6	 
+   NET "PAD_gtp123_1_rxn"  LOC = "C15"; // C7	 
+# 101
+#NET TXP_OUT<0>  LOC = "B6";	   
+#NET TXN_OUT<0>  LOC = "A6";	   
+#NET RXP_IN<0>  LOC = "D7";	   
+#NET RXN_IN<0>  LOC = "C7";	   
+#NET TXP_OUT<1>  LOC = "B8";	   
+#NET TXN_OUT<1>  LOC = "A8";	   
+#NET RXP_IN<1>  LOC = "D9";	   
+#NET RXN_IN<1>  LOC = "C9";	   
+#C8					  C8
+#C9					  C9
+#C10  NET ""     LOC = "D4";	   // C10	
+#C11  NET ""     LOC = "D5";	   // C11	
+#C12					  C12
+#C13					  C13
+#C14  NET ""     LOC = "H10";	   // C14	 
+#C15  NET ""     LOC = "H11";	   // C15	 
+#C16					  C16
+#C17					  C17
+#C18  NET ""     LOC = "C17";	   // C18	 
+      NET "PAD_main_spi_ss"     LOC = "A17";	   // C19	 
+#C20					  C20
+#C21					  C21
+#      NET ""    LOC = "T12";	   // C22  unused
+ NET "PAD_clk_fmc_27M_in"     LOC = "U12";	   // C23 
+#C24					  C24
+#C25					  C25
+      NET "PAD_main_spi_miso"     LOC = "AA10";	   // C26 
+#C27  NET ""     LOC = "AB10 ";	   // C27	
+#C28					  C28
+#C29					  C29
+#C30  NET ""     LOC = "T21";	   // C30	 I
+#C31  NET ""     LOC = "R22";	   // C31	 I
+
+#D2   NET ""    LOC = "G15";	   // D2
+#D3					  D3
+    NET "PAD_gtp123_1_refclk_p"   LOC = "E12";	// D4   
+    NET "PAD_gtp123_1_refclk_n"   LOC = "F12";  // D5   
+#D6					  D6
+#D7					  D7
+#D8   NET ""     LOC = "F14";	   // D8
+#D9   NET ""     LOC = "F15";	   // D9
+#D10					  D10
+#      NET ""     LOC = "C4 ";	   // D11
+#      NET ""     LOC = "A4 ";	   // D12
+#D13					  D13
+#D14  NET ""     LOC = "F7";	   // D14
+#D15  NET ""     LOC = "F8";	   // D15
+#D16					  D16
+#D17  NET ""     LOC = "G16";	   // D17
+#D18  NET ""     LOC = "F17";	   // D18
+#D19					  D19
+#D20  NET ""     LOC = "Y11";	   // D20
+#D21  NET ""     LOC = "AB11";	   // D21
+#D22					  D22
+#D23  NET ""     LOC = "U9";	   // D23
+#D24  NET ""     LOC = "V9";	   // D24
+#D25					  D25
+#D26  NET ""     LOC = "U14";	   // D26
+#D27  NET ""     LOC = "U13";	   // D27
+
+#G2   NET ""    LOC = "E16";	   // G2 
+#G3   NET ""    LOC = "F15";	   // G3
+#G4					  G4
+#G5					  G5
+   NET "PAD_main_spi_sck"     LOC = "G9 ";	   // G6
+   NET "PAD_main_spi_mosi"    LOC = "F10";	   // G7
+#G8					  G8
+#G9   NET ""     LOC = "B18";	   // G9
+#G10  NET ""     LOC = "A18";	   // G10
+#G11					  G11
+#G12  NET ""     LOC = "B20";	   // G12
+#G13  NET ""     LOC = "A20";	   // G13
+#G14					  G14
+#G15  NET ""     LOC = "H13 ";	   // G15
+#G16  NET ""     LOC = " G13";	   // G16
+#G17					  G17
+#G18  NET ""     LOC = "C5 ";	   // G18
+#G19  NET ""     LOC = "AA5 ";	   // G19
+#G20					  G20
+#G21  NET ""     LOC = "R9";	   // G21
+#G22  NET ""     LOC = "R8";	   // G22
+#G23					  G23
+#G24  NET ""     LOC = "V7";	   // G24
+#G25  NET ""     LOC = "W8";	   // G25
+#G26					  G26
+#G27  NET ""     LOC = "W14";	   // G27
+#G28  NET ""     LOC = "Y14";	   // G28
+#G29					  G29
+#G30  NET ""     LOC = "T15";	   // G30
+#G31  NET ""     LOC = "U15";	   // G31
+#G32				      G32
+#G33  NET ""     LOC = "U15";	   // G33
+#G34  NET ""     LOC = "V15";	   // G34
+#G35				      G35
+#G36  NET ""     LOC = "Y17";	   // G36
+#G37  NET ""     LOC = "AB17";	   // G37
+
+#H2   NET ""    LOC = "Y16";	       // H2
+#H3				          H3
+#H4   NET ""    LOC = "H12";	       // H4
+#H5   NET ""    LOC = "G11";	       // H5
+#H6				          H6
+#H7   NET ""    LOC = "G8";	       // H7
+#H8   NET ""    LOC = "F9";	       // H8
+#H9				          H9
+#    NET "PAD_aes3_in1"   LOC = "C19";	   // H10
+#H11  NET ""     LOC = "A19";	   // H11
+#H12				          H12
+#     NET ""     LOC = "B2";	       // H13
+#     NET ""     LOC = "A2";	       // H14
+#H15				          H15
+#   NET "PAD_aes_out1p"   LOC = "H14";	   // H16
+#   NET "PAD_aes_out1n"   LOC = "G15";	   // H17
+#H18				          H18
+#   NET "PAD_aes_out2p"   LOC = "D18";	   // H19
+#   NET "PAD_aes_out2n"   LOC = "D19";	   // H20
+#H21				          H21
+#H22  NET ""     LOC = "R11";	   // H22
+#H23  NET ""     LOC = "T11";	   // H23
+#H24				          H24
+#H25  NET ""     LOC = "V11";	   // H25
+#H26  NET ""     LOC = "W11";	   // H26
+#H27				          H27
+#H28  NET ""     LOC = "AA14";	   // H28 
+#H29  NET ""     LOC = "AB14";	   // H29
+#H30				     	  H30
+#H31  NET ""     LOC = "AA16";	   // H31
+#H32  NET ""     LOC = "AB16";	   // H32
+#H33				          H33
+#H34  NET ""     LOC = "Y15";	   // H34
+#H35  NET ""     LOC = "AB15";	   // H35
+#H36				          H36
+#H37  NET ""     LOC = "W17";	   // H37
+#H38  NET ""     LOC = "Y18";	   // H38
+
+###############################################################
+# Standard SP605 connections
+###############################################################
+#  NET "CLK_33MHZ_SYSACE"              LOC = "N19";
+  NET "CPU_RESET"                     LOC = "H8";
+#  NET "DVI_D0"                        LOC = "K16";
+#  NET "DVI_D1"                        LOC = "U19";
+#  NET "DVI_D2"                        LOC = "T20";
+#  NET "DVI_D3"                        LOC = "N16";
+#  NET "DVI_D4"                        LOC = "P16";
+#  NET "DVI_D5"                        LOC = "M17";
+#  NET "DVI_D6"                        LOC = "M18";
+#  NET "DVI_D7"                        LOC = "R15";
+#  NET "DVI_D8"                        LOC = "R16";
+#  NET "DVI_D9"                        LOC = "P17";
+#  NET "DVI_D10"                       LOC = "P18";
+#  NET "DVI_D11"                       LOC = "R17";
+#  NET "DVI_DE"                        LOC = "J17";
+#  NET "DVI_GPIO1"                     LOC = "D22";
+#  NET "DVI_H"                         LOC = "J16";
+#  NET "DVI_RESET_B"                   LOC = "L15";
+#  NET "DVI_V"                         LOC = "B22";
+#  NET "DVI_XCLK_N"                    LOC = "C22";
+#  NET "DVI_XCLK_P"                    LOC = "C20";
+#  NET "FLASH_A0"                      LOC = "N22";
+#  NET "FLASH_A1"                      LOC = "N20";
+#  NET "FLASH_A2"                      LOC = "M22";
+#  NET "FLASH_A3"                      LOC = "M21";
+#  NET "FLASH_A4"                      LOC = "L19";
+#  NET "FLASH_A5"                      LOC = "K20";
+#  NET "FLASH_A6"                      LOC = "H22";
+#  NET "FLASH_A7"                      LOC = "H21";
+#  NET "FLASH_A8"                      LOC = "L17";
+#  NET "FLASH_A9"                      LOC = "K17";
+#  NET "FLASH_A10"                     LOC = "G22";
+#  NET "FLASH_A11"                     LOC = "G20";
+#  NET "FLASH_A12"                     LOC = "K18";
+#  NET "FLASH_A13"                     LOC = "K19";
+#  NET "FLASH_A14"                     LOC = "H20";
+#  NET "FLASH_A15"                     LOC = "J19";
+#  NET "FLASH_A16"                     LOC = "E22";
+#  NET "FLASH_A17"                     LOC = "E20";
+#  NET "FLASH_A18"                     LOC = "F22";
+#  NET "FLASH_A19"                     LOC = "F21";
+#  NET "FLASH_A20"                     LOC = "H19";
+#  NET "FLASH_A21"                     LOC = "H18";
+#  NET "FLASH_A22"                     LOC = "F20";
+#  NET "FLASH_A23"                     LOC = "G19";
+#  NET "FLASH_ADV_B"                   LOC = "T19";
+#  NET "FLASH_CE_B"                    LOC = "P21";
+#  NET "FLASH_D3"                      LOC = "AA6";
+#  NET "FLASH_D4"                      LOC = "AB6";
+#  NET "FLASH_D5"                      LOC = "Y5";
+#  NET "FLASH_D6"                      LOC = "AB5";
+#  NET "FLASH_D7"                      LOC = "W9";
+#  NET "FLASH_D8"                      LOC = "T7";
+#  NET "FLASH_D9"                      LOC = "U6";
+#  NET "FLASH_D10"                     LOC = "AB19";
+#  NET "FLASH_D11"                     LOC = "AA18";
+#  NET "FLASH_D12"                     LOC = "AB18";
+#  NET "FLASH_D13"                     LOC = "Y13";
+#  NET "FLASH_D14"                     LOC = "AA12";
+#  NET "FLASH_D15"                     LOC = "AB12";
+#  NET "FLASH_OE_B"                    LOC = "P22";
+#  NET "FLASH_WAIT"                    LOC = "T18";
+#  NET "FLASH_WE_B"                    LOC = "R20";
+#  NET "FMC_CLK0_M2C_N"                LOC = "G11";
+#  NET "FMC_CLK0_M2C_P"                LOC = "H12";
+#  NET "FMC_CLK1_M2C_N"                LOC = "F16";
+#  NET "FMC_CLK1_M2C_P"                LOC = "E16";
+##  NET "FMC_DP0_C2M_N"                 LOC = "A16";
+##  NET "FMC_DP0_C2M_P"                 LOC = "B16";
+##  NET "FMC_DP0_M2C_N"                 LOC = "C15";
+##  NET "FMC_DP0_M2C_P"                 LOC = "D15";
+##  NET "FMC_GBTCLK0_M2C_N"             LOC = "F12";
+##  NET "FMC_GBTCLK0_M2C_P"             LOC = "E12";
+#  NET "FMC_LA00_CC_N"                 LOC = "F10";
+#  NET "FMC_LA00_CC_P"                 LOC = "G9";
+#  NET "FMC_LA01_CC_N"                 LOC = "F15";
+#  NET "FMC_LA01_CC_P"                 LOC = "F14";
+#  NET "FMC_LA02_N"                    LOC = "F9";
+#  NET "FMC_LA02_P"                    LOC = "G8";
+#  NET "FMC_LA03_N"                    LOC = "A18";
+#  NET "FMC_LA03_P"                    LOC = "B18";
+#  NET "FMC_LA04_N"                    LOC = "A19";
+#  NET "FMC_LA04_P"                    LOC = "C19";
+#  NET "FMC_LA05_N"                    LOC = "A4";
+#  NET "FMC_LA05_P"                    LOC = "C4";
+#  NET "FMC_LA06_N"                    LOC = "D5";
+#  NET "FMC_LA06_P"                    LOC = "D4";
+#  NET "FMC_LA07_N"                    LOC = "A2";
+#  NET "FMC_LA07_P"                    LOC = "B2";
+#  NET "FMC_LA08_N"                    LOC = "A20";
+#  NET "FMC_LA08_P"                    LOC = "B20";
+#  NET "FMC_LA09_N"                    LOC = "F8";
+#  NET "FMC_LA09_P"                    LOC = "F7";
+#  NET "FMC_LA10_N"                    LOC = "H11";
+#  NET "FMC_LA10_P"                    LOC = "H10";
+#  NET "FMC_LA11_N"                    LOC = "G15";
+#  NET "FMC_LA11_P"                    LOC = "H14";
+##  NET "FMC_LA12_N"                    LOC = "G13";
+##  NET "FMC_LA12_P"                    LOC = "H13";
+##  NET "FMC_LA13_N"                    LOC = "F17";
+##  NET "FMC_LA13_P"                    LOC = "G16";
+#  NET "FMC_LA14_N"                    LOC = "A17";
+#  NET "FMC_LA14_P"                    LOC = "C17";
+#  NET "FMC_LA15_N"                    LOC = "D19";
+##  NET "FMC_LA15_P"                    LOC = "D18";
+#  NET "FMC_LA16_N"                    LOC = "A5";
+#  NET "FMC_LA16_P"                    LOC = "C5";
+#  NET "FMC_LA17_CC_N"                 LOC = "AB11";
+#  NET "FMC_LA17_CC_P"                 LOC = "Y11";
+#  NET "FMC_LA18_CC_N"                 LOC = "U12";
+#  NET "FMC_LA18_CC_P"                 LOC = "T12";
+#  NET "FMC_LA19_N"                    LOC = "T11";
+#  NET "FMC_LA19_P"                    LOC = "R11";
+#  NET "FMC_LA20_N"                    LOC = "R8";
+#  NET "FMC_LA20_P"                    LOC = "R9";
+#  NET "FMC_LA21_N"                    LOC = "W11";
+#  NET "FMC_LA21_P"                    LOC = "V11";
+#  NET "FMC_LA22_N"                    LOC = "W8";
+#  NET "FMC_LA22_P"                    LOC = "V7";
+#  NET "FMC_LA23_N"                    LOC = "V9";
+#  NET "FMC_LA23_P"                    LOC = "U9";
+#  NET "FMC_LA24_N"                    LOC = "AB14";
+#  NET "FMC_LA24_P"                    LOC = "AA14";
+#  NET "FMC_LA25_N"                    LOC = "Y14";
+#  NET "FMC_LA25_P"                    LOC = "W14";
+#  NET "FMC_LA26_N"                    LOC = "U13";
+#  NET "FMC_LA26_P"                    LOC = "U14";
+#  NET "FMC_LA27_N"                    LOC = "AB10";
+#  NET "FMC_LA27_P"                    LOC = "AA10";
+#  NET "FMC_LA28_N"                    LOC = "AB16";
+#  NET "FMC_LA28_P"                    LOC = "AA16";
+#  NET "FMC_LA29_N"                    LOC = "U15";
+#  NET "FMC_LA29_P"                    LOC = "T15";
+#  NET "FMC_LA30_N"                    LOC = "AB15";
+#  NET "FMC_LA30_P"                    LOC = "Y15";
+#  NET "FMC_LA31_N"                    LOC = "V15";
+##  NET "FMC_LA31_P"                    LOC = "U16";
+#  NET "FMC_LA32_N"                    LOC = "Y18";
+#  NET "FMC_LA32_P"                    LOC = "W17";
+#  NET "FMC_LA33_N"                    LOC = "AB17";
+#  NET "FMC_LA33_P"                    LOC = "Y17";
+#  NET "FMC_PRSNT_M2C_L"               LOC = "Y16";
+#  NET "FMC_PWR_GOOD_FLASH_RST_B"      LOC = "V13";
+  NET "FPGA_AWAKE"                    LOC = "V19";
+#  NET "FPGA_CCLK"                     LOC = "Y20";
+#  NET "FPGA_CMP_CLK"                  LOC = "V17";
+#  NET "FPGA_CMP_CS_B"                 LOC = "V18";
+#  NET "FPGA_CMP_MOSI"                 LOC = "W18";
+#  NET "FPGA_D0_DIN_MISO_MISO1"        LOC = "AA20";
+#  NET "FPGA_D1_MISO2"                 LOC = "R13";
+#  NET "FPGA_D2_MISO3"                 LOC = "T14";
+#  NET "FPGA_DONE"                     LOC = "AB21";
+#  NET "FPGA_HSWAPEN"                  LOC = "C3";
+#  NET "FPGA_INIT_B"                   LOC = "Y4";
+#  NET "FPGA_M0_CMP_MISO"              LOC = "AA21";
+#  NET "FPGA_M1"                       LOC = "Y19";
+#  NET "FPGA_MOSI_CSI_B_MISO0"         LOC = "AB20";
+#  NET "FPGA_ONCHIP_TERM1"             LOC = "M7";
+#  NET "FPGA_ONCHIP_TERM2"             LOC = "K7";
+#  NET "FPGA_PROG_B"                   LOC = "AB2";
+#  NET "FPGA_SUSPEND"                  LOC = "AA22";
+#  NET "FPGA_TCK"                      LOC = "A21";
+#  NET "FPGA_TDI"                      LOC = "E18";
+#  NET "FPGA_TMS"                      LOC = "D20";
+#  NET "FPGA_VBATT"                    LOC = "T16";
+#  NET "FPGA_VTEMP"                    LOC = "Y3";
+  NET "GPIO_BUTTON0"                  LOC = "F3";
+  NET "GPIO_BUTTON1"                  LOC = "G6";
+  NET "GPIO_BUTTON2"                  LOC = "F5";
+  NET "GPIO_BUTTON3"                  LOC = "C1";
+#  NET "GPIO_HEADER_0_LS"              LOC = "G7";
+#  NET "GPIO_HEADER_1_LS"              LOC = "H6";
+#  NET "GPIO_HEADER_2_LS"              LOC = "D1";
+#  NET "GPIO_HEADER_3_LS"              LOC = "R7";
+  NET "GPIO_LED_0"                    LOC = "D17";
+  NET "GPIO_LED_1"                    LOC = "AB4";
+  NET "GPIO_LED_2"                    LOC = "D21";
+  NET "GPIO_LED_3"                    LOC = "W15";
+  NET "GPIO_SWITCH_0"                 LOC = "C18";
+  NET "GPIO_SWITCH_1"                 LOC = "Y6";
+  NET "GPIO_SWITCH_2"                 LOC = "W6";
+  NET "GPIO_SWITCH_3"                 LOC = "E4";
+#  NET "IIC_SCL_DVI"                   LOC = "W13";
+#  NET "IIC_SCL_MAIN"                  LOC = "T21";
+#  NET "IIC_SCL_SFP"                   LOC = "E5";
+#  NET "IIC_SDA_DVI"                   LOC = "AA4";
+#  NET "IIC_SDA_MAIN"                  LOC = "R22";
+#  NET "IIC_SDA_SFP"                   LOC = "E6";
+#  NET "MEM1_A0"                       LOC = "K2";
+#  NET "MEM1_A1"                       LOC = "K1";
+#  NET "MEM1_A2"                       LOC = "K5";
+#  NET "MEM1_A3"                       LOC = "M6";
+#  NET "MEM1_A4"                       LOC = "H3";
+#  NET "MEM1_A5"                       LOC = "M3";
+#  NET "MEM1_A6"                       LOC = "L4";
+#  NET "MEM1_A7"                       LOC = "K6";
+#  NET "MEM1_A8"                       LOC = "G3";
+#  NET "MEM1_A9"                       LOC = "G1";
+#  NET "MEM1_A10"                      LOC = "J4";
+#  NET "MEM1_A11"                      LOC = "E1";
+#  NET "MEM1_A12"                      LOC = "F1";
+#  NET "MEM1_A13"                      LOC = "J6";
+#  NET "MEM1_A14"                      LOC = "H5";
+#  NET "MEM1_BA0"                      LOC = "J3";
+#  NET "MEM1_BA1"                      LOC = "J1";
+#  NET "MEM1_BA2"                      LOC = "H1";
+#  NET "MEM1_CAS_B"                    LOC = "M4";
+#  NET "MEM1_CKE"                      LOC = "F2";
+#  NET "MEM1_CLK_N"                    LOC = "K3";
+#  NET "MEM1_CLK_P"                    LOC = "K4";
+#  NET "MEM1_DQ0"                      LOC = "R3";
+#  NET "MEM1_DQ1"                      LOC = "R1";
+#  NET "MEM1_DQ2"                      LOC = "P2";
+#  NET "MEM1_DQ3"                      LOC = "P1";
+#  NET "MEM1_DQ4"                      LOC = "L3";
+#  NET "MEM1_DQ5"                      LOC = "L1";
+#  NET "MEM1_DQ6"                      LOC = "M2";
+#  NET "MEM1_DQ7"                      LOC = "M1";
+#  NET "MEM1_DQ8"                      LOC = "T2";
+#  NET "MEM1_DQ9"                      LOC = "T1";
+#  NET "MEM1_DQ10"                     LOC = "U3";
+#  NET "MEM1_DQ11"                     LOC = "U1";
+#  NET "MEM1_DQ12"                     LOC = "W3";
+#  NET "MEM1_DQ13"                     LOC = "W1";
+#  NET "MEM1_DQ14"                     LOC = "Y2";
+#  NET "MEM1_DQ15"                     LOC = "Y1";
+#  NET "MEM1_LDM"                      LOC = "N4";
+#  NET "MEM1_LDQS_N"                   LOC = "N1";
+#  NET "MEM1_LDQS_P"                   LOC = "N3";
+#  NET "MEM1_ODT"                      LOC = "L6";
+#  NET "MEM1_RAS_B"                    LOC = "M5";
+#  NET "MEM1_RESET_B"                  LOC = "E3";
+#  NET "MEM1_UDM"                      LOC = "P3";
+#  NET "MEM1_UDQS_N"                   LOC = "V1";
+#  NET "MEM1_UDQS_P"                   LOC = "V2";
+#  NET "MEM1_WE_B"                     LOC = "H2";
+#  NET "PCIE_250M_N"                   LOC = "B10";
+#  NET "PCIE_250M_P"                   LOC = "A10";
+#  NET "PCIE_PERST_B_LS"               LOC = "J7";
+#  NET "PCIE_RX0_N"                    LOC = "C7";
+#  NET "PCIE_RX0_P"                    LOC = "D7";
+#  NET "PCIE_TX0_N"                    LOC = "A6";
+#  NET "PCIE_TX0_P"                    LOC = "B6";
+#  NET "PHY_COL"                       LOC = "M16";
+#  NET "PHY_CRS"                       LOC = "N15";
+#  NET "PHY_INT"                       LOC = "J20";
+#  NET "PHY_MDC"                       LOC = "R19";
+#  NET "PHY_MDIO"                      LOC = "V20";
+#  NET "PHY_RESET"                     LOC = "J22";
+#  NET "PHY_RXCLK"                     LOC = "P20";
+#  NET "PHY_RXCTL_RXDV"                LOC = "T22";
+#  NET "PHY_RXD0"                      LOC = "P19";
+#  NET "PHY_RXD1"                      LOC = "Y22";
+#  NET "PHY_RXD2"                      LOC = "Y21";
+#  NET "PHY_RXD3"                      LOC = "W22";
+#  NET "PHY_RXD4"                      LOC = "W20";
+#  NET "PHY_RXD5"                      LOC = "V22";
+#  NET "PHY_RXD6"                      LOC = "V21";
+#  NET "PHY_RXD7"                      LOC = "U22";
+#  NET "PHY_RXER"                      LOC = "U20";
+#  NET "PHY_TXCLK"                     LOC = "Y7";
+#  NET "PHY_TXCTL_TXEN"                LOC = "T8";
+#  NET "PHY_TXC_GTXCLK"                LOC = "AB7";
+#  NET "PHY_TXD0"                      LOC = "U10";
+#  NET "PHY_TXD1"                      LOC = "T10";
+#  NET "PHY_TXD2"                      LOC = "AB8";
+#  NET "PHY_TXD3"                      LOC = "AA8";
+#  NET "PHY_TXD4"                      LOC = "AB9";
+#  NET "PHY_TXD5"                      LOC = "Y9";
+#  NET "PHY_TXD6"                      LOC = "Y12";
+#  NET "PHY_TXD7"                      LOC = "W12";
+#  NET "PHY_TXER"                      LOC = "U8";
+#  NET "PMBUS_ALERT"                   LOC = "D3";
+#  NET "PMBUS_CLK"                     LOC = "W10";
+#  NET "PMBUS_CTRL"                    LOC = "H16";
+#  NET "PMBUS_DATA"                    LOC = "Y10";
+#  NET "SFPCLK_QO_N"                   LOC = "B12";
+#  NET "SFPCLK_QO_P"                   LOC = "A12";
+#  NET "SFP_LOS"                       LOC = "T17";
+#  NET "SFP_RX_N"                      LOC = "C13";
+#  NET "SFP_RX_P"                      LOC = "D13";
+#  NET "SFP_TX_DISABLE_FPGA"           LOC = "Y8";
+#  NET "SFP_TX_N"                      LOC = "A14";
+#  NET "SFP_TX_P"                      LOC = "B14";
+##  NET "SMA_REFCLK_N"                  LOC = "D11";
+##  NET "SMA_REFCLK_P"                  LOC = "C11";
+##  NET "SMA_RX_N"                      LOC = "C9";
+##  NET "SMA_RX_P"                      LOC = "D9";
+##  NET "SMA_TX_N"                      LOC = "A8";
+##  NET "SMA_TX_P"                      LOC = "B8";
+#  NET "SPI_CS_B"                      LOC = "AA3";
+#  NET "SYSACE_CFGTDI"                 LOC = "G17";
+#  NET "SYSACE_D0_LS"                  LOC = "N6";
+#  NET "SYSACE_D1_LS"                  LOC = "N7";
+#  NET "SYSACE_D2_LS"                  LOC = "U4";
+#  NET "SYSACE_D3_LS"                  LOC = "T4";
+#  NET "SYSACE_D4_LS"                  LOC = "P6";
+#  NET "SYSACE_D5_LS"                  LOC = "P7";
+#  NET "SYSACE_D6_LS"                  LOC = "T3";
+#  NET "SYSACE_D7_LS"                  LOC = "R4";
+#  NET "SYSACE_MPA00_LS"               LOC = "V5";
+#  NET "SYSACE_MPA01_LS"               LOC = "V3";
+#  NET "SYSACE_MPA02_LS"               LOC = "P5";
+#  NET "SYSACE_MPA03_LS"               LOC = "P4";
+#  NET "SYSACE_MPA04_LS"               LOC = "H4";
+#  NET "SYSACE_MPA05_LS"               LOC = "G4";
+#  NET "SYSACE_MPA06_LS"               LOC = "D2";
+#  NET "SYSACE_MPBRDY_LS"              LOC = "AA1";
+#  NET "SYSACE_MPCE_LS"                LOC = "W4";
+#  NET "SYSACE_MPIRQ_LS"               LOC = "AA2";
+#  NET "SYSACE_MPOE_LS"                LOC = "T6";
+#  NET "SYSACE_MPWE_LS"                LOC = "T5";
+#  NET "SYSCLK_N"                      LOC = "K22";
+#  NET "SYSCLK_P"                      LOC = "K21";
+##  NET "USB_1_CTS"                     LOC = "F18";
+##  NET "USB_1_RTS"                     LOC = "F19";
+##  NET "USB_1_RX"                      LOC = "B21";
+##  NET "USB_1_TX"                      LOC = "H17";
+#  NET "USER_CLOCK"                    LOC = "AB13";
+#  NET "USER_SMA_CLOCK_N"              LOC = "M19";
+#  NET "USER_SMA_CLOCK_P"              LOC = "M20";
+##  NET "USER_SMA_GPIO_N"               LOC = "A3";
+##  NET "USER_SMA_GPIO_P"               LOC = "B3";
+
+################################# mgt wrapper constraints #####################
+
+##---------- Set placement for tile0_rocketio_wrapper_i/GTPA1_DUAL ------
+INST wiz1_4_20b*/tile0_wiz1_4_20b_i/gtpa1_dual_i LOC=GTPA1_DUAL_X1Y0;
+
+
+#-------------------------------------------------------------------------------
+# Timing Constraints
+#
+NET clk_fmc_27M_in TNM_NET = fmc_27M;
+TIMESPEC TS_fmc_27M = PERIOD fmc_27M 27 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+NET gtpclkout1_0_bufio TNM_NET = tx_clkout;
+TIMESPEC TS_tx_clkout = PERIOD tx_clkout 297 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+NET gtpclkout1_1_bufio TNM_NET = rx_clkout;
+TIMESPEC TS_rx_clkout = PERIOD rx_clkout 297 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+#
+# Outputs to LEDs have no timing requirements, and therefore timing should be ignored
+# v5gtx_sdi_control module, so its timing should be ignored.
+#
+
+ INST *gpioLED* TNM = led_ffs ;
+ TIMESPEC TS_led_ffs = FROM FFS TO led_ffs  TIG;
+
+#
+# These constraints relax the timing constraints on the SD-SDI portion of the 
+# multi_sdi_framer module from 148.5 MHz to 54 MHz. This path only has to run
+# at SD-SDI rates and it is very difficult to make this path meet 148.5 MHz
+# timing.
+#
+NET SDIRX1/FRM/dly_reg* TNM = frm_in;
+NET SDIRX1/FRM/sd_trs_detect* TPTHRU = frm_sd_thru;
+NET SDIRX1/FRM/sd_trs_err TPTHRU = frm_sd_thru;
+
+TIMEGRP frm_ffs = FFS ("SDIRX1/FRM/*") frm_out;
+TIMESPEC TS_rx1_frm_sd = FROM frm_in THRU frm_sd_thru TO frm_ffs 54 MHz;
+
+TIMEGRP test_dest = FFS (SDIRX1/FRM/offset_reg*);
+NET SDIRX1/FRM/sd_trs_detected TPTHRU = test_thru;
+TIMESPEC TS_test = THRU test_thru TO test_dest 54 MHz;
+
+# These constraints relax the timing  on the DRU, used for  SD-SDI This path 
+# only has to run at SD-SDI clock rate of 74.25 MHz.
+#
+TIMEGRP dru_ffs = FFS (SDIRX1/DRU*/*);
+TIMESPEC TS_dru_ffs = TO dru_ffs  74.25 MHz; 
+
+
+# SD-SDI data paths run at 27 MHz, one eleventh of the tx_usrclk frequency.
+# They are constrained to run at this frequency by the following multi-cycle
+# path constraints. 
+#
+# Not all of the logic in the EDH processor seems to be covered by the sd_ce
+# constraint, so these paths are added explicitly. However, if EDH insertion
+# is not allowed by hard wiring the insert_edh port of the triple_sdi_tx_output
+# module to 0, then the EDH processor will get optimized out and the NET
+# constraint for the EDH logic will fail, so it must be commmented out in that
+# case.
+
+  NET "TXOUTPUT/EDH*"     TNM_NET = sd_ce;
+  NET "sd_ce*"            TNM_NET = sd_ce;
+  TIMESPEC TS_sd_ce  =  FROM sd_ce TO sd_ce 54 MHz;
+  
+  TIMEGRP edh_ffs = FFS ("EDH/*");
+  TIMESPEC TS_edh_proc = FROM edh_ffs TO edh_ffs 54 MHz; 
