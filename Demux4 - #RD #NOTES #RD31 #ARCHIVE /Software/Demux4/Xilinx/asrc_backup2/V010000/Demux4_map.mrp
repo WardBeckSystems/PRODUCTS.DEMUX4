@@ -1,0 +1,1433 @@
+Release 14.1 Map P.15xf (nt)
+Xilinx Mapping Report File for Design 'Demux4'
+
+Design Information
+------------------
+Command Line   : map -intstyle ise -p xc6slx45t-fgg484-3 -w -logic_opt off -ol
+high -t 7 -xt 0 -register_duplication off -r 4 -global_opt off -mt off -ir off
+-pr off -lc off -power off -o Demux4_map.ncd Demux4.ngd Demux4.pcf 
+Target Device  : xc6slx45t
+Target Package : fgg484
+Target Speed   : -3
+Mapper Version : spartan6 -- $Revision: 1.55 $
+Mapped Date    : Thu May 23 12:11:22 2013
+
+Design Summary
+--------------
+Number of errors:      0
+Number of warnings:    1
+Slice Logic Utilization:
+  Number of Slice Registers:                 2,256 out of  54,576    4%
+    Number used as Flip Flops:               2,255
+    Number used as Latches:                      0
+    Number used as Latch-thrus:                  0
+    Number used as AND/OR logics:                1
+  Number of Slice LUTs:                      2,825 out of  27,288   10%
+    Number used as logic:                    2,666 out of  27,288    9%
+      Number using O6 output only:           2,175
+      Number using O5 output only:             149
+      Number using O5 and O6:                  342
+      Number used as ROM:                        0
+    Number used as Memory:                      22 out of   6,408    1%
+      Number used as Dual Port RAM:              0
+      Number used as Single Port RAM:            0
+      Number used as Shift Register:            22
+        Number using O6 output only:            12
+        Number using O5 output only:             0
+        Number using O5 and O6:                 10
+    Number used exclusively as route-thrus:    137
+      Number with same-slice register load:     91
+      Number with same-slice carry load:        45
+      Number with other load:                    1
+
+Slice Logic Distribution:
+  Number of occupied Slices:                   988 out of   6,822   14%
+  Nummber of MUXCYs used:                    1,200 out of  13,644    8%
+  Number of LUT Flip Flop pairs used:        3,280
+    Number with an unused Flip Flop:         1,235 out of   3,280   37%
+    Number with an unused LUT:                 455 out of   3,280   13%
+    Number of fully used LUT-FF pairs:       1,590 out of   3,280   48%
+    Number of unique control sets:             126
+    Number of slice register sites lost
+      to control set restrictions:             449 out of  54,576    1%
+
+  A LUT Flip Flop pair for this architecture represents one LUT paired with
+  one Flip Flop within a slice.  A control set is a unique combination of
+  clock, reset, set, and enable signals for a registered element.
+  The Slice Logic Distribution report is not meaningful if the design is
+  over-mapped for a non-slice resource or if Placement fails.
+
+IO Utilization:
+  Number of bonded IOBs:                        66 out of     296   22%
+    Number of LOCed IOBs:                       66 out of      66  100%
+    IOB Flip Flops:                              1
+    IOB Master Pads:                             1
+    IOB Slave Pads:                              1
+    Number of bonded IPADs:                      4 out of      16   25%
+      Number of LOCed IPADs:                     4 out of       4  100%
+
+Specific Feature Utilization:
+  Number of RAMB16BWERs:                         7 out of     116    6%
+  Number of RAMB8BWERs:                          0 out of     232    0%
+  Number of BUFIO2/BUFIO2_2CLKs:                 1 out of      32    3%
+    Number used as BUFIO2s:                      1
+    Number used as BUFIO2_2CLKs:                 0
+  Number of BUFIO2FB/BUFIO2FB_2CLKs:             0 out of      32    0%
+  Number of BUFG/BUFGMUXs:                       5 out of      16   31%
+    Number used as BUFGs:                        5
+    Number used as BUFGMUX:                      0
+  Number of DCM/DCM_CLKGENs:                     0 out of       8    0%
+  Number of ILOGIC2/ISERDES2s:                   0 out of     376    0%
+  Number of IODELAY2/IODRP2/IODRP2_MCBs:         0 out of     376    0%
+  Number of OLOGIC2/OSERDES2s:                   1 out of     376    1%
+    Number used as OLOGIC2s:                     1
+    Number used as OSERDES2s:                    0
+  Number of BSCANs:                              0 out of       4    0%
+  Number of BUFHs:                               0 out of     256    0%
+  Number of BUFPLLs:                             0 out of       8    0%
+  Number of BUFPLL_MCBs:                         0 out of       4    0%
+  Number of DSP48A1s:                            2 out of      58    3%
+  Number of GTPA1_DUALs:                         1 out of       2   50%
+    Number of LOCed GTPA1_DUALs:                 1 out of       1  100%
+  Number of ICAPs:                               0 out of       1    0%
+  Number of MCBs:                                0 out of       2    0%
+  Number of PCIE_A1s:                            0 out of       1    0%
+  Number of PCILOGICSEs:                         0 out of       2    0%
+  Number of PLL_ADVs:                            1 out of       4   25%
+  Number of PMVs:                                0 out of       1    0%
+  Number of STARTUPs:                            0 out of       1    0%
+  Number of SUSPEND_SYNCs:                       0 out of       1    0%
+
+Average Fanout of Non-Clock Nets:                3.18
+
+Peak Memory Usage:  316 MB
+Total REAL time to MAP completion:  1 mins 41 secs 
+Total CPU time to MAP completion:   1 mins 41 secs 
+
+Table of Contents
+-----------------
+Section 1 - Errors
+Section 2 - Warnings
+Section 3 - Informational
+Section 4 - Removed Logic Summary
+Section 5 - Removed Logic
+Section 6 - IOB Properties
+Section 7 - RPMs
+Section 8 - Guide Report
+Section 9 - Area Group and Partition Summary
+Section 10 - Timing Report
+Section 11 - Configuration String Information
+Section 12 - Control Set Information
+Section 13 - Utilization by Hierarchy
+
+Section 1 - Errors
+------------------
+
+Section 2 - Warnings
+--------------------
+WARNING:Security:42 - Your license support version '2013.05' for WebPack expires
+in 8 days after which you will not qualify for Xilinx software updates or new
+releases.
+WARNING:Pack:2574 - The F7 multiplexer symbol
+   "SD_DEMUX_1/DMX/DMX/Mmux_fltr_pairs_mux[0]_fltr_pairs_mux[1]_MUX_985_o_2_f7"
+   and its I1 input driver
+   "SD_DEMUX_1/DMX/DMX/Mmux_fltr_pairs_mux[0]_fltr_pairs_mux[1]_MUX_985_o_3"
+   were implemented suboptimally in the same slice component. The function
+   generator could not be placed directly driving the F7 multiplexer. The design
+   will exhibit suboptimal timing.
+
+Section 3 - Informational
+-------------------------
+INFO:Security:54 - 'xc6slx45t' is a WebPack part.
+INFO:LIT:243 - Logical network
+   RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/dout_rdy_3G_ff<0> has no load.
+INFO:LIT:395 - The above info message is repeated 69 more times for the
+   following (max. 5 shown):
+   RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<0>,
+   RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<1>,
+   RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<2>,
+   RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<3>,
+   RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<4>
+   To see the details of these info messages, please use the -detail switch.
+INFO:MapLib:562 - No environment variables are currently set.
+INFO:LIT:244 - All of the single ended outputs in this design are using slew
+   rate limited output drivers. The delay on speed critical single ended outputs
+   can be dramatically reduced by designating them as fast outputs.
+INFO:Pack:1716 - Initializing temperature to 85.000 Celsius. (default - Range:
+   0.000 to 85.000 Celsius)
+INFO:Pack:1720 - Initializing voltage to 1.140 Volts. (default - Range: 1.140 to
+   1.260 Volts)
+INFO:Timing:3386 - Intersecting Constraints found and resolved.  For more information, see the TSI report.  Please consult the Xilinx
+   Command Line Tools User Guide for information on generating a TSI report.
+INFO:Map:215 - The Interim Design Summary has been generated in the MAP Report
+   (.mrp).
+INFO:Pack:1650 - Map created a placed design.
+
+Section 4 - Removed Logic Summary
+---------------------------------
+ 180 block(s) removed
+  98 block(s) optimized away
+ 197 signal(s) removed
+
+Section 5 - Removed Logic
+-------------------------
+
+The trimmed logic report below shows the logic removed from your design due to
+sourceless or loadless signals, and VCC or ground connections.  If the removal
+of a signal or symbol results in the subsequent removal of an additional signal
+or symbol, the message explaining that second removal will be indented.  This
+indentation will be repeated as a chain of related logic is removed.
+
+To quickly locate the original cause for the removal of a chain of logic, look
+above the place where that logic is listed in the trimming report, then locate
+the lines that are least indented (begin at the leftmost edge).
+
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/dout_rdy_3G_ff<0>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/dout_rdy_3G_ff_0" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<0>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_0"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<0
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT11" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<0>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_0" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<0>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_0" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<0>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_0" (FF)
+removed.
+        The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/_n0122_inv" is
+loadless and has been removed.
+         Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/_n0122_inv1"
+(ROM) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<1>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_1"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<1
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT21" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<1>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_1" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<1>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_1" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<1>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_1" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<2>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_2"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<2
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT31" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<2>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_2" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<2>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_2" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<2>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_2" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<3>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_3"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<3
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT41" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<3>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_3" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<3>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_3" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<3>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_3" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<4>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_4"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<4
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT51" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<4>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_4" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<4>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_4" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<4>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_4" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<5>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_5"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<5
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT61" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<5>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_5" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<5>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_5" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<5>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_5" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<6>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_6"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<6
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT71" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<6>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_6" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<6>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_6" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<6>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_6" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<7>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_7"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<7
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT81" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<7>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_7" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<7>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_7" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<7>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_7" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<8>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_8"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<8
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT91" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<8>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_8" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<8>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_8" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<8>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_8" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int<9>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_hd_dmx_int_9"
+(FF) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/framer_ds2[9]_lvlb_a_c[9]_mux_37_OUT<9
+>" is loadless and has been removed.
+   Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/Mmux_framer_ds2[9]_lvlb_a_c[9]_mux_37_
+OUT101" (ROM) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int<9>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/FRM/c_int_9" (FF)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0<9>" is loadless
+and has been removed.
+     Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_9" (FF)
+removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int<9>" is
+loadless and has been removed.
+       Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/BDMUX/c0_int_9" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<0>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_0" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<1>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_1" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<2>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_2" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<3>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_3" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<4>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_4" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<5>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_5" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<6>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_6" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<7>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_7" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<8>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_8" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int<9>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds2_a_int_9" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<0>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_0"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<1>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_1"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<2>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_2"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<3>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_3"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<4>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_4"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<5>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_5"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<6>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_6"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<7>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_7"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<8>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_8"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int<9>" is
+loadless and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ds1_a_hd_dmx_int_9"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_sd_ff<0>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_sd_ff_0" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_sd_ff<1>" is loadless
+and has been removed.
+ Loadless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/ce_sd_ff_1" (FF)
+removed.
+Loadless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/clkout2_bu
+fg_i" (CKBUF) removed.
+ The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/clkout2_i"
+is loadless and has been removed.
+The signal
+"SD_DEMUX_1/CH2_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.wr/gwas.wsts/ram_full_i" is sourceless and has been removed.
+The signal
+"SD_DEMUX_1/CH2_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/gras.rsts/ram_empty_i" is sourceless and has been removed.
+The signal
+"SD_DEMUX_1/CH1_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.wr/gwas.wsts/ram_full_i" is sourceless and has been removed.
+The signal
+"SD_DEMUX_1/CH1_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/gras.rsts/ram_empty_i" is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/PH_OUT<20>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<36>"
+(ROM) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<36>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_xor<36>"
+(XOR) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Result<36>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/phase_int_36" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/PH_OUT<19>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<35>"
+(ROM) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<35>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<35>"
+(MUX) removed.
+    The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<35>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_xor<35>"
+(XOR) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Result<35>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/phase_int_35" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/PH_OUT<18>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<34>"
+(ROM) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<34>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<34>"
+(MUX) removed.
+    The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<34>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_xor<34>"
+(XOR) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Result<34>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/phase_int_34" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/PH_OUT<17>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<33>"
+(ROM) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<33>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<33>"
+(MUX) removed.
+    The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<33>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_xor<33>"
+(XOR) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Result<33>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/phase_int_33" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/PH_OUT<16>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<32>"
+(ROM) removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_lut<32>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<32>"
+(MUX) removed.
+    The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<32>"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_xor<32>"
+(XOR) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Result<32>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/phase_int_32" (FF)
+removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<29>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<28>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<27>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<26>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<21>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<20>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<19>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<18>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<17>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<16>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<15>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<14>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<5>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<4>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<3>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<2>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<1>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/INTEG<0>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/VER<1>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/VER<0>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/sum<4>" is sourceless
+and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1111" (ROM)
+removed.
+  The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh111"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh171_SW0" (ROM)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N112" is
+sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh175_SW4" (ROM)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N139" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1101" (ROM)
+removed.
+  The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh110"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh174_F" (ROM)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N175" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1091" (ROM)
+removed.
+  The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh109"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh173_F" (ROM)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N173" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1081" (ROM)
+removed.
+  The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh108"
+is sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh172_SW0" (ROM)
+removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N109" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/sum<3>" is sourceless
+and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1071" (ROM)
+removed.
+  The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh107"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/sum<2>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/sum<1>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/sum<0>" is sourceless
+and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_td/RST_inv" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/RST_inv" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<31>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<32>" (MUX)
+removed.
+  The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<32>" is
+sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<33>" (MUX)
+removed.
+    The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<33>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<34>" (MUX)
+removed.
+      The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<34>" is
+sourceless and has been removed.
+       Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<35>" (MUX)
+removed.
+        The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<35>" is
+sourceless and has been removed.
+         Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_xor<36>"
+(XOR) removed.
+          The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/to_add<36>" is
+sourceless and has been removed.
+       Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_xor<35>"
+(XOR) removed.
+        The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/to_add<35>" is
+sourceless and has been removed.
+     Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_xor<34>"
+(XOR) removed.
+      The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/to_add<34>" is
+sourceless and has been removed.
+   Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_xor<33>"
+(XOR) removed.
+    The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/to_add<33>" is
+sourceless and has been removed.
+ Sourceless block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_xor<32>"
+(XOR) removed.
+  The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/to_add<32>" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<32>" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<33>" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<34>" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<35>" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<36>" is
+sourceless and has been removed.
+The signal
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<31>"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/RST_inv"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh256"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh257"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh258"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh259"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh260"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh261"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh262"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh263"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh264"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh248"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh247"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6729"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6629"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6529"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6429"
+is sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N141" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N143" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N145" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N164" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N166" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N168" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N170" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N172" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N178" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N180" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N182" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N184" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N186" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N188" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N190" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N192" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N194" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N196" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N197" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/N199" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/RST_inv" is
+sourceless and has been removed.
+ Sourceless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/SUM_0"
+(FF) removed.
+ Sourceless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/SUM_1"
+(FF) removed.
+ Sourceless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/SUM_2"
+(FF) removed.
+ Sourceless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/SUM_3"
+(FF) removed.
+ Sourceless block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/SUM_4"
+(FF) removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<0>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<1>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<2>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<3>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<4>" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_ss/RST_inv" is
+sourceless and has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_ss/_n0560_inv" is
+sourceless and has been removed.
+
+The trimmed logic reported below is either:
+   1. part of a cycle
+   2. part of disabled logic
+   3. a side-effect of other trimmed logic
+
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/gtp_txusrclk2_out" is unused and
+has been removed.
+The signal "RX2_CORE/s6_triple_sdi_rxtx_top_i/gtp_txusrclk2" is unused and has
+been removed.
+ Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/clkout0_bu
+fg_i" (CKBUF) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh164_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh165_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh166_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh180_SW4" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh181_SW4" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh182_SW4" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2471" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2481" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh267_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh268_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh269_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh270_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh64107" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6429" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh65107" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6529" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh66107" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6629" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh67107" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh6729" (ROM)
+removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh68"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh69"
+(ROM) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh70_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh71_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh72_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh73_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh74_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh75_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh76_G" (ROM)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh77_G" (ROM)
+removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh78"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh79"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh801"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh811"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh821"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh831"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh841"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh851"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh901"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh911"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh921"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh931"
+(ROM) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<0>1_INV_0" (BUF)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<1>1_INV_0" (BUF)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<2>1_INV_0" (BUF)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<3>1_INV_0" (BUF)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/n2584<4>1_INV_0" (BUF)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Maccum_phase_int_cy<31>"
+(MUX) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_cy<31>" (MUX)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<32>"
+(ROM) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<33>"
+(ROM) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<34>"
+(ROM) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<35>"
+(ROM) removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/Madd_to_add_lut<36>"
+(ROM) removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/XST_GND" (ZERO)
+removed.
+Unused block "RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/XST_VCC" (ONE)
+removed.
+Unused block
+"RX2_CORE/s6_triple_sdi_rxtx_top_i/gtp_usrclk_gen_dcm_tx/usrclk_dcm_i/DCM_SP_ins
+t" (DCM_SP) removed.
+Unused block
+"SD_DEMUX_1/CH1_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/gras.rsts/ram_empty_i" (FF) removed.
+Unused block
+"SD_DEMUX_1/CH1_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.wr/gwas.wsts/ram_full_i" (FF) removed.
+Unused block
+"SD_DEMUX_1/CH2_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.rd/gras.rsts/ram_empty_i" (FF) removed.
+Unused block
+"SD_DEMUX_1/CH2_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fifo
+.gl0.wr/gwas.wsts/ram_full_i" (FF) removed.
+
+Optimized Block(s):
+TYPE 		BLOCK
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_cy<21>_rt
+   optimized to 1
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_cy<22>_rt
+   optimized to 0
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_cy<23>_rt
+   optimized to 1
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_cy<24>_rt
+   optimized to 0
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_cy<25>_rt
+   optimized to 0
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_cy<26>_rt
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<10>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<11>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<12>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<13>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<14>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<15>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<16>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<17>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<18>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<19>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<20>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<7>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<8>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd1_lut<9>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd2_lut<2>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd2_lut<3>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd2_lut<4>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd2_lut<5>
+   optimized to 1
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_cy<23>_rt
+   optimized to 0
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_cy<24>_rt
+   optimized to 1
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_cy<25>_rt
+   optimized to 0
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_cy<26>_rt
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<10>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<11>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<12>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<13>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<14>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<15>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<16>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<17>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<18>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<19>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<20>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<21>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<22>
+   optimized to 1
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<6>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<7>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<8>
+   optimized to 0
+LUT2
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_lut<9>
+   optimized to 0
+LUT1
+		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/Mmult_qui_Madd_xor<27>_rt
+   optimized to 0
+GND 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/XST_GND
+VCC 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_cg/XST_VCC
+INV 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/RST_inv1_INV_0
+LUT3 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1041
+   optimized to 0
+LUT4 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1051
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh1061
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh167_SW0
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh168_SW0
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh169_SW0
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh170_SW0
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh170_SW1
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh170_SW2
+   optimized to 1
+LUT2 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh172_SW1
+   optimized to 0
+LUT2 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2561
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2571
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2581
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2591
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2601
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2611
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2621
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2631
+   optimized to 0
+LUT6 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh2641
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh265_F
+   optimized to 0
+LUT5 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/Sh266_F
+   optimized to 0
+GND 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/XST_GND
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_0
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_1
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_2
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_3
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_4
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_5
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_6
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_7
+   optimized to 0
+FDCE 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_lp_filter/br3_8
+   optimized to 0
+INV 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/RST_inv1_INV_0
+GND 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/XST_GND
+VCC 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/XST_VCC
+LUT2 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_pd/_n0477_inv1
+   optimized to 1
+INV 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_ss/RST_inv421_INV_0
+GND 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_ss/XST_GND
+LUT2 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_ss/_n0560_inv1
+   optimized to 1
+INV 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_td/RST_inv1_INV_0
+INV 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/RST_inv1_INV_0
+GND 		RX2_CORE/s6_triple_sdi_rxtx_top_i/SDIRX1/DRU/Inst_vco/XST_GND
+GND
+		SD_DEMUX_1/CH1_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fif
+o.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/XST_GND
+GND 		SD_DEMUX_1/CH1_FIFO/XST_GND
+VCC 		SD_DEMUX_1/CH1_FIFO/XST_VCC
+GND
+		SD_DEMUX_1/CH2_FIFO/U0/xst_fifo_generator/gconvfifo.rf/grf.rf/gntv_or_sync_fif
+o.mem/gbm.gbmg.gbmga.ngecc.bmg/gnativebmg.native_blk_mem_gen/valid.cstr/XST_GND
+GND 		SD_DEMUX_1/CH2_FIFO/XST_GND
+VCC 		SD_DEMUX_1/CH2_FIFO/XST_VCC
+GND 		XST_GND
+VCC 		XST_VCC
+
+To enable printing of redundant blocks removed and signals merged, set the
+detailed map report option and rerun map.
+
+Section 6 - IOB Properties
+--------------------------
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| IOB Name                           | Type             | Direction | IO Standard          | Diff  | Drive    | Slew | Reg (s)      | Resistor | IOB      |
+|                                    |                  |           |                      | Term  | Strength | Rate |              |          | Delay    |
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+| AES_GR1_IN_EN                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| AES_GR1_OUT_EN                     | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| AES_GR2_IN_EN                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| AES_GR2_OUT_EN                     | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ALTERA5                            | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ALTERA6                            | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ALTERA7                            | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ALTERA9                            | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ALTERA10                           | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ALTERA11                           | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| CLK_135M_N                         | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| CLK_135M_P                         | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| CLK_27M                            | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| EX_AES_IN1                         | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| EX_AES_IN3                         | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| EX_AES_OUT1                        | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| EX_AES_OUT3                        | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP1                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP2                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP3                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP4                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP5                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP6                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| FPGA_TP7                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| HDCLK                              | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| ICS662_REF_IN                      | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| ICS662_SEL3                        | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT1                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT2                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT3                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT4                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT5                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT6                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT7                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| INT_AES_OUT8                       | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| MCLK_PAD                           | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| PLL1705_SR                         | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| PLL1705_XT1                        | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW | ODDR         |          |          |
+| Q2_ON                              | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| Q4_ON                              | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| RCVRD_CLK1_N                       | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| RCVRD_CLK1_P                       | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| RX_REF_CLK2_N                      | IPAD             | INPUT     |                      |       |          |      |              |          |          |
+| RX_REF_CLK2_P                      | IPAD             | INPUT     |                      |       |          |      |              |          |          |
+| SDI_CD1_EQ_EN                      | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| SDI_CD1_SDHD                       | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| SDI_EQ1_CD                         | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| SDI_EQ2_CD                         | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| SDI_EQ2_N                          | IPAD             | INPUT     |                      |       |          |      |              |          |          |
+| SDI_EQ2_P                          | IPAD             | INPUT     |                      |       |          |      |              |          |          |
+| SPI_CS                             | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| SPI_MISO                           | IOB              | OUTPUT    | LVCMOS33             |       | 12       | SLOW |              |          |          |
+| SPI_MOSI                           | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| SPI_RESET_N                        | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| SPI_SCLK_PAD                       | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| Si5324_1_C1B                       | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| Si5324_1_CS                        | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5324_1_IN1_N                     | IOBS             | OUTPUT    | LVDS_25              |       |          |      |              |          |          |
+| Si5324_1_IN1_P                     | IOBM             | OUTPUT    | LVDS_25              |       |          |      |              |          |          |
+| Si5324_1_MISO                      | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| Si5324_1_MOSI                      | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5324_1_RST                       | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5324_1_SCLK                      | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5324_1_SCLK_IN                   | IOB              | INPUT     | LVCMOS33             |       |          |      |              |          |          |
+| Si5335_FS1                         | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5335_LOS                         | IOB              | INPUT     | LVCMOS25             |       |          |      |              |          |          |
+| Si5335_OEB0                        | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5335_OEB2                        | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5335_OEB3                        | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
+| Si5335_RESET                       | IOB              | OUTPUT    | LVCMOS25             |       | 12       | SLOW |              |          |          |
++---------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Section 7 - RPMs
+----------------
+
+Section 8 - Guide Report
+------------------------
+Guide not run on this design.
+
+Section 9 - Area Group and Partition Summary
+--------------------------------------------
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+Area Group Information
+----------------------
+
+  No area groups were found in this design.
+
+----------------------
+
+Section 10 - Timing Report
+--------------------------
+A logic-level (pre-route) timing report can be generated by using Xilinx static
+timing analysis tools, Timing Analyzer (GUI) or TRCE (command line), with the
+mapped NCD and PCF files. Please note that this timing report will be generated
+using estimated delay information. For accurate numbers, please generate a
+timing report with the post Place and Route NCD file.
+
+For more information about the Timing Analyzer, consult the Xilinx Timing
+Analyzer Reference Manual; for more information about TRCE, consult the Xilinx
+Command Line Tools User Guide "TRACE" chapter.
+
+Section 11 - Configuration String Details
+-----------------------------------------
+Use the "-detail" map option to print out Configuration Strings
+
+Section 12 - Control Set Information
+------------------------------------
+Use the "-detail" map option to print out Control Set Information.
+
+Section 13 - Utilization by Hierarchy
+-------------------------------------
+Use the "-detail" map option to print out the Utilization by Hierarchy section.

@@ -1,0 +1,1131 @@
+////////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+////////////////////////////////////////////////////////////////////////////////
+//   ____  ____ 
+//  /   /\/   / 
+// /___/  \  /    Vendor: Xilinx 
+// \   \   \/     Version : 14.1
+//  \   \         Application : sch2hdl
+//  /   /         Filename : Demux4.vf
+// /___/   /\     Timestamp : 04/03/2013 09:04:44
+// \   \  /  \ 
+//  \___\/\___\ 
+//
+//Command: sch2hdl -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/ipcore_dir/SDI_Core/dru -sympath C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/HDL_Cores/Demux/Xilinx/SD -intstyle ise -family spartan6 -verilog C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/Demux4.vf -w C:/Ali/Projects/RD31-Demux4/Software/Xilinx/V010000/Demux4.sch
+//Design Name: Demux4
+//Device: spartan6
+//Purpose:
+//    This verilog netlist is translated from an ECS schematic.It can be 
+//    synthesized and simulated, but it should not be modified. 
+//
+`timescale 100 ps / 10 ps
+
+module FTC_HXILINX_Demux4(Q, C, CLR, T);
+   
+   output             Q;
+
+   input 	      C;	
+   input 	      CLR;	
+   input              T;
+   
+   parameter INIT = 1'b0;
+   reg                Q = INIT;
+  
+   
+ 
+   always @(posedge C or posedge CLR)
+     begin
+	if (CLR)
+	  Q <= 1'b0;
+	else if(T)
+          Q <= !Q;
+     end
+   
+endmodule
+`timescale 1ns / 1ps
+
+module Demux4(ALTERA0, 
+              ALTERA1, 
+              ALTERA2, 
+              ALTERA4, 
+              ALTERA5, 
+              ALTERA6, 
+              ALTERA7, 
+              ALTERA8, 
+              ALTERA9, 
+              ALTERA10, 
+              ALTERA11, 
+              AUDIO_CLK, 
+              CLK_27M, 
+              CLK_135M_N, 
+              CLK_135M_P, 
+              EX_AES_IN1, 
+              EX_AES_IN3, 
+              HDCLK, 
+              RCVRD_CLK1_N, 
+              RCVRD_CLK1_P, 
+              RX_REF_CLK1_N, 
+              RX_REF_CLK1_P, 
+              RX_REF_CLK2_N, 
+              RX_REF_CLK2_P, 
+              SDI_EQ1_CD, 
+              SDI_EQ1_N, 
+              SDI_EQ1_P, 
+              SDI_EQ2_CD, 
+              SDI_EQ2_N, 
+              SDI_EQ2_P, 
+              Si5324_1_C1B, 
+              Si5324_1_MISO, 
+              Si5335_LOS, 
+              TX_REF_CLK1_N, 
+              TX_REF_CLK1_P, 
+              AES_GR1_IN_EN, 
+              AES_GR1_OUT_EN, 
+              AES_GR2_IN_EN, 
+              AES_GR2_OUT_EN, 
+              ALTERA3, 
+              EX_AES_OUT1, 
+              EX_AES_OUT3, 
+              FPGA_TP1, 
+              FPGA_TP2, 
+              FPGA_TP3, 
+              FPGA_TP4, 
+              FPGA_TP5, 
+              FPGA_TP6, 
+              FPGA_TP7, 
+              ICS662_REF_IN, 
+              ICS662_SEL3, 
+              INT_AES_OUT1, 
+              INT_AES_OUT2, 
+              INT_AES_OUT3, 
+              INT_AES_OUT4, 
+              INT_AES_OUT5, 
+              INT_AES_OUT6, 
+              INT_AES_OUT7, 
+              INT_AES_OUT8, 
+              PLL1705_SR, 
+              PLL1705_XT1, 
+              Q2_ON, 
+              Q4_ON, 
+              SDI_CD1_EQ_EN, 
+              SDI_CD1_N, 
+              SDI_CD1_P, 
+              SDI_CD1_SDHD, 
+              Si5324_1_CS, 
+              Si5324_1_IN1_N, 
+              Si5324_1_IN1_P, 
+              Si5324_1_MOSI, 
+              Si5324_1_RST, 
+              Si5324_1_SCLK, 
+              Si5335_FS1, 
+              Si5335_OEB0, 
+              Si5335_OEB2, 
+              Si5335_OEB3, 
+              Si5335_RESET);
+
+    input ALTERA0;
+    input ALTERA1;
+    input ALTERA2;
+    input ALTERA4;
+    input ALTERA5;
+    input ALTERA6;
+    input ALTERA7;
+    input ALTERA8;
+    input ALTERA9;
+    input ALTERA10;
+    input ALTERA11;
+    input AUDIO_CLK;
+    input CLK_27M;
+    input CLK_135M_N;
+    input CLK_135M_P;
+    input EX_AES_IN1;
+    input EX_AES_IN3;
+    input HDCLK;
+    input RCVRD_CLK1_N;
+    input RCVRD_CLK1_P;
+    input RX_REF_CLK1_N;
+    input RX_REF_CLK1_P;
+    input RX_REF_CLK2_N;
+    input RX_REF_CLK2_P;
+    input SDI_EQ1_CD;
+    input SDI_EQ1_N;
+    input SDI_EQ1_P;
+    input SDI_EQ2_CD;
+    input SDI_EQ2_N;
+    input SDI_EQ2_P;
+    input Si5324_1_C1B;
+    input Si5324_1_MISO;
+    input Si5335_LOS;
+    input TX_REF_CLK1_N;
+    input TX_REF_CLK1_P;
+   output AES_GR1_IN_EN;
+   output AES_GR1_OUT_EN;
+   output AES_GR2_IN_EN;
+   output AES_GR2_OUT_EN;
+   output ALTERA3;
+   output EX_AES_OUT1;
+   output EX_AES_OUT3;
+   output FPGA_TP1;
+   output FPGA_TP2;
+   output FPGA_TP3;
+   output FPGA_TP4;
+   output FPGA_TP5;
+   output FPGA_TP6;
+   output FPGA_TP7;
+   output ICS662_REF_IN;
+   output ICS662_SEL3;
+   output INT_AES_OUT1;
+   output INT_AES_OUT2;
+   output INT_AES_OUT3;
+   output INT_AES_OUT4;
+   output INT_AES_OUT5;
+   output INT_AES_OUT6;
+   output INT_AES_OUT7;
+   output INT_AES_OUT8;
+   output PLL1705_SR;
+   output PLL1705_XT1;
+   output Q2_ON;
+   output Q4_ON;
+   output SDI_CD1_EQ_EN;
+   output SDI_CD1_N;
+   output SDI_CD1_P;
+   output SDI_CD1_SDHD;
+   output Si5324_1_CS;
+   output Si5324_1_IN1_N;
+   output Si5324_1_IN1_P;
+   output Si5324_1_MOSI;
+   output Si5324_1_RST;
+   output Si5324_1_SCLK;
+   output Si5335_FS1;
+   output Si5335_OEB0;
+   output Si5335_OEB2;
+   output Si5335_OEB3;
+   output Si5335_RESET;
+   
+   wire AES1_OUT;
+   wire AES2_OUT;
+   wire AES3_OUT;
+   wire AES4_OUT;
+   wire CLK27M_FREERUN;
+   wire [1:0] DMX_GR2_GRP_SEL;
+   wire DMX_GR2_RESET;
+   wire [1:0] DMX_GR5_GRP_SEL;
+   wire DMX_GR5_RESET;
+   wire [1:0] DMX_GR6_GRP_SEL;
+   wire DMX_GR6_RESET;
+   wire [7:0] DRP00_ADDR;
+   wire [15:0] DRP00_D_IN;
+   wire [15:0] DRP00_D_OUT;
+   wire DRP00_D_READY;
+   wire DRP00_EN;
+   wire DRP00_W_EN;
+   wire [7:0] DRP10_ADDR;
+   wire [15:0] DRP10_D_IN;
+   wire [15:0] DRP10_D_OUT;
+   wire DRP10_D_READY;
+   wire DRP10_EN;
+   wire DRP10_W_EN;
+   wire GLOBAL_RESET_N;
+   wire [23:0] GR1_CH1_AUDIO;
+   wire [23:0] GR1_CH2_AUDIO;
+   wire [23:0] GR1_CH3_AUDIO;
+   wire [23:0] GR1_CH4_AUDIO;
+   wire [23:0] GR2_CH1_AUDIO;
+   wire [23:0] GR2_CH2_AUDIO;
+   wire [23:0] GR2_CH3_AUDIO;
+   wire [23:0] GR2_CH4_AUDIO;
+   wire [1:0] GTP00_BUFGTPCLK;
+   wire [1:0] GTP00_GTPCLKOUT0;
+   wire [1:0] GTP00_GTPCLKOUT1;
+   wire [2:0] GTP00_RXBUFSTATUS;
+   wire [1:0] GTP00_TXBUFSTATUS;
+   wire [1:0] GTP10_BUFGTPCLK;
+   wire [1:0] GTP10_GTPCLKOUT0;
+   wire [2:0] GTP10_RXBUFSTATUS;
+   wire I2S_1_SD;
+   wire I2S_2_SD;
+   wire I2S_3_SD;
+   wire I2S_4_SD;
+   wire [31:0] LOGIC_0_VECTOR;
+   wire [31:0] LOGIC_1_VECTOR;
+   wire LRCLK;
+   wire LRCLK_HD_OUT;
+   wire MCLK;
+   wire RX1_CE_SD;
+   wire RX1_CRC_ERROR;
+   wire [19:0] RX1_DATA;
+   wire RX1_EAV;
+   wire [3:0] RX1_FORMAT;
+   wire RX1_FORMAT_DETECTED;
+   wire [3:0] RX1_GR1_CHAN;
+   wire [1:0] RX1_GR1_GRP_SEL;
+   wire RX1_GR1_RESET;
+   wire RX1_GTP_GTPRESET;
+   wire RX1_GTP_GTPRESET_IN;
+   wire RX1_GTP_RESETDONE;
+   wire RX1_GTP_RXBUFRESET;
+   wire RX1_GTP_RXCDRRESET;
+   wire [19:0] RX1_GTP_RXDATA;
+   wire RX1_GTP_RXRESET;
+   wire RX1_HD_LOCKED;
+   wire [10:0] RX1_LN;
+   wire RX1_LOCKED;
+   wire RX1_M;
+   wire [1:0] RX1_MODE;
+   wire [3:0] RX1_RATE;
+   wire RX1_RESET;
+   wire RX1_SAV;
+   wire RX1_SCAN;
+   wire RX1_SD_LOCKED;
+   wire RX1_TRS;
+   wire RX1_USRCLK;
+   wire RX1_USRCLK_LOCKED;
+   wire RX1_USRCLK2;
+   wire RX1_USRCLK2_OUT;
+   wire [31:0] RX1_VPID;
+   wire RX1_VPID_VALID;
+   wire RX1_3G_B;
+   wire RX1_3G_LOCKED;
+   wire RX2_CE_SD;
+   wire RX2_CRC_ERROR;
+   wire [19:0] RX2_DATA;
+   wire RX2_EAV;
+   wire [3:0] RX2_FORMAT;
+   wire RX2_FORMAT_DETECTED;
+   wire RX2_GTP_GTPRESET;
+   wire RX2_GTP_GTPRESET_IN;
+   wire RX2_GTP_RESETDONE;
+   wire RX2_GTP_RXBUFRESET;
+   wire RX2_GTP_RXCDRRESET;
+   wire [19:0] RX2_GTP_RXDATA;
+   wire RX2_GTP_RXRESET;
+   wire RX2_HD_LOCKED;
+   wire [10:0] RX2_LN;
+   wire RX2_LOCKED;
+   wire RX2_M;
+   wire [1:0] RX2_MODE;
+   wire [3:0] RX2_RATE;
+   wire RX2_RESET;
+   wire RX2_SAV;
+   wire RX2_SCAN;
+   wire RX2_SD_LOCKED;
+   wire RX2_TRS;
+   wire RX2_USRCLK;
+   wire RX2_USRCLK_LOCKED;
+   wire RX2_USRCLK2;
+   wire RX2_USRCLK2_OUT;
+   wire [31:0] RX2_VPID;
+   wire RX2_VPID_VALID;
+   wire RX2_3G_B;
+   wire RX2_3G_LOCKED;
+   wire SCLK;
+   wire SCLK_HD_OUT;
+   wire [23:0] SD_CH1_AUDIO;
+   wire [23:0] SD_CH2_AUDIO;
+   wire [23:0] SD_CH3_AUDIO;
+   wire [23:0] SD_CH4_AUDIO;
+   wire [23:0] SD_CH5_AUDIO;
+   wire [23:0] SD_CH6_AUDIO;
+   wire [23:0] SD_CH7_AUDIO;
+   wire [23:0] SD_CH8_AUDIO;
+   wire SPI_CS;
+   wire SPI_MISO;
+   wire SPI_MOSI;
+   wire SPI_SCLK;
+   wire [2:0] TX1_CE_SD;
+   wire TX1_CE_SD_ERR;
+   wire TX1_CE_SD_GEN;
+   wire [19:0] TX1_DATA;
+   wire TX1_GTP_GTPRESET;
+   wire TX1_GTP_GTPRESET_IN;
+   wire TX1_GTP_PLLLKDET;
+   wire [19:0] TX1_GTP_TXDATA;
+   wire TX1_GTP_TXRESET;
+   wire TX1_INSERT_CRC;
+   wire TX1_INSERT_EDH;
+   wire TX1_INSERT_LN;
+   wire TX1_INSERT_VPID;
+   wire [10:0] TX1_LINE_F1;
+   wire [10:0] TX1_LINE_F2;
+   wire TX1_LINE_F2_EN;
+   wire [10:0] TX1_LN;
+   wire TX1_M;
+   wire [1:0] TX1_MODE;
+   wire TX1_OVERWRITE_VPID;
+   wire TX1_RESET;
+   wire TX1_SLEW;
+   wire TX1_USRCLK;
+   wire TX1_USRCLK_DDR;
+   wire TX1_USRCLK_LOCKED;
+   wire TX1_USRCLK2;
+   wire TX1_USRCLK2_DDR;
+   wire TX1_USRCLK2_OUT;
+   wire [31:0] TX1_VPID;
+   wire XLXN_181;
+   wire XLXN_193;
+   wire XLXN_195;
+   wire XLXN_197;
+   wire XLXN_203;
+   wire XLXN_204;
+   wire XLXN_205;
+   wire XLXN_216;
+   wire XLXN_237;
+   wire XLXN_356;
+   
+   i2sx4_aes  AES1 (.c1(LOGIC_0_VECTOR[0]), 
+                   .i2s1(I2S_1_SD), 
+                   .i2s2(I2S_2_SD), 
+                   .i2s3(I2S_3_SD), 
+                   .i2s4(I2S_4_SD), 
+                   .lrclk(LRCLK_HD_OUT), 
+                   .mclk(MCLK), 
+                   .sclk(SCLK_HD_OUT), 
+                   .u1(LOGIC_0_VECTOR[0]), 
+                   .v1(LOGIC_0_VECTOR[0]), 
+                   .aes1(AES1_OUT), 
+                   .aes2(AES2_OUT), 
+                   .aes3(AES3_OUT), 
+                   .aes4(AES4_OUT), 
+                   .tcb(), 
+                   .test());
+   I2S_clk_gen_cuz  AUDIO_CLK_GEN (.FS256X(MCLK), 
+                                  .reset(LOGIC_1_VECTOR[0]), 
+                                  .C(), 
+                                  .FSYNCH(LRCLK), 
+                                  .SCLK(SCLK), 
+                                  .U(), 
+                                  .Z());
+   hd_demux_xlx  GR1HDDEMUX (.clk_phase_en(LOGIC_0_VECTOR[0]), 
+                            .ext_audio_pulse(LRCLK), 
+                            .group_sel(RX1_GR1_GRP_SEL[1:0]), 
+                            .rst(RX1_GR1_RESET), 
+                            .vid_ce(LOGIC_0_VECTOR[0]), 
+                            .vid_clk(RX1_USRCLK2), 
+                            .vid_c_in(RX1_DATA[19:10]), 
+                            .vid_samp_ce(LOGIC_0_VECTOR[0]), 
+                            .vid_y_in(RX1_DATA[9:0]), 
+                            .active_chan(RX1_GR1_CHAN[3:0]), 
+                            .asx(), 
+                            .audio_frame(), 
+                            .audio_rate(), 
+                            .audio_valid(), 
+                            .chksum_err_c(), 
+                            .chksum_err_y(), 
+                            .ch1_audio(GR1_CH1_AUDIO[23:0]), 
+                            .ch1_c(), 
+                            .ch1_u(), 
+                            .ch1_v(), 
+                            .ch1_z(), 
+                            .ch2_audio(GR1_CH2_AUDIO[23:0]), 
+                            .ch2_c(), 
+                            .ch2_u(), 
+                            .ch2_v(), 
+                            .ch3_audio(GR1_CH3_AUDIO[23:0]), 
+                            .ch3_c(), 
+                            .ch3_u(), 
+                            .ch3_v(), 
+                            .ch3_z(), 
+                            .ch4_audio(GR1_CH4_AUDIO[23:0]), 
+                            .ch4_c(), 
+                            .ch4_u(), 
+                            .ch4_v(), 
+                            .delay_1_2(), 
+                            .delay_1_2_val(), 
+                            .delay_3_4(), 
+                            .delay_3_4_val(), 
+                            .parity_err_c(), 
+                            .parity_err_y());
+   hd_demux_xlx  GR2HDDEMUX (.clk_phase_en(LOGIC_0_VECTOR[0]), 
+                            .ext_audio_pulse(LRCLK), 
+                            .group_sel(DMX_GR2_GRP_SEL[1:0]), 
+                            .rst(DMX_GR2_RESET), 
+                            .vid_ce(LOGIC_0_VECTOR[0]), 
+                            .vid_clk(RX1_USRCLK2), 
+                            .vid_c_in(RX1_DATA[19:10]), 
+                            .vid_samp_ce(LOGIC_0_VECTOR[0]), 
+                            .vid_y_in(RX1_DATA[9:0]), 
+                            .active_chan(), 
+                            .asx(), 
+                            .audio_frame(), 
+                            .audio_rate(), 
+                            .audio_valid(), 
+                            .chksum_err_c(), 
+                            .chksum_err_y(), 
+                            .ch1_audio(GR2_CH1_AUDIO[23:0]), 
+                            .ch1_c(), 
+                            .ch1_u(), 
+                            .ch1_v(), 
+                            .ch1_z(), 
+                            .ch2_audio(GR2_CH2_AUDIO[23:0]), 
+                            .ch2_c(), 
+                            .ch2_u(), 
+                            .ch2_v(), 
+                            .ch3_audio(GR2_CH3_AUDIO[23:0]), 
+                            .ch3_c(), 
+                            .ch3_u(), 
+                            .ch3_v(), 
+                            .ch3_z(), 
+                            .ch4_audio(GR2_CH4_AUDIO[23:0]), 
+                            .ch4_c(), 
+                            .ch4_u(), 
+                            .ch4_v(), 
+                            .delay_1_2(), 
+                            .delay_1_2_val(), 
+                            .delay_3_4(), 
+                            .delay_3_4_val(), 
+                            .parity_err_c(), 
+                            .parity_err_y());
+   GTP_X0Y0_WRP  GTP00 (.CLK00_IN_N(TX_REF_CLK1_N), 
+                       .CLK00_IN_P(TX_REF_CLK1_P), 
+                       .CLK01_IN_N(RX_REF_CLK1_N), 
+                       .CLK01_IN_P(RX_REF_CLK1_P), 
+                       .DADDR_IN(DRP00_ADDR[7:0]), 
+                       .DCLK_IN(CLK27M_FREERUN), 
+                       .DEN_IN(DRP00_EN), 
+                       .DI_IN(DRP00_D_IN[15:0]), 
+                       .DWE_IN(DRP00_W_EN), 
+                       .GTPRESET0_IN(TX1_GTP_GTPRESET), 
+                       .GTPRESET1_IN(RX1_GTP_GTPRESET), 
+                       .RXBUFRESET1_IN(RX1_GTP_RXBUFRESET), 
+                       .RXCDRRESET1_IN(RX1_GTP_RXCDRRESET), 
+                       .RXN1_IN(SDI_EQ1_N), 
+                       .RXP1_IN(SDI_EQ1_P), 
+                       .RXRESET1_IN(RX1_GTP_RXRESET), 
+                       .RXUSRCLK0_IN(TX1_USRCLK), 
+                       .RXUSRCLK1_IN(RX1_USRCLK), 
+                       .RXUSRCLK20_IN(TX1_USRCLK2), 
+                       .RXUSRCLK21_IN(RX1_USRCLK2), 
+                       .TXDATA0_IN(TX1_GTP_TXDATA[19:0]), 
+                       .TXRESET0_IN(TX1_GTP_TXRESET), 
+                       .TXUSRCLK0_IN(TX1_USRCLK), 
+                       .TXUSRCLK1_IN(RX1_USRCLK), 
+                       .TXUSRCLK20_IN(TX1_USRCLK2), 
+                       .TXUSRCLK21_IN(RX1_USRCLK2), 
+                       .DRDY_OUT(DRP00_D_READY), 
+                       .DRPDO_OUT(DRP00_D_OUT[15:0]), 
+                       .GTPCLKOUT0_OUT(GTP00_GTPCLKOUT0[1:0]), 
+                       .GTPCLKOUT1_OUT(GTP00_GTPCLKOUT1[1:0]), 
+                       .PLLLKDET0_OUT(TX1_GTP_PLLLKDET), 
+                       .PLLLKDET1_OUT(), 
+                       .RESETDONE0_OUT(), 
+                       .RESETDONE1_OUT(RX1_GTP_RESETDONE), 
+                       .RXBUFSTATUS1_OUT(GTP00_RXBUFSTATUS[2:0]), 
+                       .RXDATA1_OUT(RX1_GTP_RXDATA[19:0]), 
+                       .RXRECCLK0_OUT(), 
+                       .RXRECCLK1_OUT(), 
+                       .TXBUFSTATUS0_OUT(GTP00_TXBUFSTATUS[1:0]), 
+                       .TXN0_OUT(SDI_CD1_N), 
+                       .TXOUTCLK0_OUT(), 
+                       .TXP0_OUT(SDI_CD1_P));
+   GTP_X1Y0_WRP  GTP10 (.CLK00_IN_N(RX_REF_CLK2_N), 
+                       .CLK00_IN_P(RX_REF_CLK2_P), 
+                       .DADDR_IN(DRP10_ADDR[7:0]), 
+                       .DCLK_IN(CLK27M_FREERUN), 
+                       .DEN_IN(DRP10_EN), 
+                       .DI_IN(DRP10_D_IN[15:0]), 
+                       .DWE_IN(DRP10_W_EN), 
+                       .GTPRESET0_IN(RX2_GTP_GTPRESET), 
+                       .RXBUFRESET0_IN(RX2_GTP_RXBUFRESET), 
+                       .RXCDRRESET0_IN(RX2_GTP_RXCDRRESET), 
+                       .RXN0_IN(SDI_EQ2_N), 
+                       .RXP0_IN(SDI_EQ2_P), 
+                       .RXRESET0_IN(RX2_GTP_RXRESET), 
+                       .RXUSRCLK0_IN(RX2_USRCLK), 
+                       .RXUSRCLK20_IN(RX2_USRCLK2), 
+                       .TXUSRCLK0_IN(RX2_USRCLK), 
+                       .TXUSRCLK20_IN(RX2_USRCLK2), 
+                       .DRDY_OUT(DRP10_D_READY), 
+                       .DRPDO_OUT(DRP10_D_OUT[15:0]), 
+                       .GTPCLKOUT0_OUT(GTP10_GTPCLKOUT0[1:0]), 
+                       .PLLLKDET0_OUT(), 
+                       .RESETDONE0_OUT(RX2_GTP_RESETDONE), 
+                       .RXBUFSTATUS0_OUT(GTP10_RXBUFSTATUS[2:0]), 
+                       .RXDATA0_OUT(RX2_GTP_RXDATA[19:0]), 
+                       .RXRECCLK0_OUT(), 
+                       .RXRECCLK1_OUT());
+   I2S_48_par_ser_reva  G1P1_PAR_2_I2S (.audio1(SD_CH1_AUDIO[23:0]), 
+                                       .audio2(SD_CH2_AUDIO[23:0]), 
+                                       .lrclk(LRCLK), 
+                                       .sclk(SCLK), 
+                                       .data(I2S_1_SD), 
+                                       .lrclk_out(LRCLK_HD_OUT), 
+                                       .sclk_out(SCLK_HD_OUT));
+   I2S_48_par_ser_reva  G1P2_PAR_2_I2S (.audio1(SD_CH3_AUDIO[23:0]), 
+                                       .audio2(SD_CH4_AUDIO[23:0]), 
+                                       .lrclk(LRCLK), 
+                                       .sclk(SCLK), 
+                                       .data(I2S_2_SD), 
+                                       .lrclk_out(), 
+                                       .sclk_out());
+   mclkSync  MCLK_CTRL (.hd_sd(RX1_SD_LOCKED), 
+                       .hd_3g(RX1_3G_LOCKED), 
+                       .ICS662_HDCLK(HDCLK), 
+                       .pclk_hd(TX1_USRCLK2_OUT), 
+                       .pclk_sd(LOGIC_0_VECTOR[0]), 
+                       .reset_n(GLOBAL_RESET_N), 
+                       .ICS662_REF_IN(ICS662_REF_IN), 
+                       .PLL1705_XT1(PLL1705_XT1));
+   BUFIO2 #( .DIVIDE(1), .DIVIDE_BYPASS("TRUE"), .I_INVERT("FALSE"), 
+         .USE_DOUBLER("FALSE") ) RX1RECCLK (.I(GTP00_GTPCLKOUT1[1]), 
+                     .DIVCLK(GTP00_BUFGTPCLK[1]), 
+                     .IOCLK(), 
+                     .SERDESSTROBE());
+   SDI_Core  RX1TX1_CORE (.gtp_bufgtpclk(GTP00_BUFGTPCLK[1:0]), 
+                         .gtp_drdy(DRP00_D_READY), 
+                         .gtp_drpclk(CLK27M_FREERUN), 
+                         .gtp_drpdo(DRP00_D_OUT[15:0]), 
+                         .gtp_gtpreset0_in(TX1_GTP_GTPRESET_IN), 
+                         .gtp_gtpreset1_in(RX1_GTP_GTPRESET_IN), 
+                         .gtp_plllkdet(TX1_GTP_PLLLKDET), 
+                         .gtp_resetdone(RX1_GTP_RESETDONE), 
+                         .gtp_rxbufstatus2(GTP00_RXBUFSTATUS[2]), 
+                         .gtp_rxdata(RX1_GTP_RXDATA[19:0]), 
+                         .gtp_txbufstatus1(GTP00_TXBUFSTATUS[1]), 
+                         .rxpipeclk(RX1_USRCLK2), 
+                         .rx_edh_clr_errcnt(LOGIC_0_VECTOR[0]), 
+                         .rx_edh_errcnt_en(LOGIC_0_VECTOR[15:0]), 
+                         .rx_frame_en(LOGIC_1_VECTOR[0]), 
+                         .rx_mode_en(LOGIC_1_VECTOR[2:0]), 
+                         .rx_mode_in(LOGIC_0_VECTOR[1:0]), 
+                         .rx_mode_test(LOGIC_0_VECTOR[1:0]), 
+                         .rx_rst(RX1_RESET), 
+                         .test(LOGIC_0_VECTOR[2:0]), 
+                         .transceiver_id(LOGIC_1_VECTOR[0]), 
+                         .txpipeclk(TX1_USRCLK2), 
+                         .tx_bit_rate(TX1_M), 
+                         .tx_ce(TX1_CE_SD[2:0]), 
+                         .tx_din_rdy(LOGIC_1_VECTOR[0]), 
+                         .tx_ds1a_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_ds1b_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_ds2a_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_ds2b_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_insert_crc(TX1_INSERT_CRC), 
+                         .tx_insert_edh(TX1_INSERT_EDH), 
+                         .tx_insert_ln(TX1_INSERT_LN), 
+                         .tx_insert_vpid(TX1_INSERT_VPID), 
+                         .tx_level_b_3G(LOGIC_0_VECTOR[0]), 
+                         .tx_line_a(TX1_LN[10:0]), 
+                         .tx_line_b(LOGIC_0_VECTOR[10:0]), 
+                         .tx_mode0(TX1_MODE[1:0]), 
+                         .tx_mode1(LOGIC_0_VECTOR[1:0]), 
+                         .tx_overwrite_vpid(TX1_OVERWRITE_VPID), 
+                         .tx_rst(TX1_RESET), 
+                         .tx_use_dsin(LOGIC_0_VECTOR[0]), 
+                         .tx_video_a_c_in(TX1_DATA[19:10]), 
+                         .tx_video_a_y_in(TX1_DATA[9:0]), 
+                         .tx_video_b_c_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_video_b_y_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_vpid_byte1(TX1_VPID[7:0]), 
+                         .tx_vpid_byte2(TX1_VPID[15:8]), 
+                         .tx_vpid_byte3(TX1_VPID[23:16]), 
+                         .tx_vpid_byte4a(TX1_VPID[31:24]), 
+                         .tx_vpid_byte4b(LOGIC_0_VECTOR[7:0]), 
+                         .tx_vpid_line_f1(TX1_LINE_F1[10:0]), 
+                         .tx_vpid_line_f2(TX1_LINE_F2[10:0]), 
+                         .tx_vpid_line_f2_en(TX1_LINE_F2_EN), 
+                         .gtp_daddr(DRP00_ADDR[7:0]), 
+                         .gtp_den(DRP00_EN), 
+                         .gtp_di(DRP00_D_IN[15:0]), 
+                         .gtp_dwe(DRP00_W_EN), 
+                         .gtp_gtpreset0(TX1_GTP_GTPRESET), 
+                         .gtp_gtpreset1(RX1_GTP_GTPRESET), 
+                         .gtp_rxbufreset(RX1_GTP_RXBUFRESET), 
+                         .gtp_rxcdrreset(RX1_GTP_RXCDRRESET), 
+                         .gtp_rxreset(RX1_GTP_RXRESET), 
+                         .gtp_rxusrclk(RX1_USRCLK), 
+                         .gtp_rxusrclk2(RX1_USRCLK2), 
+                         .gtp_rxusrclk2_out(), 
+                         .gtp_txdata(TX1_GTP_TXDATA[19:0]), 
+                         .gtp_txreset(TX1_GTP_TXRESET), 
+                         .gtp_txusrclk(TX1_USRCLK), 
+                         .gtp_txusrclk2(TX1_USRCLK2), 
+                         .rxusrclk_locked(RX1_USRCLK_LOCKED), 
+                         .rx_a_vpid(RX1_VPID[31:0]), 
+                         .rx_a_vpid_valid(RX1_VPID_VALID), 
+                         .rx_bit_rate(RX1_M), 
+                         .rx_b_vpid(), 
+                         .rx_b_vpid_valid(), 
+                         .rx_ce_sd(RX1_CE_SD), 
+                         .rx_crc_err_a(RX1_CRC_ERROR), 
+                         .rx_crc_err_b(), 
+                         .rx_dout_rdy_3G(), 
+                         .rx_ds1a(RX1_DATA[9:0]), 
+                         .rx_ds1b(), 
+                         .rx_ds2a(RX1_DATA[19:10]), 
+                         .rx_ds2b(), 
+                         .rx_eav(RX1_EAV), 
+                         .rx_edh_anc(), 
+                         .rx_edh_anc_flags(), 
+                         .rx_edh_ap(), 
+                         .rx_edh_ap_flags(), 
+                         .rx_edh_errcnt(), 
+                         .rx_edh_ff(), 
+                         .rx_edh_ff_flags(), 
+                         .rx_edh_packet_flags(), 
+                         .rx_level_b_3G(RX1_3G_B), 
+                         .rx_line_a(RX1_LN[10:0]), 
+                         .rx_line_b(), 
+                         .rx_mode(RX1_MODE[1:0]), 
+                         .rx_mode_HD(RX1_HD_LOCKED), 
+                         .rx_mode_locked(RX1_LOCKED), 
+                         .rx_mode_SD(RX1_SD_LOCKED), 
+                         .rx_mode_3G(RX1_3G_LOCKED), 
+                         .rx_nsp(), 
+                         .rx_sav(RX1_SAV), 
+                         .rx_trs(RX1_TRS), 
+                         .rx_t_family(RX1_FORMAT[3:0]), 
+                         .rx_t_locked(RX1_FORMAT_DETECTED), 
+                         .rx_t_rate(RX1_RATE[3:0]), 
+                         .rx_t_scan(RX1_SCAN), 
+                         .txusrclk_locked(TX1_USRCLK_LOCKED), 
+                         .tx_ce_align_err(TX1_CE_SD_ERR), 
+                         .tx_ds1a_out(), 
+                         .tx_ds1b_out(), 
+                         .tx_ds2a_out(), 
+                         .tx_ds2b_out(), 
+                         .tx_slew(TX1_SLEW));
+   BUFIO2 #( .DIVIDE(1), .DIVIDE_BYPASS("TRUE"), .I_INVERT("FALSE"), 
+         .USE_DOUBLER("FALSE") ) RX2RECCLK (.I(GTP10_GTPCLKOUT0[1]), 
+                     .DIVCLK(GTP10_BUFGTPCLK[1]), 
+                     .IOCLK(), 
+                     .SERDESSTROBE());
+   SDI_Core_un  RX2_CORE (.gtp_bufgtpclk(GTP10_BUFGTPCLK[1:0]), 
+                         .gtp_drdy(DRP10_D_READY), 
+                         .gtp_drpclk(CLK27M_FREERUN), 
+                         .gtp_drpdo(DRP10_D_OUT[15:0]), 
+                         .gtp_gtpreset_in(RX2_GTP_GTPRESET_IN), 
+                         .gtp_plllkdet(LOGIC_0_VECTOR[0]), 
+                         .gtp_resetdone(RX2_GTP_RESETDONE), 
+                         .gtp_rxbufstatus2(GTP10_RXBUFSTATUS[2]), 
+                         .gtp_rxdata(RX2_GTP_RXDATA[19:0]), 
+                         .gtp_txbufstatus1(LOGIC_0_VECTOR[0]), 
+                         .rxpipeclk(RX2_USRCLK2), 
+                         .rx_edh_clr_errcnt(LOGIC_0_VECTOR[0]), 
+                         .rx_edh_errcnt_en(LOGIC_0_VECTOR[15:0]), 
+                         .rx_frame_en(LOGIC_1_VECTOR[0]), 
+                         .rx_mode_en(LOGIC_1_VECTOR[2:0]), 
+                         .rx_mode_in(LOGIC_0_VECTOR[1:0]), 
+                         .rx_mode_test(LOGIC_0_VECTOR[1:0]), 
+                         .rx_rst(RX2_RESET), 
+                         .test(LOGIC_0_VECTOR[2:0]), 
+                         .transceiver_id(LOGIC_0_VECTOR[0]), 
+                         .txpipeclk(LOGIC_0_VECTOR[0]), 
+                         .tx_bit_rate(LOGIC_0_VECTOR[0]), 
+                         .tx_ce(LOGIC_0_VECTOR[2:0]), 
+                         .tx_din_rdy(LOGIC_0_VECTOR[0]), 
+                         .tx_ds1a_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_ds1b_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_ds2a_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_ds2b_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_insert_crc(LOGIC_0_VECTOR[0]), 
+                         .tx_insert_edh(LOGIC_0_VECTOR[0]), 
+                         .tx_insert_ln(LOGIC_0_VECTOR[0]), 
+                         .tx_insert_vpid(LOGIC_0_VECTOR[0]), 
+                         .tx_level_b_3G(LOGIC_0_VECTOR[0]), 
+                         .tx_line_a(LOGIC_0_VECTOR[10:0]), 
+                         .tx_line_b(LOGIC_0_VECTOR[10:0]), 
+                         .tx_mode0(LOGIC_0_VECTOR[1:0]), 
+                         .tx_mode1(LOGIC_0_VECTOR[1:0]), 
+                         .tx_overwrite_vpid(LOGIC_0_VECTOR[0]), 
+                         .tx_rst(LOGIC_0_VECTOR[0]), 
+                         .tx_use_dsin(LOGIC_0_VECTOR[0]), 
+                         .tx_video_a_c_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_video_a_y_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_video_b_c_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_video_b_y_in(LOGIC_0_VECTOR[9:0]), 
+                         .tx_vpid_byte1(LOGIC_0_VECTOR[7:0]), 
+                         .tx_vpid_byte2(LOGIC_0_VECTOR[7:0]), 
+                         .tx_vpid_byte3(LOGIC_0_VECTOR[7:0]), 
+                         .tx_vpid_byte4a(LOGIC_0_VECTOR[7:0]), 
+                         .tx_vpid_byte4b(LOGIC_0_VECTOR[7:0]), 
+                         .tx_vpid_line_f1(LOGIC_0_VECTOR[10:0]), 
+                         .tx_vpid_line_f2(LOGIC_0_VECTOR[10:0]), 
+                         .tx_vpid_line_f2_en(LOGIC_0_VECTOR[0]), 
+                         .gtp_daddr(DRP10_ADDR[7:0]), 
+                         .gtp_den(DRP10_EN), 
+                         .gtp_di(DRP10_D_IN[15:0]), 
+                         .gtp_dwe(DRP10_W_EN), 
+                         .gtp_gtpreset(RX2_GTP_GTPRESET), 
+                         .gtp_rxbufreset(RX2_GTP_RXBUFRESET), 
+                         .gtp_rxcdrreset(RX2_GTP_RXCDRRESET), 
+                         .gtp_rxreset(RX2_GTP_RXRESET), 
+                         .gtp_rxusrclk(RX2_USRCLK), 
+                         .gtp_rxusrclk2(RX2_USRCLK2), 
+                         .gtp_rxusrclk2_out(RX2_USRCLK2_OUT), 
+                         .gtp_txdata(), 
+                         .gtp_txreset(), 
+                         .gtp_txusrclk(), 
+                         .gtp_txusrclk2(), 
+                         .rxusrclk_locked(), 
+                         .rx_a_vpid(RX2_VPID[31:0]), 
+                         .rx_a_vpid_valid(RX2_VPID_VALID), 
+                         .rx_bit_rate(RX2_M), 
+                         .rx_b_vpid(), 
+                         .rx_b_vpid_valid(), 
+                         .rx_ce_sd(RX2_CE_SD), 
+                         .rx_crc_err_a(RX2_CRC_ERROR), 
+                         .rx_crc_err_b(), 
+                         .rx_dout_rdy_3G(), 
+                         .rx_ds1a(RX2_DATA[9:0]), 
+                         .rx_ds1b(), 
+                         .rx_ds2a(RX2_DATA[19:10]), 
+                         .rx_ds2b(), 
+                         .rx_eav(RX2_EAV), 
+                         .rx_edh_anc(), 
+                         .rx_edh_anc_flags(), 
+                         .rx_edh_ap(), 
+                         .rx_edh_ap_flags(), 
+                         .rx_edh_errcnt(), 
+                         .rx_edh_ff(), 
+                         .rx_edh_ff_flags(), 
+                         .rx_edh_packet_flags(), 
+                         .rx_level_b_3G(RX2_3G_B), 
+                         .rx_line_a(RX2_LN[10:0]), 
+                         .rx_line_b(), 
+                         .rx_mode(RX2_MODE[1:0]), 
+                         .rx_mode_HD(RX2_HD_LOCKED), 
+                         .rx_mode_locked(RX2_LOCKED), 
+                         .rx_mode_SD(RX2_SD_LOCKED), 
+                         .rx_mode_3G(RX2_3G_LOCKED), 
+                         .rx_nsp(), 
+                         .rx_sav(RX2_SAV), 
+                         .rx_trs(RX2_TRS), 
+                         .rx_t_family(RX2_FORMAT[3:0]), 
+                         .rx_t_locked(RX2_FORMAT_DETECTED), 
+                         .rx_t_rate(RX2_RATE[3:0]), 
+                         .rx_t_scan(RX2_SCAN), 
+                         .txusrclk_locked(), 
+                         .tx_ce_align_err(), 
+                         .tx_ds1a_out(), 
+                         .tx_ds1b_out(), 
+                         .tx_ds2a_out(), 
+                         .tx_ds2b_out(), 
+                         .tx_slew());
+   spi  SPI_MAIN (.cs(SPI_CS), 
+                 .eq_1_cd(SDI_EQ1_CD), 
+                 .eq_2_cd(SDI_EQ2_CD), 
+                 .hd_gr1_active_chan(RX1_GR1_CHAN[3:0]), 
+                 .hd_gr2_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .hd_gr3_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .hd_gr4_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .hd_gr5_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .hd_gr6_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .hd_gr7_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .hd_gr8_active_chan(LOGIC_0_VECTOR[3:0]), 
+                 .mosi(SPI_MOSI), 
+                 .reset_n(GLOBAL_RESET_N), 
+                 .rxusrclk0_locked(RX1_USRCLK_LOCKED), 
+                 .rxusrclk1_locked(RX2_USRCLK_LOCKED), 
+                 .rx1_a_vpid(RX1_VPID[31:0]), 
+                 .rx1_a_vpid_valid(RX1_VPID_VALID), 
+                 .rx1_bit_rate(RX1_M), 
+                 .rx1_level_b_3G(RX1_3G_B), 
+                 .rx1_mode_hd(RX1_HD_LOCKED), 
+                 .rx1_mode_locked(RX1_LOCKED), 
+                 .rx1_mode_sd(RX1_SD_LOCKED), 
+                 .rx1_mode_3g(RX1_3G_LOCKED), 
+                 .rx1_t_family(RX1_FORMAT[3:0]), 
+                 .rx1_t_locked(RX1_FORMAT_DETECTED), 
+                 .rx1_t_rate(RX1_RATE[3:0]), 
+                 .rx1_t_scan(RX1_SCAN), 
+                 .rx2_a_vpid(RX2_VPID[31:0]), 
+                 .rx2_a_vpid_valid(RX2_VPID_VALID), 
+                 .rx2_bit_rate(RX2_M), 
+                 .rx2_level_b_3G(RX2_3G_B), 
+                 .rx2_mode_hd(RX2_HD_LOCKED), 
+                 .rx2_mode_locked(RX2_LOCKED), 
+                 .rx2_mode_sd(RX2_SD_LOCKED), 
+                 .rx2_mode_3g(RX2_3G_LOCKED), 
+                 .rx2_t_family(RX2_FORMAT[3:0]), 
+                 .rx2_t_locked(RX2_FORMAT_DETECTED), 
+                 .rx2_t_rate(RX2_RATE[3:0]), 
+                 .rx2_t_scan(RX2_SCAN), 
+                 .sclk(SPI_SCLK), 
+                 .si5324_1_c1b(Si5324_1_C1B), 
+                 .si5324_1_miso(Si5324_1_MISO), 
+                 .si5335_los(Si5335_LOS), 
+                 .txusrclk0_locked(TX1_USRCLK_LOCKED), 
+                 .cd_1_eq_en(SDI_CD1_EQ_EN), 
+                 .grp_1_in_en(AES_GR1_IN_EN), 
+                 .grp_1_out_en(AES_GR1_OUT_EN), 
+                 .grp_2_in_en(AES_GR2_IN_EN), 
+                 .grp_2_out_en(AES_GR2_OUT_EN), 
+                 .gtp0_gtpreset0(TX1_GTP_GTPRESET_IN), 
+                 .gtp0_gtpreset1(RX1_GTP_GTPRESET_IN), 
+                 .gtp1_gtpreset0(RX2_GTP_GTPRESET_IN), 
+                 .hd_gr1_reset(RX1_GR1_RESET), 
+                 .hd_gr1_select(RX1_GR1_GRP_SEL[1:0]), 
+                 .hd_gr2_reset(DMX_GR2_RESET), 
+                 .hd_gr2_select(DMX_GR2_GRP_SEL[1:0]), 
+                 .hd_gr3_reset(), 
+                 .hd_gr3_select(), 
+                 .hd_gr4_reset(), 
+                 .hd_gr4_select(), 
+                 .hd_gr5_reset(DMX_GR5_RESET), 
+                 .hd_gr5_select(DMX_GR5_GRP_SEL[1:0]), 
+                 .hd_gr6_reset(DMX_GR6_RESET), 
+                 .hd_gr6_select(DMX_GR6_GRP_SEL[1:0]), 
+                 .hd_gr7_reset(), 
+                 .hd_gr7_select(), 
+                 .hd_gr8_reset(), 
+                 .hd_gr8_select(), 
+                 .miso(SPI_MISO), 
+                 .q2_on(Q2_ON), 
+                 .q4_on(Q4_ON), 
+                 .rx1_rst(RX1_RESET), 
+                 .rx2_rst(RX2_RESET), 
+                 .si5324_1_cs(Si5324_1_CS), 
+                 .si5324_1_mosi(Si5324_1_MOSI), 
+                 .si5324_1_reset(Si5324_1_RST), 
+                 .si5324_1_sclk(Si5324_1_SCLK), 
+                 .si5335_fs1(Si5335_FS1), 
+                 .si5335_oeb0(Si5335_OEB0), 
+                 .si5335_oeb2(Si5335_OEB2), 
+                 .si5335_oeb3(Si5335_OEB3), 
+                 .si5335_reset(Si5335_RESET), 
+                 .tx1_insert_crc(TX1_INSERT_CRC), 
+                 .tx1_insert_edh(TX1_INSERT_EDH), 
+                 .tx1_insert_ln(TX1_INSERT_LN), 
+                 .tx1_insert_vpid(TX1_INSERT_VPID), 
+                 .tx1_overwrite_vpid(TX1_OVERWRITE_VPID), 
+                 .tx1_rst(TX1_RESET), 
+                 .tx1_vpid(TX1_VPID[31:0]), 
+                 .tx1_vpid_line_f1(TX1_LINE_F1[10:0]), 
+                 .tx1_vpid_line_f2(TX1_LINE_F2[10:0]), 
+                 .tx1_vpid_line_f2_en(TX1_LINE_F2_EN));
+   BUFIO2 #( .DIVIDE(1), .DIVIDE_BYPASS("TRUE"), .I_INVERT("FALSE"), 
+         .USE_DOUBLER("FALSE") ) TX1OUTCLK (.I(GTP00_GTPCLKOUT0[0]), 
+                     .DIVCLK(GTP00_BUFGTPCLK[0]), 
+                     .IOCLK(), 
+                     .SERDESSTROBE());
+   sdi_tx_control  TX1_CONTROL (.stream_select(LOGIC_0_VECTOR[0]), 
+                               .str1_bit_rate_in(RX1_M), 
+                               .str1_ce_in(TX1_CE_SD_GEN), 
+                               .str1_ln_num(RX1_LN[10:0]), 
+                               .str1_mode_in(RX1_MODE[1:0]), 
+                               .str1_mode_locked_in(RX1_LOCKED), 
+                               .str1_vid_c_in(RX1_DATA[19:10]), 
+                               .str1_vid_y_in(RX1_DATA[9:0]), 
+                               .str2_bit_rate_in(RX2_M), 
+                               .str2_ce_in(TX1_CE_SD_GEN), 
+                               .str2_ln_num(RX2_LN[10:0]), 
+                               .str2_mode_in(RX2_MODE[1:0]), 
+                               .str2_mode_locked_in(RX2_LOCKED), 
+                               .str2_vid_c_in(RX2_DATA[19:10]), 
+                               .str2_vid_y_in(RX2_DATA[9:0]), 
+                               .tx_reset_in(LOGIC_0_VECTOR[0]), 
+                               .tx_bit_rate_out(TX1_M), 
+                               .tx_ce_out(TX1_CE_SD[2:0]), 
+                               .tx_ln_num(TX1_LN[10:0]), 
+                               .tx_mode_out(TX1_MODE[1:0]), 
+                               .tx_reset_out(), 
+                               .tx_vid_c_out(TX1_DATA[19:10]), 
+                               .tx_vid_y_out(TX1_DATA[9:0]));
+   GND  XLXI_2 (.G(LOGIC_0_VECTOR[31]));
+   GND  XLXI_3 (.G(LOGIC_0_VECTOR[30]));
+   GND  XLXI_4 (.G(LOGIC_0_VECTOR[29]));
+   GND  XLXI_5 (.G(LOGIC_0_VECTOR[28]));
+   GND  XLXI_6 (.G(LOGIC_0_VECTOR[27]));
+   GND  XLXI_7 (.G(LOGIC_0_VECTOR[26]));
+   GND  XLXI_8 (.G(LOGIC_0_VECTOR[25]));
+   GND  XLXI_9 (.G(LOGIC_0_VECTOR[24]));
+   GND  XLXI_10 (.G(LOGIC_0_VECTOR[23]));
+   GND  XLXI_11 (.G(LOGIC_0_VECTOR[22]));
+   GND  XLXI_12 (.G(LOGIC_0_VECTOR[21]));
+   GND  XLXI_13 (.G(LOGIC_0_VECTOR[20]));
+   GND  XLXI_14 (.G(LOGIC_0_VECTOR[19]));
+   GND  XLXI_15 (.G(LOGIC_0_VECTOR[18]));
+   GND  XLXI_16 (.G(LOGIC_0_VECTOR[17]));
+   GND  XLXI_17 (.G(LOGIC_0_VECTOR[16]));
+   GND  XLXI_18 (.G(LOGIC_0_VECTOR[15]));
+   GND  XLXI_19 (.G(LOGIC_0_VECTOR[14]));
+   GND  XLXI_20 (.G(LOGIC_0_VECTOR[13]));
+   GND  XLXI_21 (.G(LOGIC_0_VECTOR[12]));
+   GND  XLXI_22 (.G(LOGIC_0_VECTOR[11]));
+   GND  XLXI_23 (.G(LOGIC_0_VECTOR[10]));
+   GND  XLXI_24 (.G(LOGIC_0_VECTOR[9]));
+   GND  XLXI_25 (.G(LOGIC_0_VECTOR[8]));
+   GND  XLXI_26 (.G(LOGIC_0_VECTOR[7]));
+   GND  XLXI_27 (.G(LOGIC_0_VECTOR[6]));
+   GND  XLXI_28 (.G(LOGIC_0_VECTOR[5]));
+   GND  XLXI_29 (.G(LOGIC_0_VECTOR[4]));
+   GND  XLXI_30 (.G(LOGIC_0_VECTOR[3]));
+   GND  XLXI_31 (.G(LOGIC_0_VECTOR[2]));
+   GND  XLXI_32 (.G(LOGIC_0_VECTOR[1]));
+   GND  XLXI_33 (.G(LOGIC_0_VECTOR[0]));
+   VCC  XLXI_34 (.P(LOGIC_1_VECTOR[30]));
+   VCC  XLXI_35 (.P(LOGIC_1_VECTOR[29]));
+   VCC  XLXI_36 (.P(LOGIC_1_VECTOR[28]));
+   VCC  XLXI_37 (.P(LOGIC_1_VECTOR[27]));
+   VCC  XLXI_38 (.P(LOGIC_1_VECTOR[26]));
+   VCC  XLXI_39 (.P(LOGIC_1_VECTOR[25]));
+   VCC  XLXI_40 (.P(LOGIC_1_VECTOR[24]));
+   VCC  XLXI_41 (.P(LOGIC_1_VECTOR[23]));
+   VCC  XLXI_42 (.P(LOGIC_1_VECTOR[22]));
+   VCC  XLXI_43 (.P(LOGIC_1_VECTOR[21]));
+   VCC  XLXI_44 (.P(LOGIC_1_VECTOR[20]));
+   VCC  XLXI_45 (.P(LOGIC_1_VECTOR[19]));
+   VCC  XLXI_46 (.P(LOGIC_1_VECTOR[18]));
+   VCC  XLXI_47 (.P(LOGIC_1_VECTOR[17]));
+   VCC  XLXI_48 (.P(LOGIC_1_VECTOR[16]));
+   VCC  XLXI_49 (.P(LOGIC_1_VECTOR[15]));
+   VCC  XLXI_50 (.P(LOGIC_1_VECTOR[14]));
+   VCC  XLXI_51 (.P(LOGIC_1_VECTOR[13]));
+   VCC  XLXI_52 (.P(LOGIC_1_VECTOR[12]));
+   VCC  XLXI_53 (.P(LOGIC_1_VECTOR[11]));
+   VCC  XLXI_54 (.P(LOGIC_1_VECTOR[10]));
+   VCC  XLXI_55 (.P(LOGIC_1_VECTOR[9]));
+   VCC  XLXI_56 (.P(LOGIC_1_VECTOR[8]));
+   VCC  XLXI_57 (.P(LOGIC_1_VECTOR[7]));
+   VCC  XLXI_58 (.P(LOGIC_1_VECTOR[6]));
+   VCC  XLXI_59 (.P(LOGIC_1_VECTOR[5]));
+   VCC  XLXI_60 (.P(LOGIC_1_VECTOR[4]));
+   VCC  XLXI_61 (.P(LOGIC_1_VECTOR[3]));
+   VCC  XLXI_62 (.P(LOGIC_1_VECTOR[2]));
+   VCC  XLXI_63 (.P(LOGIC_1_VECTOR[1]));
+   VCC  XLXI_64 (.P(LOGIC_1_VECTOR[0]));
+   VCC  XLXI_65 (.P(LOGIC_1_VECTOR[31]));
+   BUF  XLXI_69 (.I(ALTERA0), 
+                .O(GLOBAL_RESET_N));
+   BUF  XLXI_70 (.I(ALTERA1), 
+                .O(SPI_CS));
+   BUF  XLXI_71 (.I(ALTERA2), 
+                .O(SPI_MOSI));
+   BUF  XLXI_72 (.I(SPI_MISO), 
+                .O(ALTERA3));
+   BUFG  XLXI_81 (.I(CLK_27M), 
+                 .O(CLK27M_FREERUN));
+   INV  XLXI_82 (.I(TX1_M), 
+                .O(ICS662_SEL3));
+   BUF  XLXI_86 (.I(LOGIC_0_VECTOR[0]), 
+                .O(PLL1705_SR));
+   (* IOSTANDARD = "DEFAULT" *) 
+   OBUFDS  XLXI_103 (.I(XLXN_216), 
+                    .O(Si5324_1_IN1_P), 
+                    .OB(Si5324_1_IN1_N));
+   BUF  XLXI_108 (.I(XLXN_237), 
+                 .O(FPGA_TP1));
+   BUF  XLXI_109 (.I(XLXN_237), 
+                 .O(FPGA_TP2));
+   BUF  XLXI_110 (.I(XLXN_237), 
+                 .O(FPGA_TP3));
+   BUF  XLXI_111 (.I(XLXN_237), 
+                 .O(FPGA_TP4));
+   BUF  XLXI_112 (.I(XLXN_237), 
+                 .O(FPGA_TP5));
+   BUF  XLXI_113 (.I(XLXN_237), 
+                 .O(FPGA_TP6));
+   BUF  XLXI_114 (.I(XLXN_237), 
+                 .O(FPGA_TP7));
+   BUF  XLXI_115 (.I(TX1_SLEW), 
+                 .O(SDI_CD1_SDHD));
+   BUF  XLXI_116 (.I(ALTERA8), 
+                 .O(SPI_SCLK));
+   BUF  XLXI_117 (.I(AUDIO_CLK), 
+                 .O(MCLK));
+   GND  XLXI_118 (.G(XLXN_237));
+   BUF  XLXI_119 (.I(AES1_OUT), 
+                 .O(INT_AES_OUT1));
+   BUF  XLXI_120 (.I(AES2_OUT), 
+                 .O(INT_AES_OUT2));
+   BUF  XLXI_121 (.I(AES3_OUT), 
+                 .O(INT_AES_OUT3));
+   BUF  XLXI_122 (.I(AES4_OUT), 
+                 .O(INT_AES_OUT4));
+   BUF  XLXI_123 (.I(XLXN_181), 
+                 .O(INT_AES_OUT5));
+   BUF  XLXI_124 (.I(XLXN_181), 
+                 .O(INT_AES_OUT6));
+   BUF  XLXI_125 (.I(XLXN_181), 
+                 .O(INT_AES_OUT7));
+   BUF  XLXI_126 (.I(XLXN_181), 
+                 .O(INT_AES_OUT8));
+   GND  XLXI_127 (.G(XLXN_181));
+   ODDR2 #( .INIT(1'b0), .SRTYPE("SYNC"), .DDR_ALIGNMENT("NONE") ) XLXI_128 
+         (.CE(XLXN_193), 
+                   .C0(TX1_USRCLK2), 
+                   .C1(XLXN_197), 
+                   .D0(XLXN_193), 
+                   .D1(XLXN_195), 
+                   .R(XLXN_195), 
+                   .S(XLXN_195), 
+                   .Q(TX1_USRCLK2_DDR));
+   GND  XLXI_129 (.G(XLXN_195));
+   VCC  XLXI_130 (.P(XLXN_193));
+   INV  XLXI_131 (.I(TX1_USRCLK2), 
+                 .O(XLXN_197));
+   ODDR2 #( .INIT(1'b0), .SRTYPE("SYNC"), .DDR_ALIGNMENT("NONE") ) XLXI_132 
+         (.CE(XLXN_203), 
+                   .C0(TX1_USRCLK), 
+                   .C1(XLXN_205), 
+                   .D0(XLXN_203), 
+                   .D1(XLXN_204), 
+                   .R(XLXN_204), 
+                   .S(XLXN_204), 
+                   .Q(TX1_USRCLK_DDR));
+   GND  XLXI_133 (.G(XLXN_204));
+   VCC  XLXI_134 (.P(XLXN_203));
+   INV  XLXI_135 (.I(TX1_USRCLK), 
+                 .O(XLXN_205));
+   ref_clk_sel  XLXI_136 (.hd_clk(RX1_USRCLK2_OUT), 
+                         .sd_clk(RX1_CE_SD), 
+                         .sel(RX1_SD_LOCKED), 
+                         .out_clk(XLXN_216));
+   tx_ce_sd_gen  XLXI_137 (.clk(TX1_USRCLK2), 
+                          .rst(), 
+                          .sd_mode(RX2_SD_LOCKED), 
+                          .ce(TX1_CE_SD_GEN));
+   BUF  XLXI_165 (.I(AES1_OUT), 
+                 .O(EX_AES_OUT1));
+   BUF  XLXI_166 (.I(AES2_OUT), 
+                 .O(EX_AES_OUT3));
+   GND  XLXI_169 (.G(XLXN_356));
+   BUF  XLXI_170 (.I(XLXN_356), 
+                 .O(GTP10_BUFGTPCLK[0]));
+   (* HU_SET = "XLXI_174_0" *) 
+   FTC_HXILINX_Demux4  XLXI_174 (.C(RX1_USRCLK), 
+                                .CLR(LOGIC_0_VECTOR[0]), 
+                                .T(LOGIC_1_VECTOR[0]), 
+                                .Q(RX1_USRCLK2_OUT));
+   (* HU_SET = "XLXI_175_1" *) 
+   FTC_HXILINX_Demux4  XLXI_175 (.C(RX2_USRCLK), 
+                                .CLR(LOGIC_0_VECTOR[0]), 
+                                .T(LOGIC_1_VECTOR[0]), 
+                                .Q(RX2_USRCLK2_OUT));
+   (* HU_SET = "XLXI_176_2" *) 
+   FTC_HXILINX_Demux4  XLXI_176 (.C(TX1_USRCLK), 
+                                .CLR(LOGIC_0_VECTOR[0]), 
+                                .T(LOGIC_1_VECTOR[0]), 
+                                .Q(TX1_USRCLK2_OUT));
+   SD_DEMUX  XLXI_177 (.DATA(RX1_DATA[9:0]), 
+                      .ENABLE(LOGIC_1_VECTOR[0]), 
+                      .GROUP1_SEL(RX1_GR1_GRP_SEL[1:0]), 
+                      .GROUP2_SEL(RX1_GR1_GRP_SEL[1:0]), 
+                      .LRCLK(LRCLK), 
+                      .PCLK(RX1_USRCLK2), 
+                      .PCLK_EN(RX1_CE_SD), 
+                      .RESET1(RX1_GR1_RESET), 
+                      .RESET2(RX1_GR1_RESET), 
+                      .CH1_AUDIO(SD_CH1_AUDIO[23:0]), 
+                      .CH2_AUDIO(SD_CH2_AUDIO[23:0]), 
+                      .CH3_AUDIO(SD_CH3_AUDIO[23:0]), 
+                      .CH4_AUDIO(SD_CH4_AUDIO[23:0]), 
+                      .CH5_AUDIO(SD_CH5_AUDIO[23:0]), 
+                      .CH6_AUDIO(SD_CH6_AUDIO[23:0]), 
+                      .CH7_AUDIO(SD_CH7_AUDIO[23:0]), 
+                      .CH8_AUDIO(SD_CH8_AUDIO[23:0]));
+   I2S_48_par_ser_reva  XLXI_178 (.audio1(SD_CH5_AUDIO[23:0]), 
+                                 .audio2(SD_CH6_AUDIO[23:0]), 
+                                 .lrclk(LRCLK), 
+                                 .sclk(SCLK), 
+                                 .data(I2S_3_SD), 
+                                 .lrclk_out(), 
+                                 .sclk_out());
+   I2S_48_par_ser_reva  XLXI_179 (.audio1(SD_CH7_AUDIO[23:0]), 
+                                 .audio2(SD_CH8_AUDIO[23:0]), 
+                                 .lrclk(LRCLK), 
+                                 .sclk(SCLK), 
+                                 .data(I2S_4_SD), 
+                                 .lrclk_out(), 
+                                 .sclk_out());
+endmodule

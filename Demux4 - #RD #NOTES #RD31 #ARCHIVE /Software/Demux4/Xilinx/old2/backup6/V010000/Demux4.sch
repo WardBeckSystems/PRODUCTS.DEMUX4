@@ -1,0 +1,2196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<drawing version="7">
+    <attr value="spartan6" name="DeviceFamilyName">
+        <trait delete="all:0" />
+        <trait editname="all:0" />
+        <trait edittrait="all:0" />
+    </attr>
+    <netlist>
+        <signal name="ALTERA0" />
+        <signal name="ALTERA1" />
+        <signal name="ALTERA2" />
+        <signal name="ALTERA3" />
+        <signal name="ALTERA4" />
+        <signal name="ALTERA5" />
+        <signal name="ALTERA6" />
+        <signal name="ALTERA7" />
+        <signal name="ALTERA8" />
+        <signal name="ALTERA9" />
+        <signal name="ALTERA10" />
+        <signal name="ALTERA11" />
+        <signal name="ICS662_REF_IN" />
+        <signal name="HDCLK" />
+        <signal name="ICS662_SEL3" />
+        <signal name="EX_AES_OUT1" />
+        <signal name="EX_AES_OUT3" />
+        <signal name="AES_GR1_OUT_EN" />
+        <signal name="AES_GR2_OUT_EN" />
+        <signal name="Q2_ON" />
+        <signal name="Q4_ON" />
+        <signal name="SDI_EQ1_CD" />
+        <signal name="SDI_CD1_EQ_EN" />
+        <signal name="SDI_CD1_SDHD" />
+        <signal name="Si5324_1_RST" />
+        <signal name="Si5324_1_IN1_P" />
+        <signal name="Si5324_1_IN1_N" />
+        <signal name="Si5324_1_SCLK" />
+        <signal name="Si5324_1_MISO" />
+        <signal name="Si5324_1_CS" />
+        <signal name="Si5324_1_MOSI" />
+        <signal name="RCVRD_CLK1_P" />
+        <signal name="RCVRD_CLK1_N" />
+        <signal name="INT_AES_OUT1" />
+        <signal name="INT_AES_OUT2" />
+        <signal name="INT_AES_OUT3" />
+        <signal name="INT_AES_OUT4" />
+        <signal name="INT_AES_OUT5" />
+        <signal name="INT_AES_OUT6" />
+        <signal name="INT_AES_OUT7" />
+        <signal name="INT_AES_OUT8" />
+        <signal name="AUDIO_CLK" />
+        <signal name="PLL1705_SR" />
+        <signal name="PLL1705_XT1" />
+        <signal name="EX_AES_IN1" />
+        <signal name="EX_AES_IN3" />
+        <signal name="AES_GR1_IN_EN" />
+        <signal name="AES_GR2_IN_EN" />
+        <signal name="FPGA_TP1" />
+        <signal name="FPGA_TP2" />
+        <signal name="FPGA_TP3" />
+        <signal name="FPGA_TP4" />
+        <signal name="FPGA_TP5" />
+        <signal name="FPGA_TP6" />
+        <signal name="FPGA_TP7" />
+        <signal name="SDI_EQ2_CD" />
+        <signal name="SDI_EQ2_N" />
+        <signal name="SDI_EQ2_P" />
+        <signal name="Si5324_1_C1B" />
+        <signal name="Si5335_RESET" />
+        <signal name="Si5335_OEB2" />
+        <signal name="Si5335_OEB3" />
+        <signal name="Si5335_LOS" />
+        <signal name="Si5335_FS1" />
+        <signal name="RX_REF_CLK2_N" />
+        <signal name="RX_REF_CLK2_P" />
+        <signal name="CLK_27M" />
+        <signal name="Si5335_OEB0" />
+        <signal name="CLK_135M_N" />
+        <signal name="CLK_135M_P" />
+        <signal name="RX1_USRCLK2" />
+        <signal name="TX1_USRCLK2" />
+        <signal name="TX1_GTP_PLLLKDET" />
+        <signal name="CLK27M_FREERUN" />
+        <signal name="DRP00_D_READY" />
+        <signal name="RX1_GTP_RXDATA(19:0)" />
+        <signal name="DRP00_D_OUT(15:0)" />
+        <signal name="RX1_USRCLK" />
+        <signal name="TX1_USRCLK" />
+        <signal name="RX1_GTP_RXRESET" />
+        <signal name="RX1_GTP_RXCDRRESET" />
+        <signal name="RX1_GTP_RXBUFRESET" />
+        <signal name="DRP00_EN" />
+        <signal name="DRP00_W_EN" />
+        <signal name="TX1_GTP_TXDATA(19:0)" />
+        <signal name="DRP00_ADDR(7:0)" />
+        <signal name="DRP00_D_IN(15:0)" />
+        <signal name="RX_REF_CLK1_N" />
+        <signal name="RX_REF_CLK1_P" />
+        <signal name="TX_REF_CLK1_P" />
+        <signal name="TX_REF_CLK1_N" />
+        <signal name="LOGIC_0_VECTOR(31:0)" />
+        <signal name="LOGIC_0_VECTOR(31)" />
+        <signal name="LOGIC_0_VECTOR(30)" />
+        <signal name="LOGIC_0_VECTOR(29)" />
+        <signal name="LOGIC_0_VECTOR(28)" />
+        <signal name="LOGIC_0_VECTOR(27)" />
+        <signal name="LOGIC_0_VECTOR(26)" />
+        <signal name="LOGIC_0_VECTOR(25)" />
+        <signal name="LOGIC_0_VECTOR(24)" />
+        <signal name="LOGIC_0_VECTOR(23)" />
+        <signal name="LOGIC_0_VECTOR(22)" />
+        <signal name="LOGIC_0_VECTOR(21)" />
+        <signal name="LOGIC_0_VECTOR(20)" />
+        <signal name="LOGIC_0_VECTOR(19)" />
+        <signal name="LOGIC_0_VECTOR(18)" />
+        <signal name="LOGIC_0_VECTOR(17)" />
+        <signal name="LOGIC_0_VECTOR(16)" />
+        <signal name="LOGIC_0_VECTOR(15)" />
+        <signal name="LOGIC_0_VECTOR(14)" />
+        <signal name="LOGIC_0_VECTOR(13)" />
+        <signal name="LOGIC_0_VECTOR(12)" />
+        <signal name="LOGIC_0_VECTOR(11)" />
+        <signal name="LOGIC_0_VECTOR(10)" />
+        <signal name="LOGIC_0_VECTOR(9)" />
+        <signal name="LOGIC_0_VECTOR(8)" />
+        <signal name="LOGIC_0_VECTOR(7)" />
+        <signal name="LOGIC_0_VECTOR(6)" />
+        <signal name="LOGIC_0_VECTOR(5)" />
+        <signal name="LOGIC_0_VECTOR(4)" />
+        <signal name="LOGIC_0_VECTOR(3)" />
+        <signal name="LOGIC_0_VECTOR(2)" />
+        <signal name="LOGIC_0_VECTOR(1)" />
+        <signal name="LOGIC_0_VECTOR(0)" />
+        <signal name="LOGIC_1_VECTOR(31:0)" />
+        <signal name="LOGIC_1_VECTOR(31)" />
+        <signal name="LOGIC_1_VECTOR(30)" />
+        <signal name="LOGIC_1_VECTOR(29)" />
+        <signal name="LOGIC_1_VECTOR(28)" />
+        <signal name="LOGIC_1_VECTOR(27)" />
+        <signal name="LOGIC_1_VECTOR(26)" />
+        <signal name="LOGIC_1_VECTOR(25)" />
+        <signal name="LOGIC_1_VECTOR(24)" />
+        <signal name="LOGIC_1_VECTOR(23)" />
+        <signal name="LOGIC_1_VECTOR(22)" />
+        <signal name="LOGIC_1_VECTOR(21)" />
+        <signal name="LOGIC_1_VECTOR(20)" />
+        <signal name="LOGIC_1_VECTOR(19)" />
+        <signal name="LOGIC_1_VECTOR(18)" />
+        <signal name="LOGIC_1_VECTOR(17)" />
+        <signal name="LOGIC_1_VECTOR(16)" />
+        <signal name="LOGIC_1_VECTOR(15)" />
+        <signal name="LOGIC_1_VECTOR(14)" />
+        <signal name="LOGIC_1_VECTOR(13)" />
+        <signal name="LOGIC_1_VECTOR(12)" />
+        <signal name="LOGIC_1_VECTOR(11)" />
+        <signal name="LOGIC_1_VECTOR(10)" />
+        <signal name="LOGIC_1_VECTOR(9)" />
+        <signal name="LOGIC_1_VECTOR(8)" />
+        <signal name="LOGIC_1_VECTOR(7)" />
+        <signal name="LOGIC_1_VECTOR(6)" />
+        <signal name="LOGIC_1_VECTOR(5)" />
+        <signal name="LOGIC_1_VECTOR(4)" />
+        <signal name="LOGIC_1_VECTOR(3)" />
+        <signal name="LOGIC_1_VECTOR(2)" />
+        <signal name="LOGIC_1_VECTOR(1)" />
+        <signal name="LOGIC_1_VECTOR(0)" />
+        <signal name="TX1_GTP_GTPRESET" />
+        <signal name="RX1_GTP_GTPRESET" />
+        <signal name="SDI_EQ1_N" />
+        <signal name="SDI_EQ1_P" />
+        <signal name="GTP00_TXBUFSTATUS(1:0)" />
+        <signal name="GTP00_GTPCLKOUT1(1:0)" />
+        <signal name="GTP00_GTPCLKOUT0(1:0)" />
+        <signal name="GTP00_RXBUFSTATUS(2:0)" />
+        <signal name="SDI_CD1_P" />
+        <signal name="SDI_CD1_N" />
+        <signal name="RX1_GTP_RESTDONE" />
+        <signal name="TX1_GTP_TXRESET" />
+        <signal name="RX1_RESET" />
+        <signal name="TX1_RESET" />
+        <signal name="TX1_M" />
+        <signal name="GTP00_RXBUFSTATUS(2)" />
+        <signal name="GTP00_TXBUFSTATUS(1)" />
+        <signal name="LOGIC_0_VECTOR(1:0)" />
+        <signal name="LOGIC_1_VECTOR(2:0)" />
+        <signal name="LOGIC_0_VECTOR(15:0)" />
+        <signal name="TX1_CE_SD(2:0)" />
+        <signal name="TX1_MODE(1:0)" />
+        <signal name="TX1_DATA(9:0)" />
+        <signal name="TX1_DATA(19:10)" />
+        <signal name="LOGIC_0_VECTOR(9:0)" />
+        <signal name="LOGIC_0_VECTOR(10:0)" />
+        <signal name="LOGIC_0_VECTOR(7:0)" />
+        <signal name="GTP00_BUFGTPCLK(1:0)" />
+        <signal name="LOGIC_0_VECTOR(2:0)" />
+        <signal name="RX1_HD_LOCKED" />
+        <signal name="RX1_SD_LOCKED" />
+        <signal name="RX1_3G_LOCKED" />
+        <signal name="RX1_LOCKED" />
+        <signal name="RX1_M" />
+        <signal name="RX1_FORMAT_DETECTED" />
+        <signal name="RX1_SCAN" />
+        <signal name="RX1_3G_B" />
+        <signal name="RX1_CE_SD" />
+        <signal name="RX1_VPID_VALID" />
+        <signal name="RX1_CRC_ERROR" />
+        <signal name="RX_EAV" />
+        <signal name="RX_SAV" />
+        <signal name="RX_TRS" />
+        <signal name="TX1_CE_SD_ERR" />
+        <signal name="RX1_FORMAT(3:0)" />
+        <signal name="RX1_RATE(3:0)" />
+        <signal name="RX1_LN(10:0)" />
+        <signal name="RX1_VPID(31:0)" />
+        <signal name="RX1_DATA(9:0)" />
+        <signal name="RX1_DATA(19:10)" />
+        <signal name="RX1_DATA(19:0)" />
+        <signal name="TX1_DATA(19:0)" />
+        <signal name="TX1_GTP_GTPRESET_IN" />
+        <signal name="RX1_GTP_GTPRESET_IN" />
+        <signal name="GTP00_GTPCLKOUT0(0)" />
+        <signal name="GTP00_GTPCLKOUT1(1)" />
+        <signal name="GTP00_BUFGTPCLK(0)" />
+        <signal name="GTP00_BUFGTPCLK(1)" />
+        <port polarity="Input" name="ALTERA0" />
+        <port polarity="Input" name="ALTERA1" />
+        <port polarity="Input" name="ALTERA2" />
+        <port polarity="Input" name="ALTERA3" />
+        <port polarity="Input" name="ALTERA4" />
+        <port polarity="Input" name="ALTERA5" />
+        <port polarity="Input" name="ALTERA6" />
+        <port polarity="Input" name="ALTERA7" />
+        <port polarity="Input" name="ALTERA8" />
+        <port polarity="Input" name="ALTERA9" />
+        <port polarity="Input" name="ALTERA10" />
+        <port polarity="Input" name="ALTERA11" />
+        <port polarity="Output" name="ICS662_REF_IN" />
+        <port polarity="Input" name="HDCLK" />
+        <port polarity="Output" name="ICS662_SEL3" />
+        <port polarity="Output" name="EX_AES_OUT1" />
+        <port polarity="Output" name="EX_AES_OUT3" />
+        <port polarity="Output" name="AES_GR1_OUT_EN" />
+        <port polarity="Output" name="AES_GR2_OUT_EN" />
+        <port polarity="Output" name="Q2_ON" />
+        <port polarity="Output" name="Q4_ON" />
+        <port polarity="Input" name="SDI_EQ1_CD" />
+        <port polarity="Output" name="SDI_CD1_EQ_EN" />
+        <port polarity="Output" name="SDI_CD1_SDHD" />
+        <port polarity="Output" name="Si5324_1_RST" />
+        <port polarity="Output" name="Si5324_1_IN1_P" />
+        <port polarity="Output" name="Si5324_1_IN1_N" />
+        <port polarity="Output" name="Si5324_1_SCLK" />
+        <port polarity="Input" name="Si5324_1_MISO" />
+        <port polarity="Output" name="Si5324_1_CS" />
+        <port polarity="Output" name="Si5324_1_MOSI" />
+        <port polarity="Input" name="RCVRD_CLK1_P" />
+        <port polarity="Input" name="RCVRD_CLK1_N" />
+        <port polarity="Output" name="INT_AES_OUT1" />
+        <port polarity="Output" name="INT_AES_OUT2" />
+        <port polarity="Output" name="INT_AES_OUT3" />
+        <port polarity="Output" name="INT_AES_OUT4" />
+        <port polarity="Output" name="INT_AES_OUT5" />
+        <port polarity="Output" name="INT_AES_OUT6" />
+        <port polarity="Output" name="INT_AES_OUT7" />
+        <port polarity="Output" name="INT_AES_OUT8" />
+        <port polarity="Input" name="AUDIO_CLK" />
+        <port polarity="Output" name="PLL1705_SR" />
+        <port polarity="Output" name="PLL1705_XT1" />
+        <port polarity="Input" name="EX_AES_IN1" />
+        <port polarity="Input" name="EX_AES_IN3" />
+        <port polarity="Output" name="AES_GR1_IN_EN" />
+        <port polarity="Output" name="AES_GR2_IN_EN" />
+        <port polarity="Output" name="FPGA_TP1" />
+        <port polarity="Output" name="FPGA_TP2" />
+        <port polarity="Output" name="FPGA_TP3" />
+        <port polarity="Output" name="FPGA_TP4" />
+        <port polarity="Output" name="FPGA_TP5" />
+        <port polarity="Output" name="FPGA_TP6" />
+        <port polarity="Output" name="FPGA_TP7" />
+        <port polarity="Input" name="SDI_EQ2_CD" />
+        <port polarity="Input" name="SDI_EQ2_N" />
+        <port polarity="Input" name="SDI_EQ2_P" />
+        <port polarity="Input" name="Si5324_1_C1B" />
+        <port polarity="Output" name="Si5335_RESET" />
+        <port polarity="Output" name="Si5335_OEB2" />
+        <port polarity="Output" name="Si5335_OEB3" />
+        <port polarity="Input" name="Si5335_LOS" />
+        <port polarity="Output" name="Si5335_FS1" />
+        <port polarity="Input" name="RX_REF_CLK2_N" />
+        <port polarity="Input" name="RX_REF_CLK2_P" />
+        <port polarity="Input" name="CLK_27M" />
+        <port polarity="Output" name="Si5335_OEB0" />
+        <port polarity="Input" name="CLK_135M_N" />
+        <port polarity="Input" name="CLK_135M_P" />
+        <port polarity="Input" name="RX_REF_CLK1_N" />
+        <port polarity="Input" name="RX_REF_CLK1_P" />
+        <port polarity="Input" name="TX_REF_CLK1_P" />
+        <port polarity="Input" name="TX_REF_CLK1_N" />
+        <port polarity="Input" name="SDI_EQ1_N" />
+        <port polarity="Input" name="SDI_EQ1_P" />
+        <port polarity="Output" name="SDI_CD1_P" />
+        <port polarity="Output" name="SDI_CD1_N" />
+        <blockdef name="GTP_X0Y0_WRP">
+            <timestamp>2013-1-24T17:18:38</timestamp>
+            <rect width="496" x="64" y="-1664" height="1664" />
+            <line x2="0" y1="-1632" y2="-1632" x1="64" />
+            <line x2="0" y1="-1568" y2="-1568" x1="64" />
+            <line x2="0" y1="-1504" y2="-1504" x1="64" />
+            <line x2="0" y1="-1440" y2="-1440" x1="64" />
+            <line x2="0" y1="-1376" y2="-1376" x1="64" />
+            <line x2="0" y1="-1312" y2="-1312" x1="64" />
+            <line x2="0" y1="-1248" y2="-1248" x1="64" />
+            <line x2="0" y1="-1184" y2="-1184" x1="64" />
+            <line x2="0" y1="-1120" y2="-1120" x1="64" />
+            <line x2="0" y1="-1056" y2="-1056" x1="64" />
+            <line x2="0" y1="-992" y2="-992" x1="64" />
+            <line x2="0" y1="-928" y2="-928" x1="64" />
+            <line x2="0" y1="-864" y2="-864" x1="64" />
+            <line x2="0" y1="-800" y2="-800" x1="64" />
+            <line x2="0" y1="-736" y2="-736" x1="64" />
+            <line x2="0" y1="-672" y2="-672" x1="64" />
+            <line x2="0" y1="-608" y2="-608" x1="64" />
+            <line x2="0" y1="-544" y2="-544" x1="64" />
+            <line x2="0" y1="-480" y2="-480" x1="64" />
+            <line x2="0" y1="-416" y2="-416" x1="64" />
+            <line x2="0" y1="-352" y2="-352" x1="64" />
+            <line x2="0" y1="-288" y2="-288" x1="64" />
+            <line x2="0" y1="-224" y2="-224" x1="64" />
+            <rect width="64" x="0" y="-172" height="24" />
+            <line x2="0" y1="-160" y2="-160" x1="64" />
+            <rect width="64" x="0" y="-108" height="24" />
+            <line x2="0" y1="-96" y2="-96" x1="64" />
+            <rect width="64" x="0" y="-44" height="24" />
+            <line x2="0" y1="-32" y2="-32" x1="64" />
+            <line x2="624" y1="-1632" y2="-1632" x1="560" />
+            <line x2="624" y1="-1536" y2="-1536" x1="560" />
+            <line x2="624" y1="-1440" y2="-1440" x1="560" />
+            <line x2="624" y1="-1344" y2="-1344" x1="560" />
+            <line x2="624" y1="-1248" y2="-1248" x1="560" />
+            <line x2="624" y1="-1152" y2="-1152" x1="560" />
+            <line x2="624" y1="-1056" y2="-1056" x1="560" />
+            <line x2="624" y1="-960" y2="-960" x1="560" />
+            <line x2="624" y1="-864" y2="-864" x1="560" />
+            <line x2="624" y1="-768" y2="-768" x1="560" />
+            <rect width="64" x="560" y="-684" height="24" />
+            <line x2="624" y1="-672" y2="-672" x1="560" />
+            <rect width="64" x="560" y="-588" height="24" />
+            <line x2="624" y1="-576" y2="-576" x1="560" />
+            <rect width="64" x="560" y="-492" height="24" />
+            <line x2="624" y1="-480" y2="-480" x1="560" />
+            <rect width="64" x="560" y="-396" height="24" />
+            <line x2="624" y1="-384" y2="-384" x1="560" />
+            <rect width="64" x="560" y="-300" height="24" />
+            <line x2="624" y1="-288" y2="-288" x1="560" />
+            <rect width="64" x="560" y="-204" height="24" />
+            <line x2="624" y1="-192" y2="-192" x1="560" />
+        </blockdef>
+        <blockdef name="SDI_Core">
+            <timestamp>2013-1-30T21:5:13</timestamp>
+            <line x2="0" y1="32" y2="32" x1="64" />
+            <line x2="0" y1="96" y2="96" x1="64" />
+            <line x2="640" y1="32" y2="32" x1="576" />
+            <line x2="640" y1="96" y2="96" x1="576" />
+            <line x2="0" y1="-3744" y2="-3744" x1="64" />
+            <line x2="0" y1="-3680" y2="-3680" x1="64" />
+            <line x2="0" y1="-3616" y2="-3616" x1="64" />
+            <line x2="0" y1="-3552" y2="-3552" x1="64" />
+            <line x2="0" y1="-3488" y2="-3488" x1="64" />
+            <line x2="0" y1="-3424" y2="-3424" x1="64" />
+            <line x2="0" y1="-3360" y2="-3360" x1="64" />
+            <line x2="0" y1="-3296" y2="-3296" x1="64" />
+            <line x2="0" y1="-3232" y2="-3232" x1="64" />
+            <line x2="0" y1="-3168" y2="-3168" x1="64" />
+            <line x2="0" y1="-3104" y2="-3104" x1="64" />
+            <line x2="0" y1="-3040" y2="-3040" x1="64" />
+            <line x2="0" y1="-2976" y2="-2976" x1="64" />
+            <line x2="0" y1="-2912" y2="-2912" x1="64" />
+            <line x2="0" y1="-2848" y2="-2848" x1="64" />
+            <line x2="0" y1="-2784" y2="-2784" x1="64" />
+            <line x2="0" y1="-2720" y2="-2720" x1="64" />
+            <line x2="0" y1="-2656" y2="-2656" x1="64" />
+            <line x2="0" y1="-2592" y2="-2592" x1="64" />
+            <line x2="0" y1="-2464" y2="-2464" x1="64" />
+            <line x2="0" y1="-2400" y2="-2400" x1="64" />
+            <line x2="0" y1="-2336" y2="-2336" x1="64" />
+            <line x2="0" y1="-2272" y2="-2272" x1="64" />
+            <rect width="64" x="0" y="-2220" height="24" />
+            <line x2="0" y1="-2208" y2="-2208" x1="64" />
+            <rect width="64" x="0" y="-2156" height="24" />
+            <line x2="0" y1="-2144" y2="-2144" x1="64" />
+            <rect width="64" x="0" y="-2092" height="24" />
+            <line x2="0" y1="-2080" y2="-2080" x1="64" />
+            <rect width="64" x="0" y="-2028" height="24" />
+            <line x2="0" y1="-2016" y2="-2016" x1="64" />
+            <rect width="64" x="0" y="-1964" height="24" />
+            <line x2="0" y1="-1952" y2="-1952" x1="64" />
+            <rect width="64" x="0" y="-1900" height="24" />
+            <line x2="0" y1="-1888" y2="-1888" x1="64" />
+            <rect width="64" x="0" y="-1836" height="24" />
+            <line x2="0" y1="-1824" y2="-1824" x1="64" />
+            <rect width="64" x="0" y="-1772" height="24" />
+            <line x2="0" y1="-1760" y2="-1760" x1="64" />
+            <rect width="64" x="0" y="-1708" height="24" />
+            <line x2="0" y1="-1696" y2="-1696" x1="64" />
+            <rect width="64" x="0" y="-1644" height="24" />
+            <line x2="0" y1="-1632" y2="-1632" x1="64" />
+            <rect width="64" x="0" y="-1580" height="24" />
+            <line x2="0" y1="-1568" y2="-1568" x1="64" />
+            <rect width="64" x="0" y="-1516" height="24" />
+            <line x2="0" y1="-1504" y2="-1504" x1="64" />
+            <rect width="64" x="0" y="-1452" height="24" />
+            <line x2="0" y1="-1440" y2="-1440" x1="64" />
+            <rect width="64" x="0" y="-1388" height="24" />
+            <line x2="0" y1="-1376" y2="-1376" x1="64" />
+            <rect width="64" x="0" y="-1324" height="24" />
+            <line x2="0" y1="-1312" y2="-1312" x1="64" />
+            <rect width="64" x="0" y="-1260" height="24" />
+            <line x2="0" y1="-1248" y2="-1248" x1="64" />
+            <rect width="64" x="0" y="-1196" height="24" />
+            <line x2="0" y1="-1184" y2="-1184" x1="64" />
+            <rect width="64" x="0" y="-1132" height="24" />
+            <line x2="0" y1="-1120" y2="-1120" x1="64" />
+            <rect width="64" x="0" y="-1068" height="24" />
+            <line x2="0" y1="-1056" y2="-1056" x1="64" />
+            <rect width="64" x="0" y="-1004" height="24" />
+            <line x2="0" y1="-992" y2="-992" x1="64" />
+            <rect width="64" x="0" y="-940" height="24" />
+            <line x2="0" y1="-928" y2="-928" x1="64" />
+            <rect width="64" x="0" y="-876" height="24" />
+            <line x2="0" y1="-864" y2="-864" x1="64" />
+            <rect width="64" x="0" y="-812" height="24" />
+            <line x2="0" y1="-800" y2="-800" x1="64" />
+            <rect width="64" x="0" y="-748" height="24" />
+            <line x2="0" y1="-736" y2="-736" x1="64" />
+            <rect width="64" x="0" y="-684" height="24" />
+            <line x2="0" y1="-672" y2="-672" x1="64" />
+            <rect width="64" x="0" y="-620" height="24" />
+            <line x2="0" y1="-608" y2="-608" x1="64" />
+            <rect width="64" x="0" y="-556" height="24" />
+            <line x2="0" y1="-544" y2="-544" x1="64" />
+            <rect width="64" x="0" y="-492" height="24" />
+            <line x2="0" y1="-480" y2="-480" x1="64" />
+            <line x2="640" y1="-3744" y2="-3744" x1="576" />
+            <line x2="640" y1="-3680" y2="-3680" x1="576" />
+            <line x2="640" y1="-3616" y2="-3616" x1="576" />
+            <line x2="640" y1="-3552" y2="-3552" x1="576" />
+            <line x2="640" y1="-3488" y2="-3488" x1="576" />
+            <line x2="640" y1="-3424" y2="-3424" x1="576" />
+            <line x2="640" y1="-3360" y2="-3360" x1="576" />
+            <line x2="640" y1="-3296" y2="-3296" x1="576" />
+            <line x2="640" y1="-3232" y2="-3232" x1="576" />
+            <line x2="640" y1="-3168" y2="-3168" x1="576" />
+            <line x2="640" y1="-3104" y2="-3104" x1="576" />
+            <line x2="640" y1="-3040" y2="-3040" x1="576" />
+            <line x2="640" y1="-2976" y2="-2976" x1="576" />
+            <line x2="640" y1="-2912" y2="-2912" x1="576" />
+            <line x2="640" y1="-2848" y2="-2848" x1="576" />
+            <line x2="640" y1="-2784" y2="-2784" x1="576" />
+            <line x2="640" y1="-2720" y2="-2720" x1="576" />
+            <line x2="640" y1="-2656" y2="-2656" x1="576" />
+            <line x2="640" y1="-2592" y2="-2592" x1="576" />
+            <line x2="640" y1="-2528" y2="-2528" x1="576" />
+            <line x2="640" y1="-2464" y2="-2464" x1="576" />
+            <line x2="640" y1="-2400" y2="-2400" x1="576" />
+            <line x2="640" y1="-2336" y2="-2336" x1="576" />
+            <line x2="640" y1="-2272" y2="-2272" x1="576" />
+            <line x2="640" y1="-2208" y2="-2208" x1="576" />
+            <line x2="640" y1="-2144" y2="-2144" x1="576" />
+            <line x2="640" y1="-2080" y2="-2080" x1="576" />
+            <line x2="640" y1="-2016" y2="-2016" x1="576" />
+            <line x2="640" y1="-1952" y2="-1952" x1="576" />
+            <line x2="640" y1="-1824" y2="-1824" x1="576" />
+            <line x2="640" y1="-1760" y2="-1760" x1="576" />
+            <line x2="640" y1="-1696" y2="-1696" x1="576" />
+            <line x2="640" y1="-1632" y2="-1632" x1="576" />
+            <line x2="640" y1="-1568" y2="-1568" x1="576" />
+            <rect width="64" x="576" y="-1516" height="24" />
+            <line x2="640" y1="-1504" y2="-1504" x1="576" />
+            <rect width="64" x="576" y="-1452" height="24" />
+            <line x2="640" y1="-1440" y2="-1440" x1="576" />
+            <rect width="64" x="576" y="-1388" height="24" />
+            <line x2="640" y1="-1376" y2="-1376" x1="576" />
+            <rect width="64" x="576" y="-1324" height="24" />
+            <line x2="640" y1="-1312" y2="-1312" x1="576" />
+            <rect width="64" x="576" y="-1260" height="24" />
+            <line x2="640" y1="-1248" y2="-1248" x1="576" />
+            <rect width="64" x="576" y="-1196" height="24" />
+            <line x2="640" y1="-1184" y2="-1184" x1="576" />
+            <rect width="64" x="576" y="-1132" height="24" />
+            <line x2="640" y1="-1120" y2="-1120" x1="576" />
+            <rect width="64" x="576" y="-1068" height="24" />
+            <line x2="640" y1="-1056" y2="-1056" x1="576" />
+            <rect width="64" x="576" y="-1004" height="24" />
+            <line x2="640" y1="-992" y2="-992" x1="576" />
+            <rect width="64" x="576" y="-940" height="24" />
+            <line x2="640" y1="-928" y2="-928" x1="576" />
+            <rect width="64" x="576" y="-876" height="24" />
+            <line x2="640" y1="-864" y2="-864" x1="576" />
+            <rect width="64" x="576" y="-812" height="24" />
+            <line x2="640" y1="-800" y2="-800" x1="576" />
+            <rect width="64" x="576" y="-748" height="24" />
+            <line x2="640" y1="-736" y2="-736" x1="576" />
+            <rect width="64" x="576" y="-684" height="24" />
+            <line x2="640" y1="-672" y2="-672" x1="576" />
+            <rect width="64" x="576" y="-620" height="24" />
+            <line x2="640" y1="-608" y2="-608" x1="576" />
+            <rect width="64" x="576" y="-556" height="24" />
+            <line x2="640" y1="-544" y2="-544" x1="576" />
+            <rect width="64" x="576" y="-492" height="24" />
+            <line x2="640" y1="-480" y2="-480" x1="576" />
+            <rect width="64" x="576" y="-428" height="24" />
+            <line x2="640" y1="-416" y2="-416" x1="576" />
+            <rect width="64" x="576" y="-364" height="24" />
+            <line x2="640" y1="-352" y2="-352" x1="576" />
+            <rect width="64" x="576" y="-300" height="24" />
+            <line x2="640" y1="-288" y2="-288" x1="576" />
+            <rect width="64" x="576" y="-236" height="24" />
+            <line x2="640" y1="-224" y2="-224" x1="576" />
+            <rect width="64" x="576" y="-172" height="24" />
+            <line x2="640" y1="-160" y2="-160" x1="576" />
+            <rect width="64" x="576" y="-108" height="24" />
+            <line x2="640" y1="-96" y2="-96" x1="576" />
+            <rect width="64" x="576" y="-44" height="24" />
+            <line x2="640" y1="-32" y2="-32" x1="576" />
+            <rect width="512" x="64" y="-3776" height="3904" />
+        </blockdef>
+        <blockdef name="gnd">
+            <timestamp>2000-1-1T10:10:10</timestamp>
+            <line x2="64" y1="-64" y2="-96" x1="64" />
+            <line x2="52" y1="-48" y2="-48" x1="76" />
+            <line x2="60" y1="-32" y2="-32" x1="68" />
+            <line x2="40" y1="-64" y2="-64" x1="88" />
+            <line x2="64" y1="-64" y2="-80" x1="64" />
+            <line x2="64" y1="-128" y2="-96" x1="64" />
+        </blockdef>
+        <blockdef name="vcc">
+            <timestamp>2000-1-1T10:10:10</timestamp>
+            <line x2="64" y1="-32" y2="-64" x1="64" />
+            <line x2="64" y1="0" y2="-32" x1="64" />
+            <line x2="32" y1="-64" y2="-64" x1="96" />
+        </blockdef>
+        <blockdef name="bufio2">
+            <timestamp>2009-3-13T19:47:30</timestamp>
+            <rect width="256" x="64" y="-192" height="192" />
+            <line x2="0" y1="-160" y2="-160" x1="64" />
+            <line x2="384" y1="-160" y2="-160" x1="320" />
+            <line x2="384" y1="-96" y2="-96" x1="320" />
+            <line x2="384" y1="-32" y2="-32" x1="320" />
+        </blockdef>
+        <block symbolname="GTP_X0Y0_WRP" name="GTP00">
+            <blockpin signalname="TX_REF_CLK1_P" name="CLK00_IN_P" />
+            <blockpin signalname="TX_REF_CLK1_N" name="CLK00_IN_N" />
+            <blockpin signalname="RX_REF_CLK1_P" name="CLK01_IN_P" />
+            <blockpin signalname="RX_REF_CLK1_N" name="CLK01_IN_N" />
+            <blockpin signalname="TX1_GTP_GTPRESET" name="GTPRESET0_IN" />
+            <blockpin signalname="RX1_GTP_GTPRESET" name="GTPRESET1_IN" />
+            <blockpin signalname="RX1_GTP_RXRESET" name="RXRESET1_IN" />
+            <blockpin signalname="TX1_USRCLK" name="RXUSRCLK0_IN" />
+            <blockpin signalname="RX1_USRCLK" name="RXUSRCLK1_IN" />
+            <blockpin signalname="TX1_USRCLK2" name="RXUSRCLK20_IN" />
+            <blockpin signalname="RX1_USRCLK2" name="RXUSRCLK21_IN" />
+            <blockpin signalname="RX1_GTP_RXCDRRESET" name="RXCDRRESET1_IN" />
+            <blockpin signalname="SDI_EQ1_N" name="RXN1_IN" />
+            <blockpin signalname="SDI_EQ1_P" name="RXP1_IN" />
+            <blockpin signalname="RX1_GTP_RXBUFRESET" name="RXBUFRESET1_IN" />
+            <blockpin signalname="CLK27M_FREERUN" name="DCLK_IN" />
+            <blockpin signalname="DRP00_EN" name="DEN_IN" />
+            <blockpin signalname="DRP00_W_EN" name="DWE_IN" />
+            <blockpin signalname="TX1_GTP_TXRESET" name="TXRESET0_IN" />
+            <blockpin signalname="TX1_USRCLK" name="TXUSRCLK0_IN" />
+            <blockpin signalname="RX1_USRCLK" name="TXUSRCLK1_IN" />
+            <blockpin signalname="TX1_USRCLK2" name="TXUSRCLK20_IN" />
+            <blockpin signalname="RX1_USRCLK2" name="TXUSRCLK21_IN" />
+            <blockpin signalname="DRP00_ADDR(7:0)" name="DADDR_IN(7:0)" />
+            <blockpin signalname="DRP00_D_IN(15:0)" name="DI_IN(15:0)" />
+            <blockpin signalname="TX1_GTP_TXDATA(19:0)" name="TXDATA0_IN(19:0)" />
+            <blockpin signalname="TX1_GTP_PLLLKDET" name="PLLLKDET0_OUT" />
+            <blockpin name="PLLLKDET1_OUT" />
+            <blockpin name="RESETDONE0_OUT" />
+            <blockpin signalname="RX1_GTP_RESTDONE" name="RESETDONE1_OUT" />
+            <blockpin name="RXRECCLK0_OUT" />
+            <blockpin name="RXRECCLK1_OUT" />
+            <blockpin signalname="DRP00_D_READY" name="DRDY_OUT" />
+            <blockpin name="TXOUTCLK0_OUT" />
+            <blockpin signalname="SDI_CD1_N" name="TXN0_OUT" />
+            <blockpin signalname="SDI_CD1_P" name="TXP0_OUT" />
+            <blockpin signalname="RX1_GTP_RXDATA(19:0)" name="RXDATA1_OUT(19:0)" />
+            <blockpin signalname="GTP00_RXBUFSTATUS(2:0)" name="RXBUFSTATUS1_OUT(2:0)" />
+            <blockpin signalname="DRP00_D_OUT(15:0)" name="DRPDO_OUT(15:0)" />
+            <blockpin signalname="GTP00_GTPCLKOUT0(1:0)" name="GTPCLKOUT0_OUT(1:0)" />
+            <blockpin signalname="GTP00_GTPCLKOUT1(1:0)" name="GTPCLKOUT1_OUT(1:0)" />
+            <blockpin signalname="GTP00_TXBUFSTATUS(1:0)" name="TXBUFSTATUS0_OUT(1:0)" />
+        </block>
+        <block symbolname="gnd" name="XLXI_2">
+            <blockpin signalname="LOGIC_0_VECTOR(31)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_3">
+            <blockpin signalname="LOGIC_0_VECTOR(30)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_4">
+            <blockpin signalname="LOGIC_0_VECTOR(29)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_5">
+            <blockpin signalname="LOGIC_0_VECTOR(28)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_6">
+            <blockpin signalname="LOGIC_0_VECTOR(27)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_7">
+            <blockpin signalname="LOGIC_0_VECTOR(26)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_8">
+            <blockpin signalname="LOGIC_0_VECTOR(25)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_9">
+            <blockpin signalname="LOGIC_0_VECTOR(24)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_10">
+            <blockpin signalname="LOGIC_0_VECTOR(23)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_11">
+            <blockpin signalname="LOGIC_0_VECTOR(22)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_12">
+            <blockpin signalname="LOGIC_0_VECTOR(21)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_13">
+            <blockpin signalname="LOGIC_0_VECTOR(20)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_14">
+            <blockpin signalname="LOGIC_0_VECTOR(19)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_15">
+            <blockpin signalname="LOGIC_0_VECTOR(18)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_16">
+            <blockpin signalname="LOGIC_0_VECTOR(17)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_17">
+            <blockpin signalname="LOGIC_0_VECTOR(16)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_18">
+            <blockpin signalname="LOGIC_0_VECTOR(15)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_19">
+            <blockpin signalname="LOGIC_0_VECTOR(14)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_20">
+            <blockpin signalname="LOGIC_0_VECTOR(13)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_21">
+            <blockpin signalname="LOGIC_0_VECTOR(12)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_22">
+            <blockpin signalname="LOGIC_0_VECTOR(11)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_23">
+            <blockpin signalname="LOGIC_0_VECTOR(10)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_24">
+            <blockpin signalname="LOGIC_0_VECTOR(9)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_25">
+            <blockpin signalname="LOGIC_0_VECTOR(8)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_26">
+            <blockpin signalname="LOGIC_0_VECTOR(7)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_27">
+            <blockpin signalname="LOGIC_0_VECTOR(6)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_28">
+            <blockpin signalname="LOGIC_0_VECTOR(5)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_29">
+            <blockpin signalname="LOGIC_0_VECTOR(4)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_30">
+            <blockpin signalname="LOGIC_0_VECTOR(3)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_31">
+            <blockpin signalname="LOGIC_0_VECTOR(2)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_32">
+            <blockpin signalname="LOGIC_0_VECTOR(1)" name="G" />
+        </block>
+        <block symbolname="gnd" name="XLXI_33">
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="G" />
+        </block>
+        <block symbolname="vcc" name="XLXI_34">
+            <blockpin signalname="LOGIC_1_VECTOR(30)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_35">
+            <blockpin signalname="LOGIC_1_VECTOR(29)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_36">
+            <blockpin signalname="LOGIC_1_VECTOR(28)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_37">
+            <blockpin signalname="LOGIC_1_VECTOR(27)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_38">
+            <blockpin signalname="LOGIC_1_VECTOR(26)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_39">
+            <blockpin signalname="LOGIC_1_VECTOR(25)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_40">
+            <blockpin signalname="LOGIC_1_VECTOR(24)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_41">
+            <blockpin signalname="LOGIC_1_VECTOR(23)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_42">
+            <blockpin signalname="LOGIC_1_VECTOR(22)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_43">
+            <blockpin signalname="LOGIC_1_VECTOR(21)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_44">
+            <blockpin signalname="LOGIC_1_VECTOR(20)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_45">
+            <blockpin signalname="LOGIC_1_VECTOR(19)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_46">
+            <blockpin signalname="LOGIC_1_VECTOR(18)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_47">
+            <blockpin signalname="LOGIC_1_VECTOR(17)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_48">
+            <blockpin signalname="LOGIC_1_VECTOR(16)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_49">
+            <blockpin signalname="LOGIC_1_VECTOR(15)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_50">
+            <blockpin signalname="LOGIC_1_VECTOR(14)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_51">
+            <blockpin signalname="LOGIC_1_VECTOR(13)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_52">
+            <blockpin signalname="LOGIC_1_VECTOR(12)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_53">
+            <blockpin signalname="LOGIC_1_VECTOR(11)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_54">
+            <blockpin signalname="LOGIC_1_VECTOR(10)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_55">
+            <blockpin signalname="LOGIC_1_VECTOR(9)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_56">
+            <blockpin signalname="LOGIC_1_VECTOR(8)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_57">
+            <blockpin signalname="LOGIC_1_VECTOR(7)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_58">
+            <blockpin signalname="LOGIC_1_VECTOR(6)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_59">
+            <blockpin signalname="LOGIC_1_VECTOR(5)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_60">
+            <blockpin signalname="LOGIC_1_VECTOR(4)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_61">
+            <blockpin signalname="LOGIC_1_VECTOR(3)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_62">
+            <blockpin signalname="LOGIC_1_VECTOR(2)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_63">
+            <blockpin signalname="LOGIC_1_VECTOR(1)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_64">
+            <blockpin signalname="LOGIC_1_VECTOR(0)" name="P" />
+        </block>
+        <block symbolname="vcc" name="XLXI_65">
+            <blockpin signalname="LOGIC_1_VECTOR(31)" name="P" />
+        </block>
+        <block symbolname="SDI_Core" name="XLXI_1">
+            <blockpin signalname="LOGIC_1_VECTOR(0)" name="transceiver_id" />
+            <blockpin signalname="RX1_USRCLK2" name="rxpipeclk" />
+            <blockpin signalname="RX1_RESET" name="rx_rst" />
+            <blockpin signalname="LOGIC_1_VECTOR(0)" name="rx_frame_en" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="rx_edh_clr_errcnt" />
+            <blockpin signalname="TX1_USRCLK2" name="txpipeclk" />
+            <blockpin signalname="TX1_RESET" name="tx_rst" />
+            <blockpin signalname="LOGIC_1_VECTOR(0)" name="tx_din_rdy" />
+            <blockpin signalname="TX1_M" name="tx_bit_rate" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_level_b_3G" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_insert_crc" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_insert_ln" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_insert_edh" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_insert_vpid" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_overwrite_vpid" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_vpid_line_f2_en" />
+            <blockpin signalname="LOGIC_0_VECTOR(0)" name="tx_use_dsin" />
+            <blockpin signalname="RX1_GTP_RESTDONE" name="gtp_resetdone" />
+            <blockpin signalname="GTP00_RXBUFSTATUS(2)" name="gtp_rxbufstatus2" />
+            <blockpin signalname="GTP00_TXBUFSTATUS(1)" name="gtp_txbufstatus1" />
+            <blockpin signalname="TX1_GTP_PLLLKDET" name="gtp_plllkdet" />
+            <blockpin signalname="CLK27M_FREERUN" name="gtp_drpclk" />
+            <blockpin signalname="DRP00_D_READY" name="gtp_drdy" />
+            <blockpin signalname="LOGIC_0_VECTOR(1:0)" name="rx_mode_in(1:0)" />
+            <blockpin signalname="LOGIC_1_VECTOR(2:0)" name="rx_mode_en(2:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(15:0)" name="rx_edh_errcnt_en(15:0)" />
+            <blockpin signalname="TX1_CE_SD(2:0)" name="tx_ce(2:0)" />
+            <blockpin signalname="TX1_MODE(1:0)" name="tx_mode0(1:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(1:0)" name="tx_mode1(1:0)" />
+            <blockpin signalname="TX1_DATA(9:0)" name="tx_video_a_y_in(9:0)" />
+            <blockpin signalname="TX1_DATA(19:10)" name="tx_video_a_c_in(9:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(9:0)" name="tx_video_b_y_in(9:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(9:0)" name="tx_video_b_c_in(9:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(10:0)" name="tx_line_a(10:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(10:0)" name="tx_line_b(10:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(7:0)" name="tx_vpid_byte1(7:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(7:0)" name="tx_vpid_byte2(7:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(7:0)" name="tx_vpid_byte3(7:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(7:0)" name="tx_vpid_byte4a(7:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(7:0)" name="tx_vpid_byte4b(7:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(10:0)" name="tx_vpid_line_f1(10:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(10:0)" name="tx_vpid_line_f2(10:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(9:0)" name="tx_ds1a_in(9:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(9:0)" name="tx_ds2a_in(9:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(9:0)" name="tx_ds1b_in(9:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(9:0)" name="tx_ds2b_in(9:0)" />
+            <blockpin signalname="GTP00_BUFGTPCLK(1:0)" name="gtp_bufgtpclk(1:0)" />
+            <blockpin signalname="RX1_GTP_RXDATA(19:0)" name="gtp_rxdata(19:0)" />
+            <blockpin signalname="DRP00_D_OUT(15:0)" name="gtp_drpdo(15:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(1:0)" name="rx_mode_test(1:0)" />
+            <blockpin signalname="LOGIC_0_VECTOR(2:0)" name="test(2:0)" />
+            <blockpin signalname="RX1_HD_LOCKED" name="rx_mode_HD" />
+            <blockpin signalname="RX1_SD_LOCKED" name="rx_mode_SD" />
+            <blockpin signalname="RX1_3G_LOCKED" name="rx_mode_3G" />
+            <blockpin signalname="RX1_LOCKED" name="rx_mode_locked" />
+            <blockpin signalname="RX1_M" name="rx_bit_rate" />
+            <blockpin signalname="RX1_FORMAT_DETECTED" name="rx_t_locked" />
+            <blockpin signalname="RX1_SCAN" name="rx_t_scan" />
+            <blockpin signalname="RX1_3G_B" name="rx_level_b_3G" />
+            <blockpin signalname="RX1_CE_SD" name="rx_ce_sd" />
+            <blockpin name="rx_nsp" />
+            <blockpin signalname="RX1_VPID_VALID" name="rx_a_vpid_valid" />
+            <blockpin name="rx_b_vpid_valid" />
+            <blockpin signalname="RX1_CRC_ERROR" name="rx_crc_err_a" />
+            <blockpin signalname="RX_EAV" name="rx_eav" />
+            <blockpin signalname="RX_SAV" name="rx_sav" />
+            <blockpin signalname="RX_TRS" name="rx_trs" />
+            <blockpin name="rx_crc_err_b" />
+            <blockpin name="rx_edh_ap" />
+            <blockpin name="rx_edh_ff" />
+            <blockpin name="rx_edh_anc" />
+            <blockpin signalname="TX1_CE_SD_ERR" name="tx_ce_align_err" />
+            <blockpin signalname="SDI_CD1_SDHD" name="tx_slew" />
+            <blockpin signalname="RX1_USRCLK" name="gtp_rxusrclk" />
+            <blockpin signalname="RX1_USRCLK2" name="gtp_rxusrclk2" />
+            <blockpin signalname="TX1_USRCLK" name="gtp_txusrclk" />
+            <blockpin signalname="TX1_USRCLK2" name="gtp_txusrclk2" />
+            <blockpin signalname="RX1_GTP_RXRESET" name="gtp_rxreset" />
+            <blockpin signalname="RX1_GTP_RXCDRRESET" name="gtp_rxcdrreset" />
+            <blockpin signalname="RX1_GTP_RXBUFRESET" name="gtp_rxbufreset" />
+            <blockpin signalname="TX1_GTP_TXRESET" name="gtp_txreset" />
+            <blockpin signalname="DRP00_EN" name="gtp_den" />
+            <blockpin signalname="DRP00_W_EN" name="gtp_dwe" />
+            <blockpin name="rxusrclk_locked" />
+            <blockpin name="txusrclk_locked" />
+            <blockpin name="rx_mode(1:0)" />
+            <blockpin signalname="RX1_FORMAT(3:0)" name="rx_t_family(3:0)" />
+            <blockpin signalname="RX1_RATE(3:0)" name="rx_t_rate(3:0)" />
+            <blockpin signalname="RX1_LN(10:0)" name="rx_line_a(10:0)" />
+            <blockpin signalname="RX1_VPID(31:0)" name="rx_a_vpid(31:0)" />
+            <blockpin name="rx_b_vpid(31:0)" />
+            <blockpin signalname="RX1_DATA(9:0)" name="rx_ds1a(9:0)" />
+            <blockpin signalname="RX1_DATA(19:10)" name="rx_ds2a(9:0)" />
+            <blockpin name="rx_line_b(10:0)" />
+            <blockpin name="rx_dout_rdy_3G(1:0)" />
+            <blockpin name="rx_ds1b(9:0)" />
+            <blockpin name="rx_ds2b(9:0)" />
+            <blockpin name="rx_edh_ap_flags(4:0)" />
+            <blockpin name="rx_edh_ff_flags(4:0)" />
+            <blockpin name="rx_edh_anc_flags(4:0)" />
+            <blockpin name="rx_edh_packet_flags(3:0)" />
+            <blockpin name="rx_edh_errcnt(15:0)" />
+            <blockpin name="tx_ds1a_out(9:0)" />
+            <blockpin name="tx_ds2a_out(9:0)" />
+            <blockpin name="tx_ds1b_out(9:0)" />
+            <blockpin name="tx_ds2b_out(9:0)" />
+            <blockpin signalname="TX1_GTP_TXDATA(19:0)" name="gtp_txdata(19:0)" />
+            <blockpin signalname="DRP00_ADDR(7:0)" name="gtp_daddr(7:0)" />
+            <blockpin signalname="DRP00_D_IN(15:0)" name="gtp_di(15:0)" />
+            <blockpin signalname="TX1_GTP_GTPRESET_IN" name="gtp_gtpreset0_in" />
+            <blockpin signalname="RX1_GTP_GTPRESET_IN" name="gtp_gtpreset1_in" />
+            <blockpin signalname="TX1_GTP_GTPRESET" name="gtp_gtpreset0" />
+            <blockpin signalname="RX1_GTP_GTPRESET" name="gtp_gtpreset1" />
+        </block>
+        <block symbolname="bufio2" name="XLXI_67">
+            <blockpin signalname="GTP00_GTPCLKOUT0(0)" name="I" />
+            <blockpin signalname="GTP00_BUFGTPCLK(0)" name="DIVCLK" />
+            <blockpin name="IOCLK" />
+            <blockpin name="SERDESSTROBE" />
+        </block>
+        <block symbolname="bufio2" name="XLXI_68">
+            <blockpin signalname="GTP00_GTPCLKOUT1(1)" name="I" />
+            <blockpin signalname="GTP00_BUFGTPCLK(1)" name="DIVCLK" />
+            <blockpin name="IOCLK" />
+            <blockpin name="SERDESSTROBE" />
+        </block>
+    </netlist>
+    <sheet sheetnum="1" width="32000" height="32000">
+        <attr value="20" name="GridsPerUnit" />
+        <branch name="ALTERA0">
+            <wire x2="528" y1="96" y2="96" x1="288" />
+        </branch>
+        <branch name="ALTERA1">
+            <wire x2="528" y1="176" y2="176" x1="288" />
+        </branch>
+        <branch name="ALTERA2">
+            <wire x2="528" y1="256" y2="256" x1="288" />
+        </branch>
+        <branch name="ALTERA3">
+            <wire x2="528" y1="336" y2="336" x1="288" />
+        </branch>
+        <branch name="ALTERA4">
+            <wire x2="528" y1="416" y2="416" x1="288" />
+        </branch>
+        <branch name="ALTERA5">
+            <wire x2="528" y1="496" y2="496" x1="288" />
+        </branch>
+        <branch name="ALTERA6">
+            <wire x2="528" y1="576" y2="576" x1="288" />
+        </branch>
+        <branch name="ALTERA7">
+            <wire x2="528" y1="656" y2="656" x1="288" />
+        </branch>
+        <branch name="ALTERA8">
+            <wire x2="528" y1="736" y2="736" x1="288" />
+        </branch>
+        <branch name="ALTERA9">
+            <wire x2="528" y1="816" y2="816" x1="288" />
+        </branch>
+        <branch name="ALTERA10">
+            <wire x2="528" y1="896" y2="896" x1="288" />
+        </branch>
+        <branch name="ALTERA11">
+            <wire x2="528" y1="976" y2="976" x1="288" />
+        </branch>
+        <branch name="ICS662_REF_IN">
+            <wire x2="528" y1="1696" y2="1696" x1="288" />
+        </branch>
+        <branch name="HDCLK">
+            <wire x2="528" y1="1776" y2="1776" x1="288" />
+        </branch>
+        <branch name="ICS662_SEL3">
+            <wire x2="528" y1="1856" y2="1856" x1="288" />
+        </branch>
+        <branch name="EX_AES_OUT1">
+            <wire x2="528" y1="2176" y2="2176" x1="288" />
+        </branch>
+        <branch name="EX_AES_OUT3">
+            <wire x2="528" y1="2256" y2="2256" x1="288" />
+        </branch>
+        <branch name="AES_GR1_OUT_EN">
+            <wire x2="528" y1="2336" y2="2336" x1="288" />
+        </branch>
+        <branch name="AES_GR2_OUT_EN">
+            <wire x2="528" y1="2416" y2="2416" x1="288" />
+        </branch>
+        <branch name="Q2_ON">
+            <wire x2="528" y1="2816" y2="2816" x1="288" />
+        </branch>
+        <branch name="Q4_ON">
+            <wire x2="528" y1="2896" y2="2896" x1="288" />
+        </branch>
+        <branch name="SDI_EQ1_CD">
+            <wire x2="528" y1="3536" y2="3536" x1="288" />
+        </branch>
+        <branch name="SDI_CD1_EQ_EN">
+            <wire x2="528" y1="4016" y2="4016" x1="288" />
+        </branch>
+        <branch name="Si5324_1_RST">
+            <wire x2="528" y1="4336" y2="4336" x1="288" />
+        </branch>
+        <branch name="Si5324_1_IN1_P">
+            <wire x2="528" y1="4416" y2="4416" x1="288" />
+        </branch>
+        <branch name="Si5324_1_IN1_N">
+            <wire x2="528" y1="4496" y2="4496" x1="288" />
+        </branch>
+        <branch name="Si5324_1_SCLK">
+            <wire x2="528" y1="4576" y2="4576" x1="288" />
+        </branch>
+        <branch name="Si5324_1_MISO">
+            <wire x2="528" y1="4656" y2="4656" x1="288" />
+        </branch>
+        <branch name="Si5324_1_CS">
+            <wire x2="528" y1="4736" y2="4736" x1="288" />
+        </branch>
+        <branch name="Si5324_1_MOSI">
+            <wire x2="528" y1="4816" y2="4816" x1="288" />
+        </branch>
+        <branch name="RCVRD_CLK1_P">
+            <wire x2="528" y1="5056" y2="5056" x1="288" />
+        </branch>
+        <branch name="RCVRD_CLK1_N">
+            <wire x2="528" y1="5136" y2="5136" x1="288" />
+        </branch>
+        <branch name="INT_AES_OUT1">
+            <wire x2="1008" y1="1056" y2="1056" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT2">
+            <wire x2="1008" y1="1136" y2="1136" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT3">
+            <wire x2="1008" y1="1216" y2="1216" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT4">
+            <wire x2="1008" y1="1296" y2="1296" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT5">
+            <wire x2="1008" y1="1376" y2="1376" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT6">
+            <wire x2="1008" y1="1456" y2="1456" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT7">
+            <wire x2="1008" y1="1536" y2="1536" x1="768" />
+        </branch>
+        <branch name="INT_AES_OUT8">
+            <wire x2="1008" y1="1616" y2="1616" x1="768" />
+        </branch>
+        <branch name="AUDIO_CLK">
+            <wire x2="1040" y1="1936" y2="1936" x1="800" />
+        </branch>
+        <branch name="PLL1705_SR">
+            <wire x2="1040" y1="2016" y2="2016" x1="800" />
+        </branch>
+        <branch name="PLL1705_XT1">
+            <wire x2="1040" y1="2096" y2="2096" x1="800" />
+        </branch>
+        <branch name="EX_AES_IN1">
+            <wire x2="992" y1="2496" y2="2496" x1="752" />
+        </branch>
+        <branch name="EX_AES_IN3">
+            <wire x2="992" y1="2576" y2="2576" x1="752" />
+        </branch>
+        <branch name="AES_GR1_IN_EN">
+            <wire x2="992" y1="2656" y2="2656" x1="752" />
+        </branch>
+        <branch name="AES_GR2_IN_EN">
+            <wire x2="992" y1="2736" y2="2736" x1="752" />
+        </branch>
+        <branch name="FPGA_TP1">
+            <wire x2="1072" y1="2976" y2="2976" x1="832" />
+        </branch>
+        <branch name="FPGA_TP2">
+            <wire x2="1072" y1="3056" y2="3056" x1="832" />
+        </branch>
+        <branch name="FPGA_TP3">
+            <wire x2="1072" y1="3136" y2="3136" x1="832" />
+        </branch>
+        <branch name="FPGA_TP4">
+            <wire x2="1072" y1="3216" y2="3216" x1="832" />
+        </branch>
+        <branch name="FPGA_TP5">
+            <wire x2="1072" y1="3296" y2="3296" x1="832" />
+        </branch>
+        <branch name="FPGA_TP6">
+            <wire x2="1072" y1="3376" y2="3376" x1="832" />
+        </branch>
+        <branch name="FPGA_TP7">
+            <wire x2="1072" y1="3456" y2="3456" x1="832" />
+        </branch>
+        <branch name="SDI_EQ2_CD">
+            <wire x2="1088" y1="3776" y2="3776" x1="848" />
+        </branch>
+        <branch name="SDI_EQ2_N">
+            <wire x2="1088" y1="3856" y2="3856" x1="848" />
+        </branch>
+        <branch name="SDI_EQ2_P">
+            <wire x2="1088" y1="3936" y2="3936" x1="848" />
+        </branch>
+        <branch name="Si5324_1_C1B">
+            <wire x2="528" y1="5216" y2="5216" x1="288" />
+        </branch>
+        <branch name="Si5335_RESET">
+            <wire x2="1088" y1="5296" y2="5296" x1="848" />
+        </branch>
+        <branch name="Si5335_OEB2">
+            <wire x2="1088" y1="5376" y2="5376" x1="848" />
+        </branch>
+        <branch name="Si5335_OEB3">
+            <wire x2="1088" y1="5456" y2="5456" x1="848" />
+        </branch>
+        <branch name="Si5335_LOS">
+            <wire x2="1088" y1="5536" y2="5536" x1="848" />
+        </branch>
+        <branch name="Si5335_FS1">
+            <wire x2="1088" y1="5776" y2="5776" x1="848" />
+        </branch>
+        <branch name="RX_REF_CLK2_N">
+            <wire x2="1088" y1="5856" y2="5856" x1="848" />
+        </branch>
+        <branch name="RX_REF_CLK2_P">
+            <wire x2="1088" y1="5936" y2="5936" x1="848" />
+        </branch>
+        <branch name="CLK_27M">
+            <wire x2="1088" y1="6016" y2="6016" x1="848" />
+        </branch>
+        <branch name="Si5335_OEB0">
+            <wire x2="1088" y1="6096" y2="6096" x1="848" />
+        </branch>
+        <branch name="CLK_135M_N">
+            <wire x2="1088" y1="6176" y2="6176" x1="848" />
+        </branch>
+        <branch name="CLK_135M_P">
+            <wire x2="1088" y1="6256" y2="6256" x1="848" />
+        </branch>
+        <iomarker fontsize="28" x="288" y="336" name="ALTERA3" orien="R180" />
+        <iomarker fontsize="28" x="288" y="416" name="ALTERA4" orien="R180" />
+        <iomarker fontsize="28" x="288" y="496" name="ALTERA5" orien="R180" />
+        <iomarker fontsize="28" x="288" y="576" name="ALTERA6" orien="R180" />
+        <iomarker fontsize="28" x="288" y="656" name="ALTERA7" orien="R180" />
+        <iomarker fontsize="28" x="288" y="736" name="ALTERA8" orien="R180" />
+        <iomarker fontsize="28" x="288" y="816" name="ALTERA9" orien="R180" />
+        <iomarker fontsize="28" x="288" y="896" name="ALTERA10" orien="R180" />
+        <iomarker fontsize="28" x="288" y="976" name="ALTERA11" orien="R180" />
+        <iomarker fontsize="28" x="288" y="96" name="ALTERA0" orien="R180" />
+        <iomarker fontsize="28" x="288" y="176" name="ALTERA1" orien="R180" />
+        <iomarker fontsize="28" x="288" y="256" name="ALTERA2" orien="R180" />
+        <iomarker fontsize="28" x="528" y="1696" name="ICS662_REF_IN" orien="R0" />
+        <iomarker fontsize="28" x="288" y="1776" name="HDCLK" orien="R180" />
+        <iomarker fontsize="28" x="528" y="1856" name="ICS662_SEL3" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1056" name="INT_AES_OUT1" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1136" name="INT_AES_OUT2" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1216" name="INT_AES_OUT3" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1296" name="INT_AES_OUT4" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1376" name="INT_AES_OUT5" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1456" name="INT_AES_OUT6" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1536" name="INT_AES_OUT7" orien="R0" />
+        <iomarker fontsize="28" x="1008" y="1616" name="INT_AES_OUT8" orien="R0" />
+        <iomarker fontsize="28" x="800" y="1936" name="AUDIO_CLK" orien="R180" />
+        <iomarker fontsize="28" x="1040" y="2016" name="PLL1705_SR" orien="R0" />
+        <iomarker fontsize="28" x="1040" y="2096" name="PLL1705_XT1" orien="R0" />
+        <iomarker fontsize="28" x="528" y="2176" name="EX_AES_OUT1" orien="R0" />
+        <iomarker fontsize="28" x="528" y="2256" name="EX_AES_OUT3" orien="R0" />
+        <iomarker fontsize="28" x="528" y="2336" name="AES_GR1_OUT_EN" orien="R0" />
+        <iomarker fontsize="28" x="528" y="2416" name="AES_GR2_OUT_EN" orien="R0" />
+        <iomarker fontsize="28" x="752" y="2496" name="EX_AES_IN1" orien="R180" />
+        <iomarker fontsize="28" x="752" y="2576" name="EX_AES_IN3" orien="R180" />
+        <iomarker fontsize="28" x="992" y="2656" name="AES_GR1_IN_EN" orien="R0" />
+        <iomarker fontsize="28" x="992" y="2736" name="AES_GR2_IN_EN" orien="R0" />
+        <iomarker fontsize="28" x="528" y="2816" name="Q2_ON" orien="R0" />
+        <iomarker fontsize="28" x="528" y="2896" name="Q4_ON" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="2976" name="FPGA_TP1" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="3056" name="FPGA_TP2" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="3136" name="FPGA_TP3" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="3216" name="FPGA_TP4" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="3296" name="FPGA_TP5" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="3376" name="FPGA_TP6" orien="R0" />
+        <iomarker fontsize="28" x="1072" y="3456" name="FPGA_TP7" orien="R0" />
+        <iomarker fontsize="28" x="288" y="3536" name="SDI_EQ1_CD" orien="R180" />
+        <iomarker fontsize="28" x="848" y="3856" name="SDI_EQ2_N" orien="R180" />
+        <iomarker fontsize="28" x="848" y="3936" name="SDI_EQ2_P" orien="R180" />
+        <iomarker fontsize="28" x="848" y="3776" name="SDI_EQ2_CD" orien="R180" />
+        <iomarker fontsize="28" x="528" y="4016" name="SDI_CD1_EQ_EN" orien="R0" />
+        <iomarker fontsize="28" x="528" y="4336" name="Si5324_1_RST" orien="R0" />
+        <iomarker fontsize="28" x="528" y="4416" name="Si5324_1_IN1_P" orien="R0" />
+        <iomarker fontsize="28" x="528" y="4496" name="Si5324_1_IN1_N" orien="R0" />
+        <iomarker fontsize="28" x="528" y="4576" name="Si5324_1_SCLK" orien="R0" />
+        <iomarker fontsize="28" x="528" y="4736" name="Si5324_1_CS" orien="R0" />
+        <iomarker fontsize="28" x="528" y="4816" name="Si5324_1_MOSI" orien="R0" />
+        <iomarker fontsize="28" x="288" y="4656" name="Si5324_1_MISO" orien="R180" />
+        <iomarker fontsize="28" x="288" y="5056" name="RCVRD_CLK1_P" orien="R180" />
+        <iomarker fontsize="28" x="288" y="5136" name="RCVRD_CLK1_N" orien="R180" />
+        <iomarker fontsize="28" x="288" y="5216" name="Si5324_1_C1B" orien="R180" />
+        <iomarker fontsize="28" x="1088" y="5296" name="Si5335_RESET" orien="R0" />
+        <iomarker fontsize="28" x="1088" y="5376" name="Si5335_OEB2" orien="R0" />
+        <iomarker fontsize="28" x="1088" y="5456" name="Si5335_OEB3" orien="R0" />
+        <iomarker fontsize="28" x="848" y="5536" name="Si5335_LOS" orien="R180" />
+        <iomarker fontsize="28" x="1088" y="5776" name="Si5335_FS1" orien="R0" />
+        <iomarker fontsize="28" x="848" y="5856" name="RX_REF_CLK2_N" orien="R180" />
+        <iomarker fontsize="28" x="848" y="5936" name="RX_REF_CLK2_P" orien="R180" />
+        <iomarker fontsize="28" x="1088" y="6096" name="Si5335_OEB0" orien="R0" />
+        <iomarker fontsize="28" x="848" y="6016" name="CLK_27M" orien="R180" />
+        <iomarker fontsize="28" x="848" y="6176" name="CLK_135M_N" orien="R180" />
+        <iomarker fontsize="28" x="848" y="6256" name="CLK_135M_P" orien="R180" />
+        <instance x="4560" y="2400" name="GTP00" orien="R0">
+        </instance>
+        <branch name="RX_REF_CLK1_N">
+            <wire x2="4560" y1="960" y2="960" x1="4320" />
+        </branch>
+        <iomarker fontsize="28" x="4320" y="960" name="RX_REF_CLK1_N" orien="R180" />
+        <branch name="RX_REF_CLK1_P">
+            <wire x2="4560" y1="896" y2="896" x1="4320" />
+        </branch>
+        <iomarker fontsize="28" x="4320" y="896" name="RX_REF_CLK1_P" orien="R180" />
+        <branch name="TX_REF_CLK1_P">
+            <wire x2="4560" y1="768" y2="768" x1="4320" />
+        </branch>
+        <iomarker fontsize="28" x="4320" y="768" name="TX_REF_CLK1_P" orien="R180" />
+        <branch name="TX_REF_CLK1_N">
+            <wire x2="4560" y1="832" y2="832" x1="4320" />
+        </branch>
+        <iomarker fontsize="28" x="4320" y="832" name="TX_REF_CLK1_N" orien="R180" />
+        <branch name="RX1_GTP_RXRESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1152" type="branch" />
+            <wire x2="4560" y1="1152" y2="1152" x1="4320" />
+        </branch>
+        <branch name="RX1_GTP_RXCDRRESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1472" type="branch" />
+            <wire x2="4560" y1="1472" y2="1472" x1="4320" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(31:0)">
+            <attrtext style="alignment:SOFT-TVCENTER;fontsize:28;fontname:Arial" attrname="Name" x="560" y="8368" type="branch" />
+            <wire x2="560" y1="7040" y2="7120" x1="560" />
+            <wire x2="560" y1="7120" y2="7200" x1="560" />
+            <wire x2="560" y1="7200" y2="7280" x1="560" />
+            <wire x2="560" y1="7280" y2="7360" x1="560" />
+            <wire x2="560" y1="7360" y2="7440" x1="560" />
+            <wire x2="560" y1="7440" y2="7520" x1="560" />
+            <wire x2="560" y1="7520" y2="7600" x1="560" />
+            <wire x2="560" y1="7600" y2="7680" x1="560" />
+            <wire x2="560" y1="7680" y2="7760" x1="560" />
+            <wire x2="560" y1="7760" y2="7840" x1="560" />
+            <wire x2="560" y1="7840" y2="7920" x1="560" />
+            <wire x2="560" y1="7920" y2="8000" x1="560" />
+            <wire x2="560" y1="8000" y2="8080" x1="560" />
+            <wire x2="560" y1="8080" y2="8160" x1="560" />
+            <wire x2="560" y1="8160" y2="8240" x1="560" />
+            <wire x2="560" y1="8240" y2="8320" x1="560" />
+            <wire x2="560" y1="8320" y2="8368" x1="560" />
+            <wire x2="560" y1="8368" y2="8400" x1="560" />
+            <wire x2="560" y1="8400" y2="8480" x1="560" />
+            <wire x2="560" y1="8480" y2="8560" x1="560" />
+            <wire x2="560" y1="8560" y2="8640" x1="560" />
+            <wire x2="560" y1="8640" y2="8720" x1="560" />
+            <wire x2="560" y1="8720" y2="8800" x1="560" />
+            <wire x2="560" y1="8800" y2="8880" x1="560" />
+            <wire x2="560" y1="8880" y2="8960" x1="560" />
+            <wire x2="560" y1="8960" y2="9040" x1="560" />
+            <wire x2="560" y1="9040" y2="9120" x1="560" />
+            <wire x2="560" y1="9120" y2="9200" x1="560" />
+            <wire x2="560" y1="9200" y2="9280" x1="560" />
+            <wire x2="560" y1="9280" y2="9360" x1="560" />
+            <wire x2="560" y1="9360" y2="9440" x1="560" />
+            <wire x2="560" y1="9440" y2="9520" x1="560" />
+            <wire x2="560" y1="9520" y2="9600" x1="560" />
+            <wire x2="560" y1="9600" y2="9680" x1="560" />
+        </branch>
+        <bustap x2="464" y1="7120" y2="7120" x1="560" />
+        <branch name="LOGIC_0_VECTOR(31)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7120" type="branch" />
+            <wire x2="464" y1="7120" y2="7120" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7200" y2="7200" x1="560" />
+        <branch name="LOGIC_0_VECTOR(30)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7200" type="branch" />
+            <wire x2="464" y1="7200" y2="7200" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7280" y2="7280" x1="560" />
+        <branch name="LOGIC_0_VECTOR(29)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7280" type="branch" />
+            <wire x2="464" y1="7280" y2="7280" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7360" y2="7360" x1="560" />
+        <branch name="LOGIC_0_VECTOR(28)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7360" type="branch" />
+            <wire x2="464" y1="7360" y2="7360" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7440" y2="7440" x1="560" />
+        <branch name="LOGIC_0_VECTOR(27)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7440" type="branch" />
+            <wire x2="464" y1="7440" y2="7440" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7520" y2="7520" x1="560" />
+        <branch name="LOGIC_0_VECTOR(26)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7520" type="branch" />
+            <wire x2="464" y1="7520" y2="7520" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7600" y2="7600" x1="560" />
+        <branch name="LOGIC_0_VECTOR(25)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7600" type="branch" />
+            <wire x2="464" y1="7600" y2="7600" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7680" y2="7680" x1="560" />
+        <branch name="LOGIC_0_VECTOR(24)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7680" type="branch" />
+            <wire x2="464" y1="7680" y2="7680" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7760" y2="7760" x1="560" />
+        <branch name="LOGIC_0_VECTOR(23)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7760" type="branch" />
+            <wire x2="464" y1="7760" y2="7760" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7840" y2="7840" x1="560" />
+        <branch name="LOGIC_0_VECTOR(22)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7840" type="branch" />
+            <wire x2="464" y1="7840" y2="7840" x1="160" />
+        </branch>
+        <bustap x2="464" y1="7920" y2="7920" x1="560" />
+        <branch name="LOGIC_0_VECTOR(21)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="7920" type="branch" />
+            <wire x2="464" y1="7920" y2="7920" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8000" y2="8000" x1="560" />
+        <branch name="LOGIC_0_VECTOR(20)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8000" type="branch" />
+            <wire x2="464" y1="8000" y2="8000" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8080" y2="8080" x1="560" />
+        <branch name="LOGIC_0_VECTOR(19)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8080" type="branch" />
+            <wire x2="464" y1="8080" y2="8080" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8160" y2="8160" x1="560" />
+        <branch name="LOGIC_0_VECTOR(18)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8160" type="branch" />
+            <wire x2="464" y1="8160" y2="8160" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8240" y2="8240" x1="560" />
+        <branch name="LOGIC_0_VECTOR(17)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8240" type="branch" />
+            <wire x2="464" y1="8240" y2="8240" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8320" y2="8320" x1="560" />
+        <branch name="LOGIC_0_VECTOR(16)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8320" type="branch" />
+            <wire x2="464" y1="8320" y2="8320" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8400" y2="8400" x1="560" />
+        <branch name="LOGIC_0_VECTOR(15)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8400" type="branch" />
+            <wire x2="464" y1="8400" y2="8400" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8480" y2="8480" x1="560" />
+        <branch name="LOGIC_0_VECTOR(14)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8480" type="branch" />
+            <wire x2="464" y1="8480" y2="8480" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8560" y2="8560" x1="560" />
+        <branch name="LOGIC_0_VECTOR(13)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8560" type="branch" />
+            <wire x2="464" y1="8560" y2="8560" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8640" y2="8640" x1="560" />
+        <branch name="LOGIC_0_VECTOR(12)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8640" type="branch" />
+            <wire x2="464" y1="8640" y2="8640" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8720" y2="8720" x1="560" />
+        <branch name="LOGIC_0_VECTOR(11)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8720" type="branch" />
+            <wire x2="464" y1="8720" y2="8720" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8800" y2="8800" x1="560" />
+        <branch name="LOGIC_0_VECTOR(10)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8800" type="branch" />
+            <wire x2="464" y1="8800" y2="8800" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8880" y2="8880" x1="560" />
+        <branch name="LOGIC_0_VECTOR(9)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8880" type="branch" />
+            <wire x2="464" y1="8880" y2="8880" x1="160" />
+        </branch>
+        <bustap x2="464" y1="8960" y2="8960" x1="560" />
+        <branch name="LOGIC_0_VECTOR(8)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="8960" type="branch" />
+            <wire x2="464" y1="8960" y2="8960" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9040" y2="9040" x1="560" />
+        <branch name="LOGIC_0_VECTOR(7)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9040" type="branch" />
+            <wire x2="464" y1="9040" y2="9040" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9120" y2="9120" x1="560" />
+        <branch name="LOGIC_0_VECTOR(6)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9120" type="branch" />
+            <wire x2="464" y1="9120" y2="9120" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9200" y2="9200" x1="560" />
+        <branch name="LOGIC_0_VECTOR(5)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9200" type="branch" />
+            <wire x2="464" y1="9200" y2="9200" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9280" y2="9280" x1="560" />
+        <branch name="LOGIC_0_VECTOR(4)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9280" type="branch" />
+            <wire x2="464" y1="9280" y2="9280" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9360" y2="9360" x1="560" />
+        <branch name="LOGIC_0_VECTOR(3)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9360" type="branch" />
+            <wire x2="464" y1="9360" y2="9360" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9440" y2="9440" x1="560" />
+        <branch name="LOGIC_0_VECTOR(2)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9440" type="branch" />
+            <wire x2="464" y1="9440" y2="9440" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9520" y2="9520" x1="560" />
+        <branch name="LOGIC_0_VECTOR(1)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9520" type="branch" />
+            <wire x2="464" y1="9520" y2="9520" x1="160" />
+        </branch>
+        <bustap x2="464" y1="9600" y2="9600" x1="560" />
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="312" y="9600" type="branch" />
+            <wire x2="464" y1="9600" y2="9600" x1="160" />
+        </branch>
+        <instance x="32" y="7056" name="XLXI_2" orien="R90" />
+        <instance x="32" y="7136" name="XLXI_3" orien="R90" />
+        <instance x="32" y="7216" name="XLXI_4" orien="R90" />
+        <instance x="32" y="7296" name="XLXI_5" orien="R90" />
+        <instance x="32" y="7376" name="XLXI_6" orien="R90" />
+        <instance x="32" y="7456" name="XLXI_7" orien="R90" />
+        <instance x="32" y="7536" name="XLXI_8" orien="R90" />
+        <instance x="32" y="7616" name="XLXI_9" orien="R90" />
+        <instance x="32" y="7696" name="XLXI_10" orien="R90" />
+        <instance x="32" y="7776" name="XLXI_11" orien="R90" />
+        <instance x="32" y="7856" name="XLXI_12" orien="R90" />
+        <instance x="32" y="7936" name="XLXI_13" orien="R90" />
+        <instance x="32" y="8016" name="XLXI_14" orien="R90" />
+        <instance x="32" y="8096" name="XLXI_15" orien="R90" />
+        <instance x="32" y="8176" name="XLXI_16" orien="R90" />
+        <instance x="32" y="8256" name="XLXI_17" orien="R90" />
+        <instance x="32" y="8336" name="XLXI_18" orien="R90" />
+        <instance x="32" y="8416" name="XLXI_19" orien="R90" />
+        <instance x="32" y="8496" name="XLXI_20" orien="R90" />
+        <instance x="32" y="8576" name="XLXI_21" orien="R90" />
+        <instance x="32" y="8656" name="XLXI_22" orien="R90" />
+        <instance x="32" y="8736" name="XLXI_23" orien="R90" />
+        <instance x="32" y="8816" name="XLXI_24" orien="R90" />
+        <instance x="32" y="8896" name="XLXI_25" orien="R90" />
+        <instance x="32" y="8976" name="XLXI_26" orien="R90" />
+        <instance x="32" y="9056" name="XLXI_27" orien="R90" />
+        <instance x="32" y="9136" name="XLXI_28" orien="R90" />
+        <instance x="32" y="9216" name="XLXI_29" orien="R90" />
+        <instance x="32" y="9296" name="XLXI_30" orien="R90" />
+        <instance x="32" y="9376" name="XLXI_31" orien="R90" />
+        <instance x="32" y="9456" name="XLXI_32" orien="R90" />
+        <instance x="32" y="9536" name="XLXI_33" orien="R90" />
+        <branch name="LOGIC_1_VECTOR(31:0)">
+            <attrtext style="alignment:SOFT-TVCENTER;fontsize:28;fontname:Arial" attrname="Name" x="800" y="11184" type="branch" />
+            <wire x2="800" y1="9760" y2="9840" x1="800" />
+            <wire x2="800" y1="9840" y2="9920" x1="800" />
+            <wire x2="800" y1="9920" y2="10000" x1="800" />
+            <wire x2="800" y1="10000" y2="10080" x1="800" />
+            <wire x2="800" y1="10080" y2="10160" x1="800" />
+            <wire x2="800" y1="10160" y2="10240" x1="800" />
+            <wire x2="800" y1="10240" y2="10320" x1="800" />
+            <wire x2="800" y1="10320" y2="10400" x1="800" />
+            <wire x2="800" y1="10400" y2="10480" x1="800" />
+            <wire x2="800" y1="10480" y2="10560" x1="800" />
+            <wire x2="800" y1="10560" y2="10640" x1="800" />
+            <wire x2="800" y1="10640" y2="10720" x1="800" />
+            <wire x2="800" y1="10720" y2="10800" x1="800" />
+            <wire x2="800" y1="10800" y2="10880" x1="800" />
+            <wire x2="800" y1="10880" y2="10960" x1="800" />
+            <wire x2="800" y1="10960" y2="11040" x1="800" />
+            <wire x2="800" y1="11040" y2="11120" x1="800" />
+            <wire x2="800" y1="11120" y2="11184" x1="800" />
+            <wire x2="800" y1="11184" y2="11200" x1="800" />
+            <wire x2="800" y1="11200" y2="11280" x1="800" />
+            <wire x2="800" y1="11280" y2="11360" x1="800" />
+            <wire x2="800" y1="11360" y2="11440" x1="800" />
+            <wire x2="800" y1="11440" y2="11520" x1="800" />
+            <wire x2="800" y1="11520" y2="11600" x1="800" />
+            <wire x2="800" y1="11600" y2="11680" x1="800" />
+            <wire x2="800" y1="11680" y2="11760" x1="800" />
+            <wire x2="800" y1="11760" y2="11840" x1="800" />
+            <wire x2="800" y1="11840" y2="11920" x1="800" />
+            <wire x2="800" y1="11920" y2="12000" x1="800" />
+            <wire x2="800" y1="12000" y2="12080" x1="800" />
+            <wire x2="800" y1="12080" y2="12160" x1="800" />
+            <wire x2="800" y1="12160" y2="12240" x1="800" />
+            <wire x2="800" y1="12240" y2="12320" x1="800" />
+            <wire x2="800" y1="12320" y2="12400" x1="800" />
+        </branch>
+        <bustap x2="704" y1="9840" y2="9840" x1="800" />
+        <branch name="LOGIC_1_VECTOR(31)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="9840" type="branch" />
+            <wire x2="704" y1="9840" y2="9840" x1="400" />
+        </branch>
+        <bustap x2="704" y1="9920" y2="9920" x1="800" />
+        <branch name="LOGIC_1_VECTOR(30)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="9920" type="branch" />
+            <wire x2="704" y1="9920" y2="9920" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10000" y2="10000" x1="800" />
+        <branch name="LOGIC_1_VECTOR(29)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10000" type="branch" />
+            <wire x2="704" y1="10000" y2="10000" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10080" y2="10080" x1="800" />
+        <branch name="LOGIC_1_VECTOR(28)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10080" type="branch" />
+            <wire x2="704" y1="10080" y2="10080" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10160" y2="10160" x1="800" />
+        <branch name="LOGIC_1_VECTOR(27)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10160" type="branch" />
+            <wire x2="704" y1="10160" y2="10160" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10240" y2="10240" x1="800" />
+        <branch name="LOGIC_1_VECTOR(26)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10240" type="branch" />
+            <wire x2="704" y1="10240" y2="10240" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10320" y2="10320" x1="800" />
+        <branch name="LOGIC_1_VECTOR(25)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10320" type="branch" />
+            <wire x2="704" y1="10320" y2="10320" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10400" y2="10400" x1="800" />
+        <branch name="LOGIC_1_VECTOR(24)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10400" type="branch" />
+            <wire x2="704" y1="10400" y2="10400" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10480" y2="10480" x1="800" />
+        <branch name="LOGIC_1_VECTOR(23)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10480" type="branch" />
+            <wire x2="704" y1="10480" y2="10480" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10560" y2="10560" x1="800" />
+        <branch name="LOGIC_1_VECTOR(22)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10560" type="branch" />
+            <wire x2="704" y1="10560" y2="10560" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10640" y2="10640" x1="800" />
+        <branch name="LOGIC_1_VECTOR(21)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10640" type="branch" />
+            <wire x2="704" y1="10640" y2="10640" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10720" y2="10720" x1="800" />
+        <branch name="LOGIC_1_VECTOR(20)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10720" type="branch" />
+            <wire x2="704" y1="10720" y2="10720" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10800" y2="10800" x1="800" />
+        <branch name="LOGIC_1_VECTOR(19)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10800" type="branch" />
+            <wire x2="704" y1="10800" y2="10800" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10880" y2="10880" x1="800" />
+        <branch name="LOGIC_1_VECTOR(18)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10880" type="branch" />
+            <wire x2="704" y1="10880" y2="10880" x1="400" />
+        </branch>
+        <bustap x2="704" y1="10960" y2="10960" x1="800" />
+        <branch name="LOGIC_1_VECTOR(17)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="10960" type="branch" />
+            <wire x2="704" y1="10960" y2="10960" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11040" y2="11040" x1="800" />
+        <branch name="LOGIC_1_VECTOR(16)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11040" type="branch" />
+            <wire x2="704" y1="11040" y2="11040" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11120" y2="11120" x1="800" />
+        <branch name="LOGIC_1_VECTOR(15)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11120" type="branch" />
+            <wire x2="704" y1="11120" y2="11120" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11200" y2="11200" x1="800" />
+        <branch name="LOGIC_1_VECTOR(14)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11200" type="branch" />
+            <wire x2="704" y1="11200" y2="11200" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11280" y2="11280" x1="800" />
+        <branch name="LOGIC_1_VECTOR(13)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11280" type="branch" />
+            <wire x2="704" y1="11280" y2="11280" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11360" y2="11360" x1="800" />
+        <branch name="LOGIC_1_VECTOR(12)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11360" type="branch" />
+            <wire x2="704" y1="11360" y2="11360" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11440" y2="11440" x1="800" />
+        <branch name="LOGIC_1_VECTOR(11)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11440" type="branch" />
+            <wire x2="704" y1="11440" y2="11440" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11520" y2="11520" x1="800" />
+        <branch name="LOGIC_1_VECTOR(10)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11520" type="branch" />
+            <wire x2="704" y1="11520" y2="11520" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11600" y2="11600" x1="800" />
+        <branch name="LOGIC_1_VECTOR(9)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11600" type="branch" />
+            <wire x2="704" y1="11600" y2="11600" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11680" y2="11680" x1="800" />
+        <branch name="LOGIC_1_VECTOR(8)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11680" type="branch" />
+            <wire x2="704" y1="11680" y2="11680" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11760" y2="11760" x1="800" />
+        <branch name="LOGIC_1_VECTOR(7)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11760" type="branch" />
+            <wire x2="704" y1="11760" y2="11760" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11840" y2="11840" x1="800" />
+        <branch name="LOGIC_1_VECTOR(6)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11840" type="branch" />
+            <wire x2="704" y1="11840" y2="11840" x1="400" />
+        </branch>
+        <bustap x2="704" y1="11920" y2="11920" x1="800" />
+        <branch name="LOGIC_1_VECTOR(5)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="11920" type="branch" />
+            <wire x2="704" y1="11920" y2="11920" x1="400" />
+        </branch>
+        <bustap x2="704" y1="12000" y2="12000" x1="800" />
+        <branch name="LOGIC_1_VECTOR(4)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="12000" type="branch" />
+            <wire x2="704" y1="12000" y2="12000" x1="400" />
+        </branch>
+        <bustap x2="704" y1="12080" y2="12080" x1="800" />
+        <branch name="LOGIC_1_VECTOR(3)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="12080" type="branch" />
+            <wire x2="704" y1="12080" y2="12080" x1="400" />
+        </branch>
+        <bustap x2="704" y1="12160" y2="12160" x1="800" />
+        <branch name="LOGIC_1_VECTOR(2)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="12160" type="branch" />
+            <wire x2="704" y1="12160" y2="12160" x1="400" />
+        </branch>
+        <bustap x2="704" y1="12240" y2="12240" x1="800" />
+        <branch name="LOGIC_1_VECTOR(1)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="12240" type="branch" />
+            <wire x2="704" y1="12240" y2="12240" x1="400" />
+        </branch>
+        <bustap x2="704" y1="12320" y2="12320" x1="800" />
+        <branch name="LOGIC_1_VECTOR(0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="552" y="12320" type="branch" />
+            <wire x2="704" y1="12320" y2="12320" x1="400" />
+        </branch>
+        <instance x="400" y="9984" name="XLXI_34" orien="R270" />
+        <instance x="400" y="10064" name="XLXI_35" orien="R270" />
+        <instance x="400" y="10144" name="XLXI_36" orien="R270" />
+        <instance x="400" y="10224" name="XLXI_37" orien="R270" />
+        <instance x="400" y="10304" name="XLXI_38" orien="R270" />
+        <instance x="400" y="10384" name="XLXI_39" orien="R270" />
+        <instance x="400" y="10464" name="XLXI_40" orien="R270" />
+        <instance x="400" y="10544" name="XLXI_41" orien="R270" />
+        <instance x="400" y="10624" name="XLXI_42" orien="R270" />
+        <instance x="400" y="10704" name="XLXI_43" orien="R270" />
+        <instance x="400" y="10784" name="XLXI_44" orien="R270" />
+        <instance x="400" y="10864" name="XLXI_45" orien="R270" />
+        <instance x="400" y="10944" name="XLXI_46" orien="R270" />
+        <instance x="400" y="11024" name="XLXI_47" orien="R270" />
+        <instance x="400" y="11104" name="XLXI_48" orien="R270" />
+        <instance x="400" y="11184" name="XLXI_49" orien="R270" />
+        <instance x="400" y="11264" name="XLXI_50" orien="R270" />
+        <instance x="400" y="11344" name="XLXI_51" orien="R270" />
+        <instance x="400" y="11424" name="XLXI_52" orien="R270" />
+        <instance x="400" y="11504" name="XLXI_53" orien="R270" />
+        <instance x="400" y="11584" name="XLXI_54" orien="R270" />
+        <instance x="400" y="11664" name="XLXI_55" orien="R270" />
+        <instance x="400" y="11744" name="XLXI_56" orien="R270" />
+        <instance x="400" y="11824" name="XLXI_57" orien="R270" />
+        <instance x="400" y="11904" name="XLXI_58" orien="R270" />
+        <instance x="400" y="11984" name="XLXI_59" orien="R270" />
+        <instance x="400" y="12064" name="XLXI_60" orien="R270" />
+        <instance x="400" y="12144" name="XLXI_61" orien="R270" />
+        <instance x="400" y="12224" name="XLXI_62" orien="R270" />
+        <instance x="400" y="12304" name="XLXI_63" orien="R270" />
+        <instance x="400" y="12384" name="XLXI_64" orien="R270" />
+        <instance x="400" y="9904" name="XLXI_65" orien="R270" />
+        <branch name="TX1_GTP_GTPRESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1024" type="branch" />
+            <wire x2="4560" y1="1024" y2="1024" x1="4320" />
+        </branch>
+        <branch name="RX1_GTP_GTPRESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1088" type="branch" />
+            <wire x2="4560" y1="1088" y2="1088" x1="4320" />
+        </branch>
+        <branch name="TX1_USRCLK">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1216" type="branch" />
+            <wire x2="4560" y1="1216" y2="1216" x1="4320" />
+        </branch>
+        <branch name="RX1_USRCLK">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1280" type="branch" />
+            <wire x2="4560" y1="1280" y2="1280" x1="4320" />
+        </branch>
+        <branch name="TX1_USRCLK2">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1344" type="branch" />
+            <wire x2="4560" y1="1344" y2="1344" x1="4320" />
+        </branch>
+        <branch name="RX1_USRCLK2">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1408" type="branch" />
+            <wire x2="4560" y1="1408" y2="1408" x1="4320" />
+        </branch>
+        <branch name="SDI_EQ1_N">
+            <wire x2="4560" y1="1536" y2="1536" x1="4080" />
+        </branch>
+        <branch name="SDI_EQ1_P">
+            <wire x2="4560" y1="1600" y2="1600" x1="4080" />
+        </branch>
+        <branch name="RX1_GTP_RXBUFRESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1664" type="branch" />
+            <wire x2="4560" y1="1664" y2="1664" x1="4320" />
+        </branch>
+        <branch name="CLK27M_FREERUN">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1728" type="branch" />
+            <wire x2="4560" y1="1728" y2="1728" x1="4320" />
+        </branch>
+        <branch name="DRP00_EN">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1792" type="branch" />
+            <wire x2="4560" y1="1792" y2="1792" x1="4320" />
+        </branch>
+        <branch name="DRP00_W_EN">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1856" type="branch" />
+            <wire x2="4560" y1="1856" y2="1856" x1="4320" />
+        </branch>
+        <branch name="TX1_GTP_TXRESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1920" type="branch" />
+            <wire x2="4560" y1="1920" y2="1920" x1="4320" />
+        </branch>
+        <branch name="TX1_USRCLK">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="1984" type="branch" />
+            <wire x2="4560" y1="1984" y2="1984" x1="4320" />
+        </branch>
+        <branch name="RX1_USRCLK">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="2048" type="branch" />
+            <wire x2="4560" y1="2048" y2="2048" x1="4320" />
+        </branch>
+        <branch name="TX1_USRCLK2">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="2112" type="branch" />
+            <wire x2="4560" y1="2112" y2="2112" x1="4320" />
+        </branch>
+        <branch name="RX1_USRCLK2">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="2176" type="branch" />
+            <wire x2="4560" y1="2176" y2="2176" x1="4320" />
+        </branch>
+        <branch name="DRP00_ADDR(7:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="2240" type="branch" />
+            <wire x2="4560" y1="2240" y2="2240" x1="4320" />
+        </branch>
+        <branch name="DRP00_D_IN(15:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="2304" type="branch" />
+            <wire x2="4560" y1="2304" y2="2304" x1="4320" />
+        </branch>
+        <branch name="TX1_GTP_TXDATA(19:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4320" y="2368" type="branch" />
+            <wire x2="4560" y1="2368" y2="2368" x1="4320" />
+        </branch>
+        <branch name="GTP00_TXBUFSTATUS(1:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="2208" type="branch" />
+            <wire x2="5440" y1="2208" y2="2208" x1="5184" />
+        </branch>
+        <branch name="GTP00_GTPCLKOUT1(1:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="2112" type="branch" />
+            <wire x2="5440" y1="2112" y2="2112" x1="5184" />
+        </branch>
+        <branch name="GTP00_GTPCLKOUT0(1:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="2016" type="branch" />
+            <wire x2="5440" y1="2016" y2="2016" x1="5184" />
+        </branch>
+        <branch name="DRP00_D_OUT(15:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="1920" type="branch" />
+            <wire x2="5440" y1="1920" y2="1920" x1="5184" />
+        </branch>
+        <branch name="GTP00_RXBUFSTATUS(2:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="1824" type="branch" />
+            <wire x2="5440" y1="1824" y2="1824" x1="5184" />
+        </branch>
+        <branch name="RX1_GTP_RXDATA(19:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="1728" type="branch" />
+            <wire x2="5440" y1="1728" y2="1728" x1="5184" />
+        </branch>
+        <branch name="SDI_CD1_P">
+            <wire x2="5680" y1="1632" y2="1632" x1="5184" />
+        </branch>
+        <branch name="SDI_CD1_N">
+            <wire x2="5680" y1="1536" y2="1536" x1="5184" />
+        </branch>
+        <branch name="DRP00_D_READY">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="1344" type="branch" />
+            <wire x2="5440" y1="1344" y2="1344" x1="5184" />
+        </branch>
+        <branch name="RX1_GTP_RESTDONE">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="1056" type="branch" />
+            <wire x2="5440" y1="1056" y2="1056" x1="5184" />
+        </branch>
+        <branch name="TX1_GTP_PLLLKDET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5440" y="768" type="branch" />
+            <wire x2="5440" y1="768" y2="768" x1="5184" />
+        </branch>
+        <iomarker fontsize="28" x="5680" y="1536" name="SDI_CD1_N" orien="R0" />
+        <iomarker fontsize="28" x="5680" y="1632" name="SDI_CD1_P" orien="R0" />
+        <iomarker fontsize="28" x="4080" y="1536" name="SDI_EQ1_N" orien="R180" />
+        <iomarker fontsize="28" x="4080" y="1600" name="SDI_EQ1_P" orien="R180" />
+        <instance x="9104" y="4416" name="XLXI_1" orien="R0">
+        </instance>
+        <branch name="RX1_USRCLK2">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="736" type="branch" />
+            <wire x2="9104" y1="736" y2="736" x1="8784" />
+        </branch>
+        <branch name="LOGIC_1_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="672" type="branch" />
+            <wire x2="9104" y1="672" y2="672" x1="8784" />
+        </branch>
+        <branch name="RX1_RESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="800" type="branch" />
+            <wire x2="9104" y1="800" y2="800" x1="8784" />
+        </branch>
+        <branch name="LOGIC_1_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="864" type="branch" />
+            <wire x2="9104" y1="864" y2="864" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="928" type="branch" />
+            <wire x2="9104" y1="928" y2="928" x1="8784" />
+        </branch>
+        <branch name="TX1_USRCLK2">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="992" type="branch" />
+            <wire x2="9104" y1="992" y2="992" x1="8784" />
+        </branch>
+        <branch name="TX1_RESET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1056" type="branch" />
+            <wire x2="9104" y1="1056" y2="1056" x1="8784" />
+        </branch>
+        <branch name="LOGIC_1_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1120" type="branch" />
+            <wire x2="9104" y1="1120" y2="1120" x1="8784" />
+        </branch>
+        <branch name="TX1_M">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1184" type="branch" />
+            <wire x2="9104" y1="1184" y2="1184" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1248" type="branch" />
+            <wire x2="9104" y1="1248" y2="1248" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1312" type="branch" />
+            <wire x2="9104" y1="1312" y2="1312" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1376" type="branch" />
+            <wire x2="9104" y1="1376" y2="1376" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1440" type="branch" />
+            <wire x2="9104" y1="1440" y2="1440" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1504" type="branch" />
+            <wire x2="9104" y1="1504" y2="1504" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1568" type="branch" />
+            <wire x2="9104" y1="1568" y2="1568" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1632" type="branch" />
+            <wire x2="9104" y1="1632" y2="1632" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1696" type="branch" />
+            <wire x2="9104" y1="1696" y2="1696" x1="8784" />
+        </branch>
+        <branch name="RX1_GTP_RESTDONE">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1760" type="branch" />
+            <wire x2="9104" y1="1760" y2="1760" x1="8784" />
+        </branch>
+        <branch name="GTP00_RXBUFSTATUS(2)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1824" type="branch" />
+            <wire x2="9104" y1="1824" y2="1824" x1="8784" />
+        </branch>
+        <branch name="GTP00_TXBUFSTATUS(1)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="1952" type="branch" />
+            <wire x2="9104" y1="1952" y2="1952" x1="8784" />
+        </branch>
+        <branch name="TX1_GTP_PLLLKDET">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2016" type="branch" />
+            <wire x2="9104" y1="2016" y2="2016" x1="8784" />
+        </branch>
+        <branch name="CLK27M_FREERUN">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2080" type="branch" />
+            <wire x2="9104" y1="2080" y2="2080" x1="8784" />
+        </branch>
+        <branch name="DRP00_D_READY">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2144" type="branch" />
+            <wire x2="9104" y1="2144" y2="2144" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(1:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2208" type="branch" />
+            <wire x2="9104" y1="2208" y2="2208" x1="8784" />
+        </branch>
+        <branch name="LOGIC_1_VECTOR(2:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2272" type="branch" />
+            <wire x2="9104" y1="2272" y2="2272" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(15:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2336" type="branch" />
+            <wire x2="9104" y1="2336" y2="2336" x1="8784" />
+        </branch>
+        <branch name="TX1_CE_SD(2:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2400" type="branch" />
+            <wire x2="9104" y1="2400" y2="2400" x1="8784" />
+        </branch>
+        <branch name="TX1_MODE(1:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2464" type="branch" />
+            <wire x2="9104" y1="2464" y2="2464" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(1:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2528" type="branch" />
+            <wire x2="9104" y1="2528" y2="2528" x1="8784" />
+        </branch>
+        <branch name="TX1_DATA(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2592" type="branch" />
+            <wire x2="9104" y1="2592" y2="2592" x1="8784" />
+        </branch>
+        <branch name="TX1_DATA(19:10)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2656" type="branch" />
+            <wire x2="9104" y1="2656" y2="2656" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2720" type="branch" />
+            <wire x2="9104" y1="2720" y2="2720" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2784" type="branch" />
+            <wire x2="9104" y1="2784" y2="2784" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(10:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2848" type="branch" />
+            <wire x2="9104" y1="2848" y2="2848" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(10:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2912" type="branch" />
+            <wire x2="9104" y1="2912" y2="2912" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(7:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="2976" type="branch" />
+            <wire x2="9104" y1="2976" y2="2976" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(7:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3040" type="branch" />
+            <wire x2="9104" y1="3040" y2="3040" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(7:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3104" type="branch" />
+            <wire x2="9104" y1="3104" y2="3104" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(7:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3168" type="branch" />
+            <wire x2="9104" y1="3168" y2="3168" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(7:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3232" type="branch" />
+            <wire x2="9104" y1="3232" y2="3232" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(10:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3296" type="branch" />
+            <wire x2="9104" y1="3296" y2="3296" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(10:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3360" type="branch" />
+            <wire x2="9104" y1="3360" y2="3360" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3424" type="branch" />
+            <wire x2="9104" y1="3424" y2="3424" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3488" type="branch" />
+            <wire x2="9104" y1="3488" y2="3488" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3552" type="branch" />
+            <wire x2="9104" y1="3552" y2="3552" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(9:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3616" type="branch" />
+            <wire x2="9104" y1="3616" y2="3616" x1="8784" />
+        </branch>
+        <branch name="GTP00_BUFGTPCLK(1:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3680" type="branch" />
+            <wire x2="9104" y1="3680" y2="3680" x1="8784" />
+        </branch>
+        <branch name="RX1_GTP_RXDATA(19:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3744" type="branch" />
+            <wire x2="9104" y1="3744" y2="3744" x1="8784" />
+        </branch>
+        <branch name="DRP00_D_OUT(15:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3808" type="branch" />
+            <wire x2="9104" y1="3808" y2="3808" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(1:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3872" type="branch" />
+            <wire x2="9104" y1="3872" y2="3872" x1="8784" />
+        </branch>
+        <branch name="LOGIC_0_VECTOR(2:0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="3936" type="branch" />
+            <wire x2="9104" y1="3936" y2="3936" x1="8784" />
+        </branch>
+        <branch name="RX1_HD_LOCKED">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="672" type="branch" />
+            <wire x2="10064" y1="672" y2="672" x1="9744" />
+        </branch>
+        <branch name="RX1_SD_LOCKED">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="736" type="branch" />
+            <wire x2="10064" y1="736" y2="736" x1="9744" />
+        </branch>
+        <branch name="RX1_3G_LOCKED">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="800" type="branch" />
+            <wire x2="10064" y1="800" y2="800" x1="9744" />
+        </branch>
+        <branch name="RX1_LOCKED">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="864" type="branch" />
+            <wire x2="10064" y1="864" y2="864" x1="9744" />
+        </branch>
+        <branch name="RX1_M">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="928" type="branch" />
+            <wire x2="10064" y1="928" y2="928" x1="9744" />
+        </branch>
+        <branch name="RX1_FORMAT_DETECTED">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="992" type="branch" />
+            <wire x2="10064" y1="992" y2="992" x1="9744" />
+        </branch>
+        <branch name="RX1_SCAN">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1056" type="branch" />
+            <wire x2="10064" y1="1056" y2="1056" x1="9744" />
+        </branch>
+        <branch name="RX1_3G_B">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1120" type="branch" />
+            <wire x2="10064" y1="1120" y2="1120" x1="9744" />
+        </branch>
+        <branch name="RX1_CE_SD">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1184" type="branch" />
+            <wire x2="10064" y1="1184" y2="1184" x1="9744" />
+        </branch>
+        <branch name="RX1_VPID_VALID">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1312" type="branch" />
+            <wire x2="10064" y1="1312" y2="1312" x1="9744" />
+        </branch>
+        <branch name="RX1_CRC_ERROR">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1440" type="branch" />
+            <wire x2="10064" y1="1440" y2="1440" x1="9744" />
+        </branch>
+        <branch name="RX_EAV">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1504" type="branch" />
+            <wire x2="10064" y1="1504" y2="1504" x1="9744" />
+        </branch>
+        <branch name="RX_SAV">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1568" type="branch" />
+            <wire x2="10064" y1="1568" y2="1568" x1="9744" />
+        </branch>
+        <branch name="RX_TRS">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1632" type="branch" />
+            <wire x2="10064" y1="1632" y2="1632" x1="9744" />
+        </branch>
+        <branch name="TX1_CE_SD_ERR">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="1952" type="branch" />
+            <wire x2="10064" y1="1952" y2="1952" x1="9744" />
+        </branch>
+        <branch name="SDI_CD1_SDHD">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2016" type="branch" />
+            <wire x2="10064" y1="2016" y2="2016" x1="9744" />
+        </branch>
+        <branch name="RX1_USRCLK">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2080" type="branch" />
+            <wire x2="10064" y1="2080" y2="2080" x1="9744" />
+        </branch>
+        <branch name="RX1_USRCLK2">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2144" type="branch" />
+            <wire x2="10064" y1="2144" y2="2144" x1="9744" />
+        </branch>
+        <branch name="TX1_USRCLK">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2208" type="branch" />
+            <wire x2="10064" y1="2208" y2="2208" x1="9744" />
+        </branch>
+        <branch name="TX1_USRCLK2">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2272" type="branch" />
+            <wire x2="10064" y1="2272" y2="2272" x1="9744" />
+        </branch>
+        <branch name="RX1_GTP_RXRESET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2336" type="branch" />
+            <wire x2="10064" y1="2336" y2="2336" x1="9744" />
+        </branch>
+        <branch name="RX1_GTP_RXCDRRESET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2400" type="branch" />
+            <wire x2="10064" y1="2400" y2="2400" x1="9744" />
+        </branch>
+        <branch name="RX1_GTP_RXBUFRESET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2464" type="branch" />
+            <wire x2="10064" y1="2464" y2="2464" x1="9744" />
+        </branch>
+        <branch name="TX1_GTP_TXRESET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2592" type="branch" />
+            <wire x2="10064" y1="2592" y2="2592" x1="9744" />
+        </branch>
+        <branch name="DRP00_EN">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2656" type="branch" />
+            <wire x2="10064" y1="2656" y2="2656" x1="9744" />
+        </branch>
+        <branch name="DRP00_W_EN">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2720" type="branch" />
+            <wire x2="10064" y1="2720" y2="2720" x1="9744" />
+        </branch>
+        <branch name="RX1_FORMAT(3:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="2976" type="branch" />
+            <wire x2="10064" y1="2976" y2="2976" x1="9744" />
+        </branch>
+        <branch name="RX1_RATE(3:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="3040" type="branch" />
+            <wire x2="10064" y1="3040" y2="3040" x1="9744" />
+        </branch>
+        <branch name="RX1_LN(10:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="3104" type="branch" />
+            <wire x2="10064" y1="3104" y2="3104" x1="9744" />
+        </branch>
+        <branch name="RX1_VPID(31:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="3168" type="branch" />
+            <wire x2="10064" y1="3168" y2="3168" x1="9744" />
+        </branch>
+        <branch name="RX1_DATA(9:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="3296" type="branch" />
+            <wire x2="10064" y1="3296" y2="3296" x1="9744" />
+        </branch>
+        <branch name="RX1_DATA(19:10)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="3360" type="branch" />
+            <wire x2="10064" y1="3360" y2="3360" x1="9744" />
+        </branch>
+        <branch name="TX1_GTP_TXDATA(19:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="4256" type="branch" />
+            <wire x2="10064" y1="4256" y2="4256" x1="9744" />
+        </branch>
+        <branch name="DRP00_ADDR(7:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="4320" type="branch" />
+            <wire x2="10064" y1="4320" y2="4320" x1="9744" />
+        </branch>
+        <branch name="DRP00_D_IN(15:0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="4384" type="branch" />
+            <wire x2="10064" y1="4384" y2="4384" x1="9744" />
+        </branch>
+        <branch name="RX1_DATA(19:0)">
+            <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="10512" y="3328" type="branch" />
+            <wire x2="10512" y1="3328" y2="3328" x1="10384" />
+            <wire x2="10640" y1="3328" y2="3328" x1="10512" />
+        </branch>
+        <branch name="TX1_DATA(19:0)">
+            <attrtext style="alignment:SOFT-BCENTER;fontsize:28;fontname:Arial" attrname="Name" x="8320" y="2624" type="branch" />
+            <wire x2="8320" y1="2624" y2="2624" x1="8144" />
+            <wire x2="8496" y1="2624" y2="2624" x1="8320" />
+        </branch>
+        <branch name="TX1_GTP_GTPRESET_IN">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="4448" type="branch" />
+            <wire x2="9104" y1="4448" y2="4448" x1="8784" />
+        </branch>
+        <branch name="RX1_GTP_GTPRESET_IN">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="8784" y="4512" type="branch" />
+            <wire x2="9104" y1="4512" y2="4512" x1="8784" />
+        </branch>
+        <branch name="TX1_GTP_GTPRESET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="4448" type="branch" />
+            <wire x2="10064" y1="4448" y2="4448" x1="9744" />
+        </branch>
+        <branch name="RX1_GTP_GTPRESET">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="10064" y="4512" type="branch" />
+            <wire x2="10064" y1="4512" y2="4512" x1="9744" />
+        </branch>
+        <instance x="4624" y="3088" name="XLXI_67" orien="R0">
+        </instance>
+        <instance x="4624" y="3424" name="XLXI_68" orien="R0">
+        </instance>
+        <branch name="GTP00_GTPCLKOUT0(0)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4560" y="2928" type="branch" />
+            <wire x2="4624" y1="2928" y2="2928" x1="4560" />
+        </branch>
+        <branch name="GTP00_GTPCLKOUT1(1)">
+            <attrtext style="alignment:SOFT-RIGHT;fontsize:28;fontname:Arial" attrname="Name" x="4560" y="3264" type="branch" />
+            <wire x2="4624" y1="3264" y2="3264" x1="4560" />
+        </branch>
+        <branch name="GTP00_BUFGTPCLK(0)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5120" y="2928" type="branch" />
+            <wire x2="5120" y1="2928" y2="2928" x1="5008" />
+        </branch>
+        <branch name="GTP00_BUFGTPCLK(1)">
+            <attrtext style="alignment:SOFT-LEFT;fontsize:28;fontname:Arial" attrname="Name" x="5120" y="3264" type="branch" />
+            <wire x2="5120" y1="3264" y2="3264" x1="5008" />
+        </branch>
+        <branch name="SDI_CD1_SDHD">
+            <wire x2="10640" y1="2000" y2="2000" x1="10400" />
+        </branch>
+        <iomarker fontsize="28" x="10640" y="2000" name="SDI_CD1_SDHD" orien="R0" />
+    </sheet>
+</drawing>

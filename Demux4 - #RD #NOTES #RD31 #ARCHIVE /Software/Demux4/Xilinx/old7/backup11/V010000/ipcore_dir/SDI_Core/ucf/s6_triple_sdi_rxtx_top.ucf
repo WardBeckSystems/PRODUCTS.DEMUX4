@@ -1,0 +1,105 @@
+// $Revision: 1.1 $  Date:  $
+//-----------------------------------------------------------------------------
+//  (c) Copyright 2011 Xilinx, Inc. All rights reserved.
+//
+//  This file contains confidential and proprietary information
+//  of Xilinx, Inc. and is protected under U.S. and
+//  international copyright and other intellectual property
+//  laws.
+//
+//  DISCLAIMER
+//  This disclaimer is not a license and does not grant any
+//  rights to the materials distributed herewith. Except as
+//  otherwise provided in a valid license issued to you by
+//  Xilinx, and to the maximum extent permitted by applicable
+//  law: (1) THESE MATERIALS ARE MADE AVAILABLE "AS IS" AND
+//  WITH ALL FAULTS, AND XILINX HEREBY DISCLAIMS ALL WARRANTIES
+//  AND CONDITIONS, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING
+//  BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, NON-
+//  INFRINGEMENT, OR FITNESS FOR ANY PARTICULAR PURPOSE; and
+//  (2) Xilinx shall not be liable (whether in contract or tort,
+//  including negligence, or under any other theory of
+//  liability) for any loss or damage of any kind or nature
+//  related to, arising under or in connection with these
+//  materials, including for any direct, or any indirect,
+//  special, incidental, or consequential loss or damage
+//  (including loss of data, profits, goodwill, or any type of
+//  loss or damage suffered as a result of any action brought
+//  by a third party) even if such damage or loss was
+//  reasonably foreseeable or Xilinx had been advised of the
+//  possibility of the same.
+//
+//  CRITICAL APPLICATIONS
+//  Xilinx products are not designed or intended to be fail-
+//  safe, or for use in any application requiring fail-safe
+//  performance, such as life-support or safety devices or
+//  systems, Class III medical devices, nuclear facilities,
+//  applications related to the deployment of airbags, or any
+//  other applications that could lead to death, personal
+//  injury, or severe property or environmental damage
+//  (individually and collectively, "Critical
+//  Applications"). Customer assumes the sole risk and
+//  liability of any use of Xilinx products in Critical
+//  Applications, subject only to applicable laws and
+//  regulations governing limitations on product liability.
+//
+//  THIS COPYRIGHT NOTICE AND DISCLAIMER MUST BE RETAINED AS
+//  PART OF THIS FILE AT ALL TIMES. 
+//
+//----------------------------------------------------------
+//
+// Constraint file for Spartan-6 Triple-Rate SDI core.
+//
+
+#-------------------------------------------------------------------------------
+# Timing Constraints
+#
+#Ali-Rem NET gtp_drpclk TNM_NET = drpclk;
+#Ali-Rem TIMESPEC TS_drpclk = PERIOD drpclk 100 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+#Ali-Rem NET txpipeclk TNM_NET = txclk;
+#Ali-Rem TIMESPEC TS_txclk = PERIOD txclk 148.5 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+#Ali-Rem NET rxpipeclk TNM_NET = rxclk;
+#Ali-Rem TIMESPEC TS_rxclk = PERIOD rxclk 148.5 MHz HIGH 50 % INPUT_JITTER 100 ps;
+
+
+#
+# These constraints relax the timing constraints on the SD-SDI portion of the 
+# multi_sdi_framer module from 148.5 MHz to 54 MHz. This path only has to run
+# at SD-SDI rates and it is very difficult to make this path meet 148.5 MHz
+# timing.
+#
+#Ali-Rem NET */FRM/dly_reg* TNM = frm_in;
+
+#Ali-Rem TIMEGRP frm_ffs = FFS ("*/FRM/*") frm_out;
+#Ali-Rem TIMESPEC TS_rx1_frm_sd = FROM frm_in THRU frm_sd_thru TO frm_ffs 54 MHz;
+
+#Ali-Rem TIMEGRP test_dest = FFS (*/FRM/offset_reg*);
+#Ali-Rem TIMESPEC TS_test = THRU test_thru TO test_dest 54 MHz;
+
+# These constraints relax the timing  on the DRU, used for  SD-SDI This path 
+# only has to run at SD-SDI clock rate of 74.25 MHz.
+#
+#Ali-Rem TIMEGRP dru_ffs = FFS (*/DRU*/*);
+#Ali-Rem TIMESPEC TS_dru_ffs = TO dru_ffs  74.25 MHz; 
+
+
+# SD-SDI data paths run at 27 MHz, one eleventh of the tx_usrclk frequency.
+# They are constrained to run at this frequency by the following multi-cycle
+# path constraints. 
+#
+# Not all of the logic in the EDH processor seems to be covered by the sd_ce
+# constraint, so these paths are added explicitly. However, if EDH insertion
+# is not allowed by hard wiring the insert_edh port of the triple_sdi_tx_output
+# module to 0, then the EDH processor will get optimized out and the NET
+# constraint for the EDH logic will fail, so it must be commmented out in that
+# case.
+
+#Ali-Rem   NET "*/EDH*"     TNM_NET = sd_ce;
+#Ali-Rem   NET "*tx_ce*"            TNM_NET = sd_ce;
+#Ali-Rem   TIMESPEC TS_sd_ce  =  FROM sd_ce TO sd_ce 54 MHz;
+  
+#Ali-Rem   TIMEGRP edh_ffs = FFS ("*/EDH/*");
+#Ali-Rem   TIMESPEC TS_edh_proc = FROM edh_ffs TO edh_ffs 54 MHz;
+  
